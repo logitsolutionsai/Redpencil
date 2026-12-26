@@ -1,6 +1,8 @@
 """MCP server. Run with: uv run python -m redpencil.server"""
 
+import sys
 import threading
+from importlib.metadata import version
 from typing import Any
 
 from mcp.server import MCPServer
@@ -23,7 +25,7 @@ INSTRUCTIONS = """Solves accounting (IFRS and US GAAP), US tax, VAT, audit, cost
    kind "concept" rules have no calculation: use their content to explain, in your own words.
 6. Show the steps, assumptions and sources in the answer. reviewed_by_accountant=false means no accountant has checked the rule."""
 
-server = MCPServer("redpencil", instructions=INSTRUCTIONS, version="0.1.0", log_level="WARNING")
+server = MCPServer("redpencil", instructions=INSTRUCTIONS, version=version("redpencil"), log_level="WARNING")
 
 
 @server.tool()
@@ -179,6 +181,10 @@ def read_document(path: str) -> dict[str, Any]:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["ask"]:
+        from redpencil.ask import main as ask
+
+        sys.exit(ask(sys.argv[2:]))
     threading.Thread(target=engine.warm, daemon=True).start()  # while the client connects
     server.run()
 

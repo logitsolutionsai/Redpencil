@@ -2,13 +2,13 @@
 
 **Checks and solves accounting, tax and finance work, and shows why each figure is right or wrong.**
 
-It is an MCP server, so any AI app that supports MCP can use it, and a plain Python library. The AI reads the problem and picks the method. The engine supplies the rule and does the arithmetic, so the numbers come from tested code instead of a language model's guess.
+It is an MCP server, so any AI app that supports MCP can use it. It also has a command that works with your own API key, and a plain Python library. The AI reads the problem and picks the method. The engine supplies the rule and does the arithmetic, so the numbers come from tested code instead of a language model's guess.
 
-![A worked solution with five lines. Depreciation of 11,250.00 is marked wrong because cost was used instead of base, and should be 10,000.00. Three later lines are marked as carried forward](docs/images/verify.png)
+![A worked solution with five lines. Depreciation of 11,250.00 is marked wrong because cost was used instead of base, and should be 10,000.00. Three later lines are marked as carried forward](https://raw.githubusercontent.com/logitsolutionsai/Redpencil/main/docs/images/verify.png)
 
 - **681 rules**, 411 of them calculations, with 875 source references
 - **12 tools** for calculating, checking, proving, reconciling and testing ledgers
-- **Runs on your computer.** The engine itself needs no API key and sends nothing anywhere
+- **Runs on your computer.** The engine itself needs no API key and sends nothing anywhere. Your AI app, or the provider you choose for `ask`, sees what you ask it
 - **Says no** when a fact is missing, a method is not allowed or a problem has no answer
 
 > [!WARNING]
@@ -18,26 +18,27 @@ It is an MCP server, so any AI app that supports MCP can use it, and a plain Pyt
 
 ## Start
 
-You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 or later if you don't have it. Clone this repository, then in its folder:
+You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 or later if you don't have it.
+
+**Claude Code:**
 
 ```bash
-uv sync
+claude mcp add redpencil -- uvx redpencil
 ```
 
-**Claude Code.** Open the folder and approve the `redpencil` server from `.mcp.json`. To add the skill, which teaches the AI how to use the tools well, copy `skills/redpencil` to `.claude/skills/`.
-
-**Any other MCP app.** Add this to its MCP settings, with the full path to the folder:
+**Any other MCP app.** Add this to its MCP settings:
 
 ```json
 {
   "mcpServers": {
-    "redpencil": {
-      "command": "uv",
-      "args": ["--directory", "/full/path/to/this/folder", "run", "redpencil"]
-    }
+    "redpencil": { "command": "uvx", "args": ["redpencil"] }
   }
 }
 ```
+
+`npx -y redpencil` works too. It is a small launcher that needs both Node.js and uv.
+
+The optional skill teaches the AI to use the tools well. For Claude Code, copy [`skills/redpencil`](https://github.com/logitsolutionsai/Redpencil/tree/main/skills/redpencil) to `.claude/skills/`.
 
 Then ask in plain words:
 
@@ -46,7 +47,25 @@ Then ask in plain words:
 - "Reconcile this bank statement with our ledger."
 - "What would year 3 have to return for this project to break even?"
 
-**Python, without any AI:**
+**Your own API key, without an MCP app.** Set the key of one provider and ask from a terminal:
+
+```bash
+export OPENAI_API_KEY=...        # PowerShell: $env:OPENAI_API_KEY = "..."
+uvx redpencil ask 'What is the federal income tax for a single person with wages of $90,000 in 2026?'
+uvx redpencil ask "Is this working right?" --file working.pdf
+```
+
+| `--provider` | Key | Default model |
+| --- | --- | --- |
+| `anthropic` | `ANTHROPIC_API_KEY`, or [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) with `--provider anthropic` | `claude-opus-5-6` |
+| `openai` | `OPENAI_API_KEY` | `gpt-6.2-sol` |
+| `gemini` | `GEMINI_API_KEY` | `gemini-helium` |
+| `openrouter` | `OPENROUTER_API_KEY` | `anthropic/claude-opus-5.6` |
+| `huggingface` | `HF_TOKEN` | `zai-org/GLM-5.4` |
+
+`--model` takes any other model of that provider that can call tools. `--provider` is only needed when you have several keys. The provider receives your question, the figures and the text of the files you name with `--file`, and charges you for its use. The model can't open any other file. Claude Opus 5.6 needs 30-day data retention at Anthropic.
+
+**Python, without any AI.** Run `pip install redpencil`, then:
 
 ```python
 from redpencil.engine import calculate
@@ -81,7 +100,7 @@ A step can name a stored rule instead of a formula. Then the method is checked t
 
 ### Rebuilds missing figures and proves statements
 
-![Purchases worked out from incomplete records: exactly 62,000 if closing stock is 7,000, between 61,000 and 64,000 if closing stock is between 6,000 and 9,000, and not determined if it was not counted](docs/images/prove.png)
+![Purchases worked out from incomplete records: exactly 62,000 if closing stock is 7,000, between 61,000 and 64,000 if closing stock is between 6,000 and 9,000, and not determined if it was not counted](https://raw.githubusercontent.com/logitsolutionsai/Redpencil/main/docs/images/prove.png)
 
 `prove` tells you whether the facts allow one answer, a range or no conclusion, and which figure would settle it. It also proves statements for every possible value, or gives an example where they fail, and names facts that contradict each other.
 
@@ -97,7 +116,7 @@ It works like a small proof assistant: a search suggests a proof, and a separate
 
 ### Reconciles a bank statement
 
-![A bank statement of 41,030.20 and a ledger of 41,142.80. After an uncleared cheque, a missing service charge and a payment entered with two digits swapped, both sides come to 40,217.80](docs/images/bank.png)
+![A bank statement of 41,030.20 and a ledger of 41,142.80. After an uncleared cheque, a missing service charge and a payment entered with two digits swapped, both sides come to 40,217.80](https://raw.githubusercontent.com/logitsolutionsai/Redpencil/main/docs/images/bank.png)
 
 `match_bank` matches a statement file with a ledger file, both Excel or CSV, and explains what is left over.
 
@@ -117,7 +136,7 @@ In simulated messy months, about 1 in 700 of the matches it called certain was w
 
 ### Answers "what would it take?"
 
-![Net present value of minus 21.04. Moving each figure by 10% shows that the cost today matters most, followed by the returns of years 3, 2 and 1 and the discount rate. Year 3 must return 528.01 to break even](docs/images/explore.png)
+![Net present value of minus 21.04. Moving each figure by 10% shows that the cost today matters most, followed by the returns of years 3, 2 and 1 and the discount rate. Year 3 must return 528.01 to break even](https://raw.githubusercontent.com/logitsolutionsai/Redpencil/main/docs/images/explore.png)
 
 `explore_rule` works on any calculation. It finds the input that gives a wanted answer, runs what-if tables and ranks which input matters most.
 
@@ -220,7 +239,10 @@ The AI never does the arithmetic. The engine never reads the story. Each rule sa
 
 ## Testing
 
+Clone the repository, then in its folder:
+
 ```bash
+uv sync
 uv run python datasets/fetch_external.py   # optional, once, about 9 MB
 uv run ruff check
 uv run pytest -n auto
@@ -259,6 +281,7 @@ The problems, answers and raw results are in `trial/`.
 - **The AI can still misread the problem.** The engine checks the arithmetic and method it is given. It cannot know that a fact was copied wrongly.
 - **`prove` is not Lean.** It handles `+ - * / **` and comparisons over real numbers. It has no induction, no "for all periods" and no functions such as logarithms, and `not_proved` can mean that it found no proof. It proves what follows from the facts, not that the facts are right.
 - **Files.** `read_document`, `check_ledger` and `match_bank` can open any document or spreadsheet your user account can read, and the last two write a new workbook. They never overwrite a file. Connect the server only to AI apps you trust, because what a tool returns goes to that app's AI model.
+- **`ask` is new.** It is tested against stand-ins for each provider's API, not yet against the real services. If a provider refuses a request, please open an issue.
 
 ## Contribute
 
@@ -274,4 +297,4 @@ Describe standards in your own words. Don't paste text from IFRS, FASB, SASB or 
 
 ## Licence
 
-[Apache 2.0](LICENSE). You can use, change and sell it, if you keep the notices. It comes with no warranty.
+[Apache 2.0](https://github.com/logitsolutionsai/Redpencil/blob/main/LICENSE). You can use, change and sell it, if you keep the notices. It comes with no warranty.

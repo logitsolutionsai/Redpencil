@@ -1,0 +1,17 @@
+{
+  "name": "redpencil",
+  "version": "0.2.0",
+  "description": "Checks and solves accounting, tax and finance work, and shows why each figure is right or wrong. Starts the Redpencil MCP server",
+  "keywords": ["mcp", "mcp-server", "accounting", "finance", "tax", "audit", "verification"],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/logitsolutionsai/Redpencil#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logitsolutionsai/Redpencil.git",
+    "directory": "npm"
+  },
+  "bugs": "https://github.com/logitsolutionsai/Redpencil/issues",
+  "bin": { "redpencil": "bin/redpencil.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" }
+}
