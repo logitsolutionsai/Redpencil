@@ -1,0 +1,1723 @@
+{
+ "about": "Original problems written for this project. Expected answers were worked by hand from the problem text, not copied from the engine. Not yet checked by an accountant.",
+ "cases": [
+  {
+   "id": "2-A1-1",
+   "outcome": "PRC-2.A1",
+   "rule": "algebra.linear_system",
+   "problem": "Solve 3x + 2y = 12 and x - y = -1.",
+   "inputs": {
+    "equations": [
+     {
+      "x": 3,
+      "y": 2,
+      "equals": 12
+     },
+     {
+      "x": 1,
+      "y": -1,
+      "equals": -1
+     }
+    ]
+   },
+   "expected": {
+    "x": 2,
+    "y": 3
+   }
+  },
+  {
+   "id": "2-A1-2",
+   "outcome": "PRC-2.A1",
+   "rule": "algebra.linear_system",
+   "tag": "trap",
+   "problem": "Solve 2x + 4y = 10 and x + 2y = 3.",
+   "inputs": {
+    "equations": [
+     {
+      "x": 2,
+      "y": 4,
+      "equals": 10
+     },
+     {
+      "x": 1,
+      "y": 2,
+      "equals": 3
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-A1-3",
+   "outcome": "PRC-2.A1",
+   "rule": "algebra.line",
+   "problem": "A demand line passes through (0, 100) and (50, 0). Find its slope and intercepts.",
+   "inputs": {
+    "x1": 0,
+    "y1": 100,
+    "x2": 50,
+    "y2": 0
+   },
+   "expected": {
+    "slope": -2,
+    "y_intercept": 100,
+    "x_intercept": 50
+   }
+  },
+  {
+   "id": "2-A1-4",
+   "outcome": "PRC-2.A1",
+   "rule": "algebra.line",
+   "tag": "edge",
+   "problem": "A line passes through (4, 1) and (4, 9).",
+   "inputs": {
+    "x1": 4,
+    "y1": 1,
+    "x2": 4,
+    "y2": 9
+   },
+   "expected": {
+    "vertical": true,
+    "slope": null,
+    "x_intercept": 4
+   }
+  },
+  {
+   "id": "2-A2-1",
+   "outcome": "PRC-2.A2",
+   "rule": "algebra.quadratic",
+   "problem": "Solve x^2 - 5x + 6 = 0.",
+   "inputs": {
+    "a": 1,
+    "b": -5,
+    "c": 6
+   },
+   "expected": {
+    "real_roots.0": 2,
+    "real_roots.1": 3,
+    "turning_point.y": -0.25
+   }
+  },
+  {
+   "id": "2-A2-2",
+   "outcome": "PRC-2.A2",
+   "rule": "algebra.quadratic",
+   "tag": "edge",
+   "problem": "Solve x^2 + x + 1 = 0.",
+   "inputs": {
+    "a": 1,
+    "b": 1,
+    "c": 1
+   },
+   "expected": {
+    "real_roots": [],
+    "discriminant": -3
+   }
+  },
+  {
+   "id": "2-A2-3",
+   "outcome": "PRC-2.A2",
+   "rule": "algebra.quadratic",
+   "tag": "invalid",
+   "problem": "Solve 0x^2 + 2x + 1 = 0.",
+   "inputs": {
+    "a": 0,
+    "b": 2,
+    "c": 1
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "2-A3-1",
+   "outcome": "PRC-2.A3",
+   "rule": "cvp.breakeven",
+   "problem": "Price 50, variable cost 30, fixed costs 45,010. Find break-even, the units for a profit of 30,000, and profit at 3,000 units.",
+   "inputs": {
+    "price": 50,
+    "variable_cost": 30,
+    "fixed_costs": 45010,
+    "target_profit": 30000,
+    "units": 3000
+   },
+   "expected": {
+    "contribution_per_unit": 20,
+    "contribution_ratio_percent": 40,
+    "breakeven_units": 2250.5,
+    "breakeven_whole_units": 2251,
+    "units_for_target_profit": 3750.5,
+    "profit": 14990
+   }
+  },
+  {
+   "id": "2-A3-2",
+   "outcome": "PRC-2.A3",
+   "rule": "cvp.breakeven",
+   "tag": "trap",
+   "problem": "Price 10, variable cost 12, fixed costs 1,000. Find break-even.",
+   "inputs": {
+    "price": 10,
+    "variable_cost": 12,
+    "fixed_costs": 1000
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-A4-1",
+   "outcome": "PRC-2.A4",
+   "rule": "profit.maximise",
+   "problem": "Demand is P = 100 - 2Q and cost is 50 + 20Q. Find the best output and profit.",
+   "inputs": {
+    "demand_intercept": 100,
+    "demand_slope": 2,
+    "variable_cost": 20,
+    "fixed_costs": 50
+   },
+   "expected": {
+    "quantity": 20,
+    "price": 60,
+    "profit": 750
+   }
+  },
+  {
+   "id": "2-A4-2",
+   "outcome": "PRC-2.A4",
+   "rule": "profit.maximise",
+   "problem": "Demand is P = 120 - 3Q and cost is 100 + 20Q + 2Q^2.",
+   "inputs": {
+    "demand_intercept": 120,
+    "demand_slope": 3,
+    "variable_cost": 20,
+    "fixed_costs": 100,
+    "cost_squared": 2
+   },
+   "expected": {
+    "quantity": 10,
+    "price": 90,
+    "profit": 400,
+    "marginal_revenue": 60,
+    "marginal_cost": 60
+   }
+  },
+  {
+   "id": "2-A4-3",
+   "outcome": "PRC-2.A4",
+   "rule": "profit.maximise",
+   "tag": "edge",
+   "problem": "Demand is P = 10 - Q and variable cost is 15.",
+   "inputs": {
+    "demand_intercept": 10,
+    "demand_slope": 1,
+    "variable_cost": 15,
+    "fixed_costs": 5
+   },
+   "expected": {
+    "quantity": 0,
+    "profit": -5
+   }
+  },
+  {
+   "id": "2-A4-4",
+   "outcome": "PRC-2.A4",
+   "rule": "profit.marginal_table",
+   "problem": "Output 0, 10, 20, 30. Revenue 0, 200, 360, 480. Cost 50, 150, 230, 370. Find the best output.",
+   "inputs": {
+    "rows": [
+     {
+      "quantity": 0,
+      "total_revenue": 0,
+      "total_cost": 50
+     },
+     {
+      "quantity": 10,
+      "total_revenue": 200,
+      "total_cost": 150
+     },
+     {
+      "quantity": 20,
+      "total_revenue": 360,
+      "total_cost": 230
+     },
+     {
+      "quantity": 30,
+      "total_revenue": 480,
+      "total_cost": 370
+     }
+    ]
+   },
+   "expected": {
+    "best_quantities": [
+     20
+    ],
+    "maximum_profit": 130,
+    "rows.3.marginal_revenue": 12,
+    "rows.3.marginal_cost": 14
+   }
+  },
+  {
+   "id": "2-A5-1",
+   "outcome": "PRC-2.A5",
+   "rule": "sequence.arithmetic",
+   "problem": "Savings start at 500 a month and rise by 50 each month. Find month 12 and the total.",
+   "inputs": {
+    "first": 500,
+    "difference": 50,
+    "terms": 12
+   },
+   "expected": {
+    "nth_term": 1050,
+    "sum": 9300
+   }
+  },
+  {
+   "id": "2-A5-2",
+   "outcome": "PRC-2.A5",
+   "rule": "sequence.geometric",
+   "problem": "Sales are 1,000 and grow 10% a year. Find year 3 and the three-year total.",
+   "inputs": {
+    "first": 1000,
+    "ratio": 1.1,
+    "terms": 3
+   },
+   "expected": {
+    "nth_term": 1210,
+    "sum": 3310,
+    "sum_to_infinity": null
+   }
+  },
+  {
+   "id": "2-A5-3",
+   "outcome": "PRC-2.A5",
+   "rule": "sequence.geometric",
+   "problem": "A mine yields 100 in year 1 and 20% less each year. Find the total it can ever yield.",
+   "inputs": {
+    "first": 100,
+    "ratio": 0.8
+   },
+   "expected": {
+    "sum_to_infinity": 500
+   }
+  },
+  {
+   "id": "2-A5-4",
+   "outcome": "PRC-2.A5",
+   "rule": "sequence.geometric",
+   "tag": "edge",
+   "problem": "Four payments of 5, with ratio 1.",
+   "inputs": {
+    "first": 5,
+    "ratio": 1,
+    "terms": 4
+   },
+   "expected": {
+    "sum": 20,
+    "sum_to_infinity": null
+   }
+  },
+  {
+   "id": "2-A6-1",
+   "outcome": "PRC-2.A6",
+   "rule": "lp.two_variable",
+   "problem": "Chairs give 40 and tables 30. Labour: 2 hours a chair, 1 a table, 100 available. Wood: 1 each, 80 available. No more than 40 chairs can be sold. Maximise contribution.",
+   "inputs": {
+    "objective": {
+     "x": 40,
+     "y": 30
+    },
+    "goal": "maximise",
+    "constraints": [
+     {
+      "x": 2,
+      "y": 1,
+      "sense": "<=",
+      "limit": 100
+     },
+     {
+      "x": 1,
+      "y": 1,
+      "sense": "<=",
+      "limit": 80
+     },
+     {
+      "x": 1,
+      "y": 0,
+      "sense": "<=",
+      "limit": 40
+     }
+    ]
+   },
+   "expected": {
+    "x": 20,
+    "y": 60,
+    "objective": 2600,
+    "multiple_solutions": false,
+    "constraints.2.slack": 20,
+    "constraints.0.binding": true
+   }
+  },
+  {
+   "id": "2-A7-1",
+   "outcome": "PRC-2.A7",
+   "rule": "lp.two_variable",
+   "tag": "edge",
+   "problem": "Minimise 3x + 2y where x + y >= 10 and x >= 2.",
+   "inputs": {
+    "objective": {
+     "x": 3,
+     "y": 2
+    },
+    "goal": "minimise",
+    "constraints": [
+     {
+      "x": 1,
+      "y": 1,
+      "sense": ">=",
+      "limit": 10
+     },
+     {
+      "x": 1,
+      "y": 0,
+      "sense": ">=",
+      "limit": 2
+     }
+    ]
+   },
+   "expected": {
+    "x": 2,
+    "y": 8,
+    "objective": 22
+   }
+  },
+  {
+   "id": "2-A7-2",
+   "outcome": "PRC-2.A7",
+   "rule": "lp.two_variable",
+   "tag": "trap",
+   "problem": "Maximise x + y where x + y <= 5 and x + y >= 8.",
+   "inputs": {
+    "objective": {
+     "x": 1,
+     "y": 1
+    },
+    "goal": "maximise",
+    "constraints": [
+     {
+      "x": 1,
+      "y": 1,
+      "sense": "<=",
+      "limit": 5
+     },
+     {
+      "x": 1,
+      "y": 1,
+      "sense": ">=",
+      "limit": 8
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-A7-3",
+   "outcome": "PRC-2.A7",
+   "rule": "lp.two_variable",
+   "tag": "trap",
+   "problem": "Maximise x + y where x - y <= 2.",
+   "inputs": {
+    "objective": {
+     "x": 1,
+     "y": 1
+    },
+    "goal": "maximise",
+    "constraints": [
+     {
+      "x": 1,
+      "y": -1,
+      "sense": "<=",
+      "limit": 2
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-A8-1",
+   "outcome": "PRC-2.A8",
+   "rule": "lp.two_variable",
+   "tag": "edge",
+   "problem": "Maximise 2x + 2y where x + y <= 10.",
+   "inputs": {
+    "objective": {
+     "x": 2,
+     "y": 2
+    },
+    "goal": "maximise",
+    "constraints": [
+     {
+      "x": 1,
+      "y": 1,
+      "sense": "<=",
+      "limit": 10
+     }
+    ]
+   },
+   "expected": {
+    "objective": 20,
+    "multiple_solutions": true,
+    "constraints.0.x_intercept": 10,
+    "constraints.0.y_intercept": 10
+   }
+  },
+  {
+   "id": "2-B1-1",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.simple",
+   "problem": "10,000 earns 8% simple interest for 2.5 years.",
+   "inputs": {
+    "principal": 10000,
+    "rate_percent": 8,
+    "years": 2.5
+   },
+   "expected": {
+    "amount": 12000,
+    "interest": 2000
+   }
+  },
+  {
+   "id": "2-B1-2",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.simple",
+   "problem": "5,000 grows to 5,600 in 2 years at simple interest. Find the rate.",
+   "inputs": {
+    "principal": 5000,
+    "years": 2,
+    "amount": 5600
+   },
+   "expected": {
+    "rate_percent": 6
+   }
+  },
+  {
+   "id": "2-B1-3",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.simple",
+   "tag": "missing",
+   "problem": "Find the interest on 5,000 at 6%. (No time is given.)",
+   "inputs": {
+    "principal": 5000,
+    "rate_percent": 6
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "2-B1-4",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.compound",
+   "problem": "1,000 earns 12% a year, compounded monthly, for one year.",
+   "inputs": {
+    "present_value": 1000,
+    "rate_percent": 12,
+    "years": 1,
+    "compounding_per_year": 12
+   },
+   "expected": {
+    "future_value": 1126.82503,
+    "effective_rate_percent": 12.682503
+   }
+  },
+  {
+   "id": "2-B1-5",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.compound",
+   "problem": "How long does money take to double at 10% a year?",
+   "inputs": {
+    "present_value": 1,
+    "future_value": 2,
+    "rate_percent": 10
+   },
+   "expected": {
+    "years": 7.272541
+   }
+  },
+  {
+   "id": "2-B1-6",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.compound",
+   "tag": "trap",
+   "problem": "2,000 grows to 1,500 at 5%. How long does it take?",
+   "inputs": {
+    "present_value": 2000,
+    "future_value": 1500,
+    "rate_percent": 5
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-B1-7",
+   "outcome": "PRC-2.B1",
+   "rule": "interest.effective_rate",
+   "problem": "Find the effective rate for 12% compounded monthly.",
+   "inputs": {
+    "nominal_rate_percent": 12,
+    "compounding_per_year": 12
+   },
+   "expected": {
+    "effective_rate_percent": 12.682503
+   }
+  },
+  {
+   "id": "2-B1-8",
+   "outcome": "PRC-2.B1",
+   "rule": "tvm.annuity",
+   "problem": "Save 1,000 at the end of each year for 3 years at 10%. Find the final value.",
+   "inputs": {
+    "payment": 1000,
+    "rate_percent_per_period": 10,
+    "periods": 3,
+    "timing": "end"
+   },
+   "expected": {
+    "future_value": 3310,
+    "present_value": 2486.85
+   }
+  },
+  {
+   "id": "2-B2-1",
+   "outcome": "PRC-2.B2",
+   "rule": "interest.compound",
+   "problem": "Find the present value of 10,000 due in 2 years at 8% a year.",
+   "inputs": {
+    "future_value": 10000,
+    "rate_percent": 8,
+    "years": 2
+   },
+   "expected": {
+    "present_value": 8573.388203
+   }
+  },
+  {
+   "id": "2-B2-2",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.annuity",
+   "tag": "edge",
+   "problem": "Rent of 1,000 is paid at the start of each of 3 years. The rate is 10%. Find the present value.",
+   "inputs": {
+    "payment": 1000,
+    "rate_percent_per_period": 10,
+    "periods": 3,
+    "timing": "start"
+   },
+   "expected": {
+    "present_value": 2735.54,
+    "future_value": 3641
+   }
+  },
+  {
+   "id": "2-B2-3",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.annuity",
+   "tag": "edge",
+   "problem": "Three yearly receipts of 1,000 start at the end of year 3. The rate is 10%. Find the value today.",
+   "inputs": {
+    "payment": 1000,
+    "rate_percent_per_period": 10,
+    "periods": 3,
+    "timing": "end",
+    "deferred_periods": 2
+   },
+   "expected": {
+    "present_value": 2055.25
+   }
+  },
+  {
+   "id": "2-B2-4",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.annuity",
+   "tag": "edge",
+   "problem": "Five payments of 100 at 0%.",
+   "inputs": {
+    "payment": 100,
+    "rate_percent_per_period": 0,
+    "periods": 5,
+    "timing": "end"
+   },
+   "expected": {
+    "present_value": 500,
+    "future_value": 500
+   }
+  },
+  {
+   "id": "2-B2-5",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.annuity",
+   "problem": "Borrow 10,000 at 1% a month over 12 months. Find the monthly payment.",
+   "inputs": {
+    "present_value": 10000,
+    "rate_percent_per_period": 1,
+    "periods": 12,
+    "timing": "end"
+   },
+   "expected": {
+    "payment": 888.49
+   }
+  },
+  {
+   "id": "2-B2-6",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.perpetuity",
+   "problem": "A prize of 5,000 a year for ever, starting in a year, at 8%.",
+   "inputs": {
+    "payment": 5000,
+    "rate_percent": 8,
+    "timing": "end"
+   },
+   "expected": {
+    "present_value": 62500
+   }
+  },
+  {
+   "id": "2-B2-7",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.perpetuity",
+   "tag": "edge",
+   "problem": "The same prize with the first payment today.",
+   "inputs": {
+    "payment": 5000,
+    "rate_percent": 8,
+    "timing": "start"
+   },
+   "expected": {
+    "present_value": 67500
+   }
+  },
+  {
+   "id": "2-B2-8",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.perpetuity",
+   "problem": "The first payment of 5,000 is in a year and grows 3% a year. The rate is 8%.",
+   "inputs": {
+    "payment": 5000,
+    "rate_percent": 8,
+    "timing": "end",
+    "growth_percent": 3
+   },
+   "expected": {
+    "present_value": 100000
+   }
+  },
+  {
+   "id": "2-B2-9",
+   "outcome": "PRC-2.B2",
+   "rule": "tvm.perpetuity",
+   "tag": "trap",
+   "problem": "Payments grow at 9% and the rate is 8%.",
+   "inputs": {
+    "payment": 5000,
+    "rate_percent": 8,
+    "timing": "end",
+    "growth_percent": 9
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-B2-10",
+   "outcome": "PRC-2.B2",
+   "rule": "loan.schedule",
+   "problem": "Borrow 1,000 at 10% a year, repaid in 2 equal yearly payments.",
+   "inputs": {
+    "principal": 1000,
+    "rate_percent_per_period": 10,
+    "periods": 2
+   },
+   "expected": {
+    "payment": 576.19,
+    "schedule.0.interest": 100,
+    "schedule.0.balance": 523.81,
+    "schedule.1.balance": 0,
+    "total_interest": 152.38
+   }
+  },
+  {
+   "id": "2-B4-1",
+   "outcome": "PRC-2.B4",
+   "rule": "appraisal.payback",
+   "problem": "Invest 10,000 and receive 4,000, 4,000 and 5,000. Find payback and discounted payback at 10%.",
+   "inputs": {
+    "cash_flows": [
+     -10000,
+     4000,
+     4000,
+     5000
+    ],
+    "rate_percent": 10
+   },
+   "expected": {
+    "payback_periods": 2.4,
+    "discounted_payback_periods": 2.814
+   }
+  },
+  {
+   "id": "2-B4-2",
+   "outcome": "PRC-2.B4",
+   "rule": "appraisal.payback",
+   "tag": "edge",
+   "problem": "Invest 1,000 and receive 300 and 300.",
+   "inputs": {
+    "cash_flows": [
+     -1000,
+     300,
+     300
+    ]
+   },
+   "expected": {
+    "payback_periods": null,
+    "recovered": false
+   }
+  },
+  {
+   "id": "2-B5-1",
+   "outcome": "PRC-2.B5",
+   "rule": "appraisal.npv",
+   "problem": "Invest 10,000 and receive 4,000, 4,000 and 5,000. The cost of capital is 10%.",
+   "inputs": {
+    "rate_percent": 10,
+    "cash_flows": [
+     -10000,
+     4000,
+     4000,
+     5000
+    ]
+   },
+   "expected": {
+    "npv": 698.72,
+    "table.1.present_value": 3636.36
+   }
+  },
+  {
+   "id": "2-B6-1",
+   "outcome": "PRC-2.B6",
+   "rule": "appraisal.irr",
+   "problem": "Invest 100 and receive 120 in a year. Find the IRR, and interpolate between 10% and 30%.",
+   "inputs": {
+    "cash_flows": [
+     -100,
+     120
+    ],
+    "low_rate_percent": 10,
+    "high_rate_percent": 30
+   },
+   "expected": {
+    "irr_percent": 20,
+    "interpolated_irr_percent": 20.833333
+   }
+  },
+  {
+   "id": "2-B6-2",
+   "outcome": "PRC-2.B6",
+   "rule": "appraisal.irr",
+   "tag": "trap",
+   "problem": "Cash flows are -1,000, 2,300 and -1,320.",
+   "inputs": {
+    "cash_flows": [
+     -1000,
+     2300,
+     -1320
+    ]
+   },
+   "expected": {
+    "irr_percent": null,
+    "all_rates_percent": [
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "2-B6-3",
+   "outcome": "PRC-2.B6",
+   "rule": "appraisal.irr",
+   "tag": "trap",
+   "problem": "Cash flows are 100 and 200.",
+   "inputs": {
+    "cash_flows": [
+     100,
+     200
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-C2-1",
+   "outcome": "PRC-2.C2",
+   "rule": "stats.frequency",
+   "problem": "Group 12, 15, 21, 28 and 30 in classes of 10.",
+   "inputs": {
+    "data": [
+     12,
+     15,
+     21,
+     28,
+     30
+    ],
+    "class_width": 10
+   },
+   "expected": {
+    "classes.0.frequency": 2,
+    "classes.1.frequency": 2,
+    "classes.2.frequency": 1,
+    "classes.0.midpoint": 15,
+    "classes.1.cumulative": 4
+   }
+  },
+  {
+   "id": "2-C2-2",
+   "outcome": "PRC-2.C2",
+   "rule": "stats.stem_leaf",
+   "problem": "Show 12, 15, 21 and 40 as a stem and leaf display.",
+   "inputs": {
+    "data": [
+     12,
+     15,
+     21,
+     40
+    ]
+   },
+   "expected": {
+    "rows.0.leaves": [
+     2,
+     5
+    ],
+    "rows.2.leaves": [],
+    "rows.3.stem": 4
+   }
+  },
+  {
+   "id": "2-C3-1",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.describe",
+   "problem": "Find the averages of 2, 4, 4, 4, 5, 5, 7 and 9.",
+   "inputs": {
+    "data": [
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     7,
+     9
+    ]
+   },
+   "expected": {
+    "mean": 5,
+    "median": 4.5,
+    "modes": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "2-C3-2",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.describe",
+   "problem": "Find the geometric and harmonic means of 2 and 8.",
+   "inputs": {
+    "data": [
+     2,
+     8
+    ]
+   },
+   "expected": {
+    "geometric_mean": 4,
+    "harmonic_mean": 3.2,
+    "modes": []
+   }
+  },
+  {
+   "id": "2-C3-3",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.describe",
+   "tag": "edge",
+   "problem": "Find the geometric mean of -2 and 8.",
+   "inputs": {
+    "data": [
+     -2,
+     8
+    ]
+   },
+   "expected": {
+    "geometric_mean": null,
+    "mean": 3
+   }
+  },
+  {
+   "id": "2-C3-4",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.grouped",
+   "problem": "Classes 0-10, 10-20, 20-30 and 30-40 have frequencies 5, 8, 12 and 5. Find mean, median and mode.",
+   "inputs": {
+    "classes": [
+     {
+      "lower": 0,
+      "upper": 10,
+      "frequency": 5
+     },
+     {
+      "lower": 10,
+      "upper": 20,
+      "frequency": 8
+     },
+     {
+      "lower": 20,
+      "upper": 30,
+      "frequency": 12
+     },
+     {
+      "lower": 30,
+      "upper": 40,
+      "frequency": 5
+     }
+    ]
+   },
+   "expected": {
+    "mean": 20.666667,
+    "median": 21.666667,
+    "mode": 23.636364
+   }
+  },
+  {
+   "id": "2-C3-5",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.grouped",
+   "tag": "edge",
+   "problem": "Classes 10-19 and 20-29 have frequencies 4 and 6.",
+   "inputs": {
+    "classes": [
+     {
+      "lower": 10,
+      "upper": 19,
+      "frequency": 4
+     },
+     {
+      "lower": 20,
+      "upper": 29,
+      "frequency": 6
+     }
+    ]
+   },
+   "expected": {
+    "mean": 20.5,
+    "median": 21.166667
+   }
+  },
+  {
+   "id": "2-C3-6",
+   "outcome": "PRC-2.C3",
+   "rule": "stats.weighted_mean",
+   "problem": "Marks are 70 with weight 2 and 80 with weight 3.",
+   "inputs": {
+    "items": [
+     {
+      "value": 70,
+      "weight": 2
+     },
+     {
+      "value": 80,
+      "weight": 3
+     }
+    ]
+   },
+   "expected": {
+    "weighted_mean": 76
+   }
+  },
+  {
+   "id": "2-C4-1",
+   "outcome": "PRC-2.C4",
+   "rule": "stats.describe",
+   "problem": "Find the spread of 2, 4, 4, 4, 5, 5, 7 and 9.",
+   "inputs": {
+    "data": [
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     7,
+     9
+    ]
+   },
+   "expected": {
+    "population_sd": 2,
+    "sample_variance": 4.571429,
+    "coefficient_of_variation_percent": 40,
+    "pearson_skewness": 0.75,
+    "lower_quartile": 4,
+    "upper_quartile": 6.5,
+    "range": 7
+   }
+  },
+  {
+   "id": "2-C4-2",
+   "outcome": "PRC-2.C4",
+   "rule": "stats.describe",
+   "tag": "edge",
+   "problem": "Find the spread of a single value, 5.",
+   "inputs": {
+    "data": [
+     5
+    ]
+   },
+   "expected": {
+    "population_variance": 0,
+    "sample_variance": null,
+    "pearson_skewness": null
+   }
+  },
+  {
+   "id": "2-C5-1",
+   "outcome": "PRC-2.C5",
+   "rule": "index.price_quantity",
+   "problem": "Good A: price 10 to 12, quantity 100 to 90. Good B: price 20 to 25, quantity 50 to 60. Find the index numbers.",
+   "inputs": {
+    "items": [
+     {
+      "base_price": 10,
+      "current_price": 12,
+      "base_quantity": 100,
+      "current_quantity": 90
+     },
+     {
+      "base_price": 20,
+      "current_price": 25,
+      "base_quantity": 50,
+      "current_quantity": 60
+     }
+    ]
+   },
+   "expected": {
+    "laspeyres_price": 122.5,
+    "paasche_price": 122.857143,
+    "simple_aggregate_price": 123.333333,
+    "laspeyres_quantity": 105,
+    "value_index": 129
+   }
+  },
+  {
+   "id": "2-C5-2",
+   "outcome": "PRC-2.C5",
+   "rule": "index.series",
+   "problem": "Sales are 200, 220 and 209. Use year 1 as the base.",
+   "inputs": {
+    "values": [
+     200,
+     220,
+     209
+    ]
+   },
+   "expected": {
+    "rows.2.index": 104.5,
+    "rows.2.chain_index": 95,
+    "rows.2.change_percent": -5
+   }
+  },
+  {
+   "id": "2-C6-1",
+   "outcome": "PRC-2.C6",
+   "rule": "index.real_values",
+   "tag": "trap",
+   "problem": "Wages rise from 500 to 600 while the CPI rises from 100 to 125. Are workers better off?",
+   "inputs": {
+    "periods": [
+     {
+      "nominal": 500,
+      "price_index": 100
+     },
+     {
+      "nominal": 600,
+      "price_index": 125
+     }
+    ]
+   },
+   "expected": {
+    "rows.1.real_value": 480,
+    "rows.1.inflation_percent": 25,
+    "rows.1.real_change_percent": -4,
+    "rows.1.purchasing_power": 0.8
+   }
+  },
+  {
+   "id": "2-C9-1",
+   "outcome": "PRC-2.C9",
+   "rule": "stats.regression",
+   "problem": "Fit a line to (1,2), (2,4), (3,5), (4,4), (5,5) and predict y at x = 6.",
+   "inputs": {
+    "points": [
+     {
+      "x": 1,
+      "y": 2
+     },
+     {
+      "x": 2,
+      "y": 4
+     },
+     {
+      "x": 3,
+      "y": 5
+     },
+     {
+      "x": 4,
+      "y": 4
+     },
+     {
+      "x": 5,
+      "y": 5
+     }
+    ],
+    "predict_x": [
+     6
+    ]
+   },
+   "expected": {
+    "slope": 0.6,
+    "intercept": 2.2,
+    "predictions.0.y": 5.8,
+    "predictions.0.outside_data": true
+   }
+  },
+  {
+   "id": "2-C9-2",
+   "outcome": "PRC-2.C9",
+   "rule": "stats.regression",
+   "tag": "trap",
+   "problem": "Fit a line to (3,1) and (3,5).",
+   "inputs": {
+    "points": [
+     {
+      "x": 3,
+      "y": 1
+     },
+     {
+      "x": 3,
+      "y": 5
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "2-C10-1",
+   "outcome": "PRC-2.C10",
+   "rule": "stats.regression",
+   "problem": "Find r^2 for (1,2), (2,4), (3,5), (4,4), (5,5).",
+   "inputs": {
+    "points": [
+     {
+      "x": 1,
+      "y": 2
+     },
+     {
+      "x": 2,
+      "y": 4
+     },
+     {
+      "x": 3,
+      "y": 5
+     },
+     {
+      "x": 4,
+      "y": 4
+     },
+     {
+      "x": 5,
+      "y": 5
+     }
+    ]
+   },
+   "expected": {
+    "r_squared": 0.6,
+    "correlation": 0.774597
+   }
+  },
+  {
+   "id": "2-C10-2",
+   "outcome": "PRC-2.C10",
+   "rule": "stats.rank_correlation",
+   "problem": "Scores: 10, 20, 30, 40, 50 against 1, 3, 2, 5, 4.",
+   "inputs": {
+    "points": [
+     {
+      "x": 10,
+      "y": 1
+     },
+     {
+      "x": 20,
+      "y": 3
+     },
+     {
+      "x": 30,
+      "y": 2
+     },
+     {
+      "x": 40,
+      "y": 5
+     },
+     {
+      "x": 50,
+      "y": 4
+     }
+    ]
+   },
+   "expected": {
+    "rank_correlation": 0.8,
+    "sum_of_squared_differences": 4
+   }
+  },
+  {
+   "id": "2-C10-3",
+   "outcome": "PRC-2.C10",
+   "rule": "stats.rank_correlation",
+   "tag": "edge",
+   "problem": "Scores with a tie: 1, 2, 3 against 5, 5, 8.",
+   "inputs": {
+    "points": [
+     {
+      "x": 1,
+      "y": 5
+     },
+     {
+      "x": 2,
+      "y": 5
+     },
+     {
+      "x": 3,
+      "y": 8
+     }
+    ]
+   },
+   "expected": {
+    "rank_correlation": 0.866025,
+    "simple_formula": 0.875
+   }
+  },
+  {
+   "id": "2-D1-1",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "problem": "Arrange 3 of 10 books on a shelf.",
+   "inputs": {
+    "kind": "permutation",
+    "n": 10,
+    "r": 3
+   },
+   "expected": {
+    "ways": 720
+   }
+  },
+  {
+   "id": "2-D1-2",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "problem": "Choose a committee of 3 from 10.",
+   "inputs": {
+    "kind": "combination",
+    "n": 10,
+    "r": 3
+   },
+   "expected": {
+    "ways": 120
+   }
+  },
+  {
+   "id": "2-D1-3",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "problem": "Arrange the letters of MISSISSIPPI.",
+   "inputs": {
+    "kind": "identical_items",
+    "groups": [
+     1,
+     4,
+     4,
+     2
+    ]
+   },
+   "expected": {
+    "ways": 34650
+   }
+  },
+  {
+   "id": "2-D1-4",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "problem": "Pick one of 3 starters, 4 mains and 2 desserts.",
+   "inputs": {
+    "kind": "multiplication",
+    "choices": [
+     3,
+     4,
+     2
+    ]
+   },
+   "expected": {
+    "ways": 24
+   }
+  },
+  {
+   "id": "2-D1-5",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "problem": "Seat 5 people round a table.",
+   "inputs": {
+    "kind": "circular",
+    "n": 5
+   },
+   "expected": {
+    "ways": 24
+   }
+  },
+  {
+   "id": "2-D1-6",
+   "outcome": "PRC-2.D1",
+   "rule": "counting.ways",
+   "tag": "invalid",
+   "problem": "Choose 5 different people from 3.",
+   "inputs": {
+    "kind": "combination",
+    "n": 3,
+    "r": 5
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "2-D2-1",
+   "outcome": "PRC-2.D2",
+   "rule": "probability.combine",
+   "problem": "A and B are independent with chances 0.5 and 0.4.",
+   "inputs": {
+    "p_a": 0.5,
+    "p_b": 0.4,
+    "relation": "independent"
+   },
+   "expected": {
+    "both": 0.2,
+    "either": 0.7,
+    "neither": 0.3
+   }
+  },
+  {
+   "id": "2-D2-2",
+   "outcome": "PRC-2.D2",
+   "rule": "probability.combine",
+   "problem": "P(A) = 0.5, P(B) = 0.4 and P(B given A) = 0.6. Find P(A given B).",
+   "inputs": {
+    "p_a": 0.5,
+    "p_b": 0.4,
+    "p_b_given_a": 0.6
+   },
+   "expected": {
+    "both": 0.3,
+    "either": 0.6,
+    "a_given_b": 0.75,
+    "independent": false
+   }
+  },
+  {
+   "id": "2-D2-3",
+   "outcome": "PRC-2.D2",
+   "rule": "probability.combine",
+   "tag": "trap",
+   "problem": "A and B cannot both happen, with chances 0.7 and 0.5.",
+   "inputs": {
+    "p_a": 0.7,
+    "p_b": 0.5,
+    "relation": "mutually_exclusive"
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "2-D2-4",
+   "outcome": "PRC-2.D2",
+   "rule": "probability.bayes",
+   "problem": "Machine A makes 60% of output with 2% defective, and B 40% with 5%. An item is defective. Which machine made it?",
+   "inputs": {
+    "causes": [
+     {
+      "name": "A",
+      "prior": 0.6,
+      "likelihood": 0.02
+     },
+     {
+      "name": "B",
+      "prior": 0.4,
+      "likelihood": 0.05
+     }
+    ]
+   },
+   "expected": {
+    "probability_of_event": 0.032,
+    "posteriors.0.posterior": 0.375,
+    "posteriors.1.posterior": 0.625
+   }
+  },
+  {
+   "id": "2-D3-1",
+   "outcome": "PRC-2.D3",
+   "rule": "probability.binomial",
+   "problem": "Toss a coin 5 times. Find the chances around 2 heads.",
+   "inputs": {
+    "trials": 5,
+    "success_probability": 0.5,
+    "x": 2
+   },
+   "expected": {
+    "exactly": 0.3125,
+    "at_most": 0.5,
+    "at_least": 0.8125,
+    "more_than": 0.5,
+    "less_than": 0.1875
+   }
+  },
+  {
+   "id": "2-D3-2",
+   "outcome": "PRC-2.D3",
+   "rule": "probability.binomial",
+   "tag": "edge",
+   "problem": "Toss a coin 5 times. Find the chance of at least 1 head.",
+   "inputs": {
+    "trials": 5,
+    "success_probability": 0.5,
+    "x_from": 1
+   },
+   "expected": {
+    "in_range": 0.96875
+   }
+  },
+  {
+   "id": "2-D3-3",
+   "outcome": "PRC-2.D3",
+   "rule": "probability.hypergeometric",
+   "problem": "A box of 10 has 4 defective. Draw 3 without replacement. Find the chance of exactly 2 defective.",
+   "inputs": {
+    "population": 10,
+    "successes": 4,
+    "draws": 3,
+    "x": 2
+   },
+   "expected": {
+    "exactly": 0.3,
+    "mean": 1.2
+   }
+  },
+  {
+   "id": "2-D3-4",
+   "outcome": "PRC-2.D3",
+   "rule": "probability.poisson",
+   "problem": "Calls average 2 a minute. Find the chance of none in a minute.",
+   "inputs": {
+    "mean": 2,
+    "x": 0
+   },
+   "expected": {
+    "exactly": 0.135335,
+    "at_least": 1
+   }
+  },
+  {
+   "id": "2-D4-1",
+   "outcome": "PRC-2.D4",
+   "rule": "probability.normal",
+   "problem": "Scores have mean 100 and standard deviation 15. Find the chance of a score below 130.",
+   "inputs": {
+    "mean": 100,
+    "standard_deviation": 15,
+    "x_to": 130
+   },
+   "expected": {
+    "z_to": 2,
+    "probability_from_tables": 0.9772,
+    "probability": 0.97725
+   }
+  },
+  {
+   "id": "2-D4-2",
+   "outcome": "PRC-2.D4",
+   "rule": "probability.normal",
+   "problem": "For the same scores, what mark separates the top 10%?",
+   "inputs": {
+    "mean": 100,
+    "standard_deviation": 15,
+    "probability_below": 0.9
+   },
+   "expected": {
+    "value_for_probability": 119.223273
+   }
+  },
+  {
+   "id": "2-D5-1",
+   "outcome": "PRC-2.D5",
+   "rule": "decision.expected_value",
+   "problem": "Launch: 100 if good (60%), -50 if bad. Licence: 30 either way. Which is better, and what is perfect information worth?",
+   "inputs": {
+    "options": [
+     {
+      "name": "Launch",
+      "outcomes": [
+       {
+        "state": "good",
+        "value": 100,
+        "probability": 0.6
+       },
+       {
+        "state": "bad",
+        "value": -50,
+        "probability": 0.4
+       }
+      ]
+     },
+     {
+      "name": "Licence",
+      "outcomes": [
+       {
+        "state": "good",
+        "value": 30,
+        "probability": 0.6
+       },
+       {
+        "state": "bad",
+        "value": 30,
+        "probability": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "best_options": [
+     "Launch"
+    ],
+    "best_expected_value": 40,
+    "options.0.standard_deviation": 73.484692,
+    "value_of_perfect_information": 32
+   }
+  },
+  {
+   "id": "2-D5-2",
+   "outcome": "PRC-2.D5",
+   "rule": "decision.expected_value",
+   "tag": "invalid",
+   "problem": "Outcomes have probabilities 0.5 and 0.4.",
+   "inputs": {
+    "options": [
+     {
+      "name": "X",
+      "outcomes": [
+       {
+        "state": "a",
+        "value": 1,
+        "probability": 0.5
+       },
+       {
+        "state": "b",
+        "value": 2,
+        "probability": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   "status": "invalid_input"
+  }
+ ],
+ "routing": [
+  {
+   "query": "how many units to break even and margin of safety",
+   "expect": "cvp.breakeven"
+  },
+  {
+   "query": "maximise contribution subject to labour and material constraints",
+   "expect": "lp.two_variable"
+  },
+  {
+   "query": "net present value of a project with uneven cash flows",
+   "expect": "appraisal.npv"
+  },
+  {
+   "query": "internal rate of return",
+   "expect": "appraisal.irr"
+  },
+  {
+   "query": "discounted payback period",
+   "expect": "appraisal.payback"
+  },
+  {
+   "query": "future value of equal monthly deposits annuity",
+   "expect": "tvm.annuity"
+  },
+  {
+   "query": "compound interest quarterly",
+   "expect": "interest.compound"
+  },
+  {
+   "query": "mean median and standard deviation of these marks",
+   "expect": "stats.describe"
+  },
+  {
+   "query": "mean of grouped data with class intervals",
+   "expect": "stats.grouped"
+  },
+  {
+   "query": "laspeyres and paasche price index",
+   "expect": "index.price_quantity"
+  },
+  {
+   "query": "line of best fit least squares forecast",
+   "expect": "stats.regression"
+  },
+  {
+   "query": "spearman rank correlation",
+   "expect": "stats.rank_correlation"
+  },
+  {
+   "query": "how many ways can a committee be chosen",
+   "expect": "counting.ways"
+  },
+  {
+   "query": "binomial probability of 3 defective items",
+   "expect": "probability.binomial"
+  },
+  {
+   "query": "normally distributed weights z score",
+   "expect": "probability.normal"
+  },
+  {
+   "query": "poisson arrivals",
+   "expect": "probability.poisson"
+  },
+  {
+   "query": "real wage after inflation",
+   "expect": "index.real_values"
+  },
+  {
+   "query": "mortgage repayment schedule",
+   "expect": "loan.schedule"
+  },
+  {
+   "query": "solve simultaneous equations",
+   "expect": "algebra.linear_system"
+  },
+  {
+   "query": "stratified random sampling",
+   "expect": "stats.sampling"
+  },
+  {
+   "query": "hedge a bond portfolio with derivatives",
+   "expect": "futures.hedge"
+  },
+  {
+   "query": "chi square test of independence",
+   "expect": "stats.chi_square"
+  }
+ ],
+ "out_of_scope": []
+}

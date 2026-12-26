@@ -1,0 +1,434 @@
+{
+ "about": "Original problems written for this project. Expected answers were worked by hand from the problem text, not copied from the engine. Not yet checked by an accountant.",
+ "cases": [
+  {
+   "id": "3-C2-1",
+   "outcome": "PRC-3.C2",
+   "rule": "finance.leverage",
+   "problem": "Operating profit 100,000, interest 20,000, contribution 160,000, debt 200,000, equity 300,000, tax 25%, 10,000 shares. Operating profit then rises 10%.",
+   "inputs": {
+    "operating_profit": 100000,
+    "interest": 20000,
+    "contribution": 160000,
+    "debt": 200000,
+    "equity": 300000,
+    "tax_rate_percent": 25,
+    "shares": 10000,
+    "profit_change_percent": 10
+   },
+   "expected": {
+    "degree_of_financial_leverage": 1.25,
+    "degree_of_operating_leverage": 1.6,
+    "degree_of_total_leverage": 2,
+    "gearing_percent": 40,
+    "debt_to_equity_percent": 66.666667,
+    "return_on_equity_percent": 20,
+    "earnings_per_share": 6,
+    "change_in_profit_before_tax_percent": 12.5
+   }
+  },
+  {
+   "id": "3-C2-2",
+   "outcome": "PRC-3.C2",
+   "rule": "finance.leverage",
+   "tag": "edge",
+   "problem": "Operating profit is 10,000 and interest 15,000.",
+   "inputs": {
+    "operating_profit": 10000,
+    "interest": 15000
+   },
+   "expected": {
+    "profit_before_tax": -5000,
+    "degree_of_financial_leverage": null
+   }
+  },
+  {
+   "id": "3-D6-1",
+   "outcome": "PRC-3.D6",
+   "rule": "market.equilibrium",
+   "problem": "Qd = 100 - 2P and Qs = 10 + P. Find equilibrium, the effect of a tax of 3 a unit, and the shortage if price is capped at 20.",
+   "inputs": {
+    "demand_intercept": 100,
+    "demand_slope": 2,
+    "supply_intercept": 10,
+    "supply_slope": 1,
+    "unit_tax": 3,
+    "controlled_price": 20
+   },
+   "expected": {
+    "price": 30,
+    "quantity": 40,
+    "after_tax.buyers_pay": 31,
+    "after_tax.sellers_keep": 28,
+    "after_tax.quantity": 38,
+    "after_tax.tax_revenue": 114,
+    "at_controlled_price.shortage": 30
+   }
+  },
+  {
+   "id": "3-D6-2",
+   "outcome": "PRC-3.D6",
+   "rule": "market.equilibrium",
+   "tag": "trap",
+   "problem": "Qd = 10 - P and Qs = -20 + P.",
+   "inputs": {
+    "demand_intercept": 10,
+    "demand_slope": 1,
+    "supply_intercept": -20,
+    "supply_slope": 1
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "3-D7-1",
+   "outcome": "PRC-3.D7",
+   "rule": "market.elasticity",
+   "problem": "Price rises from 10 to 12 and sales fall from 100 to 80.",
+   "inputs": {
+    "kind": "demand",
+    "old_quantity": 100,
+    "new_quantity": 80,
+    "old_other": 10,
+    "new_other": 12,
+    "method": "point"
+   },
+   "expected": {
+    "elasticity": -1,
+    "type": "unit elastic",
+    "revenue_after": 960
+   }
+  },
+  {
+   "id": "3-D7-2",
+   "outcome": "PRC-3.D7",
+   "rule": "market.elasticity",
+   "tag": "edge",
+   "problem": "The same change by the midpoint method.",
+   "inputs": {
+    "kind": "demand",
+    "old_quantity": 100,
+    "new_quantity": 80,
+    "old_other": 10,
+    "new_other": 12,
+    "method": "midpoint"
+   },
+   "expected": {
+    "elasticity": -1.222222,
+    "type": "elastic"
+   }
+  },
+  {
+   "id": "3-D7-3",
+   "outcome": "PRC-3.D7",
+   "rule": "market.elasticity",
+   "problem": "Income rises from 50 to 60 and sales from 100 to 110.",
+   "inputs": {
+    "kind": "income",
+    "old_quantity": 100,
+    "new_quantity": 110,
+    "old_other": 50,
+    "new_other": 60
+   },
+   "expected": {
+    "elasticity": 0.5,
+    "type": "necessity"
+   }
+  },
+  {
+   "id": "3-D7-4",
+   "outcome": "PRC-3.D7",
+   "rule": "market.elasticity",
+   "problem": "Tea rises from 20 to 25 and coffee sales from 50 to 60.",
+   "inputs": {
+    "kind": "cross",
+    "old_quantity": 50,
+    "new_quantity": 60,
+    "old_other": 20,
+    "new_other": 25
+   },
+   "expected": {
+    "elasticity": 0.8,
+    "type": "substitutes"
+   }
+  },
+  {
+   "id": "3-D7-5",
+   "outcome": "PRC-3.D7",
+   "rule": "market.elasticity",
+   "tag": "trap",
+   "problem": "Price stays at 10 while sales rise.",
+   "inputs": {
+    "kind": "demand",
+    "old_quantity": 100,
+    "new_quantity": 120,
+    "old_other": 10,
+    "new_other": 10
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "3-D8-1",
+   "outcome": "PRC-3.D8",
+   "rule": "firm.cost_table",
+   "problem": "Total cost is 50, 80, 100 and 135 at outputs 0 to 3. The price is 30.",
+   "inputs": {
+    "rows": [
+     {
+      "quantity": 0,
+      "total_cost": 50
+     },
+     {
+      "quantity": 1,
+      "total_cost": 80
+     },
+     {
+      "quantity": 2,
+      "total_cost": 100
+     },
+     {
+      "quantity": 3,
+      "total_cost": 135
+     }
+    ],
+    "price": 30
+   },
+   "expected": {
+    "fixed_cost": 50,
+    "rows.2.average_total_cost": 50,
+    "rows.3.marginal_cost": 35,
+    "best_quantities": [
+     2
+    ],
+    "maximum_profit": -40
+   }
+  },
+  {
+   "id": "3-D8-2",
+   "outcome": "PRC-3.D8",
+   "rule": "firm.economic_profit",
+   "tag": "trap",
+   "problem": "Revenue 200,000, money costs 150,000. The owner gave up a salary of 60,000.",
+   "inputs": {
+    "revenue": 200000,
+    "explicit_costs": 150000,
+    "implicit_costs": 60000
+   },
+   "expected": {
+    "accounting_profit": 50000,
+    "economic_profit": -10000
+   }
+  },
+  {
+   "id": "3-E1-1",
+   "outcome": "PRC-3.E1",
+   "rule": "macro.national_income",
+   "problem": "C 700, I 150, G 200, X 80, M 100, net factor income 20, depreciation 100, indirect taxes 60, subsidies 10, undistributed profits 40, corporate taxes 30, social contributions 20, transfers 50, personal taxes 110, population 10.",
+   "inputs": {
+    "consumption": 700,
+    "investment": 150,
+    "government_spending": 200,
+    "exports": 80,
+    "imports": 100,
+    "net_factor_income_from_abroad": 20,
+    "depreciation": 100,
+    "indirect_taxes": 60,
+    "subsidies": 10,
+    "undistributed_profits": 40,
+    "corporate_taxes": 30,
+    "social_contributions": 20,
+    "transfer_payments": 50,
+    "personal_taxes": 110,
+    "population": 10
+   },
+   "expected": {
+    "gdp": 1030,
+    "gnp": 1050,
+    "nnp": 950,
+    "national_income": 900,
+    "personal_income": 860,
+    "disposable_income": 750,
+    "per_capita.gdp": 103
+   }
+  },
+  {
+   "id": "3-E1-2",
+   "outcome": "PRC-3.E1",
+   "rule": "macro.gdp_deflator",
+   "problem": "Nominal GDP is 1,200 and the deflator 120.",
+   "inputs": {
+    "nominal_gdp": 1200,
+    "deflator": 120
+   },
+   "expected": {
+    "real_gdp": 1000
+   }
+  },
+  {
+   "id": "3-E3-1",
+   "outcome": "PRC-3.E3",
+   "rule": "macro.multiplier",
+   "problem": "MPC is 0.8 and government spending rises by 100.",
+   "inputs": {
+    "marginal_propensity_to_consume": 0.8,
+    "spending_change": 100
+   },
+   "expected": {
+    "multiplier": 5,
+    "change_in_income": 500,
+    "tax_multiplier": -4
+   }
+  },
+  {
+   "id": "3-E3-2",
+   "outcome": "PRC-3.E3",
+   "rule": "macro.multiplier",
+   "problem": "MPC 0.8, tax rate 25%, propensity to import 0.1.",
+   "inputs": {
+    "marginal_propensity_to_consume": 0.8,
+    "tax_rate_percent": 25,
+    "marginal_propensity_to_import": 0.1
+   },
+   "expected": {
+    "multiplier": 2
+   }
+  },
+  {
+   "id": "3-E3-3",
+   "outcome": "PRC-3.E3",
+   "rule": "macro.multiplier",
+   "tag": "trap",
+   "problem": "MPC is 1.",
+   "inputs": {
+    "marginal_propensity_to_consume": 1
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "3-E3-4",
+   "outcome": "PRC-3.E3",
+   "rule": "macro.accelerator",
+   "problem": "The capital-output ratio is 2. Output is 100, 120 and 130. Replacement is 10 a year.",
+   "inputs": {
+    "capital_output_ratio": 2,
+    "outputs": [
+     100,
+     120,
+     130
+    ],
+    "replacement_investment": 10
+   },
+   "expected": {
+    "rows.0.gross_investment": 50,
+    "rows.1.gross_investment": 30
+   }
+  },
+  {
+   "id": "3-F6-1",
+   "outcome": "PRC-3.F6",
+   "rule": "macro.real_interest",
+   "problem": "The interest rate is 15.5% and inflation 5%.",
+   "inputs": {
+    "nominal_rate_percent": 15.5,
+    "inflation_percent": 5
+   },
+   "expected": {
+    "real_rate_percent": 10,
+    "approximate_real_rate_percent": 10.5
+   }
+  },
+  {
+   "id": "3-F7-1",
+   "outcome": "PRC-3.F7",
+   "rule": "macro.unemployment_rate",
+   "problem": "6 million are unemployed, 94 million employed, and 160 million are of working age.",
+   "inputs": {
+    "unemployed": 6,
+    "employed": 94,
+    "working_age_population": 160
+   },
+   "expected": {
+    "unemployment_rate_percent": 6,
+    "participation_rate_percent": 62.5
+   }
+  },
+  {
+   "id": "3-F8-1",
+   "outcome": "PRC-3.F8",
+   "rule": "macro.balance_of_payments",
+   "problem": "Goods exports 30, imports 55, services -3, primary income -5, remittances 27, capital account 1, financial inflows 6.",
+   "inputs": {
+    "goods_exports": 30,
+    "goods_imports": 55,
+    "services_net": -3,
+    "primary_income_net": -5,
+    "secondary_income_net": 27,
+    "capital_account": 1,
+    "financial_inflows_net": 6
+   },
+   "expected": {
+    "trade_balance": -25,
+    "current_account": -6,
+    "overall_balance": 1
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "equilibrium price and quantity from demand and supply equations",
+   "expect": "market.equilibrium"
+  },
+  {
+   "query": "price elasticity of demand",
+   "expect": "market.elasticity"
+  },
+  {
+   "query": "GDP by expenditure approach",
+   "expect": "macro.national_income"
+  },
+  {
+   "query": "degree of financial leverage and gearing",
+   "expect": "finance.leverage"
+  },
+  {
+   "query": "mpc multiplier effect of government spending",
+   "expect": "macro.multiplier"
+  },
+  {
+   "query": "murabaha islamic banking",
+   "expect": "banking.islamic"
+  },
+  {
+   "query": "features of monopoly and oligopoly",
+   "expect": "market.structures"
+  },
+  {
+   "query": "advantages of debt finance and equity finance",
+   "expect": "finance.sources"
+  },
+  {
+   "query": "fiscal policy tools",
+   "expect": "policy.fiscal"
+  },
+  {
+   "query": "role of the state bank of pakistan",
+   "expect": "policy.central_bank"
+  },
+  {
+   "query": "matrix organisational structure",
+   "expect": "business.structure"
+  },
+  {
+   "query": "frictional and structural unemployment types",
+   "expect": "macro.unemployment"
+  },
+  {
+   "query": "vision and mission statement",
+   "expect": "business.purpose"
+  },
+  {
+   "query": "materiality level for an audit",
+   "expect": "audit.materiality"
+  }
+ ],
+ "out_of_scope": []
+}

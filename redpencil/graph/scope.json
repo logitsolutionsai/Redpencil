@@ -1,0 +1,37 @@
+{
+ "nodes": [],
+ "outcomes": {},
+ "not_covered": [
+  {
+   "topic": "state tax returns of individuals and estate or gift tax",
+   "keywords": [
+    "state income tax return",
+    "state tax return",
+    "state personal income tax",
+    "estate tax",
+    "gift tax",
+    "inheritance tax",
+    "generation skipping"
+   ]
+  },
+  {
+   "topic": "incomplete records",
+   "keywords": [
+    "incomplete records",
+    "single entry"
+   ]
+  },
+  {
+   "topic": "employment, property, patent and criminal law",
+   "keywords": [
+    "employment law",
+    "unfair dismissal",
+    "patent infringement",
+    "copyright infringement",
+    "criminal charge",
+    "divorce",
+    "lawsuit"
+   ]
+  }
+ ]
+}

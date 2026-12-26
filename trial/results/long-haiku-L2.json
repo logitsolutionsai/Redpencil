@@ -1,0 +1,567 @@
+[
+ {
+  "id": "L2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [],
+  "seconds": 8.9,
+  "cost_usd": 0.0011807,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Current tax**\n\n- Tax depreciation (5-year class, half-year convention, no bonus): 100,000 × 20% = 20,000\n- Book depreciation: 10,000\n- Excess tax depreciation: 10,000 (reduces taxable income)\n- Warranty expense of 15,000 is not deductible yet (adds back to taxable income)\n- Taxable income = 500,000 + 15,000 − 10,000 = 505,000\n- Current tax = 505,000 × 21% = **106,050**\n\n**Deferred tax**\n\n- Machine: carrying amount 90,000 vs tax base 80,000, so a taxable temporary difference of 10,000. DTL = 10,000 × 21% = 2,100.\n- Warranty: liability of 15,000 with a tax base of 0, so a deductible temporary difference of 15,000. DTA = 15,000 × 21% = 3,150.\n- Net deferred tax asset = 3,150 − 2,100 = **1,050**\n- Deferred tax benefit for the year = 1,050, so total tax expense = 106,050 − 1,050 = 105,000 (which equals 500,000 × 21%, a consistency check).\n\n**Basic EPS**\n\n- Net income = 500,000 − 105,000 = 395,000\n- Weighted average shares = 100,000 + 50,000 × 6/12 = 125,000\n- Basic EPS = 395,000 / 125,000 = **3.16**\n\n**Opinion**\n\n- Materiality = 5% × 500,000 = 25,000\n- Unadjusted misstatement = 30,000 (warranty liability understated, so profit is overstated)\n- 30,000 exceeds materiality, but the error is not pervasive, so the opinion is qualified (\"except for\").\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ },
+ {
+  "id": "L2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US MACRS tax depreciation 5-year property half-year convention"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "deferred tax asset and liability from temporary differences, current tax, income tax expense"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "basic earnings per share weighted average number of shares issued mid-year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "audit opinion qualified versus adverse based on materiality of misstatement"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.depreciation",
+     "inputs": {
+      "cost": 100000,
+      "asset_class": "5_year",
+      "placed_in_service": "2025-03-01",
+      "convention": "half_year",
+      "bonus": false,
+      "section_179": 0
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "eps.earnings_per_share",
+     "inputs": {
+      "profit": 395000,
+      "opening_shares": 100000,
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31",
+      "share_events": [
+       {
+        "date": "2025-07-01",
+        "type": "issue",
+        "shares": 50000
+       }
+      ],
+      "count": "months"
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.opinion",
+     "inputs": {
+      "standards": "us_private",
+      "issues": [
+       {
+        "name": "warranty liability understated by 30,000",
+        "kind": "misstatement",
+        "material": true,
+        "pervasive": false
+       }
+      ]
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "us_tax.book_to_tax"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.book_to_tax",
+     "inputs": {
+      "net_income_per_books": 500000,
+      "federal_tax_expense": 0,
+      "book_depreciation": 10000,
+      "tax_depreciation": 20000,
+      "warranty_expense": 15000,
+      "warranty_paid": 0
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tax.deferred",
+     "inputs": {
+      "items": [
+       {
+        "name": "machine net book value vs tax basis",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": 80000
+       },
+       {
+        "name": "warranty liability",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       }
+      ],
+      "tax_rate_percent": 21,
+      "opening_net_liability": 0,
+      "current_tax": 106050
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 28.3,
+  "cost_usd": 0.00650999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** current tax is 106,050, the net deferred tax asset is 1,050, basic EPS is 3.16, and the opinion is qualified.\n\n**Current tax**\n- Book profit before tax: 500,000.\n- Tax depreciation on the machine: 20,000 (5-year MACRS, half-year convention, 100,000 cost, no bonus or section 179). Book depreciation was 10,000, so the difference is −10,000.\n- Warranty expense not yet deductible: +15,000.\n- Taxable income = 500,000 − 10,000 + 15,000 = 505,000 (engine: `us_tax.book_to_tax`).\n- Current tax = 21% × 505,000 = **106,050**.\n\n**Deferred tax**\n- Machine: carrying amount 90,000 against tax base 80,000. Taxable difference 10,000, so a DTL of 2,100.\n- Warranty liability: carrying 15,000 against tax base 0. Deductible difference 15,000, so a DTA of 3,150.\n- Net deferred tax asset = 3,150 − 2,100 = **1,050**. The opening balance was zero, so the movement is a deferred tax credit of 1,050 (engine: `tax.deferred`).\n- Total tax expense = 106,050 − 1,050 = 105,000, which is 21% of 500,000.\n\n**Profit and EPS**\n- Profit after tax = 500,000 − 105,000 = 395,000.\n- Weighted average shares = 100,000 × 12/12 + 50,000 × 6/12 = 125,000.\n- Basic EPS = 395,000 / 125,000 = **3.16** (engine: `eps.earnings_per_share`).\n\n**Opinion**\n- The warranty understatement is 30,000. Materiality is 5% × 500,000 = 25,000, so the error is material.\n- It is not pervasive, so the opinion is qualified (engine: `audit.opinion`, us_private standards).\n- Qualified = 1.\n\n**Assumptions**\n- Half-year convention applies: the machine is the only asset placed in service, so the mid-quarter test is not triggered.\n- The 21% rate is the enacted rate for the reversal years.\n- The deferred tax asset is assumed recoverable against future taxable profit.\n- The 30,000 correction is not reflected in the figures, as instructed.\n- The tax rules are US federal and none has been reviewed by an accountant.\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ },
+ {
+  "id": "L2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [],
+  "seconds": 7.5,
+  "cost_usd": 0.0010708,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Current tax**\n\n- Tax depreciation (5-year class, half-year convention, 20% in year 1): 100,000 × 20% = 20,000\n- Book depreciation: 10,000, so tax depreciation is 10,000 higher, reducing taxable income by 10,000.\n- Warranty expense of 15,000 is not deductible until paid, so it is added back: +15,000.\n- Taxable income = 500,000 + 15,000 − 10,000 = 505,000\n- Current tax = 505,000 × 21% = 106,050\n\n**Net deferred tax asset**\n\n- Warranty liability (deductible temporary difference): 15,000 × 21% = 3,150 DTA\n- Machine (taxable temporary difference): book carrying amount 90,000 vs. tax base 80,000 = 10,000 × 21% = 2,100 DTL\n- Net DTA = 3,150 − 2,100 = 1,050\n\n**Basic EPS**\n\n- Total tax expense = 500,000 × 21% = 105,000 (current 106,050 less deferred benefit of 1,050)\n- Net income = 500,000 − 105,000 = 395,000\n- Weighted shares = 100,000 + 50,000 × 6/12 = 125,000\n- Basic EPS = 395,000 / 125,000 = 3.16\n\n**Opinion**\n\n- Materiality = 5% × 500,000 = 25,000\n- Understatement of warranty liability = 30,000, which exceeds materiality, so it is material.\n- The error is not pervasive, so the opinion is qualified (\"except for\"). qualified = 1.\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ },
+ {
+  "id": "L2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "MACRS tax depreciation 5-year property half-year convention"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "deferred tax asset and liability net from temporary differences"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "basic earnings per share weighted average shares issued during year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.depreciation",
+     "inputs": {
+      "cost": 100000,
+      "asset_class": "5_year",
+      "placed_in_service": "2025-03-01",
+      "bonus": false,
+      "convention": "half_year"
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tax.deferred",
+     "inputs": {
+      "items": [
+       {
+        "name": "Warranty liability",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       },
+       {
+        "name": "Machine",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": 80000
+       }
+      ],
+      "tax_rate_percent": 21,
+      "current_tax": 106050
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "eps.earnings_per_share",
+     "inputs": {
+      "profit": 395000,
+      "opening_shares": 100000,
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31",
+      "share_events": [
+       {
+        "date": "2025-07-01",
+        "type": "issue",
+        "shares": 50000
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 18.9,
+  "cost_usd": 0.0039817,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** current tax 106,050; net deferred tax asset 1,050; basic EPS 3.16; opinion qualified.\n\n**Tax computation (uncorrected figures)**\n- Tax depreciation on the machine: 20,000 for 2025 (5-year MACRS, half-year convention, no bonus or section 179). Book depreciation is 10,000, so tax depreciation exceeds book by 10,000.\n- Taxable income = 500,000 + 10,000 (add back book depreciation) − 20,000 (tax depreciation) + 15,000 (add back non-deductible warranty accrual) = 505,000.\n- Current tax = 21% × 505,000 = **106,050**.\n\n**Deferred tax**\n- Warranty liability: deductible difference of 15,000 gives a DTA of 3,150.\n- Machine: carrying amount 90,000 against tax base 80,000 gives a taxable difference of 10,000 and a DTL of 2,100.\n- Net DTA = 3,150 − 2,100 = **1,050**. Opening balance is nil, so the deferred tax credit for the year is 1,050.\n- Total tax expense = 106,050 − 1,050 = 105,000 (equal to 21% of 500,000 book profit).\n\n**Earnings per share**\n- Net income = 500,000 − 105,000 = 395,000.\n- Weighted shares = 100,000 × 12/12 + 50,000 × 6/12 = 125,000.\n- Basic EPS = 395,000 / 125,000 = **3.16**.\n\n**Opinion**\n- Materiality is 5% × 500,000 = 25,000.\n- The understatement of the warranty liability is 30,000, which exceeds materiality. Management will not correct it.\n- The misstatement is material but not pervasive, so the opinion is qualified (\"except for\"). Qualified = 1.\n\n**Assumptions and sources**\n- The tax depreciation figure comes from the engine's MACRS rule (IRC 168, Pub. 946), which is US federal only. The EPS and deferred tax rules are framework-neutral (ASC 260 and ASC 740). None of the rules has been reviewed by an accountant.\n- Opening deferred tax balances are nil. The problem gives no opening position.\n- The 21% rate applies to both current and deferred tax.\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ },
+ {
+  "id": "L2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [],
+  "seconds": 8.8,
+  "cost_usd": 0.0010943699999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Current tax**\n\n- Book PBT: 500,000\n- Add back non-deductible warranty expense: +15,000\n- Tax depreciation exceeds book depreciation: tax 5-year MACRS first-year rate of 20% gives 20,000, versus book 10,000. Deduct the excess: −10,000\n- Taxable income: 505,000\n- Current tax: 505,000 × 21% = 106,050\n\n**Net deferred tax asset**\n\n- Deductible temporary difference on warranty: 15,000 × 21% = DTA 3,150\n- Taxable temporary difference on machine: book NBV 90,000 vs tax basis 80,000 = 10,000 × 21% = DTL 2,100\n- Net DTA: 3,150 − 2,100 = 1,050\n\n**Basic EPS**\n\n- Total tax expense = current 106,050 + deferred benefit (1,050) = 105,000 (21% of book PBT)\n- Net income: 500,000 − 105,000 = 395,000\n- Weighted shares: 100,000 + 50,000 × 6/12 = 125,000\n- Basic EPS: 395,000 / 125,000 = 3.16\n\n**Opinion**\n\n- Materiality: 5% × 500,000 = 25,000\n- Uncorrected misstatement: 30,000 (pre-tax, the basis on which materiality is set)\n- 30,000 exceeds 25,000 but is not pervasive, so the opinion is qualified (\"except for\").\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ },
+ {
+  "id": "L2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US MACRS tax depreciation 5-year property half-year convention"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "deferred tax temporary differences net deferred tax asset liability income tax expense"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "basic earnings per share weighted average shares issued during year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "audit opinion qualified misstatement material not pervasive materiality"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.depreciation",
+     "inputs": {
+      "cost": 100000,
+      "asset_class": "5_year",
+      "placed_in_service": "2025-03-01",
+      "convention": "half_year"
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.opinion",
+     "inputs": {
+      "standards": "us_private",
+      "issues": [
+       {
+        "name": "Warranty liability understated by 30,000",
+        "kind": "misstatement",
+        "material": true,
+        "pervasive": false
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tax.deferred",
+     "inputs": {
+      "items": [
+       {
+        "name": "Warranty liability",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       },
+       {
+        "name": "Machine",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": 80000
+       }
+      ],
+      "tax_rate_percent": 21,
+      "opening_net_liability": 0,
+      "current_tax": 106050
+     }
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tax.deferred",
+     "framework": "us_gaap",
+     "inputs": {
+      "items": [
+       {
+        "name": "Warranty liability",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       },
+       {
+        "name": "Machine",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": 80000
+       }
+      ],
+      "tax_rate_percent": 21,
+      "opening_net_liability": 0,
+      "current_tax": 106050
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "eps.earnings_per_share",
+     "inputs": {
+      "profit": 395000,
+      "opening_shares": 100000,
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31",
+      "share_events": [
+       {
+        "date": "2025-07-01",
+        "type": "issue",
+        "shares": 50000
+       }
+      ],
+      "count": "months"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 25.4,
+  "cost_usd": 0.005476450000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result**\n\n- Current tax: **106,050**\n- Net deferred tax asset: **1,050**\n- Basic EPS: **3.16**\n- Opinion: **qualified** (set to 1)\n\n**Steps**\n\n1. **Tax depreciation (us_tax.depreciation):** MACRS 5-year, half-year convention, 100,000 cost. The 2025 deduction is 20,000, against 10,000 book depreciation. The tax base of the machine at year end is 80,000 and the book carrying amount is 90,000.\n2. **Taxable income:**\n   - Book profit before tax: 500,000\n   - Add back the warranty expense that is not yet deductible: +15,000\n   - Extra tax depreciation over book: −10,000\n   - Taxable income: 505,000\n   - Current tax at 21%: 106,050\n3. **Deferred tax (tax.deferred, US GAAP):**\n   - Warranty liability: deductible difference 15,000, so a deferred tax asset of 3,150.\n   - Machine: taxable difference 10,000, so a deferred tax liability of 2,100.\n   - Net deferred tax asset: 1,050. The opening balance is zero, so the movement is a 1,050 deferred tax credit.\n   - Tax expense: 106,050 − 1,050 = 105,000, which is 21% of 500,000.\n4. **Profit after tax:** 500,000 − 105,000 = 395,000.\n5. **Basic EPS (eps.earnings_per_share):** 100,000 shares for the full year, plus 50,000 issued on 1 July for six months. Weighted average is 125,000 shares. EPS = 395,000 / 125,000 = 3.16.\n6. **Opinion (audit.opinion):** The materiality threshold is 5% of 500,000 = 25,000. The warranty understatement of 30,000 exceeds it, so the misstatement is material. It is not pervasive, so the opinion is qualified (\"except for\"). The rule was run with the AICPA standards (us_private), which I assumed because the company is not stated to be listed.\n\n**Assumptions and sources**\n\n- I treated the warranty liability as deductible when paid, so its tax base is zero.\n- The 21% rate is the enacted rate for when the differences reverse.\n- I assumed no other book-tax differences, as the problem stated.\n- Tax depreciation uses the MACRS rules in IRC 168 and Publication 946. The rule covers US federal law only.\n- The deferred tax and EPS rules are cited as ASC 740 and ASC 260. Neither rule has been reviewed by an accountant.\n- The figures are the company's own, without the 30,000 correction, as you asked. If the liability were corrected, pre-tax profit would fall by 30,000 and the figures above would change.\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1}"
+ }
+]

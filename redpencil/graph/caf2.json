@@ -1,0 +1,4531 @@
+{
+ "outcomes": {
+  "CAF-2.A1": {
+   "text": "Basic concepts: direct and indirect taxes",
+   "kind": "concept"
+  },
+  "CAF-2.A2": {
+   "text": "Public finance and who may impose taxes",
+   "kind": "concept"
+  },
+  "CAF-2.A3": {
+   "text": "Ethics: the right to tax, compliance, evasion and avoidance",
+   "kind": "concept"
+  },
+  "CAF-2.B1": {
+   "text": "Central concepts and scope of income",
+   "kind": "concept"
+  },
+  "CAF-2.B2": {
+   "text": "Compute income, taxable income and tax",
+   "kind": "calculation"
+  },
+  "CAF-2.B3": {
+   "text": "Losses, deductions, credits, exemptions and carryforwards",
+   "kind": "calculation"
+  },
+  "CAF-2.C1": {
+   "text": "Compliance requirements",
+   "kind": "calculation"
+  },
+  "CAF-2.C2": {
+   "text": "Who must file a return",
+   "kind": "calculation"
+  },
+  "CAF-2.C3": {
+   "text": "Filing methods, due dates, extensions and amendments",
+   "kind": "calculation"
+  },
+  "CAF-2.C4": {
+   "text": "Prepare an income tax return",
+   "kind": "calculation"
+  },
+  "CAF-2.C5": {
+   "text": "Assessments",
+   "kind": "concept"
+  },
+  "CAF-2.C6": {
+   "text": "Audits and keeping records",
+   "kind": "concept"
+  },
+  "CAF-2.C7": {
+   "text": "Appeals",
+   "kind": "concept"
+  },
+  "CAF-2.C8": {
+   "text": "Alternative dispute resolution",
+   "kind": "concept"
+  },
+  "CAF-2.D1": {
+   "text": "Sales tax on output and input",
+   "kind": "calculation"
+  },
+  "CAF-2.D2": {
+   "text": "Time and manner of sales tax liability",
+   "kind": "concept"
+  },
+  "CAF-2.D3": {
+   "text": "Apportionment, carryforward and refund of input tax",
+   "kind": "calculation"
+  },
+  "CAF-2.D4": {
+   "text": "Registration",
+   "kind": "concept"
+  },
+  "CAF-2.D5": {
+   "text": "Sales tax records and audit",
+   "kind": "concept"
+  },
+  "CAF-2.D6": {
+   "text": "Invoices, debit notes and credit notes",
+   "kind": "concept"
+  },
+  "CAF-2.D7": {
+   "text": "Destruction of goods",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "us_tax.income_tax",
+   "title": "US federal income tax on taxable income",
+   "kind": "calculation",
+   "description": "Tax from the brackets, with low rates for long-term gains and qualified dividends.",
+   "keywords": [
+    "income tax",
+    "tax brackets",
+    "taxable income",
+    "marginal rate",
+    "effective rate",
+    "tax table",
+    "single filer",
+    "married filing jointly",
+    "qualified dividends",
+    "long term capital gains tax rate",
+    "tax liability"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1(h), 1(j)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Rev. Proc. 2023-34, 2024-40 and 2025-32"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Schedule D Tax Worksheet"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_tax:income_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.individual_return",
+    "us_tax.standard_deduction",
+    "us_tax.alternative_minimum_tax"
+   ],
+   "pitfalls": [
+    "Use the figures of the tax year in the problem, never the current year by default.",
+    "Taxable income is after the standard or itemized deduction. For gross income use us_tax.individual_return.",
+    "Below $100,000 the IRS Tax Table gives a slightly different figure from the formula. Exam questions often want the formula: set exact to true if so."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "taxable_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "taxable_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After deductions, including gains and dividends"
+     },
+     "qualified_dividends": {
+      "type": "number",
+      "minimum": 0
+     },
+     "long_term_gain": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Net long-term gain after net short-term losses"
+     },
+     "unrecaptured_section_1250_gain": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Part of long_term_gain from building depreciation, 25% maximum"
+     },
+     "collectibles_gain": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Part of long_term_gain, 28% maximum"
+     },
+     "exact": {
+      "type": "boolean",
+      "description": "True for the exact bracket formula instead of the IRS Tax Table"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.individual_return",
+   "title": "Complete US federal individual tax return (Form 1040)",
+   "kind": "calculation",
+   "description": "Works out the whole return: income, adjustments, deductions, tax, credits, payments and refund or amount owed.",
+   "keywords": [
+    "tax return",
+    "form 1040",
+    "individual return",
+    "refund",
+    "amount owed",
+    "w-2",
+    "w2",
+    "wages",
+    "salary",
+    "self employed",
+    "agi",
+    "adjusted gross income",
+    "total tax",
+    "withholding",
+    "file taxes",
+    "tips",
+    "overtime",
+    "car loan interest",
+    "senior deduction"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "Form 1040 and its schedules and instructions"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1, 24, 32, 61, 62, 63, 151, 199A, 224, 225, 1401, 1411"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.B3",
+    "CAF-2.C4",
+    "CFAP-5.A1"
+   ],
+   "function": "us_return:individual_return",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.income_tax",
+    "us_tax.dependent_test",
+    "us_tax.filing_requirement",
+    "us_tax.sole_trader"
+   ],
+   "pitfalls": [
+    "Use the figures of the tax year in the problem, never the current year by default.",
+    "Tips, overtime, car loan interest and the senior deduction exist only for 2025 to 2028.",
+    "Give W-2 boxes separately: Social Security wages can differ from wages.",
+    "List a child as claimed false if the child is not the taxpayer's dependent.",
+    "Do not subtract the standard deduction, half of self-employment tax or credits yourself."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "taxpayer"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "taxpayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "age"
+      ],
+      "properties": {
+       "age": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 120,
+        "description": "On 31 December. A person born on 1 January counts as already a year older"
+       },
+       "blind": {
+        "type": "boolean"
+       },
+       "claimed_as_dependent": {
+        "type": "boolean",
+        "description": "Someone else can claim this person"
+       },
+       "full_time_student": {
+        "type": "boolean"
+       },
+       "disabled": {
+        "type": "boolean"
+       },
+       "has_ssn": {
+        "type": "boolean",
+        "description": "Social Security number valid for work. Default true"
+       },
+       "spouse_itemizes": {
+        "type": "boolean",
+        "description": "Only for married filing separately"
+       }
+      },
+      "description": "The main filer"
+     },
+     "spouse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "age"
+      ],
+      "properties": {
+       "age": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 120,
+        "description": "On 31 December. A person born on 1 January counts as already a year older"
+       },
+       "blind": {
+        "type": "boolean"
+       },
+       "claimed_as_dependent": {
+        "type": "boolean",
+        "description": "Someone else can claim this person"
+       },
+       "full_time_student": {
+        "type": "boolean"
+       },
+       "disabled": {
+        "type": "boolean"
+       },
+       "has_ssn": {
+        "type": "boolean",
+        "description": "Social Security number valid for work. Default true"
+       },
+       "spouse_itemizes": {
+        "type": "boolean",
+        "description": "Only for married filing separately"
+       }
+      },
+      "description": "Joint returns only"
+     },
+     "dependents": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "age",
+        "relationship",
+        "months_with_taxpayer"
+       ],
+       "properties": {
+        "age": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 120,
+         "description": "On 31 December"
+        },
+        "relationship": {
+         "enum": [
+          "child",
+          "sibling",
+          "descendant",
+          "foster_child",
+          "parent",
+          "other"
+         ],
+         "description": "child includes stepchild and adopted. descendant includes grandchild, niece and nephew"
+        },
+        "months_with_taxpayer": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 12
+        },
+        "full_time_student": {
+         "type": "boolean"
+        },
+        "disabled": {
+         "type": "boolean",
+         "description": "Permanently and totally"
+        },
+        "has_ssn": {
+         "type": "boolean",
+         "description": "Default true"
+        },
+        "claimed": {
+         "type": "boolean",
+         "description": "Default true. False if someone else claims the child or a dependent test fails"
+        },
+        "counts_for_eic": {
+         "type": "boolean",
+         "description": "Default true. False if another person claims the child for the EIC"
+        }
+       }
+      }
+     },
+     "w2s": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "person",
+        "wages"
+       ],
+       "properties": {
+        "person": {
+         "enum": [
+          "taxpayer",
+          "spouse"
+         ]
+        },
+        "employer": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Name or number, to spot more than one employer"
+        },
+        "wages": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 1"
+        },
+        "federal_tax_withheld": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 2"
+        },
+        "social_security_wages": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 3"
+        },
+        "social_security_tips": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 7"
+        },
+        "social_security_tax": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 4"
+        },
+        "medicare_wages": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 5"
+        },
+        "medicare_tax": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 6"
+        },
+        "dependent_care_benefits": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 10"
+        },
+        "uncollected_payroll_tax": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Box 12 codes A, B, M and N"
+        }
+       }
+      }
+     },
+     "businesses": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "person",
+        "gross_receipts"
+       ],
+       "properties": {
+        "person": {
+         "enum": [
+          "taxpayer",
+          "spouse"
+         ]
+        },
+        "gross_receipts": {
+         "type": "number",
+         "minimum": 0
+        },
+        "returns": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cost_of_goods_sold": {
+         "type": "number",
+         "minimum": 0
+        },
+        "other_income": {
+         "type": "number",
+         "minimum": 0
+        },
+        "expenses": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+         },
+         "description": "Name and amount of each deductible cost, without meals, car and home office"
+        },
+        "meals": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Full cost of business meals. Half is deducted"
+        },
+        "vehicle": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "business_miles"
+         ],
+         "properties": {
+          "business_miles": {
+           "type": "number",
+           "minimum": 0,
+           "description": "For 2026, January to June only"
+          },
+          "business_miles_second_half": {
+           "type": "number",
+           "minimum": 0,
+           "description": "2026 only, July to December"
+          },
+          "other_miles": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Commuting and personal"
+          },
+          "parking_and_tolls": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Business only"
+          },
+          "loan_interest": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Whole year, business share is worked out"
+          },
+          "property_tax": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Whole year"
+          }
+         },
+         "description": "Standard mileage method"
+        },
+        "home_office": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [],
+         "properties": {
+          "square_feet": {
+           "type": "number",
+           "exclusiveMinimum": 0,
+           "description": "Used only for business"
+          },
+          "months": {
+           "type": "number",
+           "minimum": 1,
+           "maximum": 12,
+           "description": "Months used, for the simplified method"
+          },
+          "actual_costs": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Whole-home costs, only for the actual method"
+          },
+          "home_square_feet": {
+           "type": "number",
+           "exclusiveMinimum": 0,
+           "description": "Only for the actual method"
+          }
+         },
+         "description": "square_feet alone uses the simplified method"
+        },
+        "health_insurance": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Self-employed health insurance"
+        },
+        "retirement_contribution": {
+         "type": "number",
+         "minimum": 0,
+         "description": "SEP, SIMPLE or solo plan, already within its limit"
+        },
+        "specified_service": {
+         "type": "boolean",
+         "description": "Law, health, accounting, consulting, finance and similar"
+        },
+        "w2_wages": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Paid by the business"
+        },
+        "property_basis": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Unadjusted basis of depreciable property"
+        },
+        "qualified_business": {
+         "type": "boolean",
+         "description": "Default true"
+        },
+        "qualified_income_given": {
+         "type": "number",
+         "description": "Only if the problem states qualified business income"
+        }
+       }
+      }
+     },
+     "taxable_interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_exempt_interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "ordinary_dividends": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total, including qualified"
+     },
+     "qualified_dividends": {
+      "type": "number",
+      "minimum": 0
+     },
+     "capital_gain_distributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "sales": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "proceeds",
+        "cost_basis"
+       ],
+       "properties": {
+        "proceeds": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cost_basis": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Include purchase costs"
+        },
+        "term": {
+         "enum": [
+          "short",
+          "long"
+         ],
+         "description": "Leave out if both dates are given"
+        },
+        "acquired": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sold": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "wash_sale_loss_disallowed": {
+         "type": "number",
+         "minimum": 0
+        },
+        "accrued_market_discount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Bonds only"
+        }
+       }
+      }
+     },
+     "short_term_loss_carryover": {
+      "type": "number",
+      "minimum": 0,
+      "description": "As a positive number"
+     },
+     "long_term_loss_carryover": {
+      "type": "number",
+      "minimum": 0,
+      "description": "As a positive number"
+     },
+     "retirement_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Taxable pension and IRA amounts"
+     },
+     "social_security_benefits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total received"
+     },
+     "unemployment": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Less amounts repaid this year"
+     },
+     "rental_and_partnership_income": {
+      "type": "number",
+      "description": "Net amount after passive loss limits"
+     },
+     "taxable_state_refund": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_income": {
+      "type": "number"
+     },
+     "adjustments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "educator_expenses_taxpayer": {
+        "type": "number",
+        "minimum": 0
+       },
+       "educator_expenses_spouse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "hsa_deduction": {
+        "type": "number",
+        "minimum": 0
+       },
+       "ira_deduction": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Amount already allowed: see us_tax.ira_deduction"
+       },
+       "student_loan_interest": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Paid"
+       },
+       "early_withdrawal_penalty": {
+        "type": "number",
+        "minimum": 0
+       },
+       "other": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "itemized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "medical": {
+        "type": "number",
+        "minimum": 0
+       },
+       "state_income_or_sales_tax": {
+        "type": "number",
+        "minimum": 0
+       },
+       "property_tax": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mortgage_interest": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Within the debt limit"
+       },
+       "investment_interest": {
+        "type": "number",
+        "minimum": 0
+       },
+       "cash_charity": {
+        "type": "number",
+        "minimum": 0
+       },
+       "appreciated_property_charity": {
+        "type": "number",
+        "minimum": 0
+       },
+       "casualty_loss": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Federally declared disasters, after limits"
+       },
+       "other": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "additional_deductions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "qualified_tips": {
+        "type": "number",
+        "minimum": 0
+       },
+       "qualified_overtime": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Only the premium part of overtime pay"
+       },
+       "car_loan_interest": {
+        "type": "number",
+        "minimum": 0,
+        "description": "New car assembled in the US, loan after 2024"
+       }
+      }
+     },
+     "qbi_loss_carryforward": {
+      "type": "number",
+      "minimum": 0
+     },
+     "education": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "credit",
+        "qualified_expenses"
+       ],
+       "properties": {
+        "credit": {
+         "enum": [
+          "american_opportunity",
+          "lifetime_learning"
+         ]
+        },
+        "qualified_expenses": {
+         "type": "number",
+         "minimum": 0
+        },
+        "refundable_part_allowed": {
+         "type": "boolean",
+         "description": "False for some students under 24. Default true"
+        }
+       }
+      }
+     },
+     "dependent_care": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "persons": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10,
+        "description": "Children under 13 or people unable to care for themselves"
+       },
+       "expenses": {
+        "type": "number",
+        "minimum": 0
+       },
+       "carried_over_benefits": {
+        "type": "number",
+        "minimum": 0
+       },
+       "forfeited_benefits": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "retirement_saver_contributions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "One total for each eligible person"
+     },
+     "marketplace_insurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "annual_premium": {
+        "type": "number",
+        "minimum": 0
+       },
+       "annual_benchmark_premium": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Second lowest cost silver plan"
+       },
+       "annual_advance_credit": {
+        "type": "number",
+        "minimum": 0
+       },
+       "months": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "premium",
+          "benchmark_premium"
+         ],
+         "properties": {
+          "premium": {
+           "type": "number",
+           "minimum": 0
+          },
+          "benchmark_premium": {
+           "type": "number",
+           "minimum": 0
+          },
+          "advance_credit": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        }
+       },
+       "region": {
+        "enum": [
+         "contiguous",
+         "alaska",
+         "hawaii"
+        ]
+       },
+       "dependents_income": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Of dependents who must file"
+       }
+      }
+     },
+     "foreign_tax_credit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Amount already allowed"
+     },
+     "other_nonrefundable_credits": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_taxes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For example 10% early withdrawal tax or household employment tax"
+     },
+     "amt_adjustments": {
+      "type": "number",
+      "description": "For example incentive stock option spread"
+     },
+     "investment_expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "withheld_elsewhere": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax withheld on 1099 forms"
+     },
+     "estimated_payments": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Including last year's refund applied"
+     },
+     "extension_payment": {
+      "type": "number",
+      "minimum": 0
+     },
+     "choose_itemized": {
+      "type": "boolean",
+      "description": "True to itemize even if it is lower"
+     },
+     "lived_apart_all_year": {
+      "type": "boolean",
+      "description": "Only for married filing separately"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.alternative_minimum_tax",
+   "title": "Alternative minimum tax (AMT)",
+   "kind": "calculation",
+   "description": "Checks whether the minimum tax is higher than the regular tax.",
+   "keywords": [
+    "alternative minimum tax",
+    "amt",
+    "incentive stock options",
+    "iso spread",
+    "amti",
+    "tentative minimum tax",
+    "form 6251"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 55 to 59"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 6251"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CFAP-5.A1"
+   ],
+   "function": "us_tax:alternative_minimum_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.income_tax"
+   ],
+   "pitfalls": [
+    "Charity and mortgage interest are not added back.",
+    "Use the figures of the tax year in the problem, never the current year by default."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "taxable_income",
+     "deduction_added_back"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "taxable_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Regular taxable income"
+     },
+     "deduction_added_back": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The standard deduction, or state and local taxes if itemized"
+     },
+     "other_adjustments": {
+      "type": "number",
+      "description": "For example the spread on incentive stock options"
+     },
+     "qualified_dividends": {
+      "type": "number",
+      "minimum": 0
+     },
+     "long_term_gain": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.standard_deduction",
+   "title": "Standard deduction",
+   "kind": "calculation",
+   "description": "Standard deduction by status, age, blindness and dependency.",
+   "keywords": [
+    "standard deduction",
+    "aged 65",
+    "blind",
+    "dependent standard deduction",
+    "additional standard deduction"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 63"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Rev. Proc. 2023-34, 2025-32"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:standard_deduction",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.itemized_deductions",
+    "us_tax.individual_return"
+   ],
+   "pitfalls": [
+    "Use the figures of the tax year in the problem, never the current year by default.",
+    "The 2025 figures were raised by a July 2025 law. Older guides show lower amounts."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "aged_or_blind_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "One for each person 65 or over plus one for each blind person"
+     },
+     "claimed_as_dependent": {
+      "type": "boolean"
+     },
+     "earned_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Needed for a dependent"
+     },
+     "spouse_itemizes": {
+      "type": "boolean",
+      "description": "Married filing separately"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.itemized_deductions",
+   "title": "Itemized deductions",
+   "kind": "calculation",
+   "description": "Medical, taxes, interest and charity after their limits, compared with the standard deduction.",
+   "keywords": [
+    "itemized deductions",
+    "itemize",
+    "schedule a",
+    "medical expenses",
+    "state and local taxes",
+    "salt cap",
+    "mortgage interest",
+    "charitable contributions",
+    "charity"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 67, 68, 163, 164, 170, 213"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:itemized_deductions",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.standard_deduction"
+   ],
+   "pitfalls": [
+    "Medical costs count only above 7.5% of AGI.",
+    "The cap on state and local taxes is much higher from 2025."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "adjusted_gross_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "adjusted_gross_income": {
+      "type": "number"
+     },
+     "medical": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Paid, after insurance"
+     },
+     "state_income_or_sales_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "One of the two, not both"
+     },
+     "property_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "mortgage_interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "investment_interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash_charity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "appreciated_property_charity": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market value of long-term property given"
+     },
+     "casualty_loss": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.social_security_benefits",
+   "title": "Taxable Social Security benefits",
+   "kind": "calculation",
+   "description": "How much of Social Security benefits is taxed.",
+   "keywords": [
+    "social security benefits",
+    "taxable benefits",
+    "ssa-1099",
+    "provisional income",
+    "combined income",
+    "retirement benefits taxed"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 86"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Social Security Benefits Worksheet"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_tax:social_security_benefits",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.individual_return"
+   ],
+   "pitfalls": [
+    "At most 85% of benefits is taxed.",
+    "Tax-exempt interest counts in this test."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "benefits",
+     "other_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "benefits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total for the year"
+     },
+     "other_income": {
+      "type": "number",
+      "description": "All other income in AGI"
+     },
+     "tax_exempt_interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "adjustments": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Adjustments to income, except student loan interest"
+     },
+     "lived_apart_all_year": {
+      "type": "boolean",
+      "description": "Married filing separately"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.self_employment_tax",
+   "title": "Self-employment tax",
+   "kind": "calculation",
+   "description": "Social Security and Medicare tax for one self-employed person.",
+   "keywords": [
+    "self employment tax",
+    "self-employed",
+    "schedule se",
+    "freelancer",
+    "sole proprietor tax",
+    "independent contractor"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1401, 1402"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Schedule SE"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_tax:self_employment_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.sole_trader",
+    "us_tax.payroll_taxes"
+   ],
+   "pitfalls": [
+    "Work out each spouse separately.",
+    "Half of the tax is deducted from income."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "net_profit"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "net_profit": {
+      "type": "number",
+      "description": "All of one person's businesses together"
+     },
+     "social_security_wages": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The same person's wages and tips subject to Social Security"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.sole_trader",
+   "title": "Net profit of a sole trader (Schedule C)",
+   "kind": "calculation",
+   "description": "Business income less expenses, with the meal, mileage and home office rules.",
+   "keywords": [
+    "schedule c",
+    "business income",
+    "sole proprietorship profit",
+    "home office",
+    "standard mileage",
+    "business meals",
+    "business expenses"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 162, 274(n), 280A"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRS standard mileage rates"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Rev. Proc. 2013-13"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_tax:sole_trader",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.self_employment_tax",
+    "us_tax.qualified_business_income",
+    "us_tax.depreciation"
+   ],
+   "pitfalls": [
+    "Commuting miles are not business miles.",
+    "The 2026 mileage rate changed on 1 July.",
+    "Simplified home office: $5 a square foot, 300 square feet at most, and never more than profit."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "business"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "gross_receipts"
+      ],
+      "properties": {
+       "gross_receipts": {
+        "type": "number",
+        "minimum": 0
+       },
+       "returns": {
+        "type": "number",
+        "minimum": 0
+       },
+       "cost_of_goods_sold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "other_income": {
+        "type": "number",
+        "minimum": 0
+       },
+       "expenses": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number",
+         "minimum": 0
+        },
+        "description": "Name and amount of each deductible cost, without meals, car and home office"
+       },
+       "meals": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Full cost of business meals. Half is deducted"
+       },
+       "vehicle": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "business_miles"
+        ],
+        "properties": {
+         "business_miles": {
+          "type": "number",
+          "minimum": 0,
+          "description": "For 2026, January to June only"
+         },
+         "business_miles_second_half": {
+          "type": "number",
+          "minimum": 0,
+          "description": "2026 only, July to December"
+         },
+         "other_miles": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Commuting and personal"
+         },
+         "parking_and_tolls": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Business only"
+         },
+         "loan_interest": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Whole year, business share is worked out"
+         },
+         "property_tax": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Whole year"
+         }
+        },
+        "description": "Standard mileage method"
+       },
+       "home_office": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+         "square_feet": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Used only for business"
+         },
+         "months": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Months used, for the simplified method"
+         },
+         "actual_costs": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Whole-home costs, only for the actual method"
+         },
+         "home_square_feet": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Only for the actual method"
+         }
+        },
+        "description": "square_feet alone uses the simplified method"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.qualified_business_income",
+   "title": "Qualified business income deduction",
+   "kind": "calculation",
+   "description": "The 20% deduction for sole traders, partners and S corporation owners.",
+   "keywords": [
+    "qualified business income",
+    "qbi",
+    "199a",
+    "pass-through deduction",
+    "specified service trade",
+    "20 percent deduction",
+    "form 8995"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 199A"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Forms 8995 and 8995-A"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:qualified_business_income",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.sole_trader"
+   ],
+   "pitfalls": [
+    "Wages paid to the owner of an S corporation are not qualified income.",
+    "Service businesses lose the deduction above the income range."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "businesses",
+     "taxable_income_before_deduction"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "businesses": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "qbi"
+       ],
+       "properties": {
+        "qbi": {
+         "type": "number",
+         "description": "Net income, negative for a loss"
+        },
+        "w2_wages": {
+         "type": "number",
+         "minimum": 0
+        },
+        "property_basis": {
+         "type": "number",
+         "minimum": 0
+        },
+        "specified_service": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "taxable_income_before_deduction": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_capital_gain": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Net long-term gain plus qualified dividends"
+     },
+     "loss_carryforward": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.capital_gains",
+   "title": "Capital gains and losses",
+   "kind": "calculation",
+   "description": "Nets short-term and long-term gains, applies the yearly loss limit and works out the carryforward.",
+   "keywords": [
+    "capital gains",
+    "capital loss",
+    "schedule d",
+    "sold shares",
+    "stock sale",
+    "short term",
+    "long term",
+    "wash sale",
+    "loss carryforward",
+    "holding period",
+    "capital loss carryover"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1091, 1211, 1212, 1222, 1276"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Schedule D"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.B3",
+    "CFAP-5.A1"
+   ],
+   "function": "us_tax:capital_gains",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.property_sale",
+    "us_tax.income_tax"
+   ],
+   "pitfalls": [
+    "Long term means more than one year, not one year exactly.",
+    "Losses on personal property are never deductible."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "sales": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "proceeds",
+        "cost_basis"
+       ],
+       "properties": {
+        "proceeds": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cost_basis": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Include purchase costs"
+        },
+        "term": {
+         "enum": [
+          "short",
+          "long"
+         ],
+         "description": "Leave out if both dates are given"
+        },
+        "acquired": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sold": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "wash_sale_loss_disallowed": {
+         "type": "number",
+         "minimum": 0
+        },
+        "accrued_market_discount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Bonds only"
+        }
+       }
+      }
+     },
+     "capital_gain_distributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "short_term_carryover": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From last year, positive"
+     },
+     "long_term_carryover": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From last year, positive"
+     },
+     "taxable_income_before_floor": {
+      "type": "number",
+      "description": "Income less deductions, even if negative. Needed only when income is very low"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.child_tax_credit",
+   "title": "Child tax credit",
+   "kind": "calculation",
+   "description": "Credit for children and other dependents, with the income phaseout and refundable part.",
+   "keywords": [
+    "child tax credit",
+    "ctc",
+    "additional child tax credit",
+    "credit for other dependents",
+    "actc"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 24"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Schedule 8812"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:child_tax_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.dependent_test",
+    "us_tax.earned_income_credit"
+   ],
+   "pitfalls": [
+    "A child aged 17 at the end of the year counts only as an other dependent."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "qualifying_children",
+     "adjusted_gross_income",
+     "tax_after_other_credits",
+     "earned_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "qualifying_children": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "description": "Under 17 with a Social Security number"
+     },
+     "other_dependents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "adjusted_gross_income": {
+      "type": "number"
+     },
+     "tax_after_other_credits": {
+      "type": "number",
+      "minimum": 0
+     },
+     "earned_income": {
+      "type": "number"
+     },
+     "payroll_taxes_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Social Security and Medicare, matters with three or more children"
+     },
+     "earned_income_credit": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.earned_income_credit",
+   "title": "Earned income credit",
+   "kind": "calculation",
+   "description": "Refundable credit for people with low earnings.",
+   "keywords": [
+    "earned income credit",
+    "eic",
+    "eitc",
+    "earned income tax credit",
+    "low income worker"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 32"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "EIC Table"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:earned_income_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.child_tax_credit"
+   ],
+   "pitfalls": [
+    "Use the figures of the tax year in the problem, never the current year by default."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "qualifying_children",
+     "earned_income",
+     "adjusted_gross_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "qualifying_children": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "earned_income": {
+      "type": "number"
+     },
+     "adjusted_gross_income": {
+      "type": "number"
+     },
+     "investment_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "taxpayer_age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120,
+      "description": "Needed without a qualifying child. On a joint return give the spouse's age if only that one is 25 to 64"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.education_credits",
+   "title": "Education credits",
+   "kind": "calculation",
+   "description": "American opportunity and lifetime learning credits.",
+   "keywords": [
+    "education credit",
+    "american opportunity credit",
+    "aotc",
+    "lifetime learning credit",
+    "tuition",
+    "1098-t",
+    "college"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 25A"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 8863"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:education_credits",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.individual_return"
+   ],
+   "pitfalls": [
+    "The American opportunity credit covers the first four years of college only.",
+    "Take scholarships off the expenses first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "students",
+     "modified_agi",
+     "tax_available"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "students": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "credit",
+        "qualified_expenses"
+       ],
+       "properties": {
+        "credit": {
+         "enum": [
+          "american_opportunity",
+          "lifetime_learning"
+         ]
+        },
+        "qualified_expenses": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "modified_agi": {
+      "type": "number"
+     },
+     "tax_available": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax left after the foreign tax and dependent care credits"
+     },
+     "refundable_part_allowed": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.dependent_care_credit",
+   "title": "Child and dependent care credit",
+   "kind": "calculation",
+   "description": "Credit for care costs that let the taxpayer work.",
+   "keywords": [
+    "dependent care credit",
+    "child care",
+    "daycare",
+    "babysitter",
+    "form 2441",
+    "dependent care benefits"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 21, 129"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 2441"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:dependent_care_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.individual_return"
+   ],
+   "pitfalls": [
+    "The rates went up for 2026."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "qualifying_persons",
+     "expenses",
+     "adjusted_gross_income",
+     "earned_income",
+     "tax_available"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "qualifying_persons": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "adjusted_gross_income": {
+      "type": "number"
+     },
+     "earned_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The taxpayer's"
+     },
+     "spouse_earned_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Joint returns. A student or disabled spouse counts as earning 250 a month, or 500 with two or more persons"
+     },
+     "employer_benefits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "W-2 box 10"
+     },
+     "tax_available": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.savers_credit",
+   "title": "Saver's credit for retirement contributions",
+   "kind": "calculation",
+   "description": "Credit of 10%, 20% or 50% of retirement contributions.",
+   "keywords": [
+    "saver's credit",
+    "savers credit",
+    "retirement savings contributions credit",
+    "form 8880"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 25B"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Notices 2023-75, 2024-80 and 2025-67"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:savers_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.ira_deduction"
+   ],
+   "pitfalls": [
+    "No credit for full-time students, dependents or people under 18."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "contributions",
+     "adjusted_gross_income",
+     "tax_available"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "contributions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "One total for each person"
+     },
+     "adjusted_gross_income": {
+      "type": "number"
+     },
+     "tax_available": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.premium_tax_credit",
+   "title": "Premium tax credit for Marketplace health insurance",
+   "kind": "calculation",
+   "description": "Credit by income against the poverty line, compared with advance payments.",
+   "keywords": [
+    "premium tax credit",
+    "marketplace insurance",
+    "health insurance credit",
+    "form 8962",
+    "1095-a",
+    "obamacare",
+    "affordable care act",
+    "advance premium"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 36B"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 8962"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Rev. Proc. 2025-25"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_tax:premium_tax_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.individual_return"
+   ],
+   "pitfalls": [
+    "From 2026 there is no credit above 400% of the poverty line and no cap on repayment."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "family_size",
+     "household_income",
+     "policy"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "family_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     },
+     "household_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Modified AGI of the family"
+     },
+     "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "annual_premium": {
+        "type": "number",
+        "minimum": 0
+       },
+       "annual_benchmark_premium": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Second lowest cost silver plan"
+       },
+       "annual_advance_credit": {
+        "type": "number",
+        "minimum": 0
+       },
+       "months": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "premium",
+          "benchmark_premium"
+         ],
+         "properties": {
+          "premium": {
+           "type": "number",
+           "minimum": 0
+          },
+          "benchmark_premium": {
+           "type": "number",
+           "minimum": 0
+          },
+          "advance_credit": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        },
+        "description": "Use when amounts changed during the year"
+       }
+      }
+     },
+     "region": {
+      "enum": [
+       "contiguous",
+       "alaska",
+       "hawaii"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.dependent_test",
+   "title": "Can this person be claimed as a dependent?",
+   "kind": "calculation",
+   "description": "Applies the qualifying child and qualifying relative tests.",
+   "keywords": [
+    "dependent",
+    "qualifying child",
+    "qualifying relative",
+    "claim my parent",
+    "claim my child",
+    "support test"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 151, 152"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_business:dependent_test",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.child_tax_credit"
+   ],
+   "pitfalls": [
+    "A parent does not have to live with the taxpayer."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "age",
+     "relationship",
+     "lived_with_taxpayer_months",
+     "us_citizen_or_resident"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "relationship": {
+      "enum": [
+       "child",
+       "sibling",
+       "descendant",
+       "foster_child",
+       "parent",
+       "other_relative",
+       "not_related"
+      ]
+     },
+     "lived_with_taxpayer_months": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "us_citizen_or_resident": {
+      "type": "boolean"
+     },
+     "full_time_student": {
+      "type": "boolean"
+     },
+     "permanently_disabled": {
+      "type": "boolean"
+     },
+     "provides_over_half_own_support": {
+      "type": "boolean"
+     },
+     "taxpayer_provides_over_half_support": {
+      "type": "boolean"
+     },
+     "gross_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The person's own"
+     },
+     "files_joint_return": {
+      "type": "boolean"
+     },
+     "has_ssn": {
+      "type": "boolean"
+     },
+     "taxpayer_is_dependent": {
+      "type": "boolean"
+     },
+     "younger_than_taxpayer": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.filing_requirement",
+   "title": "Who must file a US tax return",
+   "kind": "calculation",
+   "description": "Checks income and the special reasons that force a return.",
+   "keywords": [
+    "must file",
+    "filing requirement",
+    "required to file",
+    "need to file a tax return",
+    "filing threshold"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6012"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 1040"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C2"
+   ],
+   "function": "us_business:filing_requirement",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.filing_overview"
+   ],
+   "pitfalls": [
+    "Being blind does not raise the threshold unless the person is a dependent."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "gross_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "gross_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All income that is not exempt"
+     },
+     "people_65_or_over": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+     },
+     "blind_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "Used only for dependents"
+     },
+     "claimed_as_dependent": {
+      "type": "boolean"
+     },
+     "unearned_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "earned_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "self_employment_net": {
+      "type": "number"
+     },
+     "owes_special_taxes": {
+      "type": "boolean"
+     },
+     "advance_premium_credit_received": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.late_penalties",
+   "title": "Penalties for filing or paying late",
+   "kind": "calculation",
+   "description": "Late filing and late payment penalties, before interest.",
+   "keywords": [
+    "late filing penalty",
+    "late payment penalty",
+    "failure to file",
+    "failure to pay",
+    "filed late",
+    "penalty"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6651"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C3",
+    "CFAP-5.A2"
+   ],
+   "function": "us_business:late_penalties",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.estimated_tax"
+   ],
+   "pitfalls": [
+    "An extension to file is not an extension to pay."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "unpaid_tax",
+     "due_date",
+     "filed_date",
+     "paid_date"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "unpaid_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax still owed on the due date"
+     },
+     "due_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Original due date"
+     },
+     "filed_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "paid_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "extension": {
+      "type": "boolean",
+      "description": "A six-month filing extension was obtained"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.estimated_tax",
+   "title": "Estimated tax payments",
+   "kind": "calculation",
+   "description": "Payments needed to avoid the underpayment penalty.",
+   "keywords": [
+    "estimated tax",
+    "quarterly payments",
+    "underpayment penalty",
+    "safe harbor",
+    "safe harbour",
+    "1040-es"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6654"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 2210"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C1",
+    "CFAP-5.A2"
+   ],
+   "function": "us_business:estimated_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.late_penalties"
+   ],
+   "pitfalls": [
+    "Use total tax, including self-employment tax."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "expected_tax",
+     "expected_withholding"
+    ],
+    "properties": {
+     "expected_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total tax this year"
+     },
+     "expected_withholding": {
+      "type": "number",
+      "minimum": 0
+     },
+     "prior_year_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "prior_year_agi": {
+      "type": "number"
+     },
+     "married_separate": {
+      "type": "boolean"
+     },
+     "farmer_or_fisher": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.depreciation",
+   "title": "Tax depreciation: MACRS, section 179 and bonus",
+   "kind": "calculation",
+   "description": "Year by year tax depreciation for one asset.",
+   "keywords": [
+    "macrs",
+    "tax depreciation",
+    "section 179",
+    "bonus depreciation",
+    "cost recovery",
+    "half-year convention",
+    "mid-quarter",
+    "rental property depreciation",
+    "form 4562"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 168, 179"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 946"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Rev. Proc. 87-57"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_business:depreciation",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.property_sale"
+   ],
+   "pitfalls": [
+    "Land is never depreciated.",
+    "Use mid_quarter if over 40% of the year's equipment was placed in service in the last three months.",
+    "Bonus applies by default in law unless the taxpayer elects out. Follow the problem."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cost",
+     "asset_class",
+     "placed_in_service"
+    ],
+    "properties": {
+     "cost": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Leave out land"
+     },
+     "asset_class": {
+      "enum": [
+       "3_year",
+       "5_year",
+       "7_year",
+       "10_year",
+       "15_year",
+       "20_year",
+       "residential_rental",
+       "nonresidential"
+      ],
+      "description": "Cars and computers are 5_year, furniture and most machines 7_year"
+     },
+     "placed_in_service": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "acquired": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Contract date. Needed for bonus from 2025"
+     },
+     "business_use_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "section_179": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Amount chosen"
+     },
+     "bonus": {
+      "type": "boolean",
+      "description": "True to claim bonus depreciation"
+     },
+     "convention": {
+      "enum": [
+       "half_year",
+       "mid_quarter"
+      ]
+     },
+     "total_section_179_property": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All such property placed in service in the year"
+     },
+     "business_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Limit for section 179"
+     },
+     "sold": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.property_sale",
+   "title": "Gain or loss on selling property",
+   "kind": "calculation",
+   "description": "Splits a gain into ordinary recapture, 25% gain, section 1231 and capital gain.",
+   "keywords": [
+    "sale of property",
+    "depreciation recapture",
+    "section 1245",
+    "section 1250",
+    "section 1231",
+    "adjusted basis",
+    "amount realized",
+    "sold equipment",
+    "sold building"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 291, 1001, 1011, 1231, 1245, 1250"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_business:property_sale",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.capital_gains",
+    "us_tax.depreciation",
+    "us_tax.home_sale"
+   ],
+   "pitfalls": [
+    "Use depreciation that was allowable even if it was not claimed."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "sale_price",
+     "cost",
+     "held_more_than_one_year"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "equipment",
+       "building",
+       "investment",
+       "personal_use"
+      ],
+      "description": "equipment and building mean business or rental property"
+     },
+     "sale_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "improvements": {
+      "type": "number",
+      "minimum": 0
+     },
+     "depreciation_taken": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Allowed or allowable"
+     },
+     "held_more_than_one_year": {
+      "type": "boolean"
+     },
+     "owner": {
+      "enum": [
+       "individual",
+       "corporation"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.received_property_basis",
+   "title": "Basis of gifts and inherited property",
+   "kind": "calculation",
+   "description": "Gain or loss when selling property received as a gift or inheritance.",
+   "keywords": [
+    "gift basis",
+    "inherited property",
+    "inheritance basis",
+    "stepped-up basis",
+    "donor basis",
+    "sold inherited",
+    "carryover basis"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1014, 1015"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2"
+   ],
+   "function": "us_business:received_property_basis",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.capital_gains"
+   ],
+   "pitfalls": [
+    "A gift worth less than the donor's basis has two bases, one for gains and one for losses."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "how",
+     "sale_price"
+    ],
+    "properties": {
+     "how": {
+      "enum": [
+       "gift",
+       "inheritance"
+      ]
+     },
+     "sale_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "donor_basis": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Gifts"
+     },
+     "value_when_received": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Value at the gift date or date of death"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.home_sale",
+   "title": "Selling a main home",
+   "kind": "calculation",
+   "description": "Gain on a main home after the $250,000 or $500,000 exclusion.",
+   "keywords": [
+    "sale of home",
+    "home sale exclusion",
+    "sold my house",
+    "main home",
+    "principal residence",
+    "section 121"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 121"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 523"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.B3"
+   ],
+   "function": "us_business:home_sale",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.property_sale"
+   ],
+   "pitfalls": [
+    "Gain equal to depreciation is always taxed."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "filing_status",
+     "sale_price",
+     "cost",
+     "months_owned",
+     "months_lived_in"
+    ],
+    "properties": {
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "sale_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "improvements": {
+      "type": "number",
+      "minimum": 0
+     },
+     "depreciation_taken": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After 6 May 1997"
+     },
+     "months_owned": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "In the last 60 months"
+     },
+     "months_lived_in": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "In the last 60 months"
+     },
+     "spouse_months_lived_in": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "Joint returns"
+     },
+     "used_exclusion_in_last_two_years": {
+      "type": "boolean"
+     },
+     "qualifying_reason_for_early_sale": {
+      "type": "boolean",
+      "description": "Job change, health or unforeseen event"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.ira_deduction",
+   "title": "Traditional IRA deduction",
+   "kind": "calculation",
+   "description": "Contribution limit and the deduction allowed when a workplace plan covers the person or spouse.",
+   "keywords": [
+    "ira deduction",
+    "traditional ira",
+    "ira contribution",
+    "individual retirement account",
+    "active participant"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 219"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Notices 2023-75, 2024-80 and 2025-67"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_business:ira_deduction",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.savers_credit"
+   ],
+   "pitfalls": [
+    "Roth IRA contributions are never deductible."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "contribution",
+     "compensation",
+     "modified_agi",
+     "age",
+     "covered_by_plan"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "contribution": {
+      "type": "number",
+      "minimum": 0
+     },
+     "compensation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "modified_agi": {
+      "type": "number"
+     },
+     "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "covered_by_plan": {
+      "type": "boolean",
+      "description": "By a retirement plan at work"
+     },
+     "spouse_covered_by_plan": {
+      "type": "boolean"
+     },
+     "lived_with_spouse": {
+      "type": "boolean",
+      "description": "Married filing separately"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.rental_loss",
+   "title": "Rental property losses",
+   "kind": "calculation",
+   "description": "Applies the $25,000 allowance and suspends the rest.",
+   "keywords": [
+    "rental loss",
+    "passive activity",
+    "passive loss",
+    "rental real estate",
+    "schedule e",
+    "active participation"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 469"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B3"
+   ],
+   "function": "us_business:rental_loss",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.depreciation"
+   ],
+   "pitfalls": [
+    "Work out depreciation first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "filing_status",
+     "net_rental_income",
+     "modified_agi",
+     "active_participation"
+    ],
+    "properties": {
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ],
+      "description": "Status on the last day of the year"
+     },
+     "net_rental_income": {
+      "type": "number",
+      "description": "Negative for a loss, after depreciation"
+     },
+     "modified_agi": {
+      "type": "number",
+      "description": "Before this loss"
+     },
+     "active_participation": {
+      "type": "boolean"
+     },
+     "suspended_losses": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From earlier years"
+     },
+     "lived_apart_all_year": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.owner_basis",
+   "title": "Basis of a partner or S corporation shareholder",
+   "kind": "calculation",
+   "description": "Year-end basis, losses allowed and gain on distributions.",
+   "keywords": [
+    "partner basis",
+    "outside basis",
+    "partnership basis",
+    "s corporation basis",
+    "shareholder basis",
+    "k-1",
+    "distribution in excess of basis"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 704(d), 705, 731, 752, 1366 to 1368"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.B3",
+    "CFAP-5.A1"
+   ],
+   "function": "us_business:owner_basis",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.business_forms"
+   ],
+   "pitfalls": [
+    "Distributions reduce basis before losses."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "entity",
+     "opening_basis"
+    ],
+    "properties": {
+     "entity": {
+      "enum": [
+       "partnership",
+       "s_corporation"
+      ]
+     },
+     "opening_basis": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contributions": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash plus basis of property"
+     },
+     "share_of_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "share_of_tax_exempt_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash_distributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "share_of_nondeductible_expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "share_of_losses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "change_in_share_of_liabilities": {
+      "type": "number",
+      "description": "Partnerships only"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.corporation",
+   "title": "US corporation income tax",
+   "kind": "calculation",
+   "description": "Taxable income and 21% tax with charity, dividend and loss carryforward rules.",
+   "keywords": [
+    "corporate tax",
+    "c corporation",
+    "form 1120",
+    "dividends received deduction",
+    "drd",
+    "net operating loss",
+    "corporation taxable income"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 11, 170(b)(2), 172, 243, 246"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.B3",
+    "CFAP-5.A1"
+   ],
+   "function": "us_business:corporation_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.book_to_tax"
+   ],
+   "pitfalls": [
+    "If you start from book profit, use us_tax.book_to_tax first.",
+    "Net capital losses are not deductible for a corporation."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "income_before_special_deductions"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "income_before_special_deductions": {
+      "type": "number",
+      "description": "Income less ordinary deductions. Include dividends. Leave out charity and loss carryforwards"
+     },
+     "dividends": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "ownership"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "ownership": {
+         "enum": [
+          "under_20",
+          "20_to_80",
+          "80_or_more"
+         ],
+         "description": "Percent of the paying US company owned"
+        }
+       }
+      }
+     },
+     "charitable_contributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_operating_loss_carryforward": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From after 2017"
+     },
+     "estimated_payments": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.book_to_tax",
+   "title": "From book profit to taxable income (Schedule M-1)",
+   "kind": "calculation",
+   "description": "Lists permanent and temporary differences between accounting profit and taxable income.",
+   "keywords": [
+    "schedule m-1",
+    "book to tax",
+    "book income",
+    "taxable income reconciliation",
+    "permanent difference",
+    "temporary difference"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "Form 1120 Schedule M-1"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 162(f), 166, 274"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CFAP-5.A1"
+   ],
+   "function": "us_business:book_to_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.corporation"
+   ],
+   "pitfalls": [
+    "Tax uses actual write-offs, not allowances."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "net_income_per_books"
+    ],
+    "properties": {
+     "net_income_per_books": {
+      "type": "number",
+      "description": "After tax expense"
+     },
+     "federal_tax_expense": {
+      "type": "number"
+     },
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "fines_and_penalties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "entertainment": {
+        "type": "number",
+        "minimum": 0
+       },
+       "meals": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Full amount in the books. Half is added back"
+       },
+       "life_insurance_premiums": {
+        "type": "number",
+        "minimum": 0
+       },
+       "municipal_bond_interest": {
+        "type": "number",
+        "minimum": 0
+       },
+       "life_insurance_proceeds": {
+        "type": "number",
+        "minimum": 0
+       },
+       "capital_loss_over_gains": {
+        "type": "number",
+        "minimum": 0
+       },
+       "advance_income_taxed_now": {
+        "type": "number",
+        "minimum": 0
+       },
+       "advance_income_taxed_earlier": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "book_depreciation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_depreciation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "bad_debt_expense": {
+      "type": "number",
+      "minimum": 0
+     },
+     "bad_debts_written_off": {
+      "type": "number",
+      "minimum": 0
+     },
+     "warranty_expense": {
+      "type": "number",
+      "minimum": 0
+     },
+     "warranty_paid": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_additions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_deductions": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.payroll_taxes",
+   "title": "Payroll taxes for employer and employee",
+   "kind": "calculation",
+   "description": "Social Security, Medicare and federal unemployment tax on wages.",
+   "keywords": [
+    "payroll tax",
+    "fica",
+    "futa",
+    "social security tax",
+    "medicare tax",
+    "employer taxes",
+    "employee withholding",
+    "form 941"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 3101, 3111, 3301"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 15"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B2",
+    "CAF-2.C1",
+    "CFAP-5.A2"
+   ],
+   "function": "us_business:payroll_taxes",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.self_employment_tax"
+   ],
+   "pitfalls": [
+    "Run it once for each employee."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "wages_this_period"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "The tax year of the return. Stored: 2024, 2025, 2026"
+     },
+     "wages_this_period": {
+      "type": "number",
+      "minimum": 0,
+      "description": "One employee"
+     },
+     "wages_before_this_period": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Paid earlier this year by the same employer"
+     },
+     "state_unemployment_paid": {
+      "type": "boolean",
+      "description": "Default true"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "vat.return",
+   "title": "VAT or input-credit sales tax return",
+   "kind": "calculation",
+   "description": "Output tax less input tax, with zero-rated and exempt sales, shared input tax and refunds.",
+   "keywords": [
+    "vat",
+    "value added tax",
+    "gst",
+    "output tax",
+    "input tax",
+    "zero-rated",
+    "zero rated",
+    "exempt supplies",
+    "sales tax return",
+    "apportionment",
+    "input tax credit",
+    "vat refund"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.D1",
+    "CAF-2.D3",
+    "CFAP-5.B1",
+    "CFAP-5.B2"
+   ],
+   "function": "us_business:vat_return",
+   "framework_sensitive": false,
+   "related": [
+    "vat.overview",
+    "us_tax.sales_tax"
+   ],
+   "pitfalls": [
+    "Zero-rated sales allow input tax claims. Exempt sales do not.",
+    "Rates and caps differ by country, so take them from the problem."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "standard_rate_percent"
+    ],
+    "properties": {
+     "standard_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "From the problem or that country's law"
+     },
+     "taxable_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "At the standard rate"
+     },
+     "zero_rated_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Such as exports"
+     },
+     "exempt_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "reduced_rate_sales": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "rate_percent"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "amounts_include_tax": {
+      "type": "boolean",
+      "description": "True if taxable amounts include the tax"
+     },
+     "input_tax_on_taxable_supplies": {
+      "type": "number",
+      "minimum": 0
+     },
+     "input_tax_on_exempt_supplies": {
+      "type": "number",
+      "minimum": 0
+     },
+     "shared_input_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On costs used for all sales"
+     },
+     "blocked_input_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not claimable by law, such as entertainment"
+     },
+     "credit_brought_forward": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "us_tax.sales_tax",
+   "title": "US state and local sales tax on a sale",
+   "kind": "calculation",
+   "description": "Sales or use tax on a list of items.",
+   "keywords": [
+    "us sales tax",
+    "state sales tax",
+    "use tax",
+    "retail sales tax",
+    "sales tax rate"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "State sales and use tax laws in general"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.D1",
+    "CFAP-5.B1"
+   ],
+   "function": "us_business:us_sales_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.sales_tax_overview",
+    "vat.return"
+   ],
+   "pitfalls": [
+    "The US has no VAT: businesses get no input tax credit, but buy goods for resale tax-free with a certificate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rate_percent",
+     "items"
+    ],
+    "properties": {
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Combined state and local"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "price"
+       ],
+       "properties": {
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "discount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Seller's own discount"
+        },
+        "exempt": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "seller_collected": {
+      "type": "boolean",
+      "description": "Default true"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "us_tax.powers",
+   "title": "Who can impose taxes in the United States",
+   "kind": "concept",
+   "description": "Federal, state and local taxing powers and public funds.",
+   "keywords": [
+    "taxing power",
+    "sixteenth amendment",
+    "congress tax",
+    "state taxes",
+    "constitution tax",
+    "general fund",
+    "treasury"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "US Constitution, Article I and 16th Amendment"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.A2"
+   ],
+   "related": [
+    "policy.taxation_nature"
+   ],
+   "content": [
+    "Congress may tax under Article I, section 8 of the Constitution. The 16th Amendment (1913) allows an income tax without dividing it among the states by population.",
+    "Tax bills start in the House of Representatives. The IRS, part of the Treasury, runs the system. Receipts go to the Treasury's General Fund, or to trust funds such as Social Security.",
+    "States and local governments tax under their own constitutions: income, sales and property taxes. There is no federal sales tax or VAT.",
+    "Limits: states cannot tax interstate trade unfairly, and exports cannot be taxed."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "tax.evasion_avoidance",
+   "title": "Ethics: tax evasion, avoidance and the duties of each side",
+   "kind": "concept",
+   "description": "Why the state may tax, and what is expected of taxpayers, advisers and officials.",
+   "keywords": [
+    "tax evasion",
+    "tax avoidance",
+    "tax ethics",
+    "morality of tax",
+    "tax planning",
+    "circular 230",
+    "tax administration",
+    "fairness and transparency"
+   ],
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General principles of taxation"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Treasury Circular 230"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.A3",
+    "CAF-4.A1",
+    "CFAP-5.C1",
+    "CFAP-5.C2"
+   ],
+   "related": [
+    "policy.taxation_nature"
+   ],
+   "content": [
+    "Evasion is illegal: hiding income, false deductions or not filing on purpose. Avoidance uses the law to pay less. Artificial schemes with no business purpose can still be struck down.",
+    "The state taxes to pay for shared services, share income more evenly and steer behaviour. In return it owes citizens honest use of the money.",
+    "Good tax administration is fair, open, equal in treatment and answerable for its use of power. Officials must keep information private and not use powers for personal gain.",
+    "Advisers must be honest, tell clients about errors and the consequences, and refuse to sign returns with positions that lack a reasonable basis. In the US, Treasury Circular 230 sets these duties.",
+    "An adviser may argue for the client's lawful interest but must not mislead the authority."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "us_tax.income_scope",
+   "title": "What counts as income in the US",
+   "kind": "concept",
+   "description": "Gross income, exclusions, residence and the steps from income to tax.",
+   "keywords": [
+    "gross income",
+    "taxable or not",
+    "is it taxable",
+    "exclusions from income",
+    "resident alien",
+    "citizen taxed worldwide",
+    "scope of income",
+    "scholarship",
+    "life insurance proceeds",
+    "constructive receipt"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 61, 71 (repealed), 101, 102, 103, 104, 106, 117, 451"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B1"
+   ],
+   "related": [
+    "us_tax.individual_return"
+   ],
+   "content": [
+    "Gross income is all income from any source unless the law excludes it (IRC 61). It includes pay, business profit, gains, interest, rents, prizes, unemployment pay, cancelled debt and bartered services.",
+    "Common exclusions: gifts and inheritances received, life insurance paid on death, municipal bond interest, qualified scholarships for tuition, child support, injury damages, and employer health cover.",
+    "Alimony is not taxed or deducted for divorce agreements made after 2018.",
+    "Citizens and residents are taxed on worldwide income. Nonresidents are taxed on US income only.",
+    "Cash-basis taxpayers report income when it is received or made available, and expenses when paid.",
+    "Steps: gross income, less adjustments = AGI, less standard or itemized deduction and other deductions = taxable income, then tax, less credits, plus other taxes, less payments."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.business_forms",
+   "title": "How each form of US business is taxed",
+   "kind": "concept",
+   "description": "Sole trader, partnership, LLC, S corporation and C corporation compared.",
+   "keywords": [
+    "sole proprietorship tax",
+    "llc taxed",
+    "s corporation",
+    "partnership taxed",
+    "pass-through entity",
+    "double taxation",
+    "choice of entity",
+    "form 1065",
+    "form 1120-s"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 11, 701, 1361, 1363"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Treasury Regulation 301.7701-3"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.B1",
+    "CFAP-5.A4"
+   ],
+   "related": [
+    "us_tax.owner_basis",
+    "us_tax.corporation",
+    "us_tax.sole_trader"
+   ],
+   "content": [
+    "Sole trader: profit goes on Schedule C of the owner's return and bears self-employment tax.",
+    "Partnership: files Form 1065 but pays no income tax. Each partner reports a share from Schedule K-1, whether or not cash was paid out.",
+    "S corporation: also passes income through. It needs an election, 100 shareholders at most, one class of stock and only eligible owners. Owners who work there must take reasonable wages.",
+    "C corporation: pays 21% tax itself. Dividends are taxed again to shareholders.",
+    "An LLC with one owner is ignored for tax and one with several is a partnership, unless it elects to be a corporation."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.filing_overview",
+   "title": "Filing, extending and correcting a US return",
+   "kind": "concept",
+   "description": "Due dates, methods, extensions and amended returns.",
+   "keywords": [
+    "due date",
+    "tax deadline",
+    "extension to file",
+    "form 4868",
+    "amended return",
+    "1040-x",
+    "april 15",
+    "e-file",
+    "when is my return due",
+    "compliance calendar"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6072, 6081, 6511, 6654"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C1",
+    "CAF-2.C3",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.filing_requirement",
+    "us_tax.late_penalties"
+   ],
+   "content": [
+    "Individuals on a calendar year file by 15 April. C corporations also file by 15 April. Partnerships and S corporations file by 15 March. A weekend or holiday moves the date to the next business day.",
+    "Form 4868 gives six more months to file, normally to 15 October. Tax must still be paid by April.",
+    "Estimated tax is due in April, June, September and January.",
+    "Correct a return with Form 1040-X. A refund claim is normally due within three years of filing or two years of paying, whichever is later.",
+    "Employers give W-2 forms and payers give most 1099 forms by 31 January. Employers file Form 941 each quarter and Form 940 each year.",
+    "Married couples choose joint or separate returns each year. The US has no yearly wealth statement, but foreign accounts above $10,000 in total are reported on the FBAR."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.assessment",
+   "title": "How US tax is assessed",
+   "kind": "concept",
+   "description": "Self-assessment, deficiency, substitute returns and time limits.",
+   "keywords": [
+    "assessment",
+    "statute of limitations",
+    "notice of deficiency",
+    "substitute for return",
+    "jeopardy assessment",
+    "how long can the irs",
+    "deficiency"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6020, 6201, 6212, 6213, 6501, 6502, 6861"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C5",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.audit_records",
+    "us_tax.appeals"
+   ],
+   "content": [
+    "The US uses self-assessment: the taxpayer works out the tax and the IRS records it.",
+    "Maths errors can be corrected without the full deficiency steps. For other increases the IRS must send a notice of deficiency, which gives 90 days to go to Tax Court (150 days if abroad).",
+    "If no return is filed, the IRS can make a substitute return. If collection is at risk, it can assess at once (jeopardy assessment).",
+    "Time limits: three years from filing. Six years if more than 25% of gross income was left out. No limit for fraud or if no return was filed. The IRS then has ten years to collect."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.audit_records",
+   "title": "IRS examinations and how long to keep records",
+   "kind": "concept",
+   "description": "Types of audit, taxpayer rights and record keeping.",
+   "keywords": [
+    "irs audit",
+    "examination",
+    "keep records",
+    "record retention",
+    "how long keep tax records",
+    "correspondence audit",
+    "field audit"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6001, 6662, 6663, 7602"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 583"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C6",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.assessment",
+    "us_tax.appeals"
+   ],
+   "content": [
+    "Returns are picked by computer scoring, matching to W-2 and 1099 forms, links to other returns, or at random.",
+    "Audits are done by letter, at an IRS office or at the business. The taxpayer may have a representative and may ask why information is needed.",
+    "Outcomes: no change, agreed changes, or a report the taxpayer can dispute within 30 days.",
+    "Keep records at least three years after filing. Keep six years if income may have been left out, seven years for bad debts or worthless shares, four years for employment taxes, and property records until three years after the sale is reported.",
+    "The taxpayer must be able to prove deductions. The accuracy penalty is 20% of the underpaid tax and the fraud penalty is 75%."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.appeals",
+   "title": "Appealing a US tax decision",
+   "kind": "concept",
+   "description": "From IRS Appeals to the courts.",
+   "keywords": [
+    "tax appeal",
+    "tax court",
+    "irs appeals office",
+    "petition",
+    "district court",
+    "court of federal claims",
+    "30-day letter",
+    "90-day letter",
+    "disagree with irs"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6213, 7422, 7463, 7482, 7803(e)"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C7",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.dispute_resolution"
+   ],
+   "content": [
+    "First step: ask for a conference with the IRS Independent Office of Appeals within 30 days of the audit report.",
+    "Next: petition the US Tax Court within 90 days of the notice of deficiency. The tax need not be paid first. Cases of up to $50,000 a year can use a simpler process with no further appeal.",
+    "Or pay the tax, claim a refund, and if refused sue in a US District Court or the Court of Federal Claims.",
+    "Appeals from the Tax Court and District Courts go to the regional Court of Appeals, then to the Supreme Court if it agrees to hear the case."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.dispute_resolution",
+   "title": "Settling US tax disputes without a court",
+   "kind": "concept",
+   "description": "Mediation, settlement and collection relief.",
+   "keywords": [
+    "alternative dispute resolution",
+    "fast track settlement",
+    "mediation",
+    "offer in compromise",
+    "installment agreement",
+    "collection due process"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6159, 6320, 6330, 7122, 7123"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.C8",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.appeals"
+   ],
+   "content": [
+    "Fast track settlement: a trained Appeals officer helps the taxpayer and the examiner settle during the audit. Either side can stop and normal appeal rights remain.",
+    "Post-appeals mediation may be used when a few issues stay open after an appeal.",
+    "An offer in compromise settles a debt for less when it is doubtful that the tax is owed or can be collected, or when full payment would be unfair.",
+    "Instalment agreements spread payment. A collection due process hearing must be asked for within 30 days of a levy or lien notice.",
+    "The Taxpayer Advocate Service helps when normal channels fail."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "vat.overview",
+   "title": "How VAT works: liability, registration, invoices and records",
+   "kind": "concept",
+   "description": "Time of supply, registration, tax invoices, records and destroyed goods, as general principles.",
+   "keywords": [
+    "vat registration",
+    "time of supply",
+    "tax point",
+    "tax invoice",
+    "credit note",
+    "debit note",
+    "deregistration",
+    "vat records",
+    "destroyed goods",
+    "zero rating versus exemption",
+    "sales tax register",
+    "sales tax return due"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.D2",
+    "CAF-2.D4",
+    "CAF-2.D5",
+    "CAF-2.D6",
+    "CAF-2.D7",
+    "CFAP-5.B3"
+   ],
+   "related": [
+    "vat.return"
+   ],
+   "content": [
+    "VAT is charged at each stage of sale. A business pays over output tax less input tax, so the final consumer bears it.",
+    "Tax is due by time of supply: usually the earliest of delivery, invoice and payment. Returns are normally monthly or quarterly with payment by a set day.",
+    "Businesses must register above a turnover limit set by each country and may often register earlier by choice. On leaving, tax is due on stock on which input tax was claimed.",
+    "Input tax needs a valid tax invoice: names and tax numbers, date, serial number, description, value, rate and tax.",
+    "A credit note lowers the tax on an earlier sale (returns, price cuts). A debit note raises it. Both sides adjust their returns.",
+    "Keep invoices, notes, import papers, stock and tax accounts for the period set by law, often five to six years, ready for audit.",
+    "If goods are destroyed or lost, input tax may have to be paid back unless the authority is told first and approves or witnesses the destruction. Check local law."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "us_tax.sales_tax_overview",
+   "title": "US sales and use tax: nexus, permits, certificates and records",
+   "kind": "concept",
+   "description": "Who must collect sales tax in the US and how.",
+   "keywords": [
+    "nexus",
+    "wayfair",
+    "economic nexus",
+    "sales tax permit",
+    "resale certificate",
+    "use tax",
+    "remote seller",
+    "collect sales tax",
+    "marketplace facilitator"
+   ],
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018)"
+    }
+   ],
+   "syllabus": [
+    "CAF-2.D2",
+    "CAF-2.D4",
+    "CAF-2.D5",
+    "CAF-2.D6",
+    "CFAP-5.B3"
+   ],
+   "related": [
+    "us_tax.sales_tax"
+   ],
+   "content": [
+    "Sales tax is a state and local tax on the final sale to the consumer. A few states have none.",
+    "A seller must collect where it has nexus: a physical presence, or sales above the state's limit, often $100,000 a year (South Dakota v. Wayfair, 2018). Online marketplaces usually collect for their sellers.",
+    "Register for a permit before collecting. Goods for resale are bought tax-free with a resale certificate, which the seller must keep.",
+    "If no sales tax was charged, the buyer owes use tax at the same rate.",
+    "Tax is normally due with the sale, and returns are monthly, quarterly or yearly by size. Keep invoices and certificates for at least three to four years, depending on the state.",
+    "When a sale is refunded, the seller refunds the tax and takes a credit on its next return."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  }
+ ]
+}

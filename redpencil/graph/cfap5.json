@@ -1,0 +1,4030 @@
+{
+ "outcomes": {
+  "CFAP-5.A1": {
+   "text": "Income, losses, deductions, credits and tax",
+   "kind": "calculation"
+  },
+  "CFAP-5.A2": {
+   "text": "Returns, assessment, appeals, collection, refunds, advance and withheld tax",
+   "kind": "calculation"
+  },
+  "CFAP-5.A3": {
+   "text": "International taxation",
+   "kind": "calculation"
+  },
+  "CFAP-5.A4": {
+   "text": "Tax strategies of organisations",
+   "kind": "calculation"
+  },
+  "CFAP-5.B1": {
+   "text": "Output and input tax on taxable, zero-rated and exempt sales",
+   "kind": "calculation"
+  },
+  "CFAP-5.B2": {
+   "text": "Splitting input tax, carry forward and refund",
+   "kind": "calculation"
+  },
+  "CFAP-5.B3": {
+   "text": "Registration, returns, records, audit and appeals for sales tax",
+   "kind": "calculation"
+  },
+  "CFAP-5.B4": {
+   "text": "State or provincial taxes, also on services",
+   "kind": "calculation"
+  },
+  "CFAP-5.B5": {
+   "text": "Strategies for indirect taxes",
+   "kind": "concept"
+  },
+  "CFAP-5.B6": {
+   "text": "Excise duty",
+   "kind": "calculation"
+  },
+  "CFAP-5.C1": {
+   "text": "Fair tax law and administration",
+   "kind": "concept"
+  },
+  "CFAP-5.C2": {
+   "text": "Ethics of lawmakers, officials, taxpayers and advisers",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "us_tax.residency",
+   "title": "Is a foreign person a US tax resident?",
+   "kind": "calculation",
+   "description": "Substantial presence test with weighted days, green card and closer connection exception.",
+   "keywords": [
+    "substantial presence test",
+    "us tax resident",
+    "183 days",
+    "resident alien",
+    "nonresident alien",
+    "green card test",
+    "closer connection",
+    "days in the united states"
+   ],
+   "everyday": "days spent in the US over three years, foreigner taxed as resident, visa holder, H-1B, days in the us this year and the two years before",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 7701(b)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 519"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:residency",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.foreign_payment",
+    "intl_tax.treaties"
+   ],
+   "pitfalls": [
+    "Do not round the thirds and sixths: 182.83 days is not 183."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "days_this_year"
+    ],
+    "properties": {
+     "days_this_year": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 366
+     },
+     "days_last_year": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 366
+     },
+     "days_year_before": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 366
+     },
+     "green_card": {
+      "type": "boolean"
+     },
+     "closer_connection_abroad": {
+      "type": "boolean",
+      "description": "Tax home and closer ties in one foreign country all year"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.foreign_earned_income",
+   "title": "Foreign earned income and housing exclusion",
+   "kind": "calculation",
+   "description": "Exclusion for US persons working abroad, housing amount and tax at the stacked rates.",
+   "keywords": [
+    "foreign earned income exclusion",
+    "section 911",
+    "form 2555",
+    "american working abroad",
+    "expat tax",
+    "foreign housing exclusion",
+    "physical presence test",
+    "bona fide residence"
+   ],
+   "everyday": "american works abroad, salary free of us tax, living in another country",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 911"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 2555"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:foreign_earned_income",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.foreign_tax_credit"
+   ],
+   "pitfalls": [
+    "The other income is taxed at the rates that apply after the excluded income."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "earned_abroad",
+     "qualifying_days"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "earned_abroad": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Pay for work done abroad"
+     },
+     "qualifying_days": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 366,
+      "description": "Days of this tax year inside the qualifying period"
+     },
+     "bona_fide_resident": {
+      "type": "boolean",
+      "description": "Resident of a foreign country for a full tax year"
+     },
+     "days_abroad_in_twelve_months": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 366,
+      "description": "Full days in any 12 months in a row"
+     },
+     "housing_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Rent, utilities, insurance"
+     },
+     "housing_limit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Higher IRS limit for an expensive city"
+     },
+     "self_employed": {
+      "type": "boolean"
+     },
+     "other_taxable_income": {
+      "type": "number",
+      "description": "Other income less deductions. Can be negative. Needed for the tax"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.foreign_tax_credit",
+   "title": "Foreign tax credit",
+   "kind": "calculation",
+   "description": "Limit by income category, carryover and the small passive income election.",
+   "keywords": [
+    "foreign tax credit",
+    "section 904 limit",
+    "form 1116",
+    "form 1118",
+    "double taxation relief",
+    "credit for tax paid abroad",
+    "income tax paid in another country",
+    "foreign income tax paid",
+    "excess foreign tax credit"
+   ],
+   "everyday": "paid tax abroad on same income, taxed twice, take it off us tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 901, 904"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 514"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.A1"
+   ],
+   "function": "us_international:foreign_tax_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.foreign_earned_income",
+    "us_tax.controlled_companies"
+   ],
+   "pitfalls": [
+    "Only income taxes count, not VAT or property tax.",
+    "A high tax in one category cannot use the room of another."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "worldwide_taxable_income",
+     "us_tax",
+     "categories"
+    ],
+    "properties": {
+     "worldwide_taxable_income": {
+      "type": "number"
+     },
+     "us_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before credits"
+     },
+     "categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "category",
+        "foreign_taxable_income",
+        "foreign_tax"
+       ],
+       "properties": {
+        "category": {
+         "enum": [
+          "general",
+          "passive",
+          "foreign_branch",
+          "controlled_company_income",
+          "treaty_resourced"
+         ]
+        },
+        "foreign_taxable_income": {
+         "type": "number",
+         "description": "After its share of deductions"
+        },
+        "foreign_tax": {
+         "type": "number",
+         "minimum": 0
+        },
+        "carried_in": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "small_passive_election": {
+      "type": "boolean",
+      "description": "No Form 1116"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.foreign_payment",
+   "title": "Tax withheld on payments to foreign persons",
+   "kind": "calculation",
+   "description": "30% withholding, treaty rates, exempt income, real property sales and gross-up.",
+   "keywords": [
+    "withholding tax on foreign person",
+    "nonresident withholding",
+    "fdap",
+    "w-8ben",
+    "form 1042-s",
+    "firpta",
+    "treaty rate dividend",
+    "royalty to foreign company",
+    "gross-up clause",
+    "payment to foreign contractor"
+   ],
+   "everyday": "pay a foreigner interest or royalty, how much to hold back",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 871, 881, 1441, 1442, 1445, 1446(f)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 515"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2",
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:foreign_payment",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.withholding_system",
+    "intl_tax.treaties"
+   ],
+   "pitfalls": [
+    "Where the work is done decides, not where the payer is."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "amount"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "dividend",
+       "interest",
+       "portfolio_interest",
+       "bank_deposit_interest",
+       "royalty",
+       "rent",
+       "services_in_us",
+       "services_abroad",
+       "share_sale",
+       "us_real_property",
+       "partnership_interest"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Payment, or full selling price"
+     },
+     "treaty_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "us_business_income": {
+      "type": "boolean",
+      "description": "Connected with the receiver's US business"
+     },
+     "payer_bears_tax": {
+      "type": "boolean",
+      "description": "amount is what the receiver must get"
+     },
+     "home_for_buyer": {
+      "type": "boolean",
+      "description": "Real property: the buyer will live there"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.branch_profits",
+   "title": "Branch profits tax",
+   "kind": "calculation",
+   "description": "Second tax on US branches of foreign companies.",
+   "keywords": [
+    "branch profits tax",
+    "foreign corporation us branch",
+    "dividend equivalent amount",
+    "permanent establishment profits",
+    "effectively connected income"
+   ],
+   "everyday": "foreign company with office in the us sends profit home",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 882, 884"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:branch_profits",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.foreign_payment"
+   ],
+   "pitfalls": [
+    "A US subsidiary pays no branch tax, but its dividends are subject to withholding."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "us_business_profit",
+     "opening_us_equity",
+     "closing_us_equity"
+    ],
+    "properties": {
+     "us_business_profit": {
+      "type": "number",
+      "description": "Earnings and profits of the US business before US income tax"
+     },
+     "opening_us_equity": {
+      "type": "number",
+      "minimum": 0,
+      "description": "US assets less US debts"
+     },
+     "closing_us_equity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "treaty_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "taxable_income": {
+      "type": "number",
+      "description": "If not the same as the profit"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.controlled_companies",
+   "title": "Income of controlled foreign companies (NCTI, before 2026 GILTI)",
+   "kind": "calculation",
+   "description": "Yearly US tax of a corporation on profits of its foreign subsidiaries, with deduction and credit.",
+   "keywords": [
+    "gilti",
+    "ncti",
+    "net cfc tested income",
+    "global intangible low-taxed income",
+    "controlled foreign corporation",
+    "cfc tax",
+    "section 951a",
+    "high-tax exclusion",
+    "foreign subsidiary profits taxed",
+    "qbai"
+   ],
+   "everyday": "american owns a company overseas, taxed on its profit at home",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 250, 951A, 960(d)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:controlled_companies",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.export_income",
+    "intl_tax.us_system"
+   ],
+   "pitfalls": [
+    "Individuals do not get the deduction or credit unless they choose to be taxed like a corporation (section 962)."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "companies"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "companies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "profit_after_foreign_tax",
+        "foreign_tax"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "profit_after_foreign_tax": {
+         "type": "number",
+         "description": "Tested income, or loss as a negative"
+        },
+        "foreign_tax": {
+         "type": "number",
+         "minimum": 0
+        },
+        "owned_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Default: 100"
+        },
+        "tangible_assets": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Average tax basis. Only before 2026"
+        },
+        "interest_to_outsiders": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Only before 2026"
+        }
+       }
+      }
+     },
+     "other_us_taxable_income": {
+      "type": "number",
+      "description": "If low or negative, it limits the deduction"
+     },
+     "use_high_tax_exclusion": {
+      "type": "boolean",
+      "description": "Election for foreign rates above 18.9%"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.export_income",
+   "title": "Deduction for income from foreign customers (FDDEI, before 2026 FDII)",
+   "kind": "calculation",
+   "description": "Lower tax rate for US corporations on sales and services to foreign customers.",
+   "keywords": [
+    "fdii",
+    "fddei",
+    "foreign-derived intangible income",
+    "foreign-derived deduction eligible income",
+    "section 250 deduction",
+    "export tax incentive",
+    "form 8993"
+   ],
+   "everyday": "sell to customers abroad, lower rate for exporters",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 250"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 8993 (December 2026)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.A4"
+   ],
+   "function": "us_international:export_income",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.controlled_companies"
+   ],
+   "pitfalls": [
+    "Keep proof that the customer is foreign and uses the goods abroad."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "eligible_income",
+     "foreign_customer_income"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "eligible_income": {
+      "type": "number",
+      "description": "Income without dividends, foreign branches, subpart F, finance and oil income"
+     },
+     "foreign_customer_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Part of it from sales, licences and services for foreign use"
+     },
+     "tangible_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Average tax basis of depreciable assets. Only before 2026"
+     },
+     "controlled_company_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "NCTI or GILTI with the foreign tax added, for the income limit"
+     },
+     "taxable_income": {
+      "type": "number",
+      "description": "Before this deduction, for the limit"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.base_erosion",
+   "title": "Base erosion tax (BEAT)",
+   "kind": "calculation",
+   "description": "Minimum tax on large corporations with deductible payments to foreign related companies.",
+   "keywords": [
+    "beat tax",
+    "base erosion and anti-abuse tax",
+    "form 8991",
+    "section 59a",
+    "payments to foreign parent",
+    "base erosion percentage"
+   ],
+   "everyday": "pays large fees to foreign parent",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 59A"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 8991"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "function": "us_international:base_erosion_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.corporate_minimum_tax"
+   ],
+   "pitfalls": [
+    "Cost of goods sold is not a base erosion payment."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "average_gross_receipts",
+     "taxable_income",
+     "base_erosion_benefits",
+     "total_deductions",
+     "regular_tax"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "average_gross_receipts": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Three earlier years, whole group"
+     },
+     "taxable_income": {
+      "type": "number"
+     },
+     "base_erosion_benefits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Deductions for payments to foreign related companies: interest, royalties, services with a markup, depreciation"
+     },
+     "total_deductions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "regular_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before credits"
+     },
+     "credits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All credits"
+     },
+     "protected_credits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Part of the credits: research and 80% of certain others"
+     },
+     "bank_or_dealer": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.corporate_minimum_tax",
+   "title": "Corporate alternative minimum tax (CAMT)",
+   "kind": "calculation",
+   "description": "15% of book profits for corporations with average profits above one billion.",
+   "keywords": [
+    "corporate alternative minimum tax",
+    "camt",
+    "15% book minimum tax",
+    "adjusted financial statement income",
+    "form 4626",
+    "billion dollar corporation"
+   ],
+   "everyday": "giant company pays little tax, 15 percent of book profit",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 53, 55(b)(2), 56A, 59(k)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Notice 2025-27"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 4626"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1"
+   ],
+   "function": "us_international:corporate_minimum_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.corporation"
+   ],
+   "pitfalls": [
+    "The IRS guidance is still interim. Check for final regulations."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "profits_last_three_years",
+     "adjusted_profit",
+     "regular_tax"
+    ],
+    "properties": {
+     "profits_last_three_years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+       "type": "number"
+      },
+      "description": "Adjusted accounting profits of the group"
+     },
+     "adjusted_profit": {
+      "type": "number",
+      "description": "This year"
+     },
+     "regular_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After foreign tax credit"
+     },
+     "loss_carryforward": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Accounting losses since 2020"
+     },
+     "foreign_tax_credit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For this tax"
+     },
+     "base_erosion_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "foreign_parent": {
+      "type": "boolean"
+     },
+     "us_profits_last_three_years": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+       "type": "number"
+      }
+     },
+     "simplified_test": {
+      "type": "boolean",
+      "description": "Safe harbour lines of 800 and 80 million (Notice 2025-27)"
+     },
+     "credit_brought_forward": {
+      "type": "number",
+      "minimum": 0
+     },
+     "already_subject": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "intl_tax.transfer_price",
+   "title": "Transfer price against an arm's length range",
+   "kind": "calculation",
+   "description": "Range and median from comparables, the change of profit and the US penalty.",
+   "keywords": [
+    "transfer pricing calculation",
+    "arm's length price",
+    "interquartile range",
+    "comparable uncontrolled price",
+    "resale price method",
+    "cost plus transfer",
+    "comparable profits method",
+    "tnmm",
+    "intercompany price adjustment"
+   ],
+   "everyday": "parent sells to its foreign daughter, what price is allowed between group companies",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "OECD Transfer Pricing Guidelines"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Treasury Regulation 1.482-1(e)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6662(e)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.A4"
+   ],
+   "function": "us_international:transfer_price",
+   "framework_sensitive": false,
+   "related": [
+    "intl_tax.transfer_pricing"
+   ],
+   "pitfalls": [
+    "Test the simpler side of the deal, the one without own brands or patents.",
+    "The OECD also allows other points in the range than the median."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "comparables",
+     "actual",
+     "base"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "comparable_price",
+       "resale_price",
+       "cost_plus",
+       "net_margin"
+      ]
+     },
+     "comparables": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "number"
+      },
+      "description": "Prices, or percentages for the other methods"
+     },
+     "actual": {
+      "type": "number",
+      "description": "Price or percentage of the tested company"
+     },
+     "base": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Units, resale revenue, cost or sales"
+     },
+     "seller": {
+      "type": "boolean",
+      "description": "comparable_price: the taxpayer sells. false if it buys. Default: true"
+     },
+     "full_range": {
+      "type": "boolean",
+      "description": "Comparables are so good that all results count"
+     },
+     "gross_receipts": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Of the US taxpayer, for the penalty"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "us_tax.choice_of_form",
+   "title": "Compare total tax: sole owner, S corporation, C corporation",
+   "kind": "calculation",
+   "description": "All federal taxes on the same profit under each form of business.",
+   "keywords": [
+    "which entity saves tax",
+    "llc or s corp",
+    "compare s corporation and c corporation tax",
+    "incorporate my business",
+    "self-employment tax savings",
+    "reasonable salary s corp",
+    "choice of entity calculation"
+   ],
+   "everyday": "run my business as llc, s corp or c corp, which pays less tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1, 11, 199A, 1402, 3101, 3111"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A4",
+    "CFAP-5.A1"
+   ],
+   "function": "us_planning:choice_of_form",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.business_forms",
+    "us_tax.s_corporation"
+   ],
+   "pitfalls": [
+    "Tax is one factor. Look at liability, investors, fringe benefits, losses, state tax and exit."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "profit",
+     "owner_salary"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ]
+     },
+     "profit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Before any pay to the owner"
+     },
+     "owner_salary": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Reasonable salary in the S and C corporation"
+     },
+     "other_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the household, not wages of the owner"
+     },
+     "dividend_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of the C corporation's profit paid out. Default: 100"
+     },
+     "specified_service": {
+      "type": "boolean",
+      "description": "Law, health, accounting, consulting, finance and similar"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.interest_limit",
+   "title": "Limit on business interest (section 163(j))",
+   "kind": "calculation",
+   "description": "30% limit on net interest, small business exception and carryforward.",
+   "keywords": [
+    "business interest limitation",
+    "section 163(j)",
+    "form 8990",
+    "adjusted taxable income",
+    "thin capitalisation",
+    "disallowed interest carryforward",
+    "interest deduction limit"
+   ],
+   "everyday": "too much loan interest to deduct",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 163(j), 448(c)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 8990"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A3"
+   ],
+   "function": "us_planning:interest_limit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.corporation"
+   ],
+   "pitfalls": [
+    "Real estate and farm businesses can opt out, but must then use slower depreciation."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "income_before_interest",
+     "interest_expense"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "average_gross_receipts": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Three earlier years"
+     },
+     "income_before_interest": {
+      "type": "number"
+     },
+     "interest_expense": {
+      "type": "number",
+      "minimum": 0
+     },
+     "interest_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "depreciation": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Also amortization"
+     },
+     "carried_in": {
+      "type": "number",
+      "minimum": 0
+     },
+     "floor_plan_interest": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Vehicle dealers"
+     },
+     "small_business": {
+      "type": "boolean",
+      "description": "If receipts are not given: false when the problem says that the limit applies or that the business is large or not exempt"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.business_loss",
+   "title": "Business losses of individuals",
+   "kind": "calculation",
+   "description": "Excess business loss and the 80% limit on loss carryforwards.",
+   "keywords": [
+    "excess business loss",
+    "section 461(l)",
+    "form 461",
+    "net operating loss individual",
+    "nol 80% limit",
+    "business loss limit owner"
+   ],
+   "everyday": "big loss from own business against salary",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 172, 461(l)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 461"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1"
+   ],
+   "function": "us_planning:business_loss",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.owner_basis",
+    "us_tax.rental_loss"
+   ],
+   "pitfalls": [
+    "The loss carries forward without time limit, not back."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "filing_status",
+     "business_income",
+     "business_deductions"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "married_joint",
+       "married_separate",
+       "head_of_household",
+       "surviving_spouse"
+      ]
+     },
+     "business_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All businesses"
+     },
+     "business_deductions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_taxable_income": {
+      "type": "number",
+      "description": "Wages, interest and so on, less personal deductions"
+     },
+     "loss_carryforward": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Losses after 2017"
+     },
+     "before_2018": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Older losses, no 80% limit"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.loss_after_change",
+   "title": "Loss carryforwards after a change of owners (section 382)",
+   "kind": "calculation",
+   "description": "Yearly limit on old losses after a takeover.",
+   "keywords": [
+    "section 382 limitation",
+    "ownership change losses",
+    "nol after acquisition",
+    "use tax losses of target",
+    "long-term tax-exempt rate",
+    "buying a company with losses"
+   ],
+   "everyday": "bought a company with old tax losses, may we use them",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 172, 382"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:loss_after_ownership_change",
+   "framework_sensitive": false,
+   "related": [
+    "mergers.deal",
+    "us_tax.reorganisations"
+   ],
+   "pitfalls": [
+    "Money put in shortly before the change to raise the value does not count."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "company_value",
+     "long_term_rate_percent",
+     "yearly_income"
+    ],
+    "properties": {
+     "company_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "All shares, just before the change"
+     },
+     "long_term_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Published by the IRS each month"
+     },
+     "yearly_income": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+       "type": "number"
+      },
+      "description": "Taxable income after the change, year by year"
+     },
+     "loss_carryforward": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Losses after 2017"
+     },
+     "before_2018": {
+      "type": "number",
+      "minimum": 0
+     },
+     "ownership_increase_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Points gained by 5% owners in three years. Default: 100"
+     },
+     "business_continued": {
+      "type": "boolean"
+     },
+     "first_year_days": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 365,
+      "description": "Days from the change to the year end"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.distribution",
+   "title": "Dividend or other payment of a corporation to its owners",
+   "kind": "calculation",
+   "description": "Dividend, return of basis and capital gain from earnings and profits, also for property.",
+   "keywords": [
+    "corporate distribution",
+    "earnings and profits",
+    "e&p",
+    "nondividend distribution",
+    "return of capital",
+    "property dividend",
+    "distribution of appreciated property",
+    "constructive dividend"
+   ],
+   "everyday": "corporation gives cash or a building to its owner, taxed how",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 301, 311, 312, 316"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1"
+   ],
+   "function": "us_planning:corporate_distribution",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.redemption",
+    "law.dividend_limit"
+   ],
+   "pitfalls": [
+    "Book retained earnings are not the test."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "current_profit",
+     "accumulated_profit",
+     "stock_basis"
+    ],
+    "properties": {
+     "current_profit": {
+      "type": "number",
+      "description": "Earnings and profits of this year, before this payment"
+     },
+     "accumulated_profit": {
+      "type": "number",
+      "description": "Of earlier years"
+     },
+     "stock_basis": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of this owner"
+     },
+     "cash": {
+      "type": "number",
+      "minimum": 0
+     },
+     "property_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "property_basis": {
+      "type": "number",
+      "minimum": 0
+     },
+     "property_debt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Taken over by the owner"
+     },
+     "owner_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Default: 100"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.redemption",
+   "title": "Share buyback from an owner: sale or dividend?",
+   "kind": "calculation",
+   "description": "Ownership tests before and after the buyback, with family shares.",
+   "keywords": [
+    "stock redemption",
+    "section 302",
+    "substantially disproportionate",
+    "complete termination of interest",
+    "attribution rules",
+    "sell shares back to the corporation",
+    "partial liquidation"
+   ],
+   "everyday": "company buys back shares from one owner, family firm",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 302, 318"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:share_redemption",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.distribution"
+   ],
+   "pitfalls": [
+    "A corporate owner may prefer dividend treatment because of the dividends-received deduction."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "share_basis",
+     "owner_shares_before",
+     "total_shares_before",
+     "shares_sold_back",
+     "profits_available"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "share_basis": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the shares sold back"
+     },
+     "owner_shares_before": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "With family shares"
+     },
+     "total_shares_before": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shares_sold_back": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "profits_available": {
+      "type": "number",
+      "description": "Earnings and profits"
+     },
+     "sold_back_by_others": {
+      "type": "number",
+      "minimum": 0
+     },
+     "partly_liquidating": {
+      "type": "boolean",
+      "description": "A business line is closed and the owner is not a corporation"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.formation",
+   "title": "Putting property into a new company or partnership",
+   "kind": "calculation",
+   "description": "Tax-free formation, gain on cash back or debt, basis of owners and company.",
+   "keywords": [
+    "section 351",
+    "transfer property to corporation",
+    "incorporate tax-free",
+    "contribution to partnership",
+    "section 721",
+    "basis of shares received",
+    "liabilities in excess of basis",
+    "services for stock"
+   ],
+   "everyday": "put my building into a new company for shares",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 351, 357, 358, 362, 704, 721, 722, 731, 752"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:company_formation",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.owner_basis",
+    "law.partnership"
+   ],
+   "pitfalls": [
+    "Keep the 80% control test in mind when a service provider joins at the start."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "contributors"
+    ],
+    "properties": {
+     "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "property_value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "property_basis": {
+         "type": "number",
+         "minimum": 0
+        },
+        "debt": {
+         "type": "number",
+         "minimum": 0,
+         "description": "On the property, taken over"
+        },
+        "cash": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Put in"
+        },
+        "cash_back": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Money or other property received besides shares"
+        },
+        "services": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Value of work paid with shares"
+        }
+       }
+      }
+     },
+     "form": {
+      "enum": [
+       "corporation",
+       "partnership"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.like_kind_exchange",
+   "title": "Like-kind exchange of real property (section 1031)",
+   "kind": "calculation",
+   "description": "Gain taxed now, gain deferred, new basis and deadlines.",
+   "keywords": [
+    "like-kind exchange",
+    "1031 exchange",
+    "boot received",
+    "deferred gain real estate",
+    "swap investment property",
+    "45 day 180 day rule",
+    "replacement property"
+   ],
+   "everyday": "swapped rental building or land for another one, exchange of a house for a warehouse plus cash",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1031"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 8824"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:like_kind_exchange",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.property_sale",
+    "us_tax.instalment_sale"
+   ],
+   "pitfalls": [
+    "Use an intermediary: money in your own hands ends the deferral.",
+    "Homes and property held for resale do not qualify."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "basis_given",
+     "value_received"
+    ],
+    "properties": {
+     "basis_given": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Adjusted basis of the property given up"
+     },
+     "value_received": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Value of the like-kind property received"
+     },
+     "cash_received": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash_paid": {
+      "type": "number",
+      "minimum": 0
+     },
+     "debt_given_up": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Taken over by the other side"
+     },
+     "debt_taken_on": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_property_received": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not real property"
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "transfer_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "related_party": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.instalment_sale",
+   "title": "Instalment sale",
+   "kind": "calculation",
+   "description": "Gross profit percentage and gain in each year of payment.",
+   "keywords": [
+    "installment sale",
+    "instalment method",
+    "form 6252",
+    "seller financing",
+    "gross profit percentage installment",
+    "payments over several years",
+    "buyer assumes mortgage"
+   ],
+   "everyday": "sold land or business, buyer pays over several years",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 453, 453A"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Publication 537"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:instalment_sale",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.property_sale"
+   ],
+   "pitfalls": [
+    "A sale to a related person who resells within two years speeds up the gain."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "selling_price",
+     "basis",
+     "payments"
+    ],
+    "properties": {
+     "selling_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "basis": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Adjusted basis"
+     },
+     "payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "year",
+        "principal"
+       ],
+       "properties": {
+        "year": {
+         "type": "integer",
+         "minimum": 1990,
+         "maximum": 2100
+        },
+        "principal": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Without interest"
+        }
+       }
+      }
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "buyer_takes_debt": {
+      "type": "number",
+      "minimum": 0
+     },
+     "depreciation_recapture": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Ordinary income part"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.small_business_stock",
+   "title": "Gain on qualified small business stock (section 1202)",
+   "kind": "calculation",
+   "description": "Share of the gain that is tax-free, by date bought and years held.",
+   "keywords": [
+    "qsbs",
+    "qualified small business stock",
+    "section 1202 exclusion",
+    "startup shares gain tax free",
+    "founder stock sale"
+   ],
+   "everyday": "sold startup shares after five years, no tax on gain",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1202"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:small_business_stock",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.capital_gains"
+   ],
+   "pitfalls": [
+    "The limit applies to each company and each owner."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "acquired_date",
+     "sale_date",
+     "gain",
+     "basis"
+    ],
+    "properties": {
+     "acquired_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "sale_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "gain": {
+      "type": "number",
+      "minimum": 0
+     },
+     "basis": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the shares sold"
+     },
+     "gain_excluded_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Same company, earlier years"
+     },
+     "qualifies": {
+      "type": "boolean",
+      "description": "All company tests are met. Default: true"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.undistributed_profits",
+   "title": "Accumulated earnings tax and personal holding company tax",
+   "kind": "calculation",
+   "description": "20% penalty tax on profits kept without need.",
+   "keywords": [
+    "accumulated earnings tax",
+    "personal holding company tax",
+    "retained earnings penalty",
+    "unreasonable accumulation",
+    "undistributed profits tax"
+   ],
+   "everyday": "company keeps its profit to spare owners tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 531 to 537, 541 to 547"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:undistributed_profits_tax",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.corporation"
+   ],
+   "pitfalls": [
+    "Write down plans for the money: expansion, debt, working capital."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "taxable_income",
+     "income_tax"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "accumulated_earnings",
+       "personal_holding"
+      ]
+     },
+     "taxable_income": {
+      "type": "number"
+     },
+     "income_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "dividends_paid": {
+      "type": "number",
+      "minimum": 0
+     },
+     "dividends_received_deduction": {
+      "type": "number",
+      "minimum": 0
+     },
+     "loss_deduction": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Loss carryforward used"
+     },
+     "disallowed_charity": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Gifts above the 10% limit"
+     },
+     "net_long_term_gain": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_accumulated_profit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Earnings and profits at the start of the year"
+     },
+     "reasonable_needs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Money the business needs to keep, in total"
+     },
+     "service_company": {
+      "type": "boolean",
+      "description": "Health, law, engineering, accounting, consulting"
+     },
+     "passive_income_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "top_five_owners_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.research_credit",
+   "title": "Research credit",
+   "kind": "calculation",
+   "description": "Simplified and regular method, reduced credit and payroll offset for start-ups.",
+   "keywords": [
+    "research and development credit",
+    "r&d tax credit",
+    "section 41",
+    "form 6765",
+    "alternative simplified credit",
+    "qualified research expenses",
+    "280c election",
+    "payroll tax offset startup"
+   ],
+   "everyday": "spent money on developing new products, money back from tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 41, 174A, 280C(c)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Instructions for Form 6765"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:research_credit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.business_credit_limit"
+   ],
+   "pitfalls": [
+    "Keep project records from the time of the work."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "wages": {
+      "type": "number",
+      "minimum": 0
+     },
+     "supplies": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contractors": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Full amount paid. 65% counts"
+     },
+     "earlier_three_years": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Qualified costs"
+     },
+     "method": {
+      "enum": [
+       "simplified",
+       "regular"
+      ]
+     },
+     "fixed_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Regular method, at most 16"
+     },
+     "average_receipts_four_years": {
+      "type": "number",
+      "minimum": 0
+     },
+     "reduced_credit": {
+      "type": "boolean",
+      "description": "Section 280C election"
+     },
+     "first_receipts_years": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Years since the first receipts"
+     },
+     "gross_receipts": {
+      "type": "number",
+      "minimum": 0,
+      "description": "This year, for the payroll offset"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.business_credit_limit",
+   "title": "Limit on general business credits",
+   "kind": "calculation",
+   "description": "How much credit can lower this year's tax, and the carryover.",
+   "keywords": [
+    "general business credit limit",
+    "form 3800",
+    "section 38",
+    "unused credit carryforward",
+    "25% limit on credits",
+    "credit carryback"
+   ],
+   "everyday": "too many credits for this year's tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 38, 39"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 3800"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A1"
+   ],
+   "function": "us_planning:business_credit_limit",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.research_credit"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "regular_tax",
+     "credits"
+    ],
+    "properties": {
+     "regular_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "credits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All general business credits, with carryforwards"
+     },
+     "tentative_minimum_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minimum_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "AMT added to the tax"
+     },
+     "other_credits": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Such as the foreign tax credit"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.corporate_instalments",
+   "title": "Estimated tax payments of a corporation",
+   "kind": "calculation",
+   "description": "Four payments, last year's tax as a safe amount and the rule for large corporations.",
+   "keywords": [
+    "corporation estimated tax",
+    "advance tax corporation",
+    "form 1120-w",
+    "large corporation estimated tax",
+    "quarterly payments of a company"
+   ],
+   "everyday": "company pays tax four times a year",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6655"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "function": "us_planning:corporate_instalments",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.estimated_tax"
+   ],
+   "pitfalls": [
+    "Seasonal companies can use the annualized income method."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "expected_tax",
+     "prior_year_tax"
+    ],
+    "properties": {
+     "expected_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "prior_year_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "large_corporation": {
+      "type": "boolean"
+     },
+     "year_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "First day of the tax year"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.buyback_tax",
+   "title": "1% tax on share buybacks",
+   "kind": "calculation",
+   "description": "Excise tax of listed corporations on net repurchases.",
+   "keywords": [
+    "stock repurchase excise tax",
+    "buyback tax",
+    "section 4501",
+    "1% excise tax",
+    "form 7208"
+   ],
+   "everyday": "listed company buys its own shares, one percent",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 4501"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "T.D. 10037"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A4",
+    "CFAP-5.B6"
+   ],
+   "function": "us_planning:buyback_tax",
+   "framework_sensitive": false,
+   "related": [
+    "equity.payout"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "shares_bought_back"
+    ],
+    "properties": {
+     "shares_bought_back": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market value in the year"
+     },
+     "shares_issued": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market value, also to staff"
+     },
+     "listed": {
+      "type": "boolean",
+      "description": "Default: true"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.limitation_dates",
+   "title": "How long the IRS can assess, refund and collect",
+   "kind": "calculation",
+   "description": "Last dates for assessment, refund claims and collection.",
+   "keywords": [
+    "statute of limitations tax",
+    "assessment period",
+    "how many years can irs go back",
+    "how many years back can the irs audit",
+    "refund claim deadline",
+    "collection statute",
+    "three year six year rule",
+    "amended return deadline"
+   ],
+   "everyday": "can the irs still check an old return, too late for a refund, how many years",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6501, 6502, 6511"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "function": "us_planning:limitation_dates",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.assessment",
+    "us_tax.audit_records"
+   ],
+   "pitfalls": [
+    "States have their own periods, often four years."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "due_date"
+    ],
+    "properties": {
+     "due_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Without extension"
+     },
+     "filed_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "paid_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "income_left_out_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the gross income shown"
+     },
+     "fraud": {
+      "type": "boolean"
+     },
+     "assessed_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.accuracy_penalty",
+   "title": "Accuracy and fraud penalties",
+   "kind": "calculation",
+   "description": "20%, 40% and 75% penalties and the substantial understatement test.",
+   "keywords": [
+    "accuracy-related penalty",
+    "substantial understatement",
+    "negligence penalty",
+    "civil fraud penalty 75%",
+    "section 6662",
+    "underpayment penalty after audit"
+   ],
+   "everyday": "mistake on the return, how high is the fine",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6662, 6663, 6664"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "function": "us_planning:accuracy_penalty",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.late_penalties",
+    "us_tax.interest"
+   ],
+   "pitfalls": [
+    "The two penalties do not stack on the same amount."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "correct_tax",
+     "tax_on_return"
+    ],
+    "properties": {
+     "correct_tax": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_on_return": {
+      "type": "number",
+      "minimum": 0
+     },
+     "taxpayer": {
+      "enum": [
+       "individual",
+       "corporation"
+      ]
+     },
+     "careless": {
+      "type": "boolean"
+     },
+     "well_supported_part": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax from positions with substantial authority or proper disclosure"
+     },
+     "fraud_part": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax"
+     },
+     "gross_misvaluation_part": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Tax"
+     },
+     "claimed_business_deduction": {
+      "type": "boolean",
+      "description": "Individual who took the 20% business deduction"
+     },
+     "reasonable_cause": {
+      "type": "boolean",
+      "description": "Good faith and reasonable cause"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.interest",
+   "title": "Interest on unpaid tax or refunds",
+   "kind": "calculation",
+   "description": "Daily interest at the IRS rate of each quarter.",
+   "keywords": [
+    "irs interest calculation",
+    "interest on underpayment",
+    "interest on tax due",
+    "interest on refund",
+    "compounding daily irs",
+    "section 6621"
+   ],
+   "everyday": "paid the irs months late, interest added",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6601, 6611, 6621, 6622"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRS quarterly interest rates"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "function": "us_planning:tax_interest",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.late_penalties"
+   ],
+   "pitfalls": [
+    "Penalties carry interest of their own."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "amount",
+     "from_date",
+     "to_date"
+    ],
+    "properties": {
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "from_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Due date of the tax"
+     },
+     "to_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Day of payment"
+     },
+     "kind": {
+      "enum": [
+       "owed",
+       "refund"
+      ]
+     },
+     "payer": {
+      "enum": [
+       "individual",
+       "corporation",
+       "large_corporation"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.state_apportionment",
+   "title": "Splitting company income between states",
+   "kind": "calculation",
+   "description": "Apportionment by sales or three factors, throwback and tax of each state.",
+   "keywords": [
+    "state apportionment",
+    "single sales factor",
+    "three-factor formula",
+    "throwback rule",
+    "state corporate income tax",
+    "multistate company tax",
+    "udipa",
+    "allocate income between states",
+    "apportion income between states"
+   ],
+   "everyday": "company sells in several states, part of income taxed in each",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "Uniform Division of Income for Tax Purposes Act"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B4",
+    "CFAP-5.A4"
+   ],
+   "function": "us_planning:state_apportionment",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.state_income_tax"
+   ],
+   "pitfalls": [
+    "Formulas differ, so the shares need not add up to 100%."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "business_income",
+     "everywhere",
+     "states"
+    ],
+    "properties": {
+     "business_income": {
+      "type": "number",
+      "description": "To be divided"
+     },
+     "everywhere": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "sales": {
+        "type": "number",
+        "minimum": 0
+       },
+       "property": {
+        "type": "number",
+        "minimum": 0
+       },
+       "payroll": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "Totals of the company"
+     },
+     "states": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "rate_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "property": {
+         "type": "number",
+         "minimum": 0
+        },
+        "payroll": {
+         "type": "number",
+         "minimum": 0
+        },
+        "formula": {
+         "enum": [
+          "sales_only",
+          "three_factors",
+          "double_sales"
+         ]
+        },
+        "thrown_back_sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "allocated_income": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "us_tax.nexus_test",
+   "title": "In which states must a seller collect sales tax?",
+   "kind": "calculation",
+   "description": "Economic nexus lines by state and physical presence.",
+   "keywords": [
+    "economic nexus thresholds",
+    "sales tax registration states",
+    "wayfair threshold",
+    "do i have to collect sales tax in",
+    "200 transactions",
+    "remote seller registration"
+   ],
+   "everyday": "online shop sells to all states, where to collect sales tax, number of orders and sales in Texas or Georgia, seller in another state",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "State revenue departments, lines at the end of 2026"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B3",
+    "CFAP-5.B4"
+   ],
+   "function": "us_planning:sales_tax_nexus",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.sales_tax_overview",
+    "us_tax.sales_tax"
+   ],
+   "pitfalls": [
+    "Income tax nexus follows other rules: see us_tax.state_income_tax."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "states"
+    ],
+    "properties": {
+     "states": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "state"
+       ],
+       "properties": {
+        "state": {
+         "type": "string",
+         "pattern": "^[A-Za-z]{2}$",
+         "description": "Two letters"
+        },
+        "sales": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Yearly sales into the state"
+        },
+        "number_of_sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "physical_presence": {
+         "type": "boolean",
+         "description": "Staff, office, stock in a warehouse, trade fairs"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "us_tax.federal_excise",
+   "title": "US federal excise taxes",
+   "kind": "calculation",
+   "description": "Fuel, air travel, heavy trucks, tobacco, alcohol, firearms, remittances and others.",
+   "keywords": [
+    "federal excise tax",
+    "form 720",
+    "fuel tax per gallon",
+    "air ticket tax",
+    "gasoline excise",
+    "heavy truck tax",
+    "remittance tax 1%",
+    "alcohol and tobacco tax"
+   ],
+   "everyday": "tax on fuel, flights, tyres and trucks",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 4041 to 5701"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 720 (June 2026)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B6"
+   ],
+   "function": "us_planning:federal_excise",
+   "framework_sensitive": false,
+   "related": [
+    "excise.duty"
+   ],
+   "pitfalls": [
+    "The tax on gasoline is paid by the refiner or importer, not by the driver at the pump."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tax_year",
+     "items"
+    ],
+    "properties": {
+     "tax_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Tax year. Stored: 2024, 2025, 2026"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "amount"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "gasoline",
+          "diesel",
+          "kerosene",
+          "aviation_gasoline",
+          "jet_fuel_private",
+          "jet_fuel_airline",
+          "domestic_flight",
+          "international_flight",
+          "air_cargo",
+          "local_telephone",
+          "heavy_truck",
+          "indoor_tanning",
+          "fishing_equipment",
+          "bows",
+          "pistols",
+          "other_firearms_and_ammunition",
+          "cash_remittance_abroad",
+          "foreign_insurance_property",
+          "foreign_insurance_life_or_reinsurance",
+          "ship_passenger",
+          "cigarette_pack",
+          "beer_barrel",
+          "still_wine",
+          "distilled_spirits"
+         ]
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Gallons, packs or barrels, or the price for taxes in percent. International flights: number of arrivals and departures"
+        },
+        "segments": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Domestic flights, all passengers together"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "vat.year_adjustment",
+   "title": "Yearly adjustment of input tax and capital goods",
+   "kind": "calculation",
+   "description": "Recalculates shared input tax for the whole year and corrects tax on capital items.",
+   "keywords": [
+    "annual adjustment partial exemption",
+    "partial exemption vat",
+    "capital goods scheme",
+    "residual input tax adjustment",
+    "apportionment of input tax over the year",
+    "change of use capital goods"
+   ],
+   "everyday": "building used partly for exempt rent, correct the tax claimed",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B2"
+   ],
+   "function": "indirect_tax:vat_year_adjustment",
+   "framework_sensitive": false,
+   "related": [
+    "vat.return"
+   ],
+   "pitfalls": [
+    "Input tax tied to taxable sales is claimed in full and is not part of this."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "taxable_sales",
+        "exempt_sales",
+        "shared_input_tax"
+       ],
+       "properties": {
+        "taxable_sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "exempt_sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "shared_input_tax": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Not tied to one kind of sales"
+        }
+       }
+      }
+     },
+     "capital_items": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "input_tax",
+        "adjustment_years",
+        "first_year_recovery_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "input_tax": {
+         "type": "number",
+         "minimum": 0
+        },
+        "adjustment_years": {
+         "type": "integer",
+         "minimum": 2,
+         "maximum": 40
+        },
+        "first_year_recovery_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "recovery_percent_now": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Default: the yearly percentage"
+        }
+       }
+      }
+     },
+     "round_up_percent": {
+      "type": "boolean",
+      "description": "Round the percentage up to a whole number, as in the EU and UK"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "vat.registration_test",
+   "title": "When must a business register for VAT?",
+   "kind": "calculation",
+   "description": "Rolling 12-month test, next 30 days test and cancelling.",
+   "keywords": [
+    "vat registration threshold",
+    "rolling 12 months turnover",
+    "compulsory registration",
+    "deregistration limit",
+    "when to register for sales tax",
+    "voluntary registration"
+   ],
+   "everyday": "small shop, when must I start charging vat",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B3"
+   ],
+   "function": "indirect_tax:vat_registration",
+   "framework_sensitive": false,
+   "related": [
+    "vat.overview"
+   ],
+   "pitfalls": [
+    "Splitting a business to stay under the limit is attacked by tax offices."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "monthly_sales",
+     "threshold"
+    ],
+    "properties": {
+     "monthly_sales": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 240,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "threshold": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Of the country"
+     },
+     "expected_next_30_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cancel_threshold": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "expected_next_12_months": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "vat.cross_border",
+   "title": "VAT on imports and foreign services",
+   "kind": "calculation",
+   "description": "Reverse charge, import VAT with customs duty, and cost when tax cannot be claimed.",
+   "keywords": [
+    "reverse charge",
+    "import vat",
+    "imported services sales tax",
+    "customs duty and vat",
+    "withholding of sales tax",
+    "foreign supplier vat",
+    "value for import tax"
+   ],
+   "everyday": "buy goods or services from abroad, who pays the vat",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B1",
+    "CFAP-5.B4"
+   ],
+   "function": "indirect_tax:cross_border_vat",
+   "framework_sensitive": false,
+   "related": [
+    "vat.return",
+    "vat.strategies"
+   ],
+   "pitfalls": [
+    "Not claiming is a cost only for exempt or private buyers."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "vat_rate_percent"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Without tax"
+     },
+     "vat_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "kind": {
+      "enum": [
+       "service",
+       "goods"
+      ]
+     },
+     "recovery_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of input tax the buyer can claim. Default: 100"
+     },
+     "customs_duty_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "other_import_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Freight and insurance to the border"
+     },
+     "withholding_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Kept back from the supplier for income tax"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "excise.duty",
+   "title": "Excise duty on goods",
+   "kind": "calculation",
+   "description": "Duty by value or quantity, higher of both, duty in the price, and sales tax on top.",
+   "keywords": [
+    "excise duty calculation",
+    "specific duty",
+    "ad valorem duty",
+    "excise duty on cigarettes",
+    "federal excise duty on goods",
+    "duty per unit",
+    "duty inclusive price"
+   ],
+   "everyday": "tax on cigarettes, beer or petrol",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for excise duties"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B6"
+   ],
+   "function": "indirect_tax:excise_duty",
+   "framework_sensitive": false,
+   "related": [
+    "us_tax.federal_excise",
+    "excise.basics"
+   ],
+   "pitfalls": [
+    "Check if the law counts duty on the retail price instead."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quantity"
+    ],
+    "properties": {
+     "quantity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "price_per_unit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "By value"
+     },
+     "duty_per_unit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "By quantity"
+     },
+     "higher_of": {
+      "type": "boolean",
+      "description": "Only the higher of both is due"
+     },
+     "price_includes_duty": {
+      "type": "boolean"
+     },
+     "sales_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "On the price with duty"
+     },
+     "duty_paid_on_inputs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Credit"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "intl_tax.us_system",
+   "title": "How the US taxes cross-border income",
+   "kind": "concept",
+   "description": "Worldwide tax, source rules, controlled and passive foreign companies.",
+   "keywords": [
+    "us international tax overview",
+    "source of income rules",
+    "subpart f",
+    "pfic",
+    "section 962 election",
+    "dividends from foreign subsidiary 100% deduction",
+    "inbound outbound taxation",
+    "controlled foreign corporation meaning"
+   ],
+   "everyday": "which foreign income does the us tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 61, 245A, 861 to 865, 951 to 965, 1291 to 1298"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "related": [
+    "us_tax.controlled_companies",
+    "us_tax.foreign_tax_credit",
+    "us_tax.foreign_reporting"
+   ],
+   "content": [
+    "US citizens, residents and US corporations are taxed on worldwide income, wherever they live. Foreigners are taxed on US business income (net, normal rates) and on certain other US income (gross, 30%).",
+    "Source: services where done, interest and dividends by the payer's country, rent and royalties where the property is used, goods made by the seller where made, goods bought and resold where title passes, land where it lies.",
+    "Controlled foreign company: US owners of 10% or more hold together over 50%. They are taxed each year on subpart F income (passive and some sales and service income between related companies) and on net tested income (us_tax.controlled_companies).",
+    "Real dividends from a 10% foreign company to a US corporation are then deducted 100% (section 245A).",
+    "Passive foreign company: 75% passive income or 50% passive assets. Harsh tax and interest charge unless an election is made. Foreign funds of small investors are the usual case.",
+    "Individuals who own a foreign company can elect to be taxed like a corporation on it (section 962).",
+    "From 2026 new names and rates apply (Public Law 119-21): NCTI in place of GILTI, FDDEI in place of FDII.",
+    "Tariffs and customs are separate from income tax."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "intl_tax.treaties",
+   "title": "Double tax treaties",
+   "kind": "concept",
+   "description": "Permanent establishment, residence tie-breaker, reduced rates and how to claim them.",
+   "keywords": [
+    "tax treaty",
+    "permanent establishment",
+    "double taxation agreement",
+    "tie-breaker rule residence",
+    "limitation on benefits",
+    "saving clause",
+    "mutual agreement procedure",
+    "oecd model convention",
+    "form 8833"
+   ],
+   "everyday": "two countries want to tax the same person",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "OECD Model Tax Convention"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 894, 6114, 7852(d)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3"
+   ],
+   "related": [
+    "us_tax.residency",
+    "us_tax.foreign_payment"
+   ],
+   "content": [
+    "Aim: each profit is taxed once. The home country gives a credit or an exemption.",
+    "Business profits are taxed abroad only through a permanent establishment: office, branch, factory, building site over 12 months, or an agent who closes contracts. Storage and preparatory work alone are not one.",
+    "Residence in both countries: permanent home, then centre of life, then usual stay, then nationality, then the tax offices decide.",
+    "Dividends, interest and royalties: lower withholding rates. The receiver must be the real owner.",
+    "Work abroad: taxed at home if under 183 days, foreign employer and no permanent establishment bears the pay.",
+    "US treaties: limitation on benefits stops treaty shopping. The saving clause lets the US tax its citizens as if there were no treaty. A return position based on a treaty is disclosed on Form 8833.",
+    "If both countries tax the same profit, ask for a mutual agreement procedure.",
+    "A new law and a treaty rank equally in the US: the later one wins. In many other countries the treaty comes first."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "intl_tax.transfer_pricing",
+   "title": "Transfer pricing rules",
+   "kind": "concept",
+   "description": "Arm's length principle, methods, documents and advance agreements.",
+   "keywords": [
+    "transfer pricing rules",
+    "arm's length principle",
+    "transfer pricing documentation",
+    "master file local file",
+    "country-by-country report",
+    "advance pricing agreement",
+    "comparability analysis",
+    "form 5472",
+    "associated enterprises"
+   ],
+   "everyday": "papers for prices between group companies",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "OECD Transfer Pricing Guidelines"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 482, 6038A, 6662(e)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.A4"
+   ],
+   "related": [
+    "intl_tax.transfer_price",
+    "audit.related_parties"
+   ],
+   "content": [
+    "Related companies must price goods, services, loans and rights as strangers would.",
+    "Steps: describe the deal, who does what, owns what and bears which risk, choose the method, find comparables, adjust them, test the result.",
+    "Methods: comparable price, resale price less margin, cost plus, net margin of the simpler side, profit split if both sides bring unique value.",
+    "US: use the best method, no fixed ranking. Routine services may be charged at cost. Income from valuable rights must match what they really earn.",
+    "Documents: master file, local file, and country-by-country report for groups above 750 million euro (US: 850 million dollars, Form 8975). US documents must exist when the return is filed and be handed over in 30 days.",
+    "Loans: market interest for that borrower. Money lent without interest is treated as if interest was paid.",
+    "Certainty: advance pricing agreement for future years, mutual agreement after a dispute.",
+    "Penalties in the US: 20% or 40% of the extra tax."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "intl_tax.anti_avoidance",
+   "title": "Anti-avoidance rules and the global minimum tax",
+   "kind": "concept",
+   "description": "Economic substance, thin capitalisation, BEPS and Pillar Two.",
+   "keywords": [
+    "general anti-avoidance rule",
+    "beps",
+    "pillar two",
+    "global minimum tax 15%",
+    "economic substance doctrine",
+    "step transaction",
+    "treaty shopping",
+    "tax haven",
+    "side-by-side safe harbour",
+    "qualified domestic top-up tax"
+   ],
+   "everyday": "moved profits to a tax haven, 15 percent worldwide tax",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "OECD Pillar Two model rules and side-by-side package of January 2026"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6662(b)(6), 7701(o)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.C2"
+   ],
+   "related": [
+    "us_tax.base_erosion",
+    "us_tax.corporate_minimum_tax",
+    "tax.evasion_avoidance"
+   ],
+   "content": [
+    "General rules: a deal without real change apart from tax can be ignored. US: economic substance needs a real change of position and a business purpose, penalty 20%, or 40% if not disclosed. Courts also look at substance over form and join linked steps.",
+    "Special rules: limits on interest, controlled companies, exit taxes, transfer pricing, hybrid mismatches.",
+    "The OECD project against profit shifting (BEPS) set 15 actions, such as country reports and minimum treaty standards.",
+    "Pillar Two: groups with revenue of 750 million euro or more pay at least 15% in each country. The home country can add the missing tax (income inclusion rule), others can (undertaxed profits rule), and the country itself can first (domestic top-up tax).",
+    "US groups: the OECD package of 5 January 2026 lets them step out of the first two rules from 2026, once local laws adopt it, because the US has its own minimum taxes. Domestic top-up taxes still apply.",
+    "The US has not adopted Pillar Two. Its own tools are NCTI, BEAT and the corporate minimum tax.",
+    "Reportable transactions must be disclosed on Form 8886."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "us_tax.foreign_reporting",
+   "title": "US reports on foreign accounts and companies",
+   "kind": "concept",
+   "description": "FBAR, Form 8938, 5471, 5472 and their penalties.",
+   "keywords": [
+    "fbar",
+    "fincen form 114",
+    "form 8938",
+    "fatca",
+    "form 5471",
+    "form 5472",
+    "foreign bank account reporting",
+    "report foreign gift form 3520",
+    "report foreign bank account",
+    "penalty for not reporting foreign account"
+   ],
+   "everyday": "bank account abroad, must I report it",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "31 USC 5314"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6038, 6038A, 6038D, 6039F"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A3",
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.limitation_dates",
+    "intl_tax.us_system"
+   ],
+   "content": [
+    "FBAR (FinCEN Form 114): US persons whose foreign accounts together pass $10,000 at any time in the year. Due 15 April, automatic extension to 15 October. Not sent with the tax return.",
+    "Form 8938: foreign financial assets above $50,000 at year end or $75,000 at any time for singles in the US. Higher lines for couples and people abroad.",
+    "Form 5471: owners and officers of foreign companies. Form 8865: foreign partnerships. Form 3520: foreign trusts and gifts above $100,000 from foreign persons.",
+    "Form 5472: US corporations with a 25% foreign owner and deals with related parties, also one-owner LLCs of foreigners.",
+    "Penalties are flat and high: often $10,000 or $25,000 a form and year. Wilful FBAR failure: the greater of an inflation-adjusted amount above $100,000 or half of the balance.",
+    "A missing form can keep the whole return open for audit.",
+    "Late reporters who did not act on purpose can use the IRS streamlined procedures."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.s_corporation",
+   "title": "S corporation: conditions, election and traps",
+   "kind": "concept",
+   "description": "Who can be an owner, election dates, built-in gains tax and loss of status.",
+   "keywords": [
+    "s corporation election",
+    "form 2553",
+    "s corporation eligibility",
+    "who can own an s corporation",
+    "s corporation shareholders",
+    "100 shareholders",
+    "one class of stock",
+    "built-in gains tax",
+    "terminate s election",
+    "accumulated adjustments account"
+   ],
+   "everyday": "small company taxed like a partnership, who can own shares",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 1361 to 1379"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A4",
+    "CFAP-5.A1"
+   ],
+   "related": [
+    "us_tax.choice_of_form",
+    "us_tax.owner_basis"
+   ],
+   "content": [
+    "Conditions: US corporation, at most 100 owners (a family counts as one), only individuals, estates and certain trusts, no nonresident foreigners, one class of shares (voting may differ).",
+    "Election: Form 2553 signed by all owners, by the 15th day of the third month of the year in which it starts. Late relief is often given.",
+    "Income keeps its nature and is taxed to owners each day by share, paid out or not. No special splits as in a partnership.",
+    "Losses only up to basis in shares and own loans to the company. Company debt to a bank gives no basis.",
+    "Payments to owners: first tax-free out of already taxed income, then dividend if there are old C corporation profits, then basis.",
+    "Former C corporation: gains built in before the switch are taxed at 21% for five years. Too much passive income with old profits costs tax and after three years the status.",
+    "Status ends if a rule is broken or over half of the shares vote to end it. Then five years of waiting.",
+    "Take a fair salary: the IRS turns low pay with high payouts into wages."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.reorganisations",
+   "title": "Tax-free mergers and splits",
+   "kind": "concept",
+   "description": "Kinds of reorganization, conditions, taxable purchases and spin-offs.",
+   "keywords": [
+    "tax-free reorganization",
+    "type a merger",
+    "stock for stock exchange",
+    "section 368",
+    "spin-off section 355",
+    "section 338 election",
+    "asset purchase or stock purchase tax",
+    "continuity of interest"
+   ],
+   "everyday": "merge or split companies without tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 197, 338, 354 to 361, 368, 381, 1060"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A4"
+   ],
+   "related": [
+    "mergers.deal",
+    "us_tax.loss_after_change",
+    "valuation.sum_of_parts"
+   ],
+   "content": [
+    "Taxable asset purchase: buyer gets a new higher basis and leaves old debts behind. The selling corporation pays tax and its owners again on winding up.",
+    "Taxable share purchase: one tax for the sellers. The buyer keeps the old basis and the old risks. A section 338 election treats it as an asset purchase.",
+    "Tax-free reorganizations: A merger under state law (about 40% or more in shares), B shares only for shares (80% control, no cash at all), C shares for nearly all assets, D transfer to a controlled company, E new capital structure, F change of name or place, G bankruptcy.",
+    "Conditions: business purpose, enough owners go on with shares, the business goes on, a plan. Cash received is taxed up to the gain.",
+    "Tax history (losses, profits) moves to the buyer with limits: us_tax.loss_after_change.",
+    "Spin-off without tax: control of at least 80% given out, both businesses active for five years, real purpose, no device to pay dividends.",
+    "Price is split over assets on Form 8594, goodwill last, written off over 15 years."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.planning",
+   "title": "Legal ways to lower US federal tax",
+   "kind": "concept",
+   "description": "Timing, rates, forms, pay, retirement, credits and deals.",
+   "keywords": [
+    "tax planning strategies",
+    "reduce tax legally",
+    "tax saving ideas",
+    "year-end tax planning",
+    "defer income",
+    "tax minimisation company",
+    "compensation planning"
+   ],
+   "everyday": "pay less tax legally, ideas before year end",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 41, 163(j), 168(k), 172, 199A, 250, 1031, 1202"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A4"
+   ],
+   "related": [
+    "us_tax.choice_of_form",
+    "tax.planning_ethics",
+    "tax.evasion_avoidance"
+   ],
+   "content": [
+    "Four levers: when (delay income, advance costs), who (lower-taxed person or entity), what kind (long-term gain, exempt income), where (state or country).",
+    "Always compare the present value after tax and the non-tax costs. Tax should not drive a bad deal.",
+    "Companies: choice of form, full write-off of equipment and US research, research credit, interest limit, use of losses, export deduction, pay in retirement plans, timing of bonuses (paid within 2.5 months).",
+    "Owners: fair salary, 20% business deduction, loss basis, installment sale, like-kind exchange, small business stock, gifts of shares with gains to charity.",
+    "State: where people and property are, pass-through entity taxes that keep the deduction at company level.",
+    "Look a few years ahead: a deduction is worth more in a year with a high rate, and losses offset only 80% of later income.",
+    "Limits: assignment of income, constructive receipt, related party rules, wash sales, economic substance. Write down the business reason."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.collection",
+   "title": "Collection, liens, levies and refunds",
+   "kind": "concept",
+   "description": "What the IRS can do for unpaid tax and what taxpayers can do.",
+   "keywords": [
+    "irs collection process",
+    "tax lien",
+    "levy",
+    "trust fund recovery penalty",
+    "innocent spouse relief",
+    "currently not collectible",
+    "claim a refund",
+    "irs notice cp14",
+    "wage garnishment by irs"
+   ],
+   "everyday": "irs takes money from my bank account, cannot pay, payment plan",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6015, 6159, 6321, 6330, 6331, 6402, 6672, 7122"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.dispute_resolution",
+    "us_tax.limitation_dates",
+    "us_tax.appeals"
+   ],
+   "content": [
+    "Steps: assessment, bill, reminders, final notice with the right to a hearing within 30 days, then levy on bank accounts, wages and property.",
+    "A lien arises by law after an unpaid bill. A public notice makes it work against other creditors.",
+    "Help: payment plan, offer in compromise, delay because of hardship, first-time penalty relief, reasonable cause.",
+    "Payroll tax not paid over: responsible persons owe the withheld part themselves (100% penalty).",
+    "Joint return: both owe everything. Relief for an innocent spouse is asked for on Form 8857.",
+    "Refund: amended return (Form 1040-X, 1120-X) or claim in time (us_tax.limitation_dates). Quick refund from credit or loss carrybacks: Form 1139 or 1045.",
+    "Buyers of a business should ask for a state tax clearance: some states make them liable for old tax."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.withholding_system",
+   "title": "Withholding and information returns",
+   "kind": "concept",
+   "description": "Wages, contractors, backup withholding and foreign receivers.",
+   "keywords": [
+    "withholding tax overview",
+    "form 1099-nec threshold",
+    "backup withholding 24%",
+    "w-9",
+    "form 941 deposit",
+    "withholding agent duties",
+    "information returns"
+   ],
+   "everyday": "forms for freelancers and staff, tax held back from pay",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 3402, 3406, 1441, 1446, 1471, 6041, 6302"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Public Law 119-21"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2"
+   ],
+   "related": [
+    "us_tax.payroll_taxes",
+    "us_tax.foreign_payment"
+   ],
+   "content": [
+    "Wages: employer withholds income tax by Form W-4 and both payroll taxes, deposits them monthly or every two weeks (next day from $100,000) and files Form 941 each quarter and W-2 by 31 January.",
+    "Contractors in the US: no withholding, but Form 1099-NEC. For payments after 2025 the line is $2,000 a year, before it was $600.",
+    "No tax number or a notice from the IRS: 24% backup withholding.",
+    "Foreign receivers: 30% or treaty rate, Forms 1042 and 1042-S (us_tax.foreign_payment). Payments to foreign banks and funds that do not join FATCA: 30%.",
+    "Partnerships withhold on business income of foreign partners at the top rate.",
+    "Withheld tax is a payment on account in the US, not a final tax, except for foreigners without a US business.",
+    "Who does not withhold owes the tax plus penalties."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.penalties",
+   "title": "Overview of US tax penalties and crimes",
+   "kind": "concept",
+   "description": "Late filing, accuracy, information returns, preparers and criminal offences.",
+   "keywords": [
+    "tax penalties list",
+    "tax crimes",
+    "tax evasion prison",
+    "preparer penalty",
+    "failure to file information return",
+    "wilful failure to file",
+    "criminal tax"
+   ],
+   "everyday": "fines and prison for not paying tax",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "IRC 6651, 6662, 6663, 6694, 6721, 7201, 7203, 7206"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.A2",
+    "CFAP-5.C2"
+   ],
+   "related": [
+    "us_tax.late_penalties",
+    "us_tax.accuracy_penalty"
+   ],
+   "content": [
+    "Late filing 5% a month up to 25%, late payment 0.5% a month (us_tax.late_penalties).",
+    "Wrong return: 20%, gross valuation error 40%, fraud 75% (us_tax.accuracy_penalty).",
+    "Information returns such as W-2 and 1099: a fixed amount for each form that rises with the delay.",
+    "Return preparers: unreasonable position, the greater of $1,000 or half of the fee. Wilful or reckless: $5,000 or 75% of the fee.",
+    "Crimes: evasion (up to 5 years prison), false return (3 years), wilful failure to file (1 year), helping others with false returns.",
+    "Relief: reasonable cause, good faith, trust in a competent adviser with all the facts, first-time relief.",
+    "Come clean early: a correct amended return before the IRS makes contact avoids most accuracy penalties."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "us_tax.state_income_tax",
+   "title": "State taxes on business income",
+   "kind": "concept",
+   "description": "Nexus, Public Law 86-272, apportionment, combined reports and services.",
+   "keywords": [
+    "state income tax nexus",
+    "public law 86-272",
+    "combined reporting",
+    "market-based sourcing",
+    "gross receipts tax",
+    "franchise tax",
+    "state tax on services",
+    "pass-through entity tax salt workaround"
+   ],
+   "everyday": "state wants tax from our company",
+   "frameworks": [
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "us_federal",
+     "ref": "15 USC 381 to 384 (Public Law 86-272)"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B4",
+    "CFAP-5.A4"
+   ],
+   "related": [
+    "us_tax.state_apportionment",
+    "us_tax.nexus_test"
+   ],
+   "content": [
+    "A state can tax a company with a real link: people, property or, in many states, sales above a line.",
+    "Public Law 86-272: no income tax if the company only asks for orders of goods there and ships from outside. It does not protect services, licences, or gross receipts taxes.",
+    "Most states now divide income by sales only. Services go where the customer gets the benefit (market) in most states, where the work is done in some.",
+    "Combined report: a group with one business reports together. Others tax each company alone.",
+    "Throwback: sales into a state that cannot tax are counted in the state of shipping.",
+    "Some states tax gross receipts instead (such as Ohio, Washington, Texas margin tax). Franchise taxes can be due without profit.",
+    "Most states allow a tax at the level of S corporations and partnerships, so that owners keep the federal deduction.",
+    "Sales tax on services: few states tax all services (such as Hawaii, New Mexico, South Dakota), many tax some, such as repairs, digital goods and telecoms."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "vat.strategies",
+   "title": "Planning for VAT and sales tax",
+   "kind": "concept",
+   "description": "Registration, pricing, exemptions, cash flow, supply chains and audits.",
+   "keywords": [
+    "vat planning",
+    "indirect tax strategy",
+    "voluntary registration benefits",
+    "vat cash flow",
+    "vat group",
+    "services taxed place of supply",
+    "sales tax audit defence",
+    "exemption certificate management"
+   ],
+   "everyday": "lower our vat bill legally, better cash flow with vat",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General method for value-added and input-credit sales taxes"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B5",
+    "CFAP-5.B3"
+   ],
+   "related": [
+    "vat.return",
+    "vat.cross_border",
+    "us_tax.nexus_test"
+   ],
+   "content": [
+    "Know what each sale is: taxable, zero-rated, exempt or outside. Zero-rated keeps the claim for input tax, exempt loses it.",
+    "Register early if customers can claim the tax and you have large input tax. Stay out, if allowed, when customers are private people.",
+    "Cash flow: ask customers to pay before the tax is due, claim input tax at once, use cash accounting and monthly refunds for exporters.",
+    "Exempt businesses: buy with less tax (own staff, VAT group), charge costs to the taxable part with a fair key.",
+    "Contracts: say if the price is with or without tax and who bears a change of the rate.",
+    "Services across borders: mostly taxed where the business customer is, with reverse charge. Digital sales to private people are taxed where they live.",
+    "US sales tax: collect resale and exemption certificates, check taxability in each state, buy equipment under manufacturing exemptions, use voluntary disclosure for old mistakes.",
+    "Audits: reconcile sales in the books, income tax return and sales tax returns every period."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "excise.basics",
+   "title": "How excise duties work",
+   "kind": "concept",
+   "description": "Purpose, who pays, by value or quantity, exemptions and refunds.",
+   "keywords": [
+    "what is excise duty",
+    "excise tax purpose",
+    "sin tax",
+    "excisable goods",
+    "bonded warehouse",
+    "duty suspension",
+    "excise duty exemptions",
+    "who pays excise"
+   ],
+   "everyday": "why tax on alcohol and tobacco",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General principles of excise duties"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Form 720"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.B6"
+   ],
+   "related": [
+    "excise.duty",
+    "us_tax.federal_excise"
+   ],
+   "content": [
+    "Excise is a tax on chosen goods and services: fuel, tobacco, alcohol, sugar drinks, cars, air travel, telecoms.",
+    "Aims: money for the state, less harm, payment for roads.",
+    "It is due from the maker or importer when goods leave the factory or enter the country, often from a bonded warehouse without duty until then. The price passes it on.",
+    "By quantity: easy, stable, but inflation eats it. By value: grows with the price, but invites low invoices between related parties.",
+    "VAT or sales tax comes on top of the price with excise.",
+    "Exports, further production and some users are exempt or get a refund. Keep records of stock and licences.",
+    "US: federal rates in us_tax.federal_excise, plus state excise. Quarterly Form 720, deposits every two weeks, alcohol and tobacco to the TTB."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tax.planning_ethics",
+   "title": "Ethics in tax advice",
+   "kind": "concept",
+   "description": "Credible basis, stand-back test, Circular 230, AICPA standards and tax work for audit clients.",
+   "keywords": [
+    "ethics in tax planning",
+    "iesba tax planning standard",
+    "section 380",
+    "credible basis",
+    "aicpa statements on standards for tax services",
+    "circular 230 duties",
+    "aggressive tax planning",
+    "tax services to audit client",
+    "contingent fee tax"
+   ],
+   "everyday": "client wants an aggressive tax trick, may I help",
+   "frameworks": [
+    "universal",
+    "us_federal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code of Ethics, sections 280, 380 and 604"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "Treasury Circular 230"
+    },
+    {
+     "framework": "us_federal",
+     "ref": "AICPA Statements on Standards for Tax Services"
+    }
+   ],
+   "syllabus": [
+    "CFAP-5.C2",
+    "CFAP-5.C1"
+   ],
+   "related": [
+    "tax.evasion_avoidance",
+    "ethics.code",
+    "audit.ethics"
+   ],
+   "content": [
+    "Code of ethics, tax planning (sections 280 and 380, in force since 1 July 2025): advise only if there is a credible basis in law. Then stand back: how could the deal be seen, what does it do to reputation, the economy and the public?",
+    "If the client insists on a plan without credible basis: say so, tell the right people at the client, consider withdrawing, write it down.",
+    "Circular 230 (US): competence, care, tell the client about errors and results, no unreasonable delay, no conflict without consent, hand back records, limits on contingent fees. An update proposed in December 2024 is not final.",
+    "AICPA tax standards (revised from 2024): good faith that a position has a realistic chance or the standard of the law, whichever is higher; ask when facts look wrong; protect data.",
+    "US return positions: substantial authority, or a reasonable basis with disclosure. Tax shelters: more likely than not.",
+    "Tax work for audit clients: preparing returns is usually fine. Not allowed: aggressive schemes, tax calculations for the accounts of listed clients, acting as advocate in court, contingent fees.",
+    "Lawmakers and officials: clear, stable, equal rules, no favours, privacy, reasons for decisions, the right to appeal.",
+    "Taxpayers: complete and true returns, records, payment on time."
+   ],
+   "reviewed": false
+  }
+ ]
+}

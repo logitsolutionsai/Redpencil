@@ -1,0 +1,2172 @@
+{
+ "about": "CFAP-5 Tax practices and planning, for the United States, with general VAT and excise methods. Expected values come from IRS examples, hand calculations and an independent script.",
+ "cases": [
+  {
+   "id": "CFAP-5-001",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.residency",
+   "problem": "120 days in each of three years (IRS example)",
+   "inputs": {
+    "days_this_year": 120,
+    "days_last_year": 120,
+    "days_year_before": 120
+   },
+   "expected": {
+    "counted_days": 180,
+    "resident": false
+   }
+  },
+  {
+   "id": "CFAP-5-002",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.residency",
+   "problem": "130 days this year",
+   "inputs": {
+    "days_this_year": 130,
+    "days_last_year": 120,
+    "days_year_before": 120
+   },
+   "expected": {
+    "counted_days": 190,
+    "resident": true
+   }
+  },
+  {
+   "id": "CFAP-5-003",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.residency",
+   "problem": "Same days, but home and family abroad",
+   "inputs": {
+    "days_this_year": 130,
+    "days_last_year": 120,
+    "days_year_before": 120,
+    "closer_connection_abroad": true
+   },
+   "expected": {
+    "resident": false,
+    "exception_used": true
+   }
+  },
+  {
+   "id": "CFAP-5-004",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.residency",
+   "tag": "edge",
+   "problem": "Only 30 days this year",
+   "inputs": {
+    "days_this_year": 30,
+    "days_last_year": 366,
+    "days_year_before": 366
+   },
+   "expected": {
+    "resident": false
+   }
+  },
+  {
+   "id": "CFAP-5-005",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_earned_income",
+   "problem": "Employee abroad all of 2026 with rent",
+   "inputs": {
+    "tax_year": 2026,
+    "earned_abroad": 180000,
+    "qualifying_days": 365,
+    "bona_fide_resident": true,
+    "housing_costs": 45000,
+    "other_taxable_income": -16100
+   },
+   "expected": {
+    "housing_amount": 18606,
+    "earned_income_excluded": 132900,
+    "taxable_earned_income": 28494,
+    "taxable_income": 12394,
+    "tax": 2975
+   }
+  },
+  {
+   "id": "CFAP-5-006",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_earned_income",
+   "problem": "200 days in 2025",
+   "inputs": {
+    "tax_year": 2025,
+    "earned_abroad": 90000,
+    "qualifying_days": 200,
+    "days_abroad_in_twelve_months": 335
+   },
+   "expected": {
+    "earned_income_excluded": 71232.88,
+    "taxable_earned_income": 18767.12
+   }
+  },
+  {
+   "id": "CFAP-5-007",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_earned_income",
+   "tag": "edge",
+   "problem": "Only 320 days abroad",
+   "inputs": {
+    "tax_year": 2025,
+    "earned_abroad": 90000,
+    "qualifying_days": 320,
+    "days_abroad_in_twelve_months": 320
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-5-008",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_tax_credit",
+   "problem": "Two income categories",
+   "inputs": {
+    "worldwide_taxable_income": 200000,
+    "us_tax": 42000,
+    "categories": [
+     {
+      "category": "general",
+      "foreign_taxable_income": 50000,
+      "foreign_tax": 14000
+     },
+     {
+      "category": "passive",
+      "foreign_taxable_income": 10000,
+      "foreign_tax": 1000
+     }
+    ]
+   },
+   "expected": {
+    "categories.0.credit": 10500,
+    "categories.0.carried_to_other_years": 3500,
+    "categories.1.credit": 1000,
+    "tax_after_credit": 30500
+   }
+  },
+  {
+   "id": "CFAP-5-009",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_tax_credit",
+   "problem": "250 of tax on foreign dividends",
+   "inputs": {
+    "worldwide_taxable_income": 80000,
+    "us_tax": 12000,
+    "categories": [
+     {
+      "category": "passive",
+      "foreign_taxable_income": 1500,
+      "foreign_tax": 250
+     }
+    ],
+    "small_passive_election": true
+   },
+   "expected": {
+    "credit": 250
+   }
+  },
+  {
+   "id": "CFAP-5-010",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_tax_credit",
+   "tag": "edge",
+   "problem": "Election with 350 of tax, single",
+   "inputs": {
+    "worldwide_taxable_income": 80000,
+    "us_tax": 12000,
+    "categories": [
+     {
+      "category": "passive",
+      "foreign_taxable_income": 1500,
+      "foreign_tax": 350
+     }
+    ],
+    "small_passive_election": true
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-5-011",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.foreign_payment",
+   "problem": "Royalty with a 10% treaty rate",
+   "inputs": {
+    "kind": "royalty",
+    "amount": 100000,
+    "treaty_rate_percent": 10
+   },
+   "expected": {
+    "tax_withheld": 10000,
+    "form": "1042-S"
+   }
+  },
+  {
+   "id": "CFAP-5-012",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.foreign_payment",
+   "problem": "Consultant working in the US must get 70,000 net",
+   "inputs": {
+    "kind": "services_in_us",
+    "amount": 70000,
+    "payer_bears_tax": true
+   },
+   "expected": {
+    "gross_payment": 100000,
+    "tax_withheld": 30000
+   }
+  },
+  {
+   "id": "CFAP-5-013",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.foreign_payment",
+   "problem": "House for 800,000, buyer moves in",
+   "inputs": {
+    "kind": "us_real_property",
+    "amount": 800000,
+    "home_for_buyer": true
+   },
+   "expected": {
+    "rate_percent": 10,
+    "tax_withheld": 80000
+   }
+  },
+  {
+   "id": "CFAP-5-014",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.foreign_payment",
+   "problem": "Programmer who works abroad",
+   "inputs": {
+    "kind": "services_abroad",
+    "amount": 50000
+   },
+   "expected": {
+    "tax_withheld": 0
+   }
+  },
+  {
+   "id": "CFAP-5-015",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.branch_profits",
+   "problem": "Part of the profit stays in the US",
+   "inputs": {
+    "us_business_profit": 1000000,
+    "opening_us_equity": 2000000,
+    "closing_us_equity": 2300000
+   },
+   "expected": {
+    "income_tax": 210000,
+    "deemed_dividend": 490000,
+    "branch_tax": 147000,
+    "total_tax": 357000
+   }
+  },
+  {
+   "id": "CFAP-5-016",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.branch_profits",
+   "problem": "5% treaty rate",
+   "inputs": {
+    "us_business_profit": 1000000,
+    "opening_us_equity": 2000000,
+    "closing_us_equity": 2300000,
+    "treaty_rate_percent": 5
+   },
+   "expected": {
+    "branch_tax": 24500
+   }
+  },
+  {
+   "id": "CFAP-5-017",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.controlled_companies",
+   "problem": "Profit and loss company, 2026",
+   "inputs": {
+    "tax_year": 2026,
+    "companies": [
+     {
+      "name": "A",
+      "profit_after_foreign_tax": 900000,
+      "foreign_tax": 100000,
+      "tangible_assets": 1000000
+     },
+     {
+      "name": "B",
+      "profit_after_foreign_tax": -200000,
+      "foreign_tax": 0,
+      "interest_to_outsiders": 20000
+     }
+    ]
+   },
+   "expected": {
+    "included_income": 700000,
+    "foreign_tax_added": 77777.78,
+    "deduction": 311111.112,
+    "us_tax_before_credit": 98000,
+    "foreign_tax_credit": 70000,
+    "us_tax_due": 28000
+   }
+  },
+  {
+   "id": "CFAP-5-018",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.controlled_companies",
+   "problem": "Same companies in 2025, with the asset return",
+   "inputs": {
+    "tax_year": 2025,
+    "companies": [
+     {
+      "name": "A",
+      "profit_after_foreign_tax": 900000,
+      "foreign_tax": 100000,
+      "tangible_assets": 1000000
+     },
+     {
+      "name": "B",
+      "profit_after_foreign_tax": -200000,
+      "foreign_tax": 0,
+      "interest_to_outsiders": 20000
+     }
+    ]
+   },
+   "expected": {
+    "included_income": 620000,
+    "foreign_tax_added": 68888.89,
+    "us_tax_before_credit": 72333.33,
+    "foreign_tax_credit": 55111.11,
+    "us_tax_due": 17222.22
+   }
+  },
+  {
+   "id": "CFAP-5-019",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.controlled_companies",
+   "problem": "14% foreign rate leaves no US tax in 2026",
+   "inputs": {
+    "tax_year": 2026,
+    "companies": [
+     {
+      "name": "A",
+      "profit_after_foreign_tax": 860000,
+      "foreign_tax": 140000
+     }
+    ]
+   },
+   "expected": {
+    "us_tax_before_credit": 126000,
+    "us_tax_due": 0,
+    "credit_lost": 0
+   }
+  },
+  {
+   "id": "CFAP-5-020",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.controlled_companies",
+   "tag": "edge",
+   "problem": "High-tax country left out by election",
+   "inputs": {
+    "tax_year": 2026,
+    "companies": [
+     {
+      "name": "A",
+      "profit_after_foreign_tax": 750000,
+      "foreign_tax": 250000
+     }
+    ],
+    "use_high_tax_exclusion": true
+   },
+   "expected": {
+    "included_income": 0,
+    "left_out": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "CFAP-5-021",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.export_income",
+   "problem": "40% foreign customers, 2026",
+   "inputs": {
+    "tax_year": 2026,
+    "eligible_income": 1000000,
+    "foreign_customer_income": 400000
+   },
+   "expected": {
+    "deduction": 133360,
+    "tax_saved": 28005.6,
+    "effective_rate_percent": 13.9986
+   }
+  },
+  {
+   "id": "CFAP-5-022",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.export_income",
+   "problem": "2025 with asset return",
+   "inputs": {
+    "tax_year": 2025,
+    "eligible_income": 1000000,
+    "foreign_customer_income": 400000,
+    "tangible_assets": 2000000
+   },
+   "expected": {
+    "income_that_counts": 320000,
+    "deduction": 120000
+   }
+  },
+  {
+   "id": "CFAP-5-023",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.export_income",
+   "problem": "Low taxable income",
+   "inputs": {
+    "tax_year": 2026,
+    "eligible_income": 1000000,
+    "foreign_customer_income": 400000,
+    "controlled_company_income": 500000,
+    "taxable_income": 600000
+   },
+   "expected": {
+    "income_that_counts": 266666.666667,
+    "deduction": 88906.67
+   }
+  },
+  {
+   "id": "CFAP-5-024",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.base_erosion",
+   "problem": "Large payments to the foreign parent, 2026",
+   "inputs": {
+    "average_gross_receipts": 800000000,
+    "taxable_income": 100000000,
+    "base_erosion_benefits": 80000000,
+    "total_deductions": 500000000,
+    "regular_tax": 21000000,
+    "credits": 10000000,
+    "protected_credits": 6000000,
+    "tax_year": 2026
+   },
+   "expected": {
+    "base_erosion_percent": 16,
+    "minimum": 18900000,
+    "extra_tax": 1900000
+   }
+  },
+  {
+   "id": "CFAP-5-025",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.base_erosion",
+   "problem": "Same in 2025",
+   "inputs": {
+    "average_gross_receipts": 800000000,
+    "taxable_income": 100000000,
+    "base_erosion_benefits": 80000000,
+    "total_deductions": 500000000,
+    "regular_tax": 21000000,
+    "credits": 10000000,
+    "protected_credits": 6000000,
+    "tax_year": 2025
+   },
+   "expected": {
+    "rate_percent": 10,
+    "extra_tax": 1000000
+   }
+  },
+  {
+   "id": "CFAP-5-026",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.base_erosion",
+   "tag": "edge",
+   "problem": "Payments are 2% of deductions",
+   "inputs": {
+    "average_gross_receipts": 800000000,
+    "taxable_income": 100000000,
+    "base_erosion_benefits": 10000000,
+    "total_deductions": 500000000,
+    "regular_tax": 21000000,
+    "credits": 10000000,
+    "protected_credits": 6000000,
+    "tax_year": 2026
+   },
+   "expected": {
+    "subject": false,
+    "extra_tax": 0
+   }
+  },
+  {
+   "id": "CFAP-5-027",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.corporate_minimum_tax",
+   "problem": "Average profit of 1.2 billion",
+   "inputs": {
+    "profits_last_three_years": [
+     900000000,
+     1200000000,
+     1500000000
+    ],
+    "adjusted_profit": 1600000000,
+    "loss_carryforward": 100000000,
+    "foreign_tax_credit": 20000000,
+    "regular_tax": 180000000
+   },
+   "expected": {
+    "tentative_minimum_tax": 205000000,
+    "minimum_tax": 25000000,
+    "credit_carried_forward": 25000000,
+    "total_tax": 205000000
+   }
+  },
+  {
+   "id": "CFAP-5-028",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.corporate_minimum_tax",
+   "problem": "Foreign parent with small US profits",
+   "inputs": {
+    "profits_last_three_years": [
+     1500000000,
+     1500000000,
+     1500000000
+    ],
+    "adjusted_profit": 90000000,
+    "regular_tax": 10000000,
+    "foreign_parent": true,
+    "us_profits_last_three_years": [
+     90000000,
+     90000000,
+     90000000
+    ]
+   },
+   "expected": {
+    "subject": false,
+    "minimum_tax": 0
+   }
+  },
+  {
+   "id": "CFAP-5-029",
+   "outcome": "CFAP-5.A3",
+   "rule": "intl_tax.transfer_price",
+   "problem": "Distributor with a 1% margin",
+   "inputs": {
+    "method": "net_margin",
+    "comparables": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ],
+    "base": 10000000,
+    "actual": 1,
+    "gross_receipts": 10000000
+   },
+   "expected": {
+    "low": 3.5,
+    "median": 5.5,
+    "high": 8.5,
+    "profit_change": 450000,
+    "us_penalty_percent": 0
+   }
+  },
+  {
+   "id": "CFAP-5-030",
+   "outcome": "CFAP-5.A4",
+   "rule": "intl_tax.transfer_price",
+   "problem": "4% margin is in the range",
+   "inputs": {
+    "method": "net_margin",
+    "comparables": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ],
+    "base": 10000000,
+    "actual": 4
+   },
+   "expected": {
+    "inside_range": true,
+    "profit_change": 0
+   }
+  },
+  {
+   "id": "CFAP-5-031",
+   "outcome": "CFAP-5.A3",
+   "rule": "intl_tax.transfer_price",
+   "problem": "Buyer pays its parent 130 a unit",
+   "inputs": {
+    "method": "comparable_price",
+    "comparables": [
+     104,
+     100,
+     110
+    ],
+    "actual": 130,
+    "base": 50000,
+    "seller": false,
+    "gross_receipts": 8000000,
+    "tax_rate_percent": 21
+   },
+   "expected": {
+    "median": 104,
+    "profit_change": 1300000,
+    "extra_tax": 273000,
+    "us_penalty_percent": 20
+   }
+  },
+  {
+   "id": "CFAP-5-032",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.choice_of_form",
+   "problem": "Profit of 150,000, salary 60,000, single, 2026",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "profit": 150000,
+    "owner_salary": 60000
+   },
+   "expected": {
+    "sole_owner_or_partner.total_tax": 37604,
+    "s_corporation.total_tax": 28713,
+    "c_corporation.total_tax": 41428,
+    "c_corporation.company_tax": 17936,
+    "lowest_tax": "s_corporation"
+   }
+  },
+  {
+   "id": "CFAP-5-033",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.choice_of_form",
+   "tag": "edge",
+   "problem": "Salary above the profit",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "profit": 50000,
+    "owner_salary": 60000
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-5-034",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.interest_limit",
+   "problem": "Limit with depreciation added back, 2026",
+   "inputs": {
+    "average_gross_receipts": 50000000,
+    "income_before_interest": 10000000,
+    "interest_expense": 5000000,
+    "interest_income": 200000,
+    "depreciation": 2000000,
+    "tax_year": 2026
+   },
+   "expected": {
+    "adjusted_taxable_income": 12000000,
+    "limit": 3800000,
+    "carried_forward": 1200000
+   }
+  },
+  {
+   "id": "CFAP-5-035",
+   "outcome": "CFAP-5.A3",
+   "rule": "us_tax.interest_limit",
+   "problem": "Same company in 2024",
+   "inputs": {
+    "average_gross_receipts": 50000000,
+    "income_before_interest": 10000000,
+    "interest_expense": 5000000,
+    "interest_income": 200000,
+    "depreciation": 2000000,
+    "tax_year": 2024
+   },
+   "expected": {
+    "deductible_interest": 3200000
+   }
+  },
+  {
+   "id": "CFAP-5-036",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.interest_limit",
+   "tag": "edge",
+   "problem": "31.5 million receipts: small in 2026, not in 2025",
+   "inputs": {
+    "average_gross_receipts": 31500000,
+    "income_before_interest": 10000000,
+    "interest_expense": 5000000,
+    "interest_income": 200000,
+    "depreciation": 2000000,
+    "tax_year": 2026
+   },
+   "expected": {
+    "limited": false,
+    "deductible_interest": 5000000
+   }
+  },
+  {
+   "id": "CFAP-5-037",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.business_loss",
+   "problem": "Large loss next to a salary, single, 2026",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "business_income": 100000,
+    "business_deductions": 500000,
+    "other_taxable_income": 300000,
+    "loss_carryforward": 100000
+   },
+   "expected": {
+    "excess_business_loss": 144000,
+    "income_before_loss_carryforward": 44000,
+    "carryforward_used": 35200,
+    "taxable_income": 8800,
+    "carried_to_next_year": 208800
+   }
+  },
+  {
+   "id": "CFAP-5-038",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.loss_after_change",
+   "problem": "Takeover of a company with losses",
+   "inputs": {
+    "company_value": 10000000,
+    "long_term_rate_percent": 3.5,
+    "loss_carryforward": 2000000,
+    "yearly_income": [
+     300000,
+     800000
+    ]
+   },
+   "expected": {
+    "yearly_limit": 350000,
+    "years.0.loss_used": 240000,
+    "years.1.limit": 460000,
+    "years.1.loss_used": 460000,
+    "losses_left": 1300000
+   }
+  },
+  {
+   "id": "CFAP-5-039",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.loss_after_change",
+   "problem": "Old losses and a short first year",
+   "inputs": {
+    "company_value": 10000000,
+    "long_term_rate_percent": 3.5,
+    "before_2018": 500000,
+    "yearly_income": [
+     100000
+    ],
+    "first_year_days": 146
+   },
+   "expected": {
+    "years.0.limit": 140000,
+    "years.0.loss_used": 100000,
+    "losses_left": 400000
+   }
+  },
+  {
+   "id": "CFAP-5-040",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.loss_after_change",
+   "tag": "edge",
+   "problem": "Exactly 50 points",
+   "inputs": {
+    "company_value": 10000000,
+    "long_term_rate_percent": 3.5,
+    "yearly_income": [
+     100000
+    ],
+    "ownership_increase_percent": 50
+   },
+   "expected": {
+    "limited": false
+   }
+  },
+  {
+   "id": "CFAP-5-041",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.distribution",
+   "problem": "Cash above profits and basis",
+   "inputs": {
+    "current_profit": 40000,
+    "accumulated_profit": 20000,
+    "stock_basis": 25000,
+    "cash": 100000
+   },
+   "expected": {
+    "dividend": 60000,
+    "return_of_basis": 25000,
+    "capital_gain": 15000,
+    "stock_basis_after": 0,
+    "profits_after": 0
+   }
+  },
+  {
+   "id": "CFAP-5-042",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.distribution",
+   "problem": "Building with a gain and a mortgage",
+   "inputs": {
+    "current_profit": 0,
+    "accumulated_profit": 200000,
+    "stock_basis": 50000,
+    "property_value": 100000,
+    "property_basis": 60000,
+    "property_debt": 10000
+   },
+   "expected": {
+    "company_gain": 40000,
+    "company_tax_on_gain": 8400,
+    "dividend": 90000,
+    "profits_after": 141600
+   }
+  },
+  {
+   "id": "CFAP-5-043",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.distribution",
+   "problem": "Loss this year, earlier profits",
+   "inputs": {
+    "current_profit": -30000,
+    "accumulated_profit": 50000,
+    "stock_basis": 5000,
+    "cash": 40000,
+    "owner_percent": 50
+   },
+   "expected": {
+    "dividend": 10000,
+    "return_of_basis": 5000,
+    "capital_gain": 5000
+   }
+  },
+  {
+   "id": "CFAP-5-044",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.redemption",
+   "problem": "60% owner sells back half",
+   "inputs": {
+    "price": 300000,
+    "share_basis": 60000,
+    "owner_shares_before": 600,
+    "total_shares_before": 1000,
+    "profits_available": 1000000,
+    "shares_sold_back": 300
+   },
+   "expected": {
+    "percent_after": 42.857143,
+    "treated_as": "sale",
+    "gain": 240000
+   }
+  },
+  {
+   "id": "CFAP-5-045",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.redemption",
+   "tag": "edge",
+   "problem": "Sells back 200 and still holds 50%",
+   "inputs": {
+    "price": 300000,
+    "share_basis": 60000,
+    "owner_shares_before": 600,
+    "total_shares_before": 1000,
+    "profits_available": 1000000,
+    "shares_sold_back": 200
+   },
+   "expected": {
+    "percent_after": 50,
+    "treated_as": "distribution",
+    "dividend": 300000
+   }
+  },
+  {
+   "id": "CFAP-5-046",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.formation",
+   "problem": "Mortgage above basis",
+   "inputs": {
+    "contributors": [
+     {
+      "name": "A",
+      "property_value": 100000,
+      "property_basis": 30000,
+      "debt": 40000
+     },
+     {
+      "name": "B",
+      "cash": 60000
+     }
+    ]
+   },
+   "expected": {
+    "tax_free": true,
+    "owners.0.gain": 10000,
+    "owners.0.owner_basis": 0,
+    "owners.0.company_basis_of_property": 40000,
+    "owners.1.owner_basis": 60000
+   }
+  },
+  {
+   "id": "CFAP-5-047",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.formation",
+   "problem": "Cash back",
+   "inputs": {
+    "contributors": [
+     {
+      "name": "A",
+      "property_value": 100000,
+      "property_basis": 60000,
+      "cash_back": 20000
+     }
+    ]
+   },
+   "expected": {
+    "owners.0.gain": 20000,
+    "owners.0.owner_basis": 60000,
+    "owners.0.company_basis_of_property": 80000
+   }
+  },
+  {
+   "id": "CFAP-5-048",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.formation",
+   "tag": "edge",
+   "problem": "Service provider gets 30%",
+   "inputs": {
+    "contributors": [
+     {
+      "name": "A",
+      "property_value": 70000,
+      "property_basis": 20000
+     },
+     {
+      "name": "B",
+      "services": 30000
+     }
+    ]
+   },
+   "expected": {
+    "tax_free": false,
+    "owners.0.gain": 50000,
+    "owners.1.income_from_services": 30000
+   }
+  },
+  {
+   "id": "CFAP-5-049",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.formation",
+   "problem": "Same mortgage in a partnership",
+   "inputs": {
+    "form": "partnership",
+    "contributors": [
+     {
+      "name": "A",
+      "property_value": 100000,
+      "property_basis": 30000,
+      "debt": 40000
+     },
+     {
+      "name": "B",
+      "cash": 60000
+     }
+    ]
+   },
+   "expected": {
+    "owners.0.gain": 0,
+    "owners.0.owner_basis": 10000,
+    "owners.1.owner_basis": 80000
+   }
+  },
+  {
+   "id": "CFAP-5-050",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.like_kind_exchange",
+   "problem": "Cash and lower mortgage",
+   "inputs": {
+    "basis_given": 200000,
+    "value_received": 350000,
+    "cash_received": 50000,
+    "debt_given_up": 100000,
+    "debt_taken_on": 80000,
+    "transfer_date": "2026-03-10"
+   },
+   "expected": {
+    "gain": 220000,
+    "taxed_now": 70000,
+    "deferred": 150000,
+    "basis_of_new_property": 200000,
+    "identify_by": "2026-04-24",
+    "receive_by": "2026-09-06"
+   }
+  },
+  {
+   "id": "CFAP-5-051",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.like_kind_exchange",
+   "tag": "edge",
+   "problem": "Loss with cash received",
+   "inputs": {
+    "basis_given": 400000,
+    "value_received": 350000,
+    "cash_received": 20000
+   },
+   "expected": {
+    "gain": -30000,
+    "taxed_now": 0,
+    "basis_of_new_property": 380000
+   }
+  },
+  {
+   "id": "CFAP-5-052",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.instalment_sale",
+   "problem": "IRS example: mortgage under basis",
+   "inputs": {
+    "selling_price": 25000,
+    "basis": 19000,
+    "selling_costs": 1000,
+    "buyer_takes_debt": 15000,
+    "payments": [
+     {
+      "year": 2025,
+      "principal": 2000
+     },
+     {
+      "year": 2026,
+      "principal": 2000
+     },
+     {
+      "year": 2027,
+      "principal": 2000
+     },
+     {
+      "year": 2028,
+      "principal": 2000
+     },
+     {
+      "year": 2029,
+      "principal": 2000
+     }
+    ]
+   },
+   "expected": {
+    "gross_profit_percent": 50,
+    "contract_price": 10000,
+    "years.0.instalment_gain": 1000,
+    "still_to_come": 0
+   }
+  },
+  {
+   "id": "CFAP-5-053",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.instalment_sale",
+   "problem": "IRS example: mortgage above basis",
+   "inputs": {
+    "selling_price": 9000,
+    "basis": 4400,
+    "selling_costs": 600,
+    "buyer_takes_debt": 6000,
+    "payments": [
+     {
+      "year": 2025,
+      "principal": 1000
+     },
+     {
+      "year": 2026,
+      "principal": 1000
+     },
+     {
+      "year": 2027,
+      "principal": 1000
+     }
+    ]
+   },
+   "expected": {
+    "contract_price": 4000,
+    "gross_profit_percent": 100,
+    "years.0.instalment_gain": 2000,
+    "years.1.instalment_gain": 1000
+   }
+  },
+  {
+   "id": "CFAP-5-054",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.instalment_sale",
+   "problem": "Machine with depreciation recapture",
+   "inputs": {
+    "selling_price": 100000,
+    "basis": 40000,
+    "depreciation_recapture": 20000,
+    "payments": [
+     {
+      "year": 2026,
+      "principal": 20000
+     },
+     {
+      "year": 2027,
+      "principal": 20000
+     },
+     {
+      "year": 2028,
+      "principal": 20000
+     },
+     {
+      "year": 2029,
+      "principal": 20000
+     },
+     {
+      "year": 2030,
+      "principal": 20000
+     }
+    ]
+   },
+   "expected": {
+    "gross_profit_percent": 40,
+    "years.0.recapture_income": 20000,
+    "years.0.instalment_gain": 8000,
+    "years.4.instalment_gain": 8000
+   }
+  },
+  {
+   "id": "CFAP-5-055",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.instalment_sale",
+   "tag": "edge",
+   "problem": "Sale at a loss",
+   "inputs": {
+    "selling_price": 9000,
+    "basis": 10000,
+    "payments": [
+     {
+      "year": 2026,
+      "principal": 9000
+     }
+    ]
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-5-056",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.small_business_stock",
+   "problem": "Shares of 2020 sold in 2026",
+   "inputs": {
+    "acquired_date": "2020-03-01",
+    "sale_date": "2026-04-01",
+    "gain": 12000000,
+    "basis": 500000
+   },
+   "expected": {
+    "percent_excluded": 100,
+    "gain_excluded": 10000000,
+    "taxable_as_normal_long_term_gain": 2000000
+   }
+  },
+  {
+   "id": "CFAP-5-057",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.small_business_stock",
+   "problem": "New shares after three years",
+   "inputs": {
+    "acquired_date": "2025-08-01",
+    "sale_date": "2028-09-01",
+    "gain": 4000000,
+    "basis": 1000
+   },
+   "expected": {
+    "percent_excluded": 50,
+    "gain_excluded": 2000000,
+    "taxable_at_28_percent_rate": 2000000
+   }
+  },
+  {
+   "id": "CFAP-5-058",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.small_business_stock",
+   "tag": "edge",
+   "problem": "Old shares held exactly five years",
+   "inputs": {
+    "acquired_date": "2021-05-10",
+    "sale_date": "2026-05-10",
+    "gain": 1000000,
+    "basis": 1000
+   },
+   "expected": {
+    "percent_excluded": 0
+   }
+  },
+  {
+   "id": "CFAP-5-059",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.undistributed_profits",
+   "problem": "Profits kept beyond business needs",
+   "inputs": {
+    "taxable_income": 500000,
+    "income_tax": 105000,
+    "dividends_received_deduction": 50000,
+    "dividends_paid": 100000,
+    "kind": "accumulated_earnings",
+    "opening_accumulated_profit": 180000,
+    "reasonable_needs": 300000
+   },
+   "expected": {
+    "adjusted_income": 445000,
+    "credit": 120000,
+    "tax": 45000
+   }
+  },
+  {
+   "id": "CFAP-5-060",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.undistributed_profits",
+   "problem": "Personal holding company",
+   "inputs": {
+    "taxable_income": 500000,
+    "income_tax": 105000,
+    "dividends_received_deduction": 50000,
+    "dividends_paid": 100000,
+    "kind": "personal_holding",
+    "passive_income_percent": 80,
+    "top_five_owners_percent": 100
+   },
+   "expected": {
+    "tax": 69000
+   }
+  },
+  {
+   "id": "CFAP-5-061",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.undistributed_profits",
+   "tag": "edge",
+   "problem": "Small company keeps under 250,000",
+   "inputs": {
+    "kind": "accumulated_earnings",
+    "taxable_income": 200000,
+    "income_tax": 42000
+   },
+   "expected": {
+    "credit": 250000,
+    "tax": 0
+   }
+  },
+  {
+   "id": "CFAP-5-062",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.research_credit",
+   "problem": "Simplified method",
+   "inputs": {
+    "tax_year": 2026,
+    "wages": 300000,
+    "supplies": 50000,
+    "contractors": 200000,
+    "earlier_three_years": [
+     300000,
+     360000,
+     420000
+    ]
+   },
+   "expected": {
+    "qualified_costs": 480000,
+    "credit": 42000,
+    "deduction_lowered_by": 42000
+   }
+  },
+  {
+   "id": "CFAP-5-063",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.research_credit",
+   "problem": "Reduced credit, start-up",
+   "inputs": {
+    "tax_year": 2026,
+    "wages": 300000,
+    "supplies": 50000,
+    "contractors": 200000,
+    "earlier_three_years": [
+     300000,
+     360000,
+     420000
+    ],
+    "reduced_credit": true,
+    "gross_receipts": 2000000,
+    "first_receipts_years": 3
+   },
+   "expected": {
+    "credit": 33180,
+    "deduction_lowered_by": 0,
+    "can_offset_payroll_tax": 33180
+   }
+  },
+  {
+   "id": "CFAP-5-064",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.research_credit",
+   "tag": "edge",
+   "problem": "First year of research",
+   "inputs": {
+    "tax_year": 2026,
+    "wages": 300000,
+    "supplies": 50000,
+    "contractors": 200000,
+    "earlier_three_years": [
+     0,
+     0,
+     0
+    ]
+   },
+   "expected": {
+    "credit": 28800
+   }
+  },
+  {
+   "id": "CFAP-5-065",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.research_credit",
+   "problem": "Regular method",
+   "inputs": {
+    "tax_year": 2026,
+    "wages": 300000,
+    "supplies": 50000,
+    "contractors": 200000,
+    "method": "regular",
+    "fixed_percent": 3,
+    "average_receipts_four_years": 10000000
+   },
+   "expected": {
+    "credit": 36000
+   }
+  },
+  {
+   "id": "CFAP-5-066",
+   "outcome": "CFAP-5.A1",
+   "rule": "us_tax.business_credit_limit",
+   "problem": "Credits above the limit",
+   "inputs": {
+    "regular_tax": 200000,
+    "credits": 180000
+   },
+   "expected": {
+    "limit": 156250,
+    "credit_used": 156250,
+    "unused": 23750,
+    "tax_after_credit": 43750
+   }
+  },
+  {
+   "id": "CFAP-5-067",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.corporate_instalments",
+   "problem": "Small corporation uses last year's tax",
+   "inputs": {
+    "expected_tax": 400000,
+    "prior_year_tax": 240000,
+    "year_start": "2026-01-01"
+   },
+   "expected": {
+    "instalments.0.amount": 60000,
+    "instalments.0.due": "2026-04-15",
+    "instalments.1.due": "2026-06-15",
+    "instalments.3.due": "2026-12-15"
+   }
+  },
+  {
+   "id": "CFAP-5-068",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.corporate_instalments",
+   "problem": "Large corporation catches up in the second payment",
+   "inputs": {
+    "expected_tax": 400000,
+    "prior_year_tax": 240000,
+    "large_corporation": true
+   },
+   "expected": {
+    "instalments.0.amount": 60000,
+    "instalments.1.amount": 140000,
+    "instalments.2.amount": 100000
+   }
+  },
+  {
+   "id": "CFAP-5-069",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.buyback_tax",
+   "problem": "50 million bought, 12 million issued",
+   "inputs": {
+    "shares_bought_back": 50000000,
+    "shares_issued": 12000000
+   },
+   "expected": {
+    "tax": 380000
+   }
+  },
+  {
+   "id": "CFAP-5-070",
+   "outcome": "CFAP-5.B6",
+   "rule": "us_tax.buyback_tax",
+   "tag": "edge",
+   "problem": "Exactly one million",
+   "inputs": {
+    "shares_bought_back": 1000000
+   },
+   "expected": {
+    "subject": false
+   }
+  },
+  {
+   "id": "CFAP-5-071",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.limitation_dates",
+   "problem": "Early return",
+   "inputs": {
+    "due_date": "2024-04-15",
+    "filed_date": "2024-03-01",
+    "paid_date": "2024-04-15",
+    "assessed_date": "2025-06-02"
+   },
+   "expected": {
+    "assessment_until": "2027-04-15",
+    "refund_claim_until": "2027-04-15",
+    "collection_until": "2035-06-02"
+   }
+  },
+  {
+   "id": "CFAP-5-072",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.limitation_dates",
+   "problem": "30% of income left out",
+   "inputs": {
+    "due_date": "2024-04-15",
+    "filed_date": "2024-10-15",
+    "income_left_out_percent": 30
+   },
+   "expected": {
+    "assessment_until": "2030-10-15"
+   }
+  },
+  {
+   "id": "CFAP-5-073",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.limitation_dates",
+   "tag": "edge",
+   "problem": "No return filed",
+   "inputs": {
+    "due_date": "2024-04-15"
+   },
+   "expected": {
+    "assessment_until": "no limit"
+   }
+  },
+  {
+   "id": "CFAP-5-074",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.accuracy_penalty",
+   "problem": "Individual, 10,000 too low",
+   "inputs": {
+    "correct_tax": 60000,
+    "tax_on_return": 50000
+   },
+   "expected": {
+    "substantial_line": 6000,
+    "substantial": true,
+    "penalty": 2000
+   }
+  },
+  {
+   "id": "CFAP-5-075",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.accuracy_penalty",
+   "problem": "Corporation under the line, but careless",
+   "inputs": {
+    "correct_tax": 1000000,
+    "tax_on_return": 920000,
+    "taxpayer": "corporation",
+    "careless": true
+   },
+   "expected": {
+    "substantial_line": 100000,
+    "substantial": false,
+    "penalty": 16000
+   }
+  },
+  {
+   "id": "CFAP-5-076",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.accuracy_penalty",
+   "problem": "Part of it is fraud",
+   "inputs": {
+    "correct_tax": 60000,
+    "tax_on_return": 40000,
+    "fraud_part": 10000
+   },
+   "expected": {
+    "at_20": 2000,
+    "at_75": 7500,
+    "penalty": 9500
+   }
+  },
+  {
+   "id": "CFAP-5-077",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.interest",
+   "problem": "10,000 paid at the end of 2026",
+   "inputs": {
+    "amount": 10000,
+    "from_date": "2026-04-15",
+    "to_date": "2026-12-31"
+   },
+   "expected": {
+    "days": 260,
+    "interest": 489.36
+   }
+  },
+  {
+   "id": "CFAP-5-078",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.interest",
+   "problem": "Over the change of year 2024 to 2025",
+   "inputs": {
+    "amount": 5000,
+    "from_date": "2024-04-15",
+    "to_date": "2025-04-15"
+   },
+   "expected": {
+    "interest": 399.99
+   }
+  },
+  {
+   "id": "CFAP-5-079",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.interest",
+   "problem": "Refund to a corporation above 10,000",
+   "inputs": {
+    "amount": 50000,
+    "from_date": "2025-04-15",
+    "to_date": "2025-12-31",
+    "kind": "refund",
+    "payer": "corporation"
+   },
+   "expected": {
+    "interest": 1739.51
+   }
+  },
+  {
+   "id": "CFAP-5-080",
+   "outcome": "CFAP-5.A2",
+   "rule": "us_tax.interest",
+   "tag": "edge",
+   "problem": "Quarter without a stored rate",
+   "inputs": {
+    "amount": 5000,
+    "from_date": "2026-04-15",
+    "to_date": "2027-06-15"
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CFAP-5-081",
+   "outcome": "CFAP-5.B4",
+   "rule": "us_tax.state_apportionment",
+   "problem": "Three factors in X, sales only in Y",
+   "inputs": {
+    "business_income": 1000000,
+    "everywhere": {
+     "sales": 10000000,
+     "property": 5000000,
+     "payroll": 2000000
+    },
+    "states": [
+     {
+      "name": "X",
+      "rate_percent": 6,
+      "formula": "three_factors",
+      "sales": 2000000,
+      "property": 1000000,
+      "payroll": 500000
+     },
+     {
+      "name": "Y",
+      "rate_percent": 5,
+      "sales": 3000000
+     }
+    ]
+   },
+   "expected": {
+    "states.0.share_percent": 21.666667,
+    "states.0.tax": 13000,
+    "states.1.tax": 15000,
+    "total_tax": 28000
+   }
+  },
+  {
+   "id": "CFAP-5-082",
+   "outcome": "CFAP-5.A4",
+   "rule": "us_tax.state_apportionment",
+   "problem": "Throwback and double sales weight, no property",
+   "inputs": {
+    "business_income": 1000000,
+    "everywhere": {
+     "sales": 10000000,
+     "payroll": 2000000
+    },
+    "states": [
+     {
+      "name": "Z",
+      "rate_percent": 8,
+      "formula": "double_sales",
+      "sales": 2000000,
+      "thrown_back_sales": 1000000,
+      "payroll": 1000000,
+      "allocated_income": 10000
+     }
+    ]
+   },
+   "expected": {
+    "states.0.share_percent": 36.666667,
+    "states.0.income": 376666.67,
+    "states.0.tax": 30133.33
+   }
+  },
+  {
+   "id": "CFAP-5-083",
+   "outcome": "CFAP-5.B3",
+   "rule": "us_tax.nexus_test",
+   "problem": "Online seller in six states",
+   "inputs": {
+    "states": [
+     {
+      "state": "CA",
+      "sales": 400000
+     },
+     {
+      "state": "NY",
+      "sales": 600000,
+      "number_of_sales": 50
+     },
+     {
+      "state": "NJ",
+      "sales": 20000,
+      "number_of_sales": 250
+     },
+     {
+      "state": "OR",
+      "sales": 1000000
+     },
+     {
+      "state": "IL",
+      "sales": 90000,
+      "number_of_sales": 500
+     },
+     {
+      "state": "WA",
+      "sales": 10,
+      "physical_presence": true
+     }
+    ]
+   },
+   "expected": {
+    "register_in": [
+     "NJ",
+     "WA"
+    ]
+   }
+  },
+  {
+   "id": "CFAP-5-084",
+   "outcome": "CFAP-5.B4",
+   "rule": "us_tax.nexus_test",
+   "tag": "edge",
+   "problem": "Connecticut needs both lines",
+   "inputs": {
+    "states": [
+     {
+      "state": "CT",
+      "sales": 150000,
+      "number_of_sales": 199
+     },
+     {
+      "state": "CT",
+      "sales": 100000,
+      "number_of_sales": 200
+     }
+    ]
+   },
+   "expected": {
+    "states.0.must_register": false,
+    "states.1.must_register": true
+   }
+  },
+  {
+   "id": "CFAP-5-085",
+   "outcome": "CFAP-5.B6",
+   "rule": "us_tax.federal_excise",
+   "problem": "Charter flight from the IRS instructions and fuel",
+   "inputs": {
+    "tax_year": 2026,
+    "items": [
+     {
+      "type": "domestic_flight",
+      "amount": 1000,
+      "segments": 14
+     },
+     {
+      "type": "gasoline",
+      "amount": 10000
+     }
+    ]
+   },
+   "expected": {
+    "items.0.tax": 149.2,
+    "items.1.tax": 1840,
+    "total": 1989.2
+   }
+  },
+  {
+   "id": "CFAP-5-086",
+   "outcome": "CFAP-5.B6",
+   "rule": "us_tax.federal_excise",
+   "tag": "edge",
+   "problem": "Cash sent abroad in 2025",
+   "inputs": {
+    "tax_year": 2025,
+    "items": [
+     {
+      "type": "cash_remittance_abroad",
+      "amount": 1000
+     }
+    ]
+   },
+   "status": "not_in_force"
+  },
+  {
+   "id": "CFAP-5-087",
+   "outcome": "CFAP-5.B2",
+   "rule": "vat.year_adjustment",
+   "problem": "Two periods and a machine",
+   "inputs": {
+    "periods": [
+     {
+      "taxable_sales": 800,
+      "exempt_sales": 200,
+      "shared_input_tax": 100
+     },
+     {
+      "taxable_sales": 500,
+      "exempt_sales": 500,
+      "shared_input_tax": 60
+     }
+    ],
+    "capital_items": [
+     {
+      "name": "Machine",
+      "input_tax": 1000,
+      "adjustment_years": 5,
+      "first_year_recovery_percent": 80
+     }
+    ]
+   },
+   "expected": {
+    "yearly_recovery_percent": 65,
+    "input_tax_for_year": 104,
+    "shared_adjustment": -6,
+    "capital_items.0.adjustment": -30,
+    "total_adjustment": -36,
+    "direction": "pay back"
+   }
+  },
+  {
+   "id": "CFAP-5-088",
+   "outcome": "CFAP-5.B2",
+   "rule": "vat.year_adjustment",
+   "tag": "edge",
+   "problem": "Percentage rounded up",
+   "inputs": {
+    "periods": [
+     {
+      "taxable_sales": 701,
+      "exempt_sales": 299,
+      "shared_input_tax": 100
+     }
+    ],
+    "round_up_percent": true
+   },
+   "expected": {
+    "yearly_recovery_percent": 71,
+    "input_tax_for_year": 71
+   }
+  },
+  {
+   "id": "CFAP-5-089",
+   "outcome": "CFAP-5.B3",
+   "rule": "vat.registration_test",
+   "problem": "Growing shop",
+   "inputs": {
+    "monthly_sales": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     15,
+     15,
+     15
+    ],
+    "threshold": 125
+   },
+   "expected": {
+    "must_register": true,
+    "month_passed": 14,
+    "twelve_month_sales": 130
+   }
+  },
+  {
+   "id": "CFAP-5-090",
+   "outcome": "CFAP-5.B3",
+   "rule": "vat.registration_test",
+   "problem": "Large order next month, and a shop that may leave",
+   "inputs": {
+    "monthly_sales": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "threshold": 100,
+    "expected_next_30_days": 150,
+    "cancel_threshold": 90,
+    "expected_next_12_months": 60
+   },
+   "expected": {
+    "must_register": true,
+    "month_passed": "next 30 days",
+    "may_cancel": true
+   }
+  },
+  {
+   "id": "CFAP-5-091",
+   "outcome": "CFAP-5.B4",
+   "rule": "vat.cross_border",
+   "problem": "Foreign adviser, buyer can claim 60%",
+   "inputs": {
+    "price": 10000,
+    "vat_rate_percent": 20,
+    "recovery_percent": 60,
+    "withholding_percent": 10
+   },
+   "expected": {
+    "tax_charged": 2000,
+    "input_tax_claimed": 1200,
+    "cost_to_buyer": 10800,
+    "paid_to_supplier": 9000
+   }
+  },
+  {
+   "id": "CFAP-5-092",
+   "outcome": "CFAP-5.B1",
+   "rule": "vat.cross_border",
+   "problem": "Imported goods with customs duty",
+   "inputs": {
+    "price": 10000,
+    "vat_rate_percent": 20,
+    "kind": "goods",
+    "other_import_costs": 1000,
+    "customs_duty_percent": 5
+   },
+   "expected": {
+    "customs_duty": 550,
+    "value_for_tax": 11550,
+    "tax_charged": 2310,
+    "cost_to_buyer": 11550
+   }
+  },
+  {
+   "id": "CFAP-5-093",
+   "outcome": "CFAP-5.B1",
+   "rule": "vat.return",
+   "problem": "Taxable, zero-rated and exempt sales",
+   "inputs": {
+    "standard_rate_percent": 18,
+    "taxable_sales": 600000,
+    "zero_rated_sales": 200000,
+    "exempt_sales": 200000,
+    "input_tax_on_taxable_supplies": 50000,
+    "shared_input_tax": 20000
+   },
+   "expected": {
+    "output_tax": 108000,
+    "shared_input_tax_claimed": 16000,
+    "tax_payable": 42000
+   }
+  },
+  {
+   "id": "CFAP-5-094",
+   "outcome": "CFAP-5.B6",
+   "rule": "excise.duty",
+   "problem": "20% and 1 a unit, then 18% sales tax",
+   "inputs": {
+    "quantity": 1000,
+    "price_per_unit": 10,
+    "rate_percent": 20,
+    "duty_per_unit": 1,
+    "sales_tax_percent": 18
+   },
+   "expected": {
+    "duty": 3000,
+    "sales_tax": 2340,
+    "price_with_all_taxes": 15340
+   }
+  },
+  {
+   "id": "CFAP-5-095",
+   "outcome": "CFAP-5.B6",
+   "rule": "excise.duty",
+   "problem": "Higher of 20% and 2.50",
+   "inputs": {
+    "quantity": 1000,
+    "price_per_unit": 10,
+    "rate_percent": 20,
+    "duty_per_unit": 2.5,
+    "higher_of": true
+   },
+   "expected": {
+    "duty": 2500
+   }
+  },
+  {
+   "id": "CFAP-5-096",
+   "outcome": "CFAP-5.B6",
+   "rule": "excise.duty",
+   "problem": "Duty inside a price of 13",
+   "inputs": {
+    "quantity": 100,
+    "price_per_unit": 13,
+    "rate_percent": 20,
+    "duty_per_unit": 1,
+    "price_includes_duty": true,
+    "duty_paid_on_inputs": 50
+   },
+   "expected": {
+    "duty": 300,
+    "duty_to_pay": 250
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "substantial presence test for a visitor",
+   "expect": "us_tax.residency"
+  },
+  {
+   "query": "american works in dubai, how much salary is excluded",
+   "expect": "us_tax.foreign_earned_income"
+  },
+  {
+   "query": "credit for income tax paid in germany",
+   "expect": "us_tax.foreign_tax_credit"
+  },
+  {
+   "query": "withholding on royalty paid to a foreign company",
+   "expect": "us_tax.foreign_payment"
+  },
+  {
+   "query": "us branch of a foreign bank branch profits tax",
+   "expect": "us_tax.branch_profits"
+  },
+  {
+   "query": "gilti or ncti inclusion",
+   "expect": "us_tax.controlled_companies"
+  },
+  {
+   "query": "fdii deduction for exports",
+   "expect": "us_tax.export_income"
+  },
+  {
+   "query": "beat tax on payments to foreign parent",
+   "expect": "us_tax.base_erosion"
+  },
+  {
+   "query": "corporate alternative minimum tax camt",
+   "expect": "us_tax.corporate_minimum_tax"
+  },
+  {
+   "query": "interquartile range transfer price",
+   "expect": "intl_tax.transfer_price"
+  },
+  {
+   "query": "llc or s corp which saves more tax",
+   "expect": "us_tax.choice_of_form"
+  },
+  {
+   "query": "section 163(j) interest limitation",
+   "expect": "us_tax.interest_limit"
+  },
+  {
+   "query": "excess business loss",
+   "expect": "us_tax.business_loss"
+  },
+  {
+   "query": "section 382 limitation after acquisition",
+   "expect": "us_tax.loss_after_change"
+  },
+  {
+   "query": "distribution in excess of earnings and profits",
+   "expect": "us_tax.distribution"
+  },
+  {
+   "query": "stock redemption treated as sale or dividend",
+   "expect": "us_tax.redemption"
+  },
+  {
+   "query": "section 351 transfer of property to a corporation",
+   "expect": "us_tax.formation"
+  },
+  {
+   "query": "1031 exchange with boot",
+   "expect": "us_tax.like_kind_exchange"
+  },
+  {
+   "query": "installment sale gross profit percentage",
+   "expect": "us_tax.instalment_sale"
+  },
+  {
+   "query": "qualified small business stock exclusion",
+   "expect": "us_tax.small_business_stock"
+  },
+  {
+   "query": "accumulated earnings tax",
+   "expect": "us_tax.undistributed_profits"
+  },
+  {
+   "query": "research and development tax credit",
+   "expect": "us_tax.research_credit"
+  },
+  {
+   "query": "general business credit limitation",
+   "expect": "us_tax.business_credit_limit"
+  },
+  {
+   "query": "estimated tax of a large corporation",
+   "expect": "us_tax.corporate_instalments"
+  },
+  {
+   "query": "excise tax on stock buybacks",
+   "expect": "us_tax.buyback_tax"
+  },
+  {
+   "query": "how many years back can the irs audit",
+   "expect": "us_tax.limitation_dates"
+  },
+  {
+   "query": "substantial understatement penalty",
+   "expect": "us_tax.accuracy_penalty"
+  },
+  {
+   "query": "irs interest on late tax",
+   "expect": "us_tax.interest"
+  },
+  {
+   "query": "apportion income between states",
+   "expect": "us_tax.state_apportionment"
+  },
+  {
+   "query": "in which states do i have economic nexus",
+   "expect": "us_tax.nexus_test"
+  },
+  {
+   "query": "form 720 federal excise tax",
+   "expect": "us_tax.federal_excise"
+  },
+  {
+   "query": "partial exemption annual adjustment",
+   "expect": "vat.year_adjustment"
+  },
+  {
+   "query": "when must i register for vat",
+   "expect": "vat.registration_test"
+  },
+  {
+   "query": "reverse charge on imported services",
+   "expect": "vat.cross_border"
+  },
+  {
+   "query": "excise duty on cigarettes",
+   "expect": "excise.duty"
+  },
+  {
+   "query": "subpart f income",
+   "expect": "intl_tax.us_system"
+  },
+  {
+   "query": "permanent establishment under a tax treaty",
+   "expect": "intl_tax.treaties"
+  },
+  {
+   "query": "transfer pricing documentation",
+   "expect": "intl_tax.transfer_pricing"
+  },
+  {
+   "query": "pillar two global minimum tax",
+   "expect": "intl_tax.anti_avoidance"
+  },
+  {
+   "query": "report foreign bank account fbar",
+   "expect": "us_tax.foreign_reporting"
+  },
+  {
+   "query": "who can own an s corporation",
+   "expect": "us_tax.s_corporation"
+  },
+  {
+   "query": "tax-free reorganization",
+   "expect": "us_tax.reorganisations"
+  },
+  {
+   "query": "ways to reduce tax legally",
+   "expect": "us_tax.planning"
+  },
+  {
+   "query": "irs lien and levy",
+   "expect": "us_tax.collection"
+  },
+  {
+   "query": "backup withholding and form 1099",
+   "expect": "us_tax.withholding_system"
+  },
+  {
+   "query": "tax crimes and penalties",
+   "expect": "us_tax.penalties"
+  },
+  {
+   "query": "public law 86-272",
+   "expect": "us_tax.state_income_tax"
+  },
+  {
+   "query": "vat planning ideas",
+   "expect": "vat.strategies"
+  },
+  {
+   "query": "what is excise duty",
+   "expect": "excise.basics"
+  },
+  {
+   "query": "credible basis for tax planning advice",
+   "expect": "tax.planning_ethics"
+  }
+ ],
+ "out_of_scope": []
+}

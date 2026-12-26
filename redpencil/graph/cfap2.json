@@ -1,0 +1,2302 @@
+{
+ "outcomes": {
+  "CFAP-2.A1": {
+   "text": "Company law from formation to closing",
+   "kind": "calculation"
+  },
+  "CFAP-2.A2": {
+   "text": "Issuing securities",
+   "kind": "calculation"
+  },
+  "CFAP-2.A3": {
+   "text": "Law for listed companies",
+   "kind": "calculation"
+  },
+  "CFAP-2.A4": {
+   "text": "Independent directors",
+   "kind": "calculation"
+  },
+  "CFAP-2.A5": {
+   "text": "Meetings, resolutions and minutes",
+   "kind": "calculation"
+  },
+  "CFAP-2.B1": {
+   "text": "Mediation, conciliation and arbitration",
+   "kind": "concept"
+  },
+  "CFAP-2.B2": {
+   "text": "Oppression and mismanagement",
+   "kind": "concept"
+  },
+  "CFAP-2.B3": {
+   "text": "Mergers, restructuring and reorganisation",
+   "kind": "calculation"
+  },
+  "CFAP-2.B4": {
+   "text": "Corporate governance codes",
+   "kind": "calculation"
+  },
+  "CFAP-2.C1": {
+   "text": "Non-bank finance companies and funds",
+   "kind": "calculation"
+  },
+  "CFAP-2.C2": {
+   "text": "Insurance companies",
+   "kind": "calculation"
+  },
+  "CFAP-2.C3": {
+   "text": "Banking companies",
+   "kind": "calculation"
+  },
+  "CFAP-2.D1": {
+   "text": "Competition law",
+   "kind": "calculation"
+  },
+  "CFAP-2.D2": {
+   "text": "Foreign exchange and sanctions",
+   "kind": "concept"
+  },
+  "CFAP-2.D3": {
+   "text": "Money laundering and terror finance",
+   "kind": "concept"
+  },
+  "CFAP-2.D4": {
+   "text": "Governance of public sector companies",
+   "kind": "concept"
+  },
+  "CFAP-2.D5": {
+   "text": "Trusts",
+   "kind": "calculation"
+  },
+  "CFAP-2.D6": {
+   "text": "Code of ethics",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "securities.filing_deadline",
+   "title": "Due dates of securities filings",
+   "kind": "calculation",
+   "description": "Last day to file Forms 10-K, 10-Q, 8-K, 3, 4, 5, D and 1-U, and the shortest time a tender offer stays open.",
+   "keywords": [
+    "filing deadline",
+    "10-k due date",
+    "10-q due date",
+    "8-k four business days",
+    "form 4 due date",
+    "form d deadline",
+    "business days",
+    "late filing 12b-25",
+    "tender offer 20 business days",
+    "when must we file with the sec"
+   ],
+   "everyday": "when is the annual or quarterly report due at the SEC, late filing",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Exchange Act Rules 13a-1, 13a-13, 13a-11, 12b-25, 16a-3, 14e-1; Rule 503 of Regulation D"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A3",
+    "CFAP-2.A2"
+   ],
+   "function": "us_company:filing_deadline",
+   "framework_sensitive": false,
+   "related": [
+    "law.company_reporting"
+   ],
+   "pitfalls": [
+    "An event on a weekend starts the count on the next working day.",
+    "Large accelerated: public float of $700 million or more. Accelerated: $75 million or more, unless revenue is under $100 million and the float under $700 million."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "start_date"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "form_10_k",
+       "form_10_q",
+       "form_8_k",
+       "form_3",
+       "form_4",
+       "form_5",
+       "form_d",
+       "form_1_u",
+       "tender_offer_shortest",
+       "tender_offer_after_price_change"
+      ]
+     },
+     "start_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "10-K and 5: year end. 10-Q: quarter end. 8-K, 3, 4: day of the event or trade. D: first sale. Tender offer: first day"
+     },
+     "filer_status": {
+      "enum": [
+       "large_accelerated",
+       "accelerated",
+       "non_accelerated"
+      ],
+      "description": "10-K and 10-Q only"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.ownership_report",
+   "title": "Schedule 13D or 13G",
+   "kind": "calculation",
+   "description": "Which report a holder of more than 5% of a listed class must file, and by when.",
+   "keywords": [
+    "beneficial ownership",
+    "schedule 13d",
+    "schedule 13g",
+    "5% holder",
+    "crossed 5%",
+    "acquired more than five percent",
+    "passive investor",
+    "activist investor",
+    "takeover disclosure",
+    "substantial acquisition of shares"
+   ],
+   "everyday": "I own more than 5% of a listed company, whom must I tell, big shareholder report",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Exchange Act s.13(d) and (g); Rules 13d-1 and 13d-2 (as amended 2024)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A3"
+   ],
+   "function": "us_company:ownership_report",
+   "framework_sensitive": false,
+   "related": [
+    "securities.short_swing",
+    "securities.takeovers"
+   ],
+   "pitfalls": [
+    "People who act together count as one group.",
+    "The five days start the day after 5% is passed, not when the trade settles."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "percent",
+     "holder",
+     "event_date"
+    ],
+    "properties": {
+     "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "After the event"
+     },
+     "holder": {
+      "enum": [
+       "active",
+       "passive",
+       "institution",
+       "exempt"
+      ],
+      "description": "active: wants to influence control. institution: bank, fund, adviser, insurer without that aim. exempt: held above 5% before the company was registered or without a purchase"
+     },
+     "event_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "event": {
+      "enum": [
+       "crossed_5",
+       "crossed_10",
+       "important_change",
+       "no_longer_passive"
+      ]
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.short_swing",
+   "title": "Short-swing profit of insiders",
+   "kind": "calculation",
+   "description": "Profit from buying and selling within less than six months that goes back to the company, matched for the highest result.",
+   "keywords": [
+    "short swing profit",
+    "section 16(b)",
+    "insider profit within six months",
+    "disgorgement",
+    "lowest price in highest price out",
+    "director bought and sold shares"
+   ],
+   "everyday": "director bought and sold within six months, boss traded own company shares quickly, chief executive or officer purchased shares and disposed of them months later",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Exchange Act s.16(b)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A3"
+   ],
+   "function": "us_company:short_swing_profit",
+   "framework_sensitive": false,
+   "related": [
+    "securities.ownership_report",
+    "securities.insider_trading"
+   ],
+   "pitfalls": [
+    "It does not matter whether the person had inside information.",
+    "A sale before the purchase counts too."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "trades"
+    ],
+    "properties": {
+     "trades": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "date",
+        "shares",
+        "price"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "buy",
+          "sell"
+         ]
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "shares": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per share"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.resale_limit",
+   "title": "Resale of restricted and insiders' shares (Rule 144)",
+   "kind": "calculation",
+   "description": "Holding period, three-month volume limit and Form 144 test.",
+   "keywords": [
+    "rule 144",
+    "restricted shares",
+    "resale of restricted stock",
+    "affiliate sales",
+    "volume limitation",
+    "holding period of restricted securities",
+    "form 144",
+    "sell unregistered shares"
+   ],
+   "everyday": "when may I sell shares I got privately, how many insider shares can be sold",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "17 CFR 230.144"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A2",
+    "CFAP-2.A3"
+   ],
+   "function": "us_company:resale_limit",
+   "framework_sensitive": false,
+   "related": [
+    "law.share_issue"
+   ],
+   "pitfalls": [
+    "Former shell companies have stricter rules.",
+    "The company must also remove the legend on the shares."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "affiliate",
+     "restricted"
+    ],
+    "properties": {
+     "affiliate": {
+      "type": "boolean",
+      "description": "Insider or controlling holder, now or in the last three months"
+     },
+     "restricted": {
+      "type": "boolean",
+      "description": "Bought in a private sale"
+     },
+     "months_held": {
+      "type": "number",
+      "minimum": 0
+     },
+     "company_reports": {
+      "type": "boolean",
+      "description": "Files with the SEC and is up to date. Default: true"
+     },
+     "shares_outstanding": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Of the class"
+     },
+     "average_weekly_volume": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Last four weeks"
+     },
+     "listed": {
+      "type": "boolean",
+      "description": "On a national exchange. Default: true"
+     },
+     "sold_in_last_three_months": {
+      "type": "number",
+      "minimum": 0
+     },
+     "planned_shares": {
+      "type": "number",
+      "minimum": 0
+     },
+     "share_price": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.crowdfunding_limit",
+   "title": "How much a person may invest in crowdfunding",
+   "kind": "calculation",
+   "description": "Twelve-month limit across all Regulation Crowdfunding offers.",
+   "keywords": [
+    "crowdfunding limit",
+    "regulation crowdfunding",
+    "form c",
+    "investor limit",
+    "non-accredited investor maximum"
+   ],
+   "everyday": "small investor puts money in a startup online, how much am I allowed",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "17 CFR 227.100"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A2"
+   ],
+   "function": "us_company:crowdfunding_limit",
+   "framework_sensitive": false,
+   "related": [
+    "law.share_issue"
+   ],
+   "pitfalls": [
+    "The company itself may raise up to $5 million in 12 months this way."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "annual_income",
+     "net_worth"
+    ],
+    "properties": {
+     "annual_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_worth": {
+      "type": "number",
+      "description": "Without the main home"
+     },
+     "accredited": {
+      "type": "boolean"
+     },
+     "invested_in_last_12_months": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In all crowdfunding offers"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "governance.director_independence",
+   "title": "Is a director independent?",
+   "kind": "calculation",
+   "description": "Tests of NYSE and Nasdaq, plus the audit committee rule.",
+   "keywords": [
+    "independent director",
+    "director independence",
+    "$120",
+    "000 compensation",
+    "2% of revenue",
+    "bright line tests",
+    "audit committee member link",
+    "rule 10a-3",
+    "non-executive director link"
+   ],
+   "everyday": "board member used to work here, director has business with the company",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "NYSE Listed Company Manual 303A.02; Nasdaq Rule 5605(a)(2); Exchange Act Rule 10A-3"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A4",
+    "CFAP-2.B4"
+   ],
+   "function": "us_company:director_independence",
+   "framework_sensitive": false,
+   "related": [
+    "governance.board_check",
+    "law.directors"
+   ],
+   "pitfalls": [
+    "Passing the tests is not enough: the board must decide on all facts."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "exchange"
+    ],
+    "properties": {
+     "exchange": {
+      "enum": [
+       "nyse",
+       "nasdaq"
+      ]
+     },
+     "employee_in_last_3_years": {
+      "type": "boolean",
+      "description": "The director, or close family as an executive officer"
+     },
+     "highest_pay_in_12_months": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From the company, in any 12 months of the last three years, without board fees and pensions"
+     },
+     "audit_link_in_last_3_years": {
+      "type": "boolean",
+      "description": "Worked on the company's audit, or is a partner of the audit firm"
+     },
+     "interlocking_pay_committee": {
+      "type": "boolean"
+     },
+     "payments_to_other_company": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In one year of the last three, to or from a company where the director works"
+     },
+     "other_company_revenue": {
+      "type": "number",
+      "minimum": 0,
+      "description": "NYSE: yearly revenue of the director's company"
+     },
+     "recipient_revenue": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Nasdaq: yearly revenue of the side that was paid"
+     },
+     "on_audit_committee": {
+      "type": "boolean"
+     },
+     "other_fees_from_company": {
+      "type": "boolean",
+      "description": "Any consulting or advisory fee"
+     },
+     "holds_over_10_percent": {
+      "type": "boolean"
+     },
+     "board_finds_material_link": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "governance.board_check",
+   "title": "Does the board meet the listing rules?",
+   "kind": "calculation",
+   "description": "Independent majority and the audit, pay and nominating committees.",
+   "keywords": [
+    "board composition",
+    "majority independent board",
+    "audit committee composition",
+    "compensation committee",
+    "nominating committee",
+    "listing standards",
+    "controlled company",
+    "three members"
+   ],
+   "everyday": "enough outside directors, does our board follow stock exchange rules",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "NYSE Listed Company Manual 303A; Nasdaq Rules 5605 and 5615"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A4",
+    "CFAP-2.B4"
+   ],
+   "function": "us_company:board_check",
+   "framework_sensitive": false,
+   "related": [
+    "governance.director_independence",
+    "governance.codes"
+   ],
+   "pitfalls": [
+    "Use governance.director_independence for each director first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "exchange",
+     "directors"
+    ],
+    "properties": {
+     "exchange": {
+      "enum": [
+       "nyse",
+       "nasdaq"
+      ]
+     },
+     "directors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "independent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "independent": {
+         "type": "boolean"
+        },
+        "audit_committee": {
+         "type": "boolean"
+        },
+        "compensation_committee": {
+         "type": "boolean"
+        },
+        "nominating_committee": {
+         "type": "boolean"
+        },
+        "financial_expert": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "controlled_company": {
+      "type": "boolean",
+      "description": "One holder or group has over 50% of the votes and the company uses the exemption"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "competition.merger_notification",
+   "title": "Must a merger be notified (HSR)?",
+   "kind": "calculation",
+   "description": "Size tests, filing fee and waiting period before closing.",
+   "keywords": [
+    "hart-scott-rodino",
+    "hsr filing",
+    "premerger notification",
+    "merger filing fee",
+    "size of transaction",
+    "size of person",
+    "waiting period",
+    "notify the ftc",
+    "merger approval threshold"
+   ],
+   "everyday": "ask the government before buying a rival, big takeover approval, waiting period",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Clayton Act s.7A; 16 CFR 801-803; FTC notices of January 2025 and 2026"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D1",
+    "CFAP-2.B3"
+   ],
+   "function": "us_company:merger_notification",
+   "framework_sensitive": false,
+   "related": [
+    "competition.concentration",
+    "competition.law"
+   ],
+   "pitfalls": [
+    "Below the limits the agencies can still attack a merger.",
+    "Closing before the waiting period ends brings a daily fine."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "deal_value",
+     "closing_date"
+    ],
+    "properties": {
+     "deal_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Value of shares and assets held after the deal"
+     },
+     "closing_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "buyer_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly, whole group"
+     },
+     "buyer_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total, whole group"
+     },
+     "target_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "target_assets": {
+      "type": "number",
+      "minimum": 0
+     },
+     "target_makes_goods": {
+      "type": "boolean",
+      "description": "The target is a manufacturer. Default: true"
+     },
+     "cash_tender_or_bankruptcy": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "competition.concentration",
+   "title": "Market concentration (HHI) and mergers",
+   "kind": "calculation",
+   "description": "Herfindahl-Hirschman index before and after a merger, with the 2023 guideline limits.",
+   "keywords": [
+    "hhi",
+    "herfindahl",
+    "herfindahl-hirschman index",
+    "market concentration",
+    "market share merger",
+    "highly concentrated market",
+    "merger presumption"
+   ],
+   "everyday": "few big firms in the market, too much market share after joining",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "DOJ and FTC Merger Guidelines 2023, guideline 1"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D1"
+   ],
+   "function": "us_company:market_concentration",
+   "framework_sensitive": false,
+   "related": [
+    "competition.merger_notification",
+    "market.structures"
+   ],
+   "pitfalls": [
+    "The market must first be defined: product and area."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "shares"
+    ],
+    "properties": {
+     "shares": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "merging": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Names of the companies that merge"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "banking.capital",
+   "title": "Bank capital ratios",
+   "kind": "calculation",
+   "description": "CET1, tier 1, total and leverage ratios, prompt corrective action category and payout limit.",
+   "keywords": [
+    "capital adequacy",
+    "capital adequacy ratio",
+    "basel iii",
+    "cet1 ratio",
+    "tier 1 capital",
+    "risk-weighted assets",
+    "leverage ratio",
+    "well capitalized",
+    "prompt corrective action",
+    "capital conservation buffer",
+    "bank capital requirement"
+   ],
+   "everyday": "does the bank have enough own money, bank safety buffers",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "12 CFR 3, 217 and 324; prompt corrective action 12 USC 1831o"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C3"
+   ],
+   "function": "us_company:bank_capital",
+   "framework_sensitive": false,
+   "related": [
+    "banking.regulation"
+   ],
+   "pitfalls": [
+    "Common weights today: cash and US government 0, US agencies and banks 20, prime home loans 50, companies and most others 100, high-volatility building loans 150.",
+    "Other countries use the Basel rules with their own minimums."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "common_equity_tier_1",
+     "average_assets"
+    ],
+    "properties": {
+     "common_equity_tier_1": {
+      "type": "number",
+      "description": "After deductions"
+     },
+     "average_assets": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Total, less amounts deducted from tier 1"
+     },
+     "additional_tier_1": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tier_2": {
+      "type": "number",
+      "minimum": 0
+     },
+     "risk_weighted_assets": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "exposures": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "risk_weight_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "risk_weight_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1250
+        },
+        "conversion_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Items off the balance sheet. Default: 100"
+        }
+       }
+      }
+     },
+     "tangible_equity": {
+      "type": "number"
+     },
+     "buffer_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default: 2.5"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "banking.deposit_insurance",
+   "title": "Deposit insurance cover",
+   "kind": "calculation",
+   "description": "Insured and uninsured deposits of each owner at one bank.",
+   "keywords": [
+    "fdic insurance",
+    "deposit insurance limit",
+    "$250",
+    "000",
+    "insured deposits",
+    "uninsured deposits",
+    "bank failure depositors",
+    "joint account insurance"
+   ],
+   "everyday": "are my savings safe if the bank fails, bank goes bust, how much is protected",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "12 CFR 330; 12 USC 1821(a)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C3"
+   ],
+   "function": "us_company:deposit_insurance",
+   "framework_sensitive": false,
+   "related": [
+    "banking.regulation"
+   ],
+   "pitfalls": [
+    "Branches of one bank count together, different banks do not."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "accounts"
+    ],
+    "properties": {
+     "accounts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "category",
+        "owners",
+        "amount"
+       ],
+       "properties": {
+        "category": {
+         "enum": [
+          "single",
+          "joint",
+          "retirement",
+          "trust",
+          "business"
+         ],
+         "description": "trust includes payable-on-death accounts"
+        },
+        "owners": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 20,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "beneficiaries": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 50,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     },
+     "limit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default: 250000"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "insurance.regulatory_capital",
+   "title": "Risk-based capital of an insurer",
+   "kind": "calculation",
+   "description": "Ratio of capital to the authorized control level and the action it triggers.",
+   "keywords": [
+    "risk-based capital",
+    "rbc ratio",
+    "insurer solvency",
+    "authorized control level",
+    "company action level",
+    "naic",
+    "insurance solvency margin"
+   ],
+   "everyday": "does the insurer have enough money for its risks",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "NAIC Risk-Based Capital for Insurers Model Act (#312)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C2"
+   ],
+   "function": "us_company:insurer_capital",
+   "framework_sensitive": false,
+   "related": [
+    "insurance.regulation"
+   ],
+   "pitfalls": [
+    "The authorized control level is half of the total risk-based capital. Reports show both, so check which one is given."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "total_adjusted_capital"
+    ],
+    "properties": {
+     "total_adjusted_capital": {
+      "type": "number"
+     },
+     "authorized_control_level": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "If given in the report"
+     },
+     "risk_charges": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "By name: 'affiliates' is added in full, the others under the square root"
+     },
+     "combined_ratio_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Property insurers: for the trend test"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.reorganisation_plan",
+   "title": "Can a chapter 11 plan be confirmed?",
+   "kind": "calculation",
+   "description": "Votes of each class, best interests test, cramdown and absolute priority.",
+   "keywords": [
+    "chapter 11 plan",
+    "plan of reorganization",
+    "creditor vote two thirds",
+    "cramdown",
+    "absolute priority rule",
+    "best interests test",
+    "impaired class",
+    "confirmation of plan",
+    "subchapter v",
+    "scheme of arrangement with creditors"
+   ],
+   "everyday": "creditors voted on the rescue plan, bankrupt company pays part of its debts",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "11 USC 1126, 1129 and 1191"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B3"
+   ],
+   "function": "us_company:reorganisation_plan",
+   "framework_sensitive": false,
+   "related": [
+    "law.creditor_priority",
+    "law.restructuring"
+   ],
+   "pitfalls": [
+    "Creditors who do not vote are not counted.",
+    "A class that gets nothing counts as rejecting."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "classes"
+    ],
+    "properties": {
+     "classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "paid_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "secured",
+          "unsecured",
+          "equity"
+         ]
+        },
+        "paid_percent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Value given by the plan, percent of the claim"
+        },
+        "impaired": {
+         "type": "boolean",
+         "description": "Rights are changed. Default: true"
+        },
+        "amount_for": {
+         "type": "number",
+         "minimum": 0
+        },
+        "amount_against": {
+         "type": "number",
+         "minimum": 0
+        },
+        "number_for": {
+         "type": "number",
+         "minimum": 0
+        },
+        "number_against": {
+         "type": "number",
+         "minimum": 0
+        },
+        "liquidation_percent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "What the class would get in a winding up"
+        },
+        "only_insiders": {
+         "type": "boolean"
+        }
+       }
+      },
+      "description": "From the highest rank to the lowest"
+     },
+     "small_business": {
+      "type": "boolean",
+      "description": "Subchapter V case"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "funds.limits",
+   "title": "Investment limits of a fund",
+   "kind": "calculation",
+   "description": "Diversification, 25% limit, illiquid assets, debt cover and income test of a US mutual fund.",
+   "keywords": [
+    "mutual fund investment limits",
+    "diversified fund 75-5-10",
+    "regulated investment company test",
+    "25% in one issuer",
+    "15% illiquid",
+    "asset coverage 300%",
+    "fund exposure limit",
+    "collective investment scheme limits"
+   ],
+   "everyday": "how much of the fund may go into one company",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Investment Company Act of 1940 s.5(b) and 18(f); Rule 22e-4; Internal Revenue Code s.851"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C1"
+   ],
+   "function": "us_company:fund_limits",
+   "framework_sensitive": false,
+   "related": [
+    "funds.regulation",
+    "funds.unit_value"
+   ],
+   "pitfalls": [
+    "A limit passed only because prices moved is not a breach, a new purchase is."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "total_assets",
+     "holdings"
+    ],
+    "properties": {
+     "total_assets": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "holdings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "percent_of_votes": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Held in that company"
+        },
+        "cash_or_government": {
+         "type": "boolean"
+        },
+        "illiquid": {
+         "type": "boolean",
+         "description": "Cannot be sold in seven days without moving the price"
+        }
+       }
+      }
+     },
+     "bank_debt": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_liabilities": {
+      "type": "number",
+      "minimum": 0
+     },
+     "qualifying_income_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Dividends, interest and gains, part of gross income"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "trusts.income_and_principal",
+   "title": "Trust accounts: income and principal",
+   "kind": "calculation",
+   "description": "Splits receipts and payments between the income beneficiary and those who get the capital.",
+   "keywords": [
+    "trust accounting",
+    "income and principal",
+    "life tenant",
+    "remainderman",
+    "trustee fee split",
+    "unitrust",
+    "income beneficiary",
+    "trust corpus",
+    "estate accounts"
+   ],
+   "everyday": "money left for a child, who gets the rent and who gets the house, wife gets income and children the rest",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Fiduciary Income and Principal Act; Uniform Principal and Income Act"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D5"
+   ],
+   "function": "us_company:trust_accounts",
+   "framework_sensitive": false,
+   "related": [
+    "trusts.law"
+   ],
+   "pitfalls": [
+    "Trust income is not the same as taxable income."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "kind",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "interest",
+          "cash_dividend",
+          "rent",
+          "business_income",
+          "royalty",
+          "sale_of_asset",
+          "stock_split_or_stock_dividend",
+          "insurance_on_principal",
+          "liquidating_distribution",
+          "ordinary_repairs",
+          "property_tax",
+          "insurance_premium",
+          "interest_paid",
+          "trustee_fee",
+          "accounting_and_court_costs",
+          "capital_improvement",
+          "loan_principal_paid",
+          "estate_tax",
+          "tax_on_gains",
+          "tax_on_income"
+         ]
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "income_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Only if the deed sets its own split"
+        }
+       }
+      }
+     },
+     "opening_principal": {
+      "type": "number",
+      "minimum": 0
+     },
+     "royalty_income_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "unitrust_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "If the trust pays a fixed percent of its value"
+     },
+     "average_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "paid_to_income_beneficiary": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.public_offering",
+   "title": "Going public and later offers",
+   "kind": "concept",
+   "description": "Steps of an initial public offering, what may be said and who is liable.",
+   "keywords": [
+    "ipo",
+    "initial public offering",
+    "prospectus",
+    "registration statement s-1",
+    "quiet period",
+    "underwriter",
+    "going public",
+    "shelf registration",
+    "s-3",
+    "listing of shares",
+    "offer for sale",
+    "section 11 liability"
+   ],
+   "everyday": "list on the stock exchange, sell shares to the public, steps",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Securities Act of 1933 s.5, 11 and 12"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A2"
+   ],
+   "related": [
+    "law.share_issue",
+    "securities.filing_deadline"
+   ],
+   "content": [
+    "Prepare: audited accounts of two or three years by a PCAOB firm, clean ownership records, board and committees ready, choose the exchange and underwriters.",
+    "File Form S-1. A first draft may be sent in private. The SEC comments, the company answers, and the road show starts at least 15 days after the public filing.",
+    "Before filing: no offers, except test talks with large investors. After filing: offers with the draft prospectus. After it is effective: sales with the final prospectus.",
+    "Underwriters buy all shares (firm commitment) or only try to sell (best efforts). Insiders usually may not sell for 180 days.",
+    "Listed for a year and up to date with reports: the short Form S-3 with a shelf, so shares can be sold quickly later.",
+    "Liability for a false registration statement (s.11): the company without any fault; directors, underwriters and experts such as the auditor unless they can show due care for their part.",
+    "Smaller ways: Regulation A, Regulation D and crowdfunding (law.share_issue). A direct listing sells existing shares without underwriters."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.takeovers",
+   "title": "Takeovers, tender offers and proxy fights",
+   "kind": "concept",
+   "description": "Rules when someone tries to buy or control a listed company.",
+   "keywords": [
+    "takeover",
+    "tender offer rules",
+    "hostile bid",
+    "proxy fight",
+    "poison pill",
+    "going private",
+    "proxy statement",
+    "substantial acquisition",
+    "defence against takeover",
+    "williams act",
+    "shareholder proposal"
+   ],
+   "everyday": "hostile bid, somebody wants to buy all shares, fight for control",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Williams Act; Exchange Act s.13(e), 14(a), 14(d) and 14(e)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A3",
+    "CFAP-2.B3"
+   ],
+   "related": [
+    "securities.ownership_report",
+    "law.mergers"
+   ],
+   "content": [
+    "Above 5%: Schedule 13D or 13G (securities.ownership_report). US law has no rule that forces a bid for all shares. The UK, the EU and many other countries do, often at 30%.",
+    "Tender offer: open at least 20 business days, and 10 more after a price change. Offer to all holders of the class, best price paid to everyone, holders may withdraw while it is open, and take shares in proportion if too many come in. The target tells holders its view within 10 business days.",
+    "Proxy fight: both sides list all candidates on one universal card. The proxy statement is filed with the SEC.",
+    "Shareholder proposals (Rule 14a-8) are still allowed in company papers, but in September 2026 the SEC proposed to end the rule. No final rule was found by December 2026.",
+    "Defences: rights plan (poison pill), staggered board, white knight, buyback. In Delaware the board must have seen a real threat and act in proportion. Once a sale of control is certain, it must seek the best price.",
+    "Going private by an insider: extra papers on fairness (Rule 13e-3). An independent committee and a vote of the other holders give the best protection."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "securities.insider_trading",
+   "title": "Insider trading and fair disclosure",
+   "kind": "concept",
+   "description": "Who may not trade, trading plans, penalties and Regulation FD.",
+   "keywords": [
+    "insider trading",
+    "inside information",
+    "material nonpublic information",
+    "tipping",
+    "10b5-1 plan",
+    "trading window",
+    "regulation fd",
+    "selective disclosure",
+    "blackout period",
+    "market manipulation"
+   ],
+   "everyday": "used secret information to trade, tip from a friend at the company",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Exchange Act s.10(b), 20A and 21A; Rules 10b-5 and 10b5-1; Regulation FD"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A3"
+   ],
+   "related": [
+    "securities.short_swing"
+   ],
+   "content": [
+    "It is unlawful to trade, or to tip others, on important facts that are not public, if this breaks a duty of trust. Insiders, advisers such as auditors, and those who take secrets from their employer are all covered.",
+    "Important means that a reasonable investor would care. Public means that the market had time to learn it.",
+    "Trading plan (Rule 10b5-1): written in good faith without inside facts. Directors and officers wait at least 90 days, up to 120, others except the company 30 days. No overlapping plans.",
+    "Companies should have a trading policy, closed periods before results, a list of insiders and approval before trades.",
+    "Regulation FD: if a company tells an important fact to analysts or holders, it must tell everyone at the same time, or promptly if by mistake.",
+    "Penalties: repay the profit, a fine of up to three times the profit, and prison of up to 20 years. Accountants also lose their licence."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.minority_protection",
+   "title": "Oppression, mismanagement and shareholder suits",
+   "kind": "concept",
+   "description": "What minority owners can do against those in control.",
+   "keywords": [
+    "oppression",
+    "mismanagement",
+    "minority shareholders rights",
+    "derivative suit",
+    "derivative action",
+    "unfair prejudice",
+    "squeeze out",
+    "freeze out",
+    "deadlock",
+    "judicial dissolution",
+    "inspection of books",
+    "appraisal rights"
+   ],
+   "everyday": "big owner treats small shareholders unfairly, squeezed out, majority abuses power",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.7.40-7.47, 14.30 and 14.34; Delaware General Corporation Law s.220, 226 and 327"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B2"
+   ],
+   "related": [
+    "law.company_control",
+    "law.mediation"
+   ],
+   "content": [
+    "First steps: read the articles, bylaws and shareholder agreement, ask to see the books for a proper purpose, and write to the board.",
+    "Direct suit: the holder was harmed, for example a blocked vote. Derivative suit: the company was harmed, for example by a director's self-dealing, and the money goes to the company.",
+    "Derivative suit: hold shares at the time of the wrong and until the end, and first ask the board to sue. Under the Model Act wait 90 days. In Delaware show why asking would be useless.",
+    "Oppression in a close company: acts that defeat what the owner could reasonably expect, such as dismissal, no dividends while others take high pay, or no information.",
+    "A court can order a buy-out at fair value, appoint a custodian or receiver, or close the company. Fraud, waste and deadlock are also grounds. States differ, and Delaware gives less help to close companies without a contract.",
+    "Fair value often leaves out minority and marketability discounts.",
+    "Prevent it: agreements with tag-along rights, vetoes, a buy-sell price formula, a dividend policy and a way to settle disputes."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.mediation",
+   "title": "Mediation and conciliation",
+   "kind": "concept",
+   "description": "How a neutral person helps the sides to settle.",
+   "keywords": [
+    "mediation",
+    "conciliation",
+    "mediator",
+    "alternative dispute resolution",
+    "settlement agreement",
+    "settle without court",
+    "singapore convention",
+    "med-arb"
+   ],
+   "everyday": "settle a dispute without court, neutral person helps",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Mediation Act; Federal Arbitration Act; Singapore Convention on Mediation"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B1"
+   ],
+   "related": [
+    "law.arbitration"
+   ],
+   "content": [
+    "The mediator has no power to decide. A conciliator is more active and may propose terms. The arbitrator decides (law.arbitration).",
+    "Steps: agree to mediate, choose the person, exchange short papers, joint meeting, private talks with each side, offers, written settlement.",
+    "What is said stays secret and cannot be used in court later. Exceptions: threats, crimes and a signed settlement.",
+    "A signed settlement is a contract. It becomes a court order only if a court records it.",
+    "International settlements can be enforced under the Singapore Convention in countries that joined. The United States signed but had not ratified it, so check.",
+    "Good clauses go step by step: talks between managers, then mediation within a set time, then arbitration or court. Name the rules, place, language and who pays.",
+    "Use it when the sides will keep working together. Avoid it if an urgent court order, a precedent or a fraud finding is needed."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.mergers",
+   "title": "Mergers and other deals",
+   "kind": "concept",
+   "description": "Ways to join companies, votes, duties and rights of those who disagree.",
+   "keywords": [
+    "merger",
+    "amalgamation",
+    "share purchase",
+    "asset purchase",
+    "triangular merger",
+    "short-form merger",
+    "merger approval steps",
+    "due diligence",
+    "fairness opinion",
+    "dissenting shareholders",
+    "demerger law"
+   ],
+   "everyday": "two companies join, legal steps",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA chapters 11-13; Delaware General Corporation Law s.251, 253 and 262"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B3",
+    "CFAP-2.A1"
+   ],
+   "related": [
+    "securities.takeovers",
+    "competition.merger_notification",
+    "group.goodwill"
+   ],
+   "content": [
+    "Share purchase: the buyer gets the company with all debts. Asset purchase: it picks assets and debts, but contracts may need consent. Merger: everything passes by law. A triangular merger uses a subsidiary of the buyer to keep the target's debts apart.",
+    "Steps: secrecy agreement, letter of intent, due diligence, agreement, board approval, shareholder vote, filings and consents, closing.",
+    "Vote: normally a majority of all votes of the target. The buyer's holders vote if it issues many new shares: 20% or more under exchange rules.",
+    "Short form: a parent with 90% can merge without a vote of the others.",
+    "Appraisal: holders who object can ask a court for the fair value in cash, if they gave notice, did not vote yes and kept the shares. Often not for listed shares swapped for listed shares.",
+    "Agreement terms: price and adjustments, promises about the facts, duties until closing, break fee, right to walk away after a serious bad change, repayment for broken promises.",
+    "Check early: antitrust notice (competition.merger_notification), foreign buyers (CFIUS), sector regulators, tax form and staff notices (WARN Act, 60 days)."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.restructuring",
+   "title": "Restructuring and bankruptcy",
+   "kind": "concept",
+   "description": "Choices of a company that cannot pay, from talks with lenders to liquidation.",
+   "keywords": [
+    "restructuring",
+    "bankruptcy",
+    "chapter 7",
+    "chapter 11",
+    "automatic stay",
+    "insolvency options",
+    "workout",
+    "debtor in possession",
+    "preference payment",
+    "clawback of payments",
+    "corporate rehabilitation",
+    "winding up",
+    "363 sale"
+   ],
+   "everyday": "company cannot pay its debts, court protection, close or rescue",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Bankruptcy Code (11 USC)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B3"
+   ],
+   "related": [
+    "law.reorganisation_plan",
+    "law.creditor_priority"
+   ],
+   "content": [
+    "Out of court: longer terms, waivers, swap of debt for shares, sale of a business. Cheap and quiet, but every lender must agree.",
+    "Chapter 11: the company keeps running under its own managers while it makes a plan. Chapter 7: a trustee sells everything. Chapter 15: help for a foreign case.",
+    "Subchapter V: for small businesses. Faster, no creditors' committee, only the company proposes a plan. Debt limit $7.5 million for cases from 10 November 2026.",
+    "Automatic stay: on filing, claims, lawsuits and seizures stop.",
+    "New loans during the case can rank first with court approval. Contracts and leases can be kept or dropped. Assets can be sold free of claims (s.363).",
+    "Payments to creditors in the last 90 days, one year for insiders, can be taken back. So can transfers for too little value in the last two years, longer under state law.",
+    "A plan prepared and voted before filing (pre-packaged) can finish in weeks.",
+    "Order of payment: law.creditor_priority. Votes on a plan: law.reorganisation_plan. Insolvent companies: directors still owe duties to the company, and creditors may sue in its name."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "governance.codes",
+   "title": "Corporate governance rules and codes",
+   "kind": "concept",
+   "description": "Sarbanes-Oxley, Dodd-Frank, exchange rules and what good boards do.",
+   "keywords": [
+    "corporate governance",
+    "governance code",
+    "governance rules",
+    "sarbanes-oxley",
+    "sarbanes-oxley requirements",
+    "dodd-frank",
+    "say on pay",
+    "clawback policy",
+    "board committees",
+    "separate chair and ceo",
+    "comply or explain",
+    "oecd principles",
+    "board evaluation",
+    "whistleblower"
+   ],
+   "everyday": "rules for good boards",
+   "frameworks": [
+    "universal",
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Sarbanes-Oxley Act 2002; Dodd-Frank Act 2010; NYSE and Nasdaq rules"
+    },
+    {
+     "framework": "universal",
+     "ref": "G20/OECD Principles of Corporate Governance 2023"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.B4",
+    "CFAP-2.A4"
+   ],
+   "related": [
+    "governance.board_check",
+    "law.directors"
+   ],
+   "content": [
+    "Sarbanes-Oxley: chief executive and finance chief sign the reports (s.302, 906), report on internal control (s.404), audit committee hires and watches the auditor (s.301), code of ethics for senior finance staff (s.406), no loans to directors (s.402), no revenge on whistleblowers.",
+    "Dodd-Frank: advisory vote on pay at least every three years, disclosure of the pay ratio, recovery of bonuses after restated accounts even without fault (Rule 10D-1), rewards for whistleblowers of 10 to 30%.",
+    "Exchange rules: independent majority, three independent committees, meetings without managers, code of conduct, shareholder vote on share plans (governance.board_check).",
+    "The US uses hard rules. The UK, EU, Pakistan and many others use a code: follow it or explain why not. The G20/OECD Principles are the world reference.",
+    "Good practice: separate chair and chief executive or a lead independent director, a mix of skills, limits on other board seats, yearly review of the board, succession plan.",
+    "The board owns strategy, risk appetite, control, culture, cyber risk and honest reporting. Internal audit reports to the audit committee.",
+    "Warning signs: one strong person, passive board, high staff turnover in finance, complex deals with related parties, late accounts."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.resolutions_minutes",
+   "title": "Writing notices, resolutions and minutes",
+   "kind": "concept",
+   "description": "What each paper must contain, with wording patterns.",
+   "keywords": [
+    "draft a resolution",
+    "ordinary resolution",
+    "special resolution",
+    "board minutes",
+    "minutes of meeting",
+    "draft a notice of meeting",
+    "written consent",
+    "company secretary",
+    "record date",
+    "agenda"
+   ],
+   "everyday": "write what the meeting decided, notice of a meeting",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA chapter 7 and 8; Delaware General Corporation Law s.211-229"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.A5"
+   ],
+   "related": [
+    "law.meetings",
+    "law.shareholder_vote",
+    "law.meeting_dates"
+   ],
+   "content": [
+    "Notice: company, kind of meeting, date, time, place or link, record date, agenda, purpose if special, how to use a proxy, name of the secretary. Send it 10 to 60 days before.",
+    "US law has no 'special resolution' by that name. Most matters need more votes for than against. Mergers, new articles and dissolution need a majority of all votes, or two thirds in some states. Many Commonwealth countries ask for 75%, or three quarters, for a special resolution.",
+    "Pattern of a resolution: 'WHEREAS' and the reason; 'RESOLVED, that the Company may ... on the terms shown to the meeting; and that the officers may sign all papers needed.'",
+    "Say who, what, how much, until when. One decision for each resolution.",
+    "Minutes: company, date, time, place, chair, who was there and quorum, notice or waiver, papers seen, main points and questions, each decision with the votes, who left because of a conflict, closing time, signature.",
+    "Minutes show that directors were informed and asked questions. Do not write word for word talk, jokes or legal advice in detail.",
+    "Written consent: the text, signatures and dates. File everything in the minute book. Auditors read it.",
+    "Check: law.meeting_dates for dates and law.shareholder_vote for the count."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "funds.regulation",
+   "title": "Funds, advisers and finance companies",
+   "kind": "concept",
+   "description": "Who needs which licence outside banking.",
+   "keywords": [
+    "non-banking finance company",
+    "nbfc",
+    "investment company act",
+    "investment adviser",
+    "hedge fund",
+    "private equity fund",
+    "reit",
+    "leasing company",
+    "mutual fund rules",
+    "business development company",
+    "modaraba",
+    "asset management company"
+   ],
+   "everyday": "start a fund, manage other people's money, licence",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Investment Company Act of 1940; Investment Advisers Act of 1940"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C1"
+   ],
+   "related": [
+    "funds.limits",
+    "funds.reporting"
+   ],
+   "content": [
+    "Investment company: holds itself out as investing in securities, or has over 40% of its assets in them. It registers with the SEC, unless exempt: up to 100 owners, or only very wealthy ones (hedge and private equity funds).",
+    "Mutual fund: sells and buys back units each day at net asset value, at least 40% of the board independent, a separate custodian, limits on debt and illiquid assets (funds.limits).",
+    "Investment adviser: with over about $100 million it registers with the SEC, below that with the state. Advisers to private funds only are exempt up to $150 million. They owe the client a fiduciary duty.",
+    "Real estate investment trust: 75% of assets and income from property, 95% passive income, 100 or more owners, pays out at least 90% of its income, and then pays no company tax on it.",
+    "Finance and leasing companies: no single US licence. States license lenders, limit interest and collection. Federal consumer credit law applies. They do not take deposits.",
+    "Money transmitters: state licence and registration with FinCEN. Broker-dealers: SEC and FINRA, with a net capital rule.",
+    "Securitisation: the sponsor keeps 5% of the risk, with exceptions.",
+    "Other countries often license these companies under one regulator with minimum equity, so check the local rule."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "insurance.regulation",
+   "title": "Regulation of insurance companies",
+   "kind": "concept",
+   "description": "State supervision, capital, statutory accounts and protection of policyholders.",
+   "keywords": [
+    "insurance regulation",
+    "insurance company law",
+    "who regulates insurance companies",
+    "insurance companies",
+    "naic",
+    "statutory accounting",
+    "guaranty association",
+    "insurance holding company",
+    "reinsurance rules",
+    "insurance licence",
+    "solvency of insurer",
+    "takaful rules"
+   ],
+   "everyday": "start an insurance company, state rules",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "McCarran-Ferguson Act; NAIC model laws and Accounting Practices and Procedures Manual"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C2"
+   ],
+   "related": [
+    "insurance.regulatory_capital",
+    "insurance.reporting"
+   ],
+   "content": [
+    "In the US the states regulate insurers, not the federal government. The NAIC writes model laws and state regulators mostly follow them.",
+    "Licence by state and type of business, with minimum capital. Prices and policy wording are filed or approved, above all for cars and homes.",
+    "Statutory accounts look at the ability to pay: some assets do not count (furniture, old receivables), and the cost of getting business is expensed at once.",
+    "Capital: insurance.regulatory_capital. Yearly audit by an outside accountant, report of an actuary on the reserves, and an examination at least every five years.",
+    "Groups: buying 10% counts as control and needs approval. Large dividends and deals inside the group need notice.",
+    "Reinsurance counts as an asset only if the reinsurer is licensed, approved or gives security, and real risk is passed on.",
+    "If an insurer fails, the state runs or closes it. Guaranty associations pay claims up to limits, often $300,000.",
+    "Internationally: IAIS core principles, Solvency II in the EU, and financial reporting under IFRS 17 (insurance.general_model)."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "banking.regulation",
+   "title": "Regulation of banks",
+   "kind": "concept",
+   "description": "Charters, supervisors, limits on loans and insiders, and failing banks.",
+   "keywords": [
+    "banking regulation",
+    "bank charter",
+    "federal reserve supervision",
+    "occ",
+    "lending limit",
+    "single borrower limit",
+    "insider loans",
+    "bank holding company",
+    "banking companies ordinance",
+    "stablecoin issuer",
+    "bank resolution"
+   ],
+   "everyday": "open a bank, lending limits",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "National Bank Act; Bank Holding Company Act; 12 CFR 32, 223, 215 and 363"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.C3"
+   ],
+   "related": [
+    "banking.capital",
+    "banking.deposit_insurance",
+    "banking.reporting",
+    "law.aml"
+   ],
+   "content": [
+    "Charter from the OCC (national bank) or a state. The Federal Reserve supervises holding companies and state member banks, the FDIC other state banks, and it insures deposits.",
+    "Loan to one borrower: up to 15% of capital and surplus, and 10% more if fully secured by assets that sell easily (national banks).",
+    "Deals with one affiliate up to 10% of capital, with all 20%, secured and on market terms. Loans to insiders: market terms, board approval and the lending limit.",
+    "Capital: banking.capital. Liquidity rules apply to large banks. Stress tests from $100 billion of assets.",
+    "Yearly audited accounts are needed from $1 billion of assets and an audit of internal control from $5 billion (limits raised on 1 January 2026).",
+    "A weak bank must send a capital plan and may not pay dividends or grow. The FDIC becomes receiver and sells or closes it. Insured deposits are paid within days.",
+    "Payment stablecoins: only licensed issuers, with full safe reserves and monthly reports on them (GENIUS Act 2025). The detailed rules are still being phased in.",
+    "Examiners rate capital, assets, management, earnings, liquidity and market risk from 1 to 5."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "competition.law",
+   "title": "Competition (antitrust) law",
+   "kind": "concept",
+   "description": "Forbidden agreements, abuse of power, mergers and penalties.",
+   "keywords": [
+    "competition law",
+    "antitrust",
+    "price fixing",
+    "cartel",
+    "bid rigging",
+    "monopoly",
+    "abuse of dominant position",
+    "sherman act",
+    "tying",
+    "predatory pricing",
+    "leniency",
+    "resale price maintenance"
+   ],
+   "everyday": "agreed prices with competitors, cartel, unfair monopoly",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Sherman Act s.1 and 2; Clayton Act s.3, 7 and 8; FTC Act s.5"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D1"
+   ],
+   "related": [
+    "competition.concentration",
+    "competition.merger_notification",
+    "market.structures"
+   ],
+   "content": [
+    "Agreements between rivals on price, customers, areas or bids are always illegal. No proof of harm is needed. Even sharing future prices is risky.",
+    "Other agreements are weighed by their effects: exclusive dealing, tying, minimum resale prices, joint ventures.",
+    "Being a monopoly is legal, getting or keeping it by unfair means is not: predatory prices below cost with later recovery, refusing key access, exclusive terms.",
+    "Mergers that may much lessen competition can be stopped (competition.concentration). The same person should not sit on the boards of two rivals.",
+    "Penalties: companies up to $100 million or twice the gain, people up to $1 million and 10 years in prison. Victims can claim three times their loss.",
+    "The first cartel member to report and help can avoid criminal charges.",
+    "Compliance: train sales staff, no talk of prices at trade meetings, keep reasons for prices, call a lawyer in a dawn raid.",
+    "EU, UK and Pakistan rules are close in substance: ban on cartels and on abuse of a dominant position, with fines up to 10% of turnover."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.foreign_exchange",
+   "title": "Foreign exchange, sanctions and cross-border rules",
+   "kind": "concept",
+   "description": "Reports of foreign accounts, sanctions, foreign investment and bribery.",
+   "keywords": [
+    "foreign exchange regulation",
+    "exchange control",
+    "fbar",
+    "foreign bank account report",
+    "ofac sanctions",
+    "50 percent rule",
+    "cfius",
+    "foreign investment approval",
+    "fcpa",
+    "bribery of foreign officials",
+    "repatriation of money",
+    "export control"
+   ],
+   "everyday": "send money abroad, sanctions list, trade with banned country",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Bank Secrecy Act 31 CFR 1010.350; OFAC 31 CFR 500-599; FCPA 1977; FIRRMA 2018"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D2"
+   ],
+   "related": [
+    "law.aml",
+    "us_tax.filing_overview"
+   ],
+   "content": [
+    "The US has no exchange control: money moves freely, but it must be reported. Many countries, such as Pakistan and India, need central bank approval or an authorised dealer, so check the local rule.",
+    "FBAR (FinCEN 114): foreign accounts over $10,000 together at any time in the year. Due 15 April, extended to 15 October. Form 8938 goes with the tax return for larger amounts.",
+    "Cash over $10,000 carried or sent across the border: FinCEN 105.",
+    "Sanctions (OFAC): no business with listed people or blocked countries. A company owned 50% or more by listed people is blocked too. Fault is not needed for a civil fine. Report blocked property in 10 business days and keep records for 10 years.",
+    "Foreign investment: CFIUS can review deals that give foreigners control or access to key technology. Some must be filed 30 days before closing. The Commerce Department also collects surveys, such as BE-13 within 45 days.",
+    "Bribery abroad (FCPA): no payment to foreign officials to win business. Listed companies must also keep true books and good controls.",
+    "Export controls cover goods, software and know-how, even inside a group."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.terror_finance",
+   "title": "Combating terror finance and risk-based controls",
+   "kind": "concept",
+   "description": "How it differs from money laundering, and what a control programme contains.",
+   "keywords": [
+    "terrorist financing",
+    "combating financing of terrorism",
+    "cft",
+    "fatf recommendations",
+    "proliferation financing",
+    "risk-based approach aml",
+    "politically exposed person",
+    "enhanced due diligence",
+    "designated non-financial businesses",
+    "accountant aml duties"
+   ],
+   "everyday": "money may go to terrorists, screen customers",
+   "frameworks": [
+    "universal",
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "18 USC 2339A-2339C; Bank Secrecy Act; USA PATRIOT Act"
+    },
+    {
+     "framework": "universal",
+     "ref": "FATF Recommendations"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D3"
+   ],
+   "related": [
+    "law.aml",
+    "law.foreign_exchange"
+   ],
+   "content": [
+    "Money laundering hides where dirty money came from. Terror finance hides where money goes, and the money may be clean and the amounts small.",
+    "It is a crime to give money, goods or services to terrorists or listed groups, or to collect funds knowing the use. Banks that find such funds must hold them and report.",
+    "FATF sets 40 recommendations and lists weak countries. Its focus: risk-based approach, sanctions, owners of companies, wire transfer data, charities and crypto (travel rule).",
+    "Programme: written risk assessment (customers, countries, products, channels), customer checks, watching transactions, reports, records, officer, training, independent test.",
+    "More checks for politically exposed persons, cash business, shell companies and high-risk countries. Fewer for low risk.",
+    "Accountants: in many countries they must check clients and report suspicion when they handle money, set up companies or buy property for clients. In the US there is no general duty to file such reports, but Form 8300 applies, and helping is a crime.",
+    "Red flags: charity without activity, many small transfers to one place, sudden use of a sleeping account, travel to conflict areas."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "governance.public_sector",
+   "title": "Governance of public sector companies",
+   "kind": "concept",
+   "description": "Boards, control and audit of state-owned companies and public money.",
+   "keywords": [
+    "public sector companies",
+    "state-owned enterprise",
+    "government corporation",
+    "public accountability",
+    "inspector general",
+    "green book",
+    "yellow book",
+    "single audit rules",
+    "uniform guidance",
+    "procurement rules"
+   ],
+   "everyday": "state-owned company, who runs it",
+   "frameworks": [
+    "universal",
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Government Corporation Control Act; 2 CFR 200; GAO Green Book and Yellow Book"
+    },
+    {
+     "framework": "universal",
+     "ref": "OECD Guidelines on Corporate Governance of State-Owned Enterprises"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D4"
+   ],
+   "related": [
+    "public_sector.ipsas",
+    "governance.codes"
+   ],
+   "content": [
+    "Aims: public service, fair use of money, openness. The state should act as an informed owner, not run the daily business.",
+    "Good practice (OECD guidelines on state-owned enterprises, 2024): clear goals, boards chosen on merit, no special treatment against private rivals, costs of public duties shown separately, yearly independent audit.",
+    "US federal corporations, such as Amtrak or the TVA, follow their own act and the Government Corporation Control Act: budget to Congress, yearly audit and management report on control.",
+    "Control standards: the GAO Green Book. Audit standards: the GAO Yellow Book. Inspectors general look for fraud and waste.",
+    "Single audit: a body that spends $1 million or more of federal money in a year (years from 1 October 2024) has one audit of its accounts and main programs.",
+    "Buying: open competition, written reasons, no conflicts, checks for banned suppliers.",
+    "Openness: freedom of information, open meetings, conflict of interest statements, gift limits.",
+    "Weak points: political appointments, several goals at once, slow decisions, soft budgets."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "trusts.law",
+   "title": "Law of trusts",
+   "kind": "concept",
+   "description": "Making a trust, duties of the trustee, rights of beneficiaries and end.",
+   "keywords": [
+    "trust deed",
+    "trustee duties",
+    "trust law",
+    "beneficiaries rights",
+    "revocable trust",
+    "charitable trust",
+    "breach of trust",
+    "settlor",
+    "prudent investor rule",
+    "creation of a trust"
+   ],
+   "everyday": "set up a trust, duties of the person who looks after the money",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Trust Code; Uniform Prudent Investor Act"
+    }
+   ],
+   "syllabus": [
+    "CFAP-2.D5"
+   ],
+   "related": [
+    "trusts.income_and_principal"
+   ],
+   "content": [
+    "A person (settlor) gives property to a trustee who holds it for beneficiaries. Needed: ability and wish to create it, property, clear beneficiaries (or a charity), a real duty and a lawful purpose. Land needs writing.",
+    "Kinds: revocable (can be changed, no tax effect until death), irrevocable, by will, charitable, employee benefit, business trust.",
+    "Duties of the trustee: follow the deed, loyalty, care, fairness between beneficiaries, keep trust property apart, keep accounts, inform the beneficiaries every year.",
+    "Investing: look at the whole portfolio, spread the risk, watch the costs (prudent investor rule).",
+    "A trustee may not buy from or sell to the trust without permission from the deed, a court or informed beneficiaries.",
+    "Breach: the trustee makes good the loss or gives up the profit, and can be removed. Several trustees are liable together.",
+    "Ends: when its time or purpose is over, by agreement of all, or by a court. A charity whose aim fails gets a close new aim.",
+    "Tax: Form 1041 for trusts with their own tax. Accounts: trusts.income_and_principal."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  }
+ ]
+}

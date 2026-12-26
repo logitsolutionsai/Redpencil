@@ -1,0 +1,4883 @@
+{
+ "outcomes": {
+  "CFAP-1.A1": {
+   "text": "Consolidated financial statements, including complex groups",
+   "kind": "calculation"
+  },
+  "CFAP-1.A2": {
+   "text": "Analyse and interpret financial reports",
+   "kind": "calculation"
+  },
+  "CFAP-1.A3a": {
+   "text": "Foreign operations and exchange rates",
+   "kind": "calculation"
+  },
+  "CFAP-1.A3b": {
+   "text": "Assets held for sale and discontinued operations",
+   "kind": "calculation"
+  },
+  "CFAP-1.A3c": {
+   "text": "Interim reporting",
+   "kind": "calculation"
+  },
+  "CFAP-1.A3d": {
+   "text": "Related party disclosures",
+   "kind": "concept"
+  },
+  "CFAP-1.B2a": {
+   "text": "Financial instruments, derivatives and hedging",
+   "kind": "calculation"
+  },
+  "CFAP-1.B2b": {
+   "text": "Revenue from contracts",
+   "kind": "calculation"
+  },
+  "CFAP-1.B2c": {
+   "text": "Income taxes, including uncertain positions",
+   "kind": "calculation"
+  },
+  "CFAP-1.B3": {
+   "text": "Ethics for accountants in business",
+   "kind": "concept"
+  },
+  "CFAP-1.C1a": {
+   "text": "Impairment of assets",
+   "kind": "calculation"
+  },
+  "CFAP-1.C1b": {
+   "text": "Employee benefits",
+   "kind": "calculation"
+  },
+  "CFAP-1.C1c": {
+   "text": "Share-based payment",
+   "kind": "calculation"
+  },
+  "CFAP-1.C1d": {
+   "text": "Fair value measurement",
+   "kind": "calculation"
+  },
+  "CFAP-1.C1e": {
+   "text": "Leases, including sale and leaseback",
+   "kind": "calculation"
+  },
+  "CFAP-1.C2": {
+   "text": "Changes in accounting for money markets",
+   "kind": "concept"
+  },
+  "CFAP-1.C3a": {
+   "text": "Reporting by banks",
+   "kind": "calculation"
+  },
+  "CFAP-1.C3b": {
+   "text": "Reporting by mutual funds",
+   "kind": "calculation"
+  },
+  "CFAP-1.C3c": {
+   "text": "Reporting by insurance companies",
+   "kind": "calculation"
+  },
+  "CFAP-1.C4": {
+   "text": "IFRS for SMEs",
+   "kind": "concept"
+  },
+  "CFAP-1.C5": {
+   "text": "Retirement benefit plans",
+   "kind": "concept"
+  },
+  "CFAP-1.C6": {
+   "text": "Islamic accounting standards",
+   "kind": "concept"
+  },
+  "CFAP-1.C7a": {
+   "text": "First-time adoption of IFRS",
+   "kind": "concept"
+  },
+  "CFAP-1.C7b": {
+   "text": "Insurance contracts",
+   "kind": "calculation"
+  },
+  "CFAP-1.C7c": {
+   "text": "Exploration for mineral resources",
+   "kind": "concept"
+  },
+  "CFAP-1.C7d": {
+   "text": "Rate-regulated activities",
+   "kind": "concept"
+  },
+  "CFAP-1.C7e": {
+   "text": "Hyperinflation",
+   "kind": "calculation"
+  },
+  "CFAP-1.C8": {
+   "text": "Public sector standards (IPSAS)",
+   "kind": "concept"
+  },
+  "CFAP-1.C9": {
+   "text": "Digital assets",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "group.step_acquisition",
+   "title": "Gaining control in steps",
+   "kind": "calculation",
+   "description": "Buying more shares so that an earlier holding becomes a subsidiary: remeasurement gain and goodwill.",
+   "keywords": [
+    "step acquisition",
+    "piecemeal acquisition",
+    "business combination achieved in stages",
+    "earlier holding remeasured",
+    "previously held interest",
+    "associate becomes subsidiary",
+    "from 30% to 80%"
+   ],
+   "everyday": "already held a stake, bought more shares, now control, owned percent before, bought another percent, booking the purchase in stages",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 3.41-42"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 805-10-25-10"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:step_acquisition",
+   "framework_sensitive": true,
+   "related": [
+    "group.goodwill",
+    "group.ownership_change"
+   ],
+   "pitfalls": [
+    "Goodwill is worked out once, on the day control is gained.",
+    "Shares bought after control only move equity: use group.ownership_change."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "earlier_percent",
+     "earlier_kind",
+     "earlier_carrying_amount",
+     "earlier_fair_value",
+     "bought_percent",
+     "price_paid",
+     "net_assets_fair_value"
+    ],
+    "properties": {
+     "earlier_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "earlier_kind": {
+      "enum": [
+       "associate",
+       "shares_through_profit",
+       "shares_through_oci"
+      ]
+     },
+     "earlier_carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "earlier_fair_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On the day control is gained"
+     },
+     "bought_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "price_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For the new shares only"
+     },
+     "net_assets_fair_value": {
+      "type": "number",
+      "description": "100%, on the day control is gained"
+     },
+     "earlier_gains_in_oci": {
+      "type": "number",
+      "description": "Associate: OCI that may move to profit, such as translation differences"
+     },
+     "nci_method": {
+      "enum": [
+       "fair_value",
+       "proportionate"
+      ],
+      "description": "IFRS allows both. US GAAP only fair_value"
+     },
+     "nci_fair_value": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.loss_of_control",
+   "title": "Selling a subsidiary and losing control",
+   "kind": "calculation",
+   "description": "Group gain, parent's own gain and the holding kept when control is lost.",
+   "keywords": [
+    "disposal of subsidiary",
+    "sale of subsidiary",
+    "loss of control",
+    "deconsolidation",
+    "gain on disposal",
+    "retained interest",
+    "sold its shares in the subsidiary",
+    "group gain or loss"
+   ],
+   "everyday": "sold most of the shares in daughter company, no longer control, kept a minority stake, profit on selling the subsidiary",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 10.25, B97-B99"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 810-10-40"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:loss_of_control",
+   "framework_sensitive": false,
+   "related": [
+    "group.ownership_change",
+    "statements.discontinued"
+   ],
+   "pitfalls": [
+    "If the subsidiary was a separate major line of business, show it as a discontinued operation.",
+    "Tax is on the parent's own gain, not on the group's."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "proceeds",
+     "percent_before",
+     "percent_sold",
+     "net_assets"
+    ],
+    "properties": {
+     "proceeds": {
+      "type": "number",
+      "minimum": 0
+     },
+     "percent_before": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "percent_sold": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "net_assets": {
+      "type": "number",
+      "description": "Group figures on the day of sale, 100%"
+     },
+     "goodwill_left": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After impairment"
+     },
+     "non_controlling_interest": {
+      "type": "number",
+      "description": "In the books on the day of sale"
+     },
+     "retained_fair_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the holding kept"
+     },
+     "oci_moved_to_profit": {
+      "type": "number",
+      "description": "Owners' share of translation or debt reserves. Gains positive"
+     },
+     "oci_moved_to_retained_earnings": {
+      "type": "number",
+      "description": "Owners' share of revaluation surplus or share gains"
+     },
+     "cost_of_investment": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In the parent's own books, for its own gain"
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax": {
+      "type": "number",
+      "description": "On the sale"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.ownership_change",
+   "title": "Buying or selling shares while control is kept",
+   "kind": "calculation",
+   "description": "Transactions with non-controlling interest: change in NCI and in the owners' equity.",
+   "keywords": [
+    "change in ownership without loss of control",
+    "transaction with non-controlling interest",
+    "buy out minority",
+    "buys out non-controlling interest",
+    "partial disposal",
+    "sold 10% of the subsidiary but kept control",
+    "adjustment to equity",
+    "part of the non-controlling interest",
+    "parent buys out"
+   ],
+   "everyday": "bought out some minority owners, sold a small part of subsidiary, still control",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 10.23, B96"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 810-10-45-23"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:ownership_change",
+   "framework_sensitive": true,
+   "related": [
+    "group.loss_of_control"
+   ],
+   "pitfalls": [
+    "No gain goes to profit and goodwill stays the same."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "direction",
+     "percent",
+     "price",
+     "net_assets",
+     "non_controlling_percent"
+    ],
+    "properties": {
+     "direction": {
+      "enum": [
+       "buy",
+       "sell"
+      ]
+     },
+     "percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Percent of the whole subsidiary bought or sold"
+     },
+     "price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_assets": {
+      "type": "number",
+      "description": "Group figures, 100%"
+     },
+     "non_controlling_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Before the deal"
+     },
+     "non_controlling_interest": {
+      "type": "number",
+      "description": "Amount before the deal. Needed for buy"
+     },
+     "goodwill_left": {
+      "type": "number",
+      "minimum": 0
+     },
+     "nci_method": {
+      "enum": [
+       "fair_value",
+       "proportionate"
+      ],
+      "description": "IFRS allows both. US GAAP only fair_value"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.consolidate_many",
+   "title": "Consolidated balance sheet with several subsidiaries",
+   "kind": "calculation",
+   "description": "Vertical, mixed and wide groups: effective ownership, goodwill of each company, NCI and group reserves.",
+   "keywords": [
+    "complex group",
+    "sub-subsidiary",
+    "indirect holding",
+    "vertical group",
+    "mixed group",
+    "d-shaped group",
+    "effective interest",
+    "indirect holding adjustment",
+    "two subsidiaries",
+    "group structure",
+    "chain of ownership",
+    "several subsidiaries"
+   ],
+   "everyday": "several daughter companies, subsidiary owns another subsidiary, combine accounts of whole group",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 10, IFRS 3"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 810, ASC 805"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:consolidate_many",
+   "framework_sensitive": true,
+   "related": [
+    "group.consolidate",
+    "group.goodwill"
+   ],
+   "pitfalls": [
+    "In a chain, take pre-purchase reserves at the later date: when the top parent got control.",
+    "Control follows the chain of control, not the effective percent: 60% of 60% is control with a 36% share."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "parent",
+     "subsidiaries"
+    ],
+    "properties": {
+     "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "assets",
+       "equity"
+      ],
+      "properties": {
+       "assets": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "liabilities": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "equity": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        },
+        "description": "share_capital, share_premium, retained_earnings and others by name"
+       }
+      }
+     },
+     "subsidiaries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "assets",
+        "equity",
+        "equity_at_acquisition",
+        "holdings"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "assets": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         }
+        },
+        "liabilities": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         }
+        },
+        "equity": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         }
+        },
+        "equity_at_acquisition": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         },
+         "description": "On the day the company joined this group"
+        },
+        "holdings": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 10,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "owner",
+           "percent",
+           "cost"
+          ],
+          "properties": {
+           "owner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "'parent' or the name of another subsidiary"
+           },
+           "percent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+           },
+           "cost": {
+            "type": "number",
+            "minimum": 0,
+            "description": "In the owner's books"
+           },
+           "investment_line": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Default: Investment in <name>"
+           }
+          }
+         }
+        },
+        "nci_method": {
+         "enum": [
+          "fair_value",
+          "proportionate"
+         ],
+         "description": "IFRS allows both. US GAAP only fair_value"
+        },
+        "nci_fair_value": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Of the part outside the group, by effective share"
+        },
+        "fair_value_adjustments": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 30,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "line",
+           "amount"
+          ],
+          "properties": {
+           "line": {
+            "type": "string",
+            "minLength": 1
+           },
+           "amount": {
+            "type": "number",
+            "description": "Fair value less book value at purchase"
+           },
+           "used_since": {
+            "type": "number",
+            "description": "Part depreciated or sold since then"
+           }
+          }
+         }
+        },
+        "goodwill_impairment": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Total to date"
+        }
+       }
+      }
+     },
+     "unrealised_profits": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "seller",
+        "line",
+        "amount"
+       ],
+       "properties": {
+        "seller": {
+         "type": "string",
+         "minLength": 1,
+         "description": "'parent' or a subsidiary"
+        },
+        "line": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "intercompany_balances": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "receivable_line",
+        "payable_line",
+        "amount"
+       ],
+       "properties": {
+        "receivable_line": {
+         "type": "string",
+         "minLength": 1
+        },
+        "payable_line": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.joint_operation",
+   "title": "Share of a joint operation",
+   "kind": "calculation",
+   "description": "Adds a party's share of the joint assets, debts, income and costs to its own figures.",
+   "keywords": [
+    "joint operation",
+    "joint arrangement",
+    "ifrs 11",
+    "share of assets and liabilities",
+    "joint operator",
+    "oil field shared",
+    "undivided interest",
+    "jointly controlled"
+   ],
+   "everyday": "two firms run a project together, each owns part of the pipeline, share of costs with partner",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 11"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 808, ASC 810-10-45-14"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:joint_operation",
+   "framework_sensitive": false,
+   "related": [
+    "group.equity_method"
+   ],
+   "pitfalls": [
+    "Joint venture (right to net assets only): equity method, not this rule."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "own",
+     "joint",
+     "share_percent"
+    ],
+    "properties": {
+     "own": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "assets": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "liabilities": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "income": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "expenses": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "assets": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "liabilities": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "income": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "expenses": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "share_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "own_output_bought_back_profit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Joint operation's profit on goods this party bought from it and still holds"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.cash_flow_lines",
+   "title": "Consolidated cash flow: the group items",
+   "kind": "calculation",
+   "description": "Dividends to NCI and from associates, buying and selling subsidiaries, and working capital without them.",
+   "keywords": [
+    "consolidated statement of cash flows",
+    "group cash flow",
+    "dividends paid to non-controlling interest",
+    "acquisition of subsidiary net of cash",
+    "dividends received from associate",
+    "consolidated cash flow"
+   ],
+   "everyday": "dividends paid to minority, cash paid for buying a subsidiary in the cash flow",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 7.37-42B"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 230"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:group_cash_flows",
+   "framework_sensitive": false,
+   "related": [
+    "statements.cash_flow",
+    "group.ownership_change"
+   ],
+   "pitfalls": [
+    "Shares given for a subsidiary are not a cash flow. Disclose them.",
+    "Interest, tax and own dividends work as in a single company."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "non_controlling_interest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "opening",
+       "closing"
+      ],
+      "properties": {
+       "opening": {
+        "type": "number"
+       },
+       "closing": {
+        "type": "number"
+       },
+       "share_of_profit": {
+        "type": "number"
+       },
+       "share_of_oci": {
+        "type": "number"
+       },
+       "added_by_purchase": {
+        "type": "number",
+        "minimum": 0
+       },
+       "removed_by_sale": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "associate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "opening",
+       "closing"
+      ],
+      "properties": {
+       "opening": {
+        "type": "number"
+       },
+       "closing": {
+        "type": "number"
+       },
+       "share_of_profit": {
+        "type": "number"
+       },
+       "share_of_oci": {
+        "type": "number"
+       },
+       "bought": {
+        "type": "number",
+        "minimum": 0
+       },
+       "sold_or_impaired": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "purchase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "cash_paid"
+      ],
+      "properties": {
+       "cash_paid": {
+        "type": "number",
+        "minimum": 0
+       },
+       "cash_in_subsidiary": {
+        "type": "number",
+        "description": "Less overdraft"
+       }
+      }
+     },
+     "sale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "cash_received"
+      ],
+      "properties": {
+       "cash_received": {
+        "type": "number",
+        "minimum": 0
+       },
+       "cash_in_subsidiary": {
+        "type": "number"
+       }
+      }
+     },
+     "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "opening",
+       "closing"
+      ],
+      "properties": {
+       "opening": {
+        "type": "number"
+       },
+       "closing": {
+        "type": "number"
+       },
+       "depreciation": {
+        "type": "number",
+        "minimum": 0
+       },
+       "carrying_amount_sold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "revaluation": {
+        "type": "number"
+       },
+       "bought_with_subsidiary": {
+        "type": "number",
+        "minimum": 0
+       },
+       "sold_with_subsidiary": {
+        "type": "number",
+        "minimum": 0
+       },
+       "exchange_gain": {
+        "type": "number"
+       },
+       "added_without_cash": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Such as new leases"
+       }
+      }
+     },
+     "working_capital": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "opening",
+        "closing"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "asset",
+          "liability"
+         ]
+        },
+        "opening": {
+         "type": "number"
+        },
+        "closing": {
+         "type": "number"
+        },
+        "bought_with_subsidiary": {
+         "type": "number"
+        },
+        "sold_with_subsidiary": {
+         "type": "number"
+        },
+        "exchange_gain": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fx.foreign_subsidiary",
+   "title": "Translating a foreign subsidiary",
+   "kind": "calculation",
+   "description": "Closing-rate translation of net assets, profit and goodwill, with the exchange difference and its split.",
+   "keywords": [
+    "foreign subsidiary",
+    "foreign operation",
+    "translation of financial statements",
+    "translation reserve",
+    "exchange difference on goodwill",
+    "closing rate",
+    "average rate",
+    "cumulative translation adjustment",
+    "current rate method",
+    "overseas subsidiary"
+   ],
+   "everyday": "daughter company abroad, books in euros pounds or yen, turn foreign accounts into dollars, overseas subsidiary, german french japanese subsidiary",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 21.38-47"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 830-30"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3a",
+    "CFAP-1.A1"
+   ],
+   "function": "complex_groups:foreign_subsidiary",
+   "framework_sensitive": false,
+   "related": [
+    "fx.remeasure",
+    "fx.functional_currency"
+   ],
+   "pitfalls": [
+    "If the parent's currency drives the subsidiary's business, use fx.remeasure instead.",
+    "Goodwill belongs to the foreign subsidiary and moves with the closing rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening_net_assets",
+     "profit",
+     "opening_rate",
+     "average_rate",
+     "closing_rate"
+    ],
+    "properties": {
+     "opening_net_assets": {
+      "type": "number",
+      "description": "In foreign currency, with fair value adjustments. At purchase date if bought this year"
+     },
+     "profit": {
+      "type": "number",
+      "description": "In foreign currency"
+     },
+     "opening_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Group currency for one unit of foreign currency"
+     },
+     "average_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "closing_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "ownership_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "dividends": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In foreign currency"
+     },
+     "dividend_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "other_comprehensive_income": {
+      "type": "number"
+     },
+     "goodwill_foreign": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In foreign currency"
+     },
+     "goodwill_impairment": {
+      "type": "number",
+      "minimum": 0,
+      "description": "This year, foreign currency"
+     },
+     "nci_shares_goodwill": {
+      "type": "boolean",
+      "description": "True if NCI is at fair value"
+     },
+     "earlier_differences": {
+      "type": "number",
+      "description": "Owners' translation reserve brought forward"
+     },
+     "assets": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Foreign currency, to translate each line"
+     },
+     "liabilities": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "income": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "expenses": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fx.remeasure",
+   "title": "Books kept in a currency that is not the functional currency",
+   "kind": "calculation",
+   "description": "Temporal method: each line at its own rate, with the exchange gain in profit.",
+   "keywords": [
+    "remeasurement",
+    "temporal method",
+    "functional currency is the parent's currency",
+    "monetary items at closing rate",
+    "highly inflationary economy",
+    "remeasure foreign books",
+    "historical rate"
+   ],
+   "everyday": "branch keeps records in local money, convert the books, wrong currency ledger",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 21.21-34"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 830-10-45"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3a"
+   ],
+   "function": "complex_groups:remeasure_foreign_books",
+   "framework_sensitive": false,
+   "related": [
+    "fx.foreign_subsidiary"
+   ],
+   "pitfalls": [
+    "Give depreciation and cost of sales the old rate of the asset, not the average."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lines",
+     "closing_rate",
+     "average_rate",
+     "opening_retained_earnings"
+    ],
+    "properties": {
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "asset",
+          "liability",
+          "equity",
+          "income",
+          "expense"
+         ],
+         "description": "equity: share capital only, not retained earnings"
+        },
+        "amount": {
+         "type": "number",
+         "description": "In foreign currency"
+        },
+        "monetary": {
+         "type": "boolean",
+         "description": "Default true for assets and liabilities"
+        },
+        "rate": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Needed for non-monetary items, share capital, depreciation and cost of sales"
+        }
+       }
+      }
+     },
+     "closing_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "average_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "opening_retained_earnings": {
+      "type": "number",
+      "description": "Already in the functional currency"
+     },
+     "dividends": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In foreign currency"
+     },
+     "dividend_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hyperinflation.restate",
+   "title": "Restating for hyperinflation",
+   "kind": "calculation",
+   "description": "Restates non-monetary items by a price index and finds the gain or loss on the net monetary position.",
+   "keywords": [
+    "hyperinflation",
+    "ias 29",
+    "restate financial statements",
+    "general price index",
+    "gain on net monetary position",
+    "purchasing power",
+    "inflation above 100% in three years"
+   ],
+   "everyday": "prices double every year, very high inflation country, money loses value fast, adjust accounts for inflation",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 29, IFRIC 7"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 830-10-45-11"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7e"
+   ],
+   "function": "complex_groups:hyperinflation",
+   "framework_sensitive": true,
+   "related": [
+    "fx.remeasure"
+   ],
+   "pitfalls": [
+    "Items already at year-end value, such as fair value, are not restated again.",
+    "Sign of hyperinflation: prices rise by about 100% or more in three years."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lines",
+     "closing_index"
+    ],
+    "properties": {
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "asset",
+          "liability",
+          "equity",
+          "income",
+          "expense"
+         ],
+         "description": "Include opening retained earnings as equity"
+        },
+        "amount": {
+         "type": "number"
+        },
+        "monetary": {
+         "type": "boolean",
+         "description": "Cash, receivables, loans"
+        },
+        "index": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "On the day it was recorded. Average index for income and expenses"
+        }
+       }
+      }
+     },
+     "closing_index": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "opening_equity_restated": {
+      "type": "number",
+      "description": "If known, in closing prices"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.held_for_sale",
+   "title": "Assets and disposal groups held for sale",
+   "kind": "calculation",
+   "description": "Write-down to fair value less costs to sell, its allocation, later gains and return to use.",
+   "keywords": [
+    "held for sale",
+    "disposal group",
+    "ifrs 5",
+    "fair value less costs to sell",
+    "plan to sell the factory",
+    "stop depreciation",
+    "allocation of impairment to disposal group"
+   ],
+   "everyday": "plan to sell a factory or building soon, buyer being searched, stop depreciation, up for sale",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 5"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-35-37, 360-10-45-9"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3b"
+   ],
+   "function": "advanced_reporting:held_for_sale",
+   "framework_sensitive": true,
+   "related": [
+    "statements.discontinued",
+    "assets.impairment"
+   ],
+   "pitfalls": [
+    "Conditions: ready to sell now, a committed plan, an active search for a buyer at a fair price, and a sale expected within a year.",
+    "An asset to be scrapped is not held for sale."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items",
+     "fair_value_less_costs"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "carrying_amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "goodwill",
+          "non_current",
+          "other"
+         ],
+         "description": "other: inventory, receivables, deferred tax, financial assets"
+        },
+        "carrying_amount": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "fair_value_less_costs": {
+      "type": "number",
+      "description": "Of the whole asset or group"
+     },
+     "liabilities": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Sold with the group"
+     },
+     "later_fair_value_less_costs": {
+      "type": "number",
+      "description": "At a later date, still for sale"
+     },
+     "back_in_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "carrying_amount_if_never_for_sale",
+       "recoverable_amount"
+      ],
+      "properties": {
+       "carrying_amount_if_never_for_sale": {
+        "type": "number",
+        "minimum": 0,
+        "description": "After the depreciation it would have had"
+       },
+       "recoverable_amount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "US GAAP: fair value"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.cash_generating_unit",
+   "title": "Impairment of a cash-generating unit",
+   "kind": "calculation",
+   "description": "Loss on a group of assets with goodwill: goodwill first, then by carrying amount with limits.",
+   "keywords": [
+    "cash-generating unit",
+    "cgu",
+    "goodwill impairment",
+    "allocate impairment loss",
+    "reporting unit",
+    "impairment of goodwill",
+    "notional goodwill of non-controlling interest"
+   ],
+   "everyday": "group of shops or plant earns less than book value, write down a division, spread the loss over assets, store worth less",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 36.66-108, C4"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 350-20-35"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1a",
+    "CFAP-1.A1"
+   ],
+   "function": "advanced_reporting:cash_generating_unit",
+   "framework_sensitive": true,
+   "related": [
+    "assets.impairment",
+    "group.goodwill"
+   ],
+   "pitfalls": [
+    "First write down single assets that are clearly damaged.",
+    "Goodwill is tested every year, and whenever there is a sign of loss."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets",
+     "recoverable_amount"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "carrying_amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "goodwill",
+          "asset",
+          "excluded"
+         ],
+         "description": "excluded: inventory, deferred tax and others outside IAS 36"
+        },
+        "carrying_amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "floor": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Highest of its own fair value less costs, value in use and zero, if known"
+        }
+       }
+      }
+     },
+     "recoverable_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the whole unit. US GAAP: fair value of the reporting unit"
+     },
+     "owners_percent_of_goodwill": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "If NCI is at its share of net assets: the parent's percent"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fair_value.measure",
+   "title": "Fair value from markets or best use",
+   "kind": "calculation",
+   "description": "Principal or most advantageous market, and highest and best use of land and other assets.",
+   "keywords": [
+    "fair value measurement",
+    "ifrs 13",
+    "principal market",
+    "most advantageous market",
+    "highest and best use",
+    "exit price",
+    "transport costs",
+    "asc 820"
+   ],
+   "everyday": "what would the market pay, two markets with different prices, best use of land, price in an orderly sale",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 13"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 820"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1d"
+   ],
+   "function": "advanced_reporting:fair_value",
+   "framework_sensitive": false,
+   "related": [
+    "fair_value.levels"
+   ],
+   "pitfalls": [
+    "Never take transaction costs off fair value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "markets": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transport_costs": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transaction_costs": {
+         "type": "number",
+         "minimum": 0
+        },
+        "volume": {
+         "type": "number",
+         "minimum": 0
+        },
+        "principal": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "uses": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number"
+        },
+        "costs_to_convert": {
+         "type": "number",
+         "minimum": 0
+        },
+        "possible": {
+         "type": "boolean",
+         "description": "Physically possible, legal and pays off. Default true"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tax.uncertain_position",
+   "title": "Uncertain tax positions",
+   "kind": "calculation",
+   "description": "How much of a doubtful tax benefit to record.",
+   "keywords": [
+    "uncertain tax position",
+    "uncertain tax treatment",
+    "ifric 23",
+    "fin 48",
+    "more likely than not tax",
+    "unrecognised tax benefit",
+    "tax authority may disagree"
+   ],
+   "everyday": "tax office may disagree, doubtful deduction in the accounts, might lose the tax dispute",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRIC 23"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 740-10-25"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2c"
+   ],
+   "function": "advanced_reporting:uncertain_tax",
+   "framework_sensitive": true,
+   "related": [
+    "tax.deferred"
+   ],
+   "pitfalls": [
+    "Treat positions together if they depend on the same question."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "outcomes"
+    ],
+    "properties": {
+     "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "benefit",
+        "probability"
+       ],
+       "properties": {
+        "benefit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Tax saved if this outcome happens"
+        },
+        "probability": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       }
+      }
+     },
+     "accepted_probability_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Chance that the position is accepted on its merits"
+     },
+     "many_outcomes": {
+      "type": "boolean",
+      "description": "IFRS: true for a wide range of outcomes (expected value)"
+     },
+     "amount_claimed": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Benefit taken in the tax return"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "interim.tax",
+   "title": "Tax in interim reports",
+   "kind": "calculation",
+   "description": "Spreads the yearly tax charge over interim periods with the estimated yearly rate.",
+   "keywords": [
+    "interim tax",
+    "quarterly tax charge",
+    "estimated annual effective tax rate",
+    "half-year report tax"
+   ],
+   "everyday": "tax for the first quarter, half-year tax rate estimate",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 34.30(c), B12-B22"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 740-270"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3c"
+   ],
+   "function": "advanced_reporting:interim_tax",
+   "framework_sensitive": false,
+   "related": [
+    "interim.reporting"
+   ],
+   "pitfalls": [
+    "Do not use the rate of the period alone."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods",
+     "annual_profit",
+     "tax_rate_percent"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+       "type": "number"
+      },
+      "description": "Profit before tax of each interim period"
+     },
+     "annual_profit": {
+      "type": "number",
+      "description": "Expected for the whole year"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "permanent_differences": {
+      "type": "number",
+      "description": "Added to profit for tax"
+     },
+     "tax_credits": {
+      "type": "number",
+      "minimum": 0
+     },
+     "one_off_tax": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "period",
+        "amount"
+       ],
+       "properties": {
+        "period": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 12
+        },
+        "amount": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "revenue.contract_modification",
+   "title": "Changing a contract with a customer",
+   "kind": "calculation",
+   "description": "New contract, new deal for the rest, or a catch-up of revenue.",
+   "keywords": [
+    "contract modification",
+    "change order",
+    "variation to contract",
+    "customer adds units",
+    "price concession",
+    "cumulative catch-up",
+    "amended contract"
+   ],
+   "everyday": "customer changed the order, extra units added, new price halfway through the job",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 15.18-21"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 606-10-25-10"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2b"
+   ],
+   "function": "advanced_reporting:contract_modification",
+   "framework_sensitive": false,
+   "related": [
+    "revenue.five_steps",
+    "revenue.over_time"
+   ],
+   "pitfalls": [
+    "A change counts when both sides approve it, even if the price is still open."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "original_units",
+     "original_price",
+     "units_delivered"
+    ],
+    "properties": {
+     "original_units": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "1 for a single project"
+     },
+     "original_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit"
+     },
+     "units_delivered": {
+      "type": "number",
+      "minimum": 0
+     },
+     "units_added": {
+      "type": "number",
+      "minimum": 0
+     },
+     "price_of_added_units": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In total"
+     },
+     "price_change": {
+      "type": "number",
+      "description": "Other change in the total price"
+     },
+     "remaining_goods_distinct": {
+      "type": "boolean",
+      "description": "False when the rest is part of one project already under way. Default true"
+     },
+     "added_price_is_standalone": {
+      "type": "boolean"
+     },
+     "percent_complete_after": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "For one project: progress after the change"
+     },
+     "revenue_recognised_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "If it is not units delivered x price"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "leases.sale_and_leaseback",
+   "title": "Sale and leaseback",
+   "kind": "calculation",
+   "description": "Gain, right-of-use asset and extra financing when an asset is sold and rented back.",
+   "keywords": [
+    "sale and leaseback",
+    "leaseback",
+    "sold the building and rented it back",
+    "seller-lessee",
+    "rights transferred to the buyer",
+    "failed sale"
+   ],
+   "everyday": "sold our building and rent it back, sold head office and stayed as tenant, raise cash from property, sells its plane, ship or factory to a leasing company and leases it for years",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 16.98-103"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 842-40"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1e"
+   ],
+   "function": "advanced_reporting:sale_and_leaseback",
+   "framework_sensitive": true,
+   "related": [
+    "leases.lessee"
+   ],
+   "pitfalls": [
+    "Test first if the transfer is a sale under the revenue standard."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sale_price",
+     "fair_value",
+     "carrying_amount",
+     "payments",
+     "rate_percent_per_period"
+    ],
+    "properties": {
+     "sale_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "fair_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "rate_percent_per_period": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "timing": {
+      "enum": [
+       "start",
+       "end"
+      ],
+      "description": "When payments fall in each period. Default: end"
+     },
+     "is_a_sale": {
+      "type": "boolean",
+      "description": "False if control stays with the seller, as with a right to buy back"
+     },
+     "leaseback_is_finance": {
+      "type": "boolean",
+      "description": "US GAAP only"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "leases.change",
+   "title": "Lease changes and remeasurement",
+   "kind": "calculation",
+   "description": "New rent, index changes, shorter or smaller leases and early endings.",
+   "keywords": [
+    "lease modification",
+    "remeasurement of lease liability",
+    "rent changes with inflation index",
+    "extend the lease",
+    "reduce leased space",
+    "early termination of lease",
+    "lease reassessment"
+   ],
+   "everyday": "landlord extended the rent, gave up a floor, rent changed, shorter or longer lease",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 16.39-46"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 842-10-25-8 to 25-18, 842-10-35"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1e"
+   ],
+   "function": "advanced_reporting:lease_change",
+   "framework_sensitive": true,
+   "related": [
+    "leases.lessee"
+   ],
+   "pitfalls": [
+    "First record interest and depreciation up to the day of the change."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "change",
+     "liability_before",
+     "asset_before"
+    ],
+    "properties": {
+     "change": {
+      "enum": [
+       "separate_lease",
+       "index_or_rate",
+       "term_or_option",
+       "smaller_scope",
+       "other_change",
+       "ends_early"
+      ],
+      "description": "separate_lease: more assets at a stand-alone price. index_or_rate: contract terms move the rent"
+     },
+     "liability_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Just before the change"
+     },
+     "asset_before": {
+      "type": "number",
+      "minimum": 0
+     },
+     "remaining_payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "After the change"
+     },
+     "rate_percent_per_period": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Old rate for index_or_rate, new rate for the others"
+     },
+     "timing": {
+      "enum": [
+       "start",
+       "end"
+      ],
+      "description": "When payments fall in each period. Default: end"
+     },
+     "scope_decrease_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "settlement_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On ending early"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "leases.sublease",
+   "title": "Subleases",
+   "kind": "calculation",
+   "description": "The middle party's classification and entries.",
+   "keywords": [
+    "sublease",
+    "sublet",
+    "intermediate lessor",
+    "head lease",
+    "rents out leased space"
+   ],
+   "everyday": "we rent out part of what we rent, let the office to another tenant, middle landlord",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 16.B58"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 842-10-25-6"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1e"
+   ],
+   "function": "advanced_reporting:sublease",
+   "framework_sensitive": true,
+   "related": [
+    "leases.lessor",
+    "leases.classification"
+   ],
+   "pitfalls": [
+    "The head lease liability is not touched."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "right_of_use_asset",
+     "sublease_term_periods",
+     "head_lease_periods_left",
+     "payments",
+     "rate_percent_per_period"
+    ],
+    "properties": {
+     "right_of_use_asset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the part sublet"
+     },
+     "sublease_term_periods": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "head_lease_periods_left": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "rate_percent_per_period": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Rate in the sublease, or else the head lease rate"
+     },
+     "timing": {
+      "enum": [
+       "start",
+       "end"
+      ],
+      "description": "When payments fall in each period. Default: end"
+     },
+     "head_lease_short_term": {
+      "type": "boolean"
+     },
+     "asset_life_periods": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "US GAAP: life left of the asset itself"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "employee.defined_benefit",
+   "title": "Defined benefit pension plan",
+   "kind": "calculation",
+   "description": "Yearly cost in profit and OCI and the closing net liability, with asset ceiling and the US corridor.",
+   "keywords": [
+    "defined benefit",
+    "pension plan",
+    "actuarial gain",
+    "actuarial loss",
+    "remeasurement",
+    "net interest",
+    "past service cost",
+    "asset ceiling",
+    "plan assets",
+    "gratuity",
+    "ias 19",
+    "corridor",
+    "projected benefit obligation",
+    "pension expense"
+   ],
+   "everyday": "promised pension based on final pay, pension fund shortfall, yearly pension cost, retirement promise to staff",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 19.55-130, IFRIC 14"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 715-30"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1b"
+   ],
+   "function": "employee:defined_benefit",
+   "framework_sensitive": true,
+   "related": [
+    "employee.projected_unit_credit",
+    "employee.benefits"
+   ],
+   "pitfalls": [
+    "The company's cost is not the contribution it pays. That is only so for defined contribution plans."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening_obligation",
+     "opening_assets",
+     "closing_obligation",
+     "closing_assets",
+     "discount_rate_percent",
+     "current_service_cost"
+    ],
+    "properties": {
+     "opening_obligation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_assets": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_obligation": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From the actuary"
+     },
+     "closing_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Fair value"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "At the start of the year"
+     },
+     "current_service_cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "past_service_cost": {
+      "type": "number",
+      "description": "From a change in the plan this year"
+     },
+     "past_service_at_start": {
+      "type": "boolean",
+      "description": "True if the plan changed at the start of the year"
+     },
+     "contributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "benefits_paid": {
+      "type": "number",
+      "minimum": 0
+     },
+     "settlement_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Plan assets used to settle"
+     },
+     "obligation_settled": {
+      "type": "number",
+      "minimum": 0
+     },
+     "asset_ceiling": {
+      "type": "number",
+      "minimum": 0,
+      "description": "IFRS: most the company can get back from a surplus"
+     },
+     "opening_ceiling_effect": {
+      "type": "number",
+      "minimum": 0
+     },
+     "expected_return_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "US GAAP"
+     },
+     "opening_prior_service_cost": {
+      "type": "number",
+      "description": "US GAAP, in OCI"
+     },
+     "prior_service_cost_amortised": {
+      "type": "number",
+      "description": "US GAAP, this year"
+     },
+     "opening_unrecognised_loss": {
+      "type": "number",
+      "description": "US GAAP, in OCI. Gains negative"
+     },
+     "average_remaining_service_years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "US GAAP"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "employee.projected_unit_credit",
+   "title": "Projected unit credit method",
+   "kind": "calculation",
+   "description": "Year-by-year obligation and service cost for a lump sum at the end of service.",
+   "keywords": [
+    "projected unit credit",
+    "current service cost",
+    "final salary",
+    "lump sum on retirement",
+    "actuarial valuation",
+    "gratuity valuation",
+    "present value of obligation"
+   ],
+   "everyday": "lump sum when staff leave, build up a leaving payment over the years",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 19.67-68"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 715-30-35"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1b"
+   ],
+   "function": "employee:projected_unit_credit",
+   "framework_sensitive": false,
+   "related": [
+    "employee.defined_benefit"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "salary_now",
+     "salary_growth_percent",
+     "benefit_percent_of_final_salary",
+     "years_of_service",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "salary_now": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Yearly, in year 1"
+     },
+     "salary_growth_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "benefit_percent_of_final_salary": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Earned for each year of service"
+     },
+     "years_of_service": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "chance_of_staying_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Default 100"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "employee.short_term",
+   "title": "Unused leave and bonuses",
+   "kind": "calculation",
+   "description": "Liability for leave carried forward and for profit-sharing or bonus plans.",
+   "keywords": [
+    "compensated absences",
+    "unused leave",
+    "holiday pay accrual",
+    "vacation accrual",
+    "bonus plan",
+    "profit sharing",
+    "bonus on profit after bonus and tax"
+   ],
+   "everyday": "unused holiday days, staff bonus owed, vacation pay carried over",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 19.9-24"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 710-10-25"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1b"
+   ],
+   "function": "employee:short_term_benefits",
+   "framework_sensitive": false,
+   "related": [
+    "employee.benefits"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "leave": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "groups",
+       "pay_per_day"
+      ],
+      "properties": {
+       "groups": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1000,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "employees",
+          "extra_days_expected"
+         ],
+         "properties": {
+          "employees": {
+           "type": "number",
+           "minimum": 0
+          },
+          "extra_days_expected": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Days each is expected to use above this year's own allowance, or be paid for"
+          }
+         }
+        }
+       },
+       "pay_per_day": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "bonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "profit_before_bonus_and_tax",
+       "percent",
+       "basis"
+      ],
+      "properties": {
+       "profit_before_bonus_and_tax": {
+        "type": "number"
+       },
+       "percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "basis": {
+        "enum": [
+         "before_bonus",
+         "after_bonus",
+         "after_tax",
+         "after_bonus_and_tax"
+        ]
+       },
+       "tax_rate_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minimum_profit": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Profit that must be passed first"
+       },
+       "expected_payout_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Below 100 if some staff will leave first"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "share_payment.equity_settled",
+   "title": "Share options and shares given to staff",
+   "kind": "calculation",
+   "description": "Yearly expense for equity-settled awards, with leavers, changed terms and cancellation.",
+   "keywords": [
+    "share-based payment",
+    "share options granted to employees",
+    "employee share options",
+    "options vesting over years",
+    "stock compensation",
+    "stock options expense",
+    "vesting",
+    "ifrs 2",
+    "asc 718",
+    "grant date fair value",
+    "restricted stock",
+    "modification of share options",
+    "cancellation of share options"
+   ],
+   "everyday": "managers can buy shares after three years, stock options for employees, staff leave before the options are theirs, yearly expense of share plan",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 2.10-29"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 718-10, 718-20"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1c"
+   ],
+   "function": "employee:equity_settled",
+   "framework_sensitive": true,
+   "related": [
+    "share_payment.cash_settled",
+    "share_payment.basics"
+   ],
+   "pitfalls": [
+    "Missing a share price target does not reverse the expense. Leaving early does.",
+    "For goods and services from others, use the fair value of what is received."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "employees",
+     "instruments_each",
+     "fair_value",
+     "years"
+    ],
+    "properties": {
+     "employees": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "instruments_each": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "fair_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of one option or share on the grant date"
+     },
+     "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [],
+       "properties": {
+        "left": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Employees who left this year"
+        },
+        "expected_to_leave": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Still expected to leave before vesting"
+        },
+        "instruments_each": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If the number depends on a target, such as sales"
+        },
+        "total_vesting_years": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "If the length depends on a target"
+        },
+        "conditions_met": {
+         "type": "boolean",
+         "description": "False if a target other than the share price will be missed"
+        }
+       }
+      },
+      "description": "One entry for each year, in order"
+     },
+     "vesting_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "modification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at_end_of_year",
+       "incremental_fair_value"
+      ],
+      "properties": {
+       "at_end_of_year": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+       },
+       "incremental_fair_value": {
+        "type": "number",
+        "minimum": 0,
+        "description": "New value less old value on the day of the change"
+       },
+       "extra_vesting_years": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "cancellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at_end_of_year"
+      ],
+      "properties": {
+       "at_end_of_year": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+       },
+       "paid_per_instrument": {
+        "type": "number",
+        "minimum": 0
+       },
+       "fair_value_now": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "expect_forfeitures": {
+      "type": "boolean",
+      "description": "US GAAP: false records leavers only when they leave"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "share_payment.cash_settled",
+   "title": "Share appreciation rights paid in cash",
+   "kind": "calculation",
+   "description": "Liability and yearly expense for cash-settled awards.",
+   "keywords": [
+    "share appreciation rights",
+    "sars",
+    "cash-settled share-based payment",
+    "phantom shares",
+    "rights paid in cash based on share price"
+   ],
+   "everyday": "bonus follows the share price, paid in cash when share goes up",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 2.30-33D"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 718-30"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1c"
+   ],
+   "function": "employee:cash_settled",
+   "framework_sensitive": false,
+   "related": [
+    "share_payment.equity_settled"
+   ],
+   "pitfalls": [
+    "The final expense equals the cash paid."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "employees",
+     "rights_each",
+     "years",
+     "vesting_years"
+    ],
+    "properties": {
+     "employees": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rights_each": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "fair_value"
+       ],
+       "properties": {
+        "fair_value": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Of one right at this year end"
+        },
+        "left": {
+         "type": "number",
+         "minimum": 0
+        },
+        "expected_to_leave": {
+         "type": "number",
+         "minimum": 0
+        },
+        "exercised_by": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Employees who used all their rights this year"
+        },
+        "paid_per_right": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "vesting_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "share_payment.with_choice",
+   "title": "Staff choose cash or shares",
+   "kind": "calculation",
+   "description": "Splits an award with a choice into a debt part and an equity part.",
+   "keywords": [
+    "choice of settlement",
+    "cash alternative",
+    "choose cash or shares",
+    "compound share-based payment"
+   ],
+   "everyday": "staff may pick money or shares",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 2.34-43"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1c"
+   ],
+   "function": "employee:share_payment_with_choice",
+   "framework_sensitive": false,
+   "related": [
+    "share_payment.equity_settled"
+   ],
+   "pitfalls": [
+    "US GAAP treats an award the staff can turn into cash as a liability (ASC 718-10-25-6)."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_shares",
+     "share_price_at_grant",
+     "share_alternative_fair_value",
+     "vesting_years",
+     "share_prices"
+    ],
+    "properties": {
+     "cash_shares": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Shares whose value is paid in cash"
+     },
+     "share_price_at_grant": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "share_alternative_fair_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total, after any limit on selling"
+     },
+     "vesting_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "share_prices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "At each year end"
+     },
+     "chosen": {
+      "enum": [
+       "cash",
+       "shares"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "derivatives.forward",
+   "title": "Forward contract at fair value",
+   "kind": "calculation",
+   "description": "Value and gains of a forward or future at each date, without hedge accounting.",
+   "keywords": [
+    "derivative accounting",
+    "forward contract accounting",
+    "fair value of forward contract",
+    "fair value of a forward",
+    "derivative gain",
+    "futures contract accounting",
+    "fair value through profit or loss derivative"
+   ],
+   "everyday": "agreed today to buy dollars later at a fixed rate, worth of the contract at year end",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 815"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "function": "derivatives:forward_contract",
+   "framework_sensitive": false,
+   "related": [
+    "hedge_accounting.cash_flow"
+   ],
+   "pitfalls": [
+    "The full contract amount is never shown as an asset. Only its fair value is."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "direction",
+     "amount",
+     "contract_rate",
+     "dates"
+    ],
+    "properties": {
+     "direction": {
+      "enum": [
+       "buy",
+       "sell"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "contract_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Price fixed in the contract"
+     },
+     "dates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "date",
+        "forward_rate"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "minLength": 1
+        },
+        "forward_rate": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Rate now for the same settlement day. On the last day: spot"
+        },
+        "years_left": {
+         "type": "number",
+         "minimum": 0
+        },
+        "discount_rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hedge_accounting.fair_value",
+   "title": "Fair value hedge",
+   "kind": "calculation",
+   "description": "Both the instrument and the hedged item go through profit.",
+   "keywords": [
+    "fair value hedge",
+    "hedge accounting",
+    "hedged item adjustment",
+    "hedge of inventory price",
+    "hedge of fixed rate debt",
+    "firm commitment hedge",
+    "hedge ineffectiveness"
+   ],
+   "everyday": "protect the value of stock or a fixed loan, gains and losses offset in profit",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.6.5.8-6.5.10"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 815-25"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "function": "derivatives:fair_value_hedge",
+   "framework_sensitive": true,
+   "related": [
+    "hedge_accounting.rules"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "item",
+     "periods"
+    ],
+    "properties": {
+     "item": {
+      "enum": [
+       "asset",
+       "debt",
+       "firm_commitment",
+       "shares_through_oci"
+      ]
+     },
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "change_in_instrument",
+        "change_in_item"
+       ],
+       "properties": {
+        "change_in_instrument": {
+         "type": "number",
+         "description": "Gain positive, loss negative"
+        },
+        "change_in_item": {
+         "type": "number",
+         "description": "Same sign rule, seen from the company"
+        }
+       }
+      }
+     },
+     "hedged_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Part of the item that is hedged"
+     },
+     "item_carrying_amount": {
+      "type": "number",
+      "description": "Before the hedge"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hedge_accounting.cash_flow",
+   "title": "Cash flow hedge and net investment hedge",
+   "kind": "calculation",
+   "description": "Reserve in OCI, ineffective part in profit, and what happens at the end.",
+   "keywords": [
+    "cash flow hedge",
+    "hedging reserve",
+    "hedge of forecast purchase",
+    "highly probable forecast transaction",
+    "basis adjustment",
+    "net investment hedge",
+    "hedge accounting oci",
+    "reclassify hedging gain",
+    "hedge accounting for a forward contract"
+   ],
+   "everyday": "protect a future purchase or sale, keep the gain aside until the sale happens",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.6.5.11-6.5.14"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 815-30, 815-35"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "function": "derivatives:cash_flow_hedge",
+   "framework_sensitive": true,
+   "related": [
+    "hedge_accounting.rules",
+    "derivatives.forward"
+   ],
+   "pitfalls": [
+    "A forecast deal must be highly probable. Otherwise there is no hedge accounting."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "change_in_instrument"
+       ],
+       "properties": {
+        "change_in_instrument": {
+         "type": "number",
+         "description": "Gain positive, loss negative"
+        },
+        "change_in_item": {
+         "type": "number",
+         "description": "Same sign rule, seen from the company"
+        }
+       }
+      }
+     },
+     "kind": {
+      "enum": [
+       "cash_flow",
+       "net_investment"
+      ]
+     },
+     "ends_in": {
+      "enum": [
+       "asset_bought",
+       "profit",
+       "no_longer_expected"
+      ]
+     },
+     "item_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Price paid for the asset at the spot rate"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "instruments.debt_change",
+   "title": "Changed or replaced loan",
+   "kind": "calculation",
+   "description": "10% test, gain or loss and the new effective rate when debt terms change.",
+   "keywords": [
+    "debt modification",
+    "10% test",
+    "extinguishment of debt",
+    "restructured loan",
+    "renegotiated loan",
+    "refinancing",
+    "troubled debt restructuring",
+    "bank extends the loan"
+   ],
+   "everyday": "bank changed the terms of the loan, lower rate agreed, loan extended, gain on new loan terms",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.3.3.2, B3.3.6"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 470-50, ASC 470-60"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "function": "derivatives:debt_change",
+   "framework_sensitive": true,
+   "related": [
+    "instruments.amortised_cost"
+   ],
+   "pitfalls": [
+    "A new lender always means that the old debt ends."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "carrying_amount",
+     "effective_rate_percent",
+     "new_payments"
+    ],
+    "properties": {
+     "carrying_amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "effective_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Old effective rate per period"
+     },
+     "new_payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "fees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "All fees"
+     },
+     "fees_paid_to_lender": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Part of the fees paid to the lender. US GAAP treats it apart"
+     },
+     "market_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Today's rate per period for such a loan"
+     },
+     "old_payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "If the old payments left are not worth the carrying amount"
+     },
+     "in_financial_difficulty": {
+      "type": "boolean",
+      "description": "US GAAP: the lender gave a concession because of trouble"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "instruments.debt_for_shares",
+   "title": "Debt paid with own shares",
+   "kind": "calculation",
+   "description": "Gain or loss when a lender takes shares instead of cash.",
+   "keywords": [
+    "debt for equity swap",
+    "ifric 19",
+    "lender accepts shares",
+    "debt converted to shares by agreement",
+    "extinguish liability with equity"
+   ],
+   "everyday": "lender took shares instead of money",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRIC 19"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 470-50-40"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "function": "derivatives:debt_paid_with_shares",
+   "framework_sensitive": true,
+   "related": [
+    "instruments.debt_change"
+   ],
+   "pitfalls": [
+    "Conversion under a bond's own terms is not this rule. See instruments.convertible."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "carrying_amount",
+     "shares_issued"
+    ],
+    "properties": {
+     "carrying_amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shares_issued": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "share_fair_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "nominal_value_per_share": {
+      "type": "number",
+      "minimum": 0
+     },
+     "debt_fair_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lender_is_owner": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "funds.unit_value",
+   "title": "Net asset value of a mutual fund",
+   "kind": "calculation",
+   "description": "NAV per unit, offer and redemption price and the income part of new units.",
+   "keywords": [
+    "net asset value per unit",
+    "nav",
+    "mutual fund",
+    "offer price",
+    "redemption price",
+    "element of income",
+    "unit trust",
+    "front-end load"
+   ],
+   "everyday": "price of one fund unit, how much is my fund share worth",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Net asset value: assets less liabilities over units"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C3b",
+    "CFAP-2.C1"
+   ],
+   "function": "advanced_reporting:fund_unit_value",
+   "framework_sensitive": false,
+   "related": [
+    "funds.reporting"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets",
+     "liabilities",
+     "units"
+    ],
+    "properties": {
+     "assets": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "At fair value"
+     },
+     "liabilities": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "units": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "front_load_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "back_load_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "issue_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "redeem_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "undistributed_income": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "insurance.general_model",
+   "title": "Insurance contracts: general model",
+   "kind": "calculation",
+   "description": "Fulfilment cash flows, contractual service margin and its release, or the loss at the start.",
+   "keywords": [
+    "insurance contracts",
+    "ifrs 17",
+    "contractual service margin",
+    "csm",
+    "fulfilment cash flows",
+    "risk adjustment",
+    "onerous insurance contracts",
+    "coverage units",
+    "general measurement model"
+   ],
+   "everyday": "insurer sold a policy for many years, profit on policies over time",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 17.32-52"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 944"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7b",
+    "CFAP-1.C3c"
+   ],
+   "function": "advanced_reporting:insurance_contracts",
+   "framework_sensitive": true,
+   "related": [
+    "insurance.premium_allocation",
+    "insurance.reporting"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "premiums",
+     "claims_and_costs",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "premiums": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "First on day one, then yearly"
+     },
+     "claims_and_costs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Expected at the end of each year"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "risk_adjustment": {
+      "type": "number",
+      "minimum": 0
+     },
+     "acquisition_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Paid at the start"
+     },
+     "coverage_units": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Default: the same each year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "insurance.premium_allocation",
+   "title": "Insurance contracts of up to a year",
+   "kind": "calculation",
+   "description": "Simplified model: revenue over the cover and the liability for the rest.",
+   "keywords": [
+    "premium allocation approach",
+    "unearned premium",
+    "one-year insurance policy",
+    "motor insurance revenue",
+    "liability for remaining coverage",
+    "short-term insurance"
+   ],
+   "everyday": "one-year car or home policies, premium not yet earned",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 17.53-59"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 944"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7b",
+    "CFAP-1.C3c"
+   ],
+   "function": "advanced_reporting:premium_allocation",
+   "framework_sensitive": true,
+   "related": [
+    "insurance.general_model"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "premium",
+     "coverage_months",
+     "months_passed"
+    ],
+    "properties": {
+     "premium": {
+      "type": "number",
+      "minimum": 0
+     },
+     "coverage_months": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "months_passed": {
+      "type": "number",
+      "minimum": 0
+     },
+     "acquisition_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "expense_acquisition_costs": {
+      "type": "boolean"
+     },
+     "expected_claims_for_rest": {
+      "type": "number",
+      "minimum": 0,
+      "description": "With risk adjustment, to test for a loss"
+     },
+     "claims_incurred": {
+      "type": "number",
+      "minimum": 0
+     },
+     "claims_paid": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "group.separate_statements",
+   "title": "Separate accounts of a parent",
+   "kind": "concept",
+   "description": "How a parent shows its investments in its own accounts, and what to disclose on other entities.",
+   "keywords": [
+    "separate financial statements",
+    "ias 27",
+    "investment at cost in parent accounts",
+    "disclosure of interests in other entities",
+    "ifrs 12",
+    "structured entities",
+    "investment entity"
+   ],
+   "everyday": "the parent alone, without the group",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 27, IFRS 12"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 810-10-50"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "related": [
+    "group.control"
+   ],
+   "content": [
+    "In its own accounts a parent shows subsidiaries, associates and joint ventures at cost, under IFRS 9, or by the equity method. The same choice holds for each group of investments.",
+    "Dividends are income when the right to them exists.",
+    "An investment entity does not consolidate. It shows its subsidiaries at fair value through profit.",
+    "IFRS 12 asks for: judgements on control, non-controlling interests that matter, limits on using group assets, and risks from entities that are not consolidated.",
+    "US GAAP has no general standard on a parent's own accounts. Consolidated accounts are the main ones."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "group.special_topics",
+   "title": "Hard points in group accounts",
+   "kind": "concept",
+   "description": "Business or assets, reverse acquisition, common control, contingent price and measurement period.",
+   "keywords": [
+    "reverse acquisition",
+    "common control",
+    "definition of a business",
+    "concentration test",
+    "measurement period",
+    "contingent consideration changes",
+    "pre-existing relationship",
+    "restructuring under common control",
+    "indemnification asset"
+   ],
+   "everyday": "buyer got control in an odd way, small company takes over a bigger one, group reorganised inside",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 3"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 805"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A1"
+   ],
+   "related": [
+    "group.goodwill"
+   ],
+   "content": [
+    "Is it a business? It needs inputs and a process that together can create outputs. If nearly all the value sits in one asset, it is a purchase of assets: no goodwill, and costs are added to the assets.",
+    "Reverse acquisition: the company that issues shares may be the one bought. The accounts continue those of the real buyer, with the legal parent's share capital.",
+    "Common control: IFRS 3 leaves this out, so book values or the purchase method are both seen. US GAAP uses the parent's book values (ASC 805-50).",
+    "Measurement period: up to one year to correct first values for facts that existed at the purchase. Later news goes to profit.",
+    "Contingent price: a liability is measured again through profit. A part that is equity is not.",
+    "Payments that depend on sellers staying in work are staff costs, not part of the price."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "statements.discontinued",
+   "title": "Discontinued operations",
+   "kind": "concept",
+   "description": "When a closed or sold part of the business is shown apart, and how.",
+   "keywords": [
+    "discontinued operation",
+    "discontinued operations presentation",
+    "strategic shift",
+    "component of an entity",
+    "closed a division",
+    "separate major line of business"
+   ],
+   "everyday": "closed a whole line of business, division shut or sold, show it apart",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 5.31-42"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 205-20"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3b"
+   ],
+   "related": [
+    "assets.held_for_sale",
+    "group.loss_of_control"
+   ],
+   "content": [
+    "IFRS 5: a part that was sold or is held for sale and is a separate major line of business or region, or a subsidiary bought only to be sold.",
+    "US GAAP: a sale must be a strategic shift with a major effect on the business (ASC 205-20).",
+    "Show one figure after tax on the face: the result of the part plus the gain or loss on measuring or selling it. Give the split and cash flows in the notes.",
+    "Restate last year's profit or loss, but not last year's balance sheet.",
+    "Show assets and liabilities held for sale on their own lines. Do not net them.",
+    "A part that is simply closed counts as discontinued only from the day it stops, not when the plan is made."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "interim.reporting",
+   "title": "Interim financial reports",
+   "kind": "concept",
+   "description": "Contents, comparatives and how to measure items in a quarterly or half-year report.",
+   "keywords": [
+    "interim financial reporting",
+    "ias 34",
+    "half-year report",
+    "quarterly report",
+    "condensed financial statements",
+    "form 10-q",
+    "seasonal business"
+   ],
+   "everyday": "quarter or half-year accounts, what to show in them",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 34, IFRIC 10"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 270"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3c"
+   ],
+   "related": [
+    "interim.tax"
+   ],
+   "content": [
+    "At least: condensed balance sheet, profit or loss and OCI, changes in equity, cash flows and chosen notes.",
+    "Comparatives: balance sheet against last year end. Profit for the period and year to date against last year. Equity and cash flows for the year to date.",
+    "Measure as at a year end. Do not spread costs that would not be spread at year end, such as yearly repairs or bonuses without a duty.",
+    "Tax uses the expected yearly rate. Seasonal income is not smoothed.",
+    "Goodwill losses booked in an interim period are not reversed at year end (IFRIC 10).",
+    "US GAAP sees an interim period as part of the year, so some costs may be spread (ASC 270)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "related_parties.disclosure",
+   "title": "Related party disclosures",
+   "kind": "concept",
+   "description": "Who is a related party and what the notes must say.",
+   "keywords": [
+    "related party disclosures",
+    "related party transactions",
+    "ias 24",
+    "key management compensation",
+    "asc 850",
+    "transactions with directors",
+    "arm's length claim"
+   ],
+   "everyday": "deals with the owner's family, sales to a director's firm, loan to the boss",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 24"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 850"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.A3d"
+   ],
+   "related": [
+    "audit.related_parties"
+   ],
+   "content": [
+    "People: those who control or strongly influence the company, its key managers and those of its parent, and their close family.",
+    "Entities: members of the same group, associates and joint ventures, companies run or controlled by such people, and pension plans for the staff.",
+    "Not related just because of this: lenders, unions, public utilities, main customers or suppliers, or two companies that share one director.",
+    "Always name the parent and the final controlling party, even without transactions.",
+    "For transactions: the relationship, amounts, open balances, terms, doubtful debts. Pay of key managers in total by type.",
+    "Say that terms are at arm's length only if it can be proved. Government-related entities may give less detail.",
+    "US: SEC rules also ask listed companies to report deals above 120,000 US dollars (Regulation S-K, Item 404)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "revenue.special_cases",
+   "title": "Revenue: harder cases",
+   "kind": "concept",
+   "description": "Licences, customer options, buybacks, advance payments and contract costs.",
+   "keywords": [
+    "royalty exception",
+    "material right",
+    "repurchase agreement",
+    "sale with buyback",
+    "breakage",
+    "gift cards",
+    "costs to obtain a contract",
+    "costs to fulfil",
+    "sales-based royalty",
+    "consideration payable to customer",
+    "significant financing component"
+   ],
+   "everyday": "gift cards, loyalty points, selling for someone else, licence fees, goods stored for the customer",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 15"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 606, ASC 340-40"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2b"
+   ],
+   "related": [
+    "revenue.five_steps",
+    "revenue.contract_modification"
+   ],
+   "content": [
+    "Royalties based on sales or use of a licence count when the sale or use happens.",
+    "An option that gives a customer more than others get (points, renewal at a low price) is a separate promise. Give it part of the price, allowing for the chance of use.",
+    "Buyback: if the seller must or may buy back, it is not a sale. Below the first price it is a lease, at or above it is a loan.",
+    "Gift cards: record the part that will never be used in line with use of the rest.",
+    "Payments to a customer lower revenue, unless they pay for a separate good or service.",
+    "Costs to win a contract, such as sales commission, are an asset if they will be recovered. Those of a year or less may be expensed."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tax.deferred_special",
+   "title": "Deferred tax: harder cases",
+   "kind": "concept",
+   "description": "Groups, share options, changes in rates and pillar two.",
+   "keywords": [
+    "deferred tax on business combination",
+    "outside basis",
+    "undistributed profits of subsidiary",
+    "deferred tax on share options",
+    "change in tax rate",
+    "pillar two",
+    "deferred tax on unrealised profit",
+    "change in tax status",
+    "global minimum tax disclosure"
+   ],
+   "everyday": "tax later on hard items, tax on group or shares",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 12, SIC-25"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 740"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2c"
+   ],
+   "related": [
+    "tax.deferred",
+    "tax.uncertain_position"
+   ],
+   "content": [
+    "Business combination: fair value adjustments create deferred tax, which changes goodwill. Goodwill itself has none.",
+    "Undistributed profits of a subsidiary: no deferred tax if the parent controls the timing and no payout is planned.",
+    "Unrealised profit within a group: IFRS uses the buyer's tax rate. US GAAP keeps the seller's tax paid as an asset for inventory.",
+    "Share options: tax relief based on the final gain gives deferred tax on the value at year end. Any part above the total expense goes to equity (IFRS) or to profit (US GAAP).",
+    "A change in rate or tax status goes to profit, or to where the item was first recorded under IFRS. US GAAP puts it all in profit.",
+    "Pillar Two (15% minimum tax): IFRS and US GAAP record no deferred tax for it. IFRS asks to disclose the current tax."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "hedge_accounting.rules",
+   "title": "When hedge accounting is allowed",
+   "kind": "concept",
+   "description": "Conditions, kinds of hedge, items, effectiveness and stopping.",
+   "keywords": [
+    "hedge accounting conditions",
+    "hedge documentation",
+    "hedge effectiveness",
+    "80 to 125 percent",
+    "economic relationship",
+    "rebalancing",
+    "designate hedge",
+    "stop hedge accounting",
+    "hedged risk component"
+   ],
+   "everyday": "can we use the special treatment for protection contracts",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.6"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 815-20"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "related": [
+    "hedge_accounting.cash_flow",
+    "hedge_accounting.fair_value"
+   ],
+   "content": [
+    "Three kinds: fair value (value of something you have or are bound to), cash flow (future cash flows that vary), and net investment in a foreign operation.",
+    "Conditions: written designation at the start, a hedging aim, a qualifying item and instrument, and an effective link.",
+    "IFRS 9: an economic link, credit risk that does not dominate, and the real hedge ratio. No fixed range. US GAAP: highly effective, in practice 80% to 125%.",
+    "IFRS does not let a company stop by choice while the risk aim stays the same. US GAAP does.",
+    "Time value of an option, and the forward points, may be kept in OCI as a cost of hedging.",
+    "ASU 2025-09 makes several US hedges easier: public companies from years after 15 December 2026, others a year later."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "instruments.derecognition",
+   "title": "Taking financial assets off the books, and embedded parts",
+   "kind": "concept",
+   "description": "Factoring, transfers, embedded derivatives, guarantees and own shares.",
+   "keywords": [
+    "derecognition of financial assets",
+    "factoring with recourse",
+    "transfer of receivables",
+    "embedded derivative",
+    "financial guarantee contract",
+    "own equity instruments",
+    "treasury shares",
+    "securitisation",
+    "offsetting financial assets"
+   ],
+   "everyday": "sold our customer invoices to a bank, may we take them off the books",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.3, IAS 32"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 860, ASC 815-15"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.B2a"
+   ],
+   "related": [
+    "instruments.classification"
+   ],
+   "content": [
+    "IFRS 9: take the asset off if the rights end, or if nearly all risks and rewards pass. If they stay, record a loan. In between: look at control, and keep the part still involved.",
+    "Factoring with full recourse stays on the books. Without recourse it comes off.",
+    "US GAAP looks at control: legal isolation, the buyer's right to sell, and no right to take back (ASC 860).",
+    "Embedded derivative: IFRS splits it only from liabilities and non-financial contracts, if not closely related. Financial assets are classified whole. US GAAP splits from assets too.",
+    "Guarantee given: first at fair value, then the higher of expected credit loss and the amount not yet earned.",
+    "Own shares bought back are taken from equity. No gain or loss in profit.",
+    "Offset only with a legal right to do so and the intention to settle net."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "instruments.recent_changes",
+   "title": "Recent changes for money markets",
+   "kind": "concept",
+   "description": "Interest benchmarks, electronic payments, green loans and what is coming.",
+   "keywords": [
+    "interest rate benchmark reform",
+    "sofr",
+    "libor replacement",
+    "sustainability-linked loan",
+    "electronic payment settlement",
+    "money market changes",
+    "amendments to ifrs 9",
+    "power purchase agreement"
+   ],
+   "everyday": "new rules for loans and rates",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9, IFRS 7, IFRS 18"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 848 (ended 31 December 2024)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C2"
+   ],
+   "related": [
+    "instruments.classification"
+   ],
+   "content": [
+    "Benchmark reform: when LIBOR gave way to rates such as SOFR, loans could take the new rate without a gain or loss, and hedges could go on.",
+    "Since 1 January 2026 (IFRS 9 and 7): a debt paid electronically may be taken off the books before settlement if the payment cannot be stopped. Loans whose interest moves with green targets have clearer tests.",
+    "Also since 2026: easier own-use and hedge rules for wind and solar power contracts.",
+    "From 1 January 2027 IFRS 18 replaces IAS 1: new subtotals such as operating profit, and notes on management's own measures.",
+    "The IASB is working on risk mitigation accounting for banks' interest rate risk. It was not final when this was checked (December 2026)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "banking.reporting",
+   "title": "Accounts of banks",
+   "kind": "concept",
+   "description": "What is special in a bank's statements.",
+   "keywords": [
+    "bank financial statements",
+    "net interest margin",
+    "bank reporting",
+    "statement of financial position by liquidity",
+    "loan loss provision bank",
+    "call report",
+    "non-performing loans",
+    "regulatory provision"
+   ],
+   "everyday": "how a bank shows its accounts",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 7, IFRS 9"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 942"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C3a"
+   ],
+   "related": [
+    "instruments.credit_loss"
+   ],
+   "content": [
+    "Assets and liabilities are listed by liquidity, not as current and non-current.",
+    "Main lines: interest income and expense, fees, trading income, credit losses. The largest asset is loans, less expected credit losses.",
+    "Notes show credit, liquidity, interest and currency risk, maturity of balances, fair values and capital.",
+    "Loans are staged under IFRS 9. US banks record lifetime losses from day one (ASC 326).",
+    "Regulators may ask for a higher allowance. If local accounting rules do not allow it as an expense, it is set aside in equity.",
+    "US banks file quarterly Call Reports. Listed ones follow SEC Regulation S-X, Article 9. In Pakistan the State Bank sets the form of the accounts."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "funds.reporting",
+   "title": "Accounts of mutual funds",
+   "kind": "concept",
+   "description": "Statements, valuation and unit holders' funds.",
+   "keywords": [
+    "mutual fund financial statements",
+    "investment company accounting",
+    "statement of net assets",
+    "schedule of investments",
+    "expense ratio",
+    "unit holders fund",
+    "asc 946",
+    "open-end fund"
+   ],
+   "everyday": "how a fund shows its accounts",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9, IAS 32"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 946"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C3b"
+   ],
+   "related": [
+    "funds.unit_value"
+   ],
+   "content": [
+    "Investments are at fair value through profit, and so is every change in value.",
+    "Statements: net assets, operations (income, expenses, gains), changes in net assets, and a schedule of investments. IFRS funds also show cash flows.",
+    "Units that holders can redeem are a liability, unless they meet the narrow equity test for puttable instruments (IAS 32.16A).",
+    "Units are priced at net asset value. The income in the price of new units is kept apart, so that old and new holders share fairly.",
+    "Notes show the expense ratio, total return and value per unit."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "insurance.reporting",
+   "title": "Accounts of insurance companies",
+   "kind": "concept",
+   "description": "IFRS 17 in outline, with the US view.",
+   "keywords": [
+    "insurance company accounts",
+    "ifrs 17 overview",
+    "insurance revenue",
+    "insurance service result",
+    "variable fee approach",
+    "reinsurance held",
+    "insurance finance expense",
+    "statutory accounting"
+   ],
+   "everyday": "how an insurer shows its accounts",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 17"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 944"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C3c",
+    "CFAP-1.C7b"
+   ],
+   "related": [
+    "insurance.general_model",
+    "insurance.premium_allocation"
+   ],
+   "content": [
+    "IFRS 17 measures groups of contracts: expected cash flows discounted, a risk adjustment, and a margin for profit not yet earned.",
+    "Contracts are grouped by portfolio, by yearly group and by expected profit. Losses are recorded at once, profits over the cover given.",
+    "Three models: general, premium allocation (up to a year or a close match), and variable fee for contracts with a share in investment returns.",
+    "Premiums received are not revenue. Revenue is the service given in the period. Finance effects are shown apart, in profit or partly in OCI.",
+    "US GAAP (ASC 944) differs by product. US insurers also report to state regulators under statutory accounting, which is more careful."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "framework.smes",
+   "title": "IFRS for SMEs and IFRS 19",
+   "kind": "concept",
+   "description": "Simpler standards for companies without public accountability.",
+   "keywords": [
+    "ifrs for smes",
+    "small and medium-sized entities",
+    "third edition",
+    "simplified standards",
+    "public accountability",
+    "ifrs 19",
+    "private company council",
+    "reduced disclosures"
+   ],
+   "everyday": "simpler rules for a small private company",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS for SMEs (third edition, 2025); IFRS 19"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "Private Company Council alternatives, ASC 350-20-35-63"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C4"
+   ],
+   "related": [
+    "framework.standard_setters"
+   ],
+   "content": [
+    "For companies that do not have listed shares or debt and do not hold money for outsiders, such as banks do.",
+    "Main differences from full IFRS: goodwill is amortised (10 years if its life is unknown), development and borrowing costs are expensed, few options and short notes.",
+    "Leases still split into finance and operating. IFRS 16 was left out.",
+    "Third edition (February 2025), from 1 January 2027: revenue in five steps, one control model, a section on fair value, and clearer rules on financial instruments.",
+    "IFRS 19 lets subsidiaries without public accountability use full IFRS measurement with fewer notes, also from 2027.",
+    "US private companies use US GAAP with some options, such as amortising goodwill."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "employee.benefits",
+   "title": "Employee benefits in outline",
+   "kind": "concept",
+   "description": "Short-term, defined contribution, defined benefit, other long-term and termination benefits.",
+   "keywords": [
+    "employee benefits",
+    "defined contribution plan",
+    "termination benefits",
+    "long service leave",
+    "redundancy payments",
+    "provident fund",
+    "post-employment benefits"
+   ],
+   "everyday": "kinds of staff benefits",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 19"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 710, 712, 715"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1b"
+   ],
+   "related": [
+    "employee.defined_benefit",
+    "employee.short_term"
+   ],
+   "content": [
+    "Short-term (within 12 months): expense as staff work, without discounting.",
+    "Defined contribution: the cost is the contribution due. The staff carry the risk.",
+    "Defined benefit: the company promises an amount and carries the risk. Service cost and net interest go to profit, remeasurement to OCI.",
+    "Other long-term benefits, such as long service leave: measured like defined benefit, but all changes go to profit.",
+    "Termination: record when the offer cannot be withdrawn, or when the related restructuring is recorded, if earlier. US GAAP has separate rules for one-off and ongoing plans (ASC 420, ASC 712)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "share_payment.basics",
+   "title": "Share-based payment in outline",
+   "kind": "concept",
+   "description": "Kinds of awards, conditions, dates and group plans.",
+   "keywords": [
+    "grant date",
+    "vesting date",
+    "service condition",
+    "performance condition",
+    "market condition",
+    "non-vesting condition",
+    "group share-based payment",
+    "employee share purchase plan"
+   ],
+   "everyday": "paying people with shares, how it works",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 2"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 718"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1c"
+   ],
+   "related": [
+    "share_payment.equity_settled"
+   ],
+   "content": [
+    "Equity-settled: fair value at the grant date, never changed. Cash-settled: a liability measured again until paid. With other suppliers: value of what is received, on the day it is received.",
+    "Conditions on service or company targets change the number expected to vest. Conditions on the share price are built into the fair value.",
+    "Not vesting because staff leave or miss a target: the expense is reversed. Missing a share price goal: not reversed.",
+    "Group plans: the company that receives the work records the expense. It treats the award as equity-settled if it has no duty to pay, and shows a capital contribution from the parent.",
+    "Fair value of options comes from a model such as Black-Scholes or a binomial tree. See options.black_scholes."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "fair_value.levels",
+   "title": "Fair value levels and methods",
+   "kind": "concept",
+   "description": "The three input levels, valuation methods and disclosures.",
+   "keywords": [
+    "fair value hierarchy",
+    "level 1 level 2 level 3",
+    "valuation techniques",
+    "market approach",
+    "income approach",
+    "cost approach",
+    "unobservable inputs",
+    "day one gain"
+   ],
+   "everyday": "how sure is the price, quoted or guessed values",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 13"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 820"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C1d"
+   ],
+   "related": [
+    "fair_value.measure"
+   ],
+   "content": [
+    "Fair value is the price to sell an asset or pass on a liability in a normal deal between market participants today. It is an exit price.",
+    "Level 1: quoted price for the same item in an active market, used without change. Level 2: other market data, such as prices of similar items or yield curves. Level 3: the company's own estimates.",
+    "The level of the whole measurement is that of the lowest input that matters.",
+    "Methods: market (prices of similar items), income (discounted cash flows, option models), cost (replacement cost).",
+    "A liability's fair value includes the company's own credit risk. No discount for the size of a holding.",
+    "Disclose levels, moves between them, methods, and for level 3 a table of changes and how sensitive the value is."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "employee.plan_accounts",
+   "title": "Accounts of a pension plan itself",
+   "kind": "concept",
+   "description": "What a retirement plan reports.",
+   "keywords": [
+    "retirement benefit plan accounts",
+    "ias 26",
+    "pension fund financial statements",
+    "net assets available for benefits",
+    "plan reporting",
+    "form 5500",
+    "asc 960"
+   ],
+   "everyday": "accounts of the pension fund itself",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 26"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 960, ASC 962"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C5"
+   ],
+   "related": [
+    "employee.defined_benefit"
+   ],
+   "content": [
+    "This is about the plan's own accounts, not those of the employer.",
+    "Defined contribution plan: net assets available for benefits and a note on funding.",
+    "Defined benefit plan: net assets, the present value of promised benefits (vested and not vested), and the surplus or shortfall, or a reference to the actuary's report.",
+    "Plan investments are at fair value.",
+    "US: plans follow ASC 960, 962 and 965, and file Form 5500 with an audit for large plans, in general with 100 or more members who have accounts."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "banking.islamic_accounting",
+   "title": "Islamic accounting standards",
+   "kind": "concept",
+   "description": "Pakistani IFAS and AAOIFI standards in outline.",
+   "keywords": [
+    "islamic accounting standard",
+    "ifas 1",
+    "ifas 2",
+    "murabaha accounting",
+    "ijarah accounting",
+    "aaoifi",
+    "profit and loss sharing deposits",
+    "islamic financial accounting"
+   ],
+   "everyday": "islamic bank, no interest, profit sharing finance",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ICAP IFAS 1 and IFAS 2; AAOIFI standards"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C6"
+   ],
+   "related": [
+    "banking.islamic"
+   ],
+   "content": [
+    "IFAS 1 Murabaha: a sale at cost plus an agreed profit. The seller records the goods, then a sale. Profit on deferred payment is spread over the credit time.",
+    "IFAS 2 Ijarah: a lease in which the owner keeps ownership risk. The owner keeps the asset and depreciates it. Rents go to profit evenly.",
+    "IFAS 3 deals with profit and loss sharing on deposits. Check whether it is in force before using it: that could not be confirmed.",
+    "Other countries use the standards of AAOIFI, or IFRS with notes on Islamic products."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "framework.first_time",
+   "title": "First-time adoption of IFRS",
+   "kind": "concept",
+   "description": "Opening balance sheet, exceptions, exemptions and reconciliations.",
+   "keywords": [
+    "first-time adoption",
+    "ifrs 1",
+    "date of transition",
+    "opening ifrs statement of financial position",
+    "deemed cost",
+    "switch to ifrs",
+    "convert from local gaap"
+   ],
+   "everyday": "switching to international standards for the first time",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 1"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7a"
+   ],
+   "related": [
+    "accounting.policies_estimates_errors"
+   ],
+   "content": [
+    "Date of transition: start of the earliest year shown. Prepare an opening IFRS balance sheet on that day.",
+    "Use the IFRS versions in force at the end of the first IFRS year for all years shown. Changes go to retained earnings.",
+    "Must not be redone with hindsight: estimates, past derecognition, hedge accounting and some points on non-controlling interests.",
+    "May be skipped: restating old business combinations, old translation differences (set to zero), and old costs (fair value as deemed cost), among others.",
+    "Show three balance sheets, two of the other statements, and reconcile equity and profit from the old rules."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assets.exploration",
+   "title": "Exploration for minerals",
+   "kind": "concept",
+   "description": "Recording search costs for oil, gas and minerals.",
+   "keywords": [
+    "exploration and evaluation",
+    "mineral resources",
+    "ifrs 6",
+    "successful efforts",
+    "full cost method",
+    "drilling costs",
+    "oil and gas exploration",
+    "dry hole"
+   ],
+   "everyday": "searching for oil or minerals, drilling costs, dry hole",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 6"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 932"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7c"
+   ],
+   "related": [
+    "assets.impairment"
+   ],
+   "content": [
+    "IFRS 6 covers costs after the legal right to explore is gained and before it is shown that extraction pays off.",
+    "The company chooses which costs become an asset, such as licences, surveys, drilling and sampling, and applies the choice consistently.",
+    "After it is shown to pay off, test for loss and move the asset to property or intangibles.",
+    "Signs of loss: the right ends, no more work is planned, or results are poor.",
+    "US GAAP: successful efforts (dry holes are expenses) or full cost (all search costs in a cost centre are an asset, with a ceiling test) (ASC 932)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "regulatory.balances",
+   "title": "Rate-regulated activities",
+   "kind": "concept",
+   "description": "Regulatory assets and liabilities of utilities.",
+   "keywords": [
+    "rate regulation",
+    "regulatory deferral account",
+    "ifrs 14",
+    "ifrs 20",
+    "regulatory asset",
+    "regulatory liability",
+    "utility company tariff",
+    "asc 980"
+   ],
+   "everyday": "utility prices set by the state",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 14; IFRS 20 (from 2029)"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 980"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C7d"
+   ],
+   "related": [
+    "framework.standard_setters"
+   ],
+   "content": [
+    "A regulator may let a utility charge customers later for costs of today, or make it give back extra income. That difference in timing is the issue.",
+    "IFRS 14 (interim) lets first-time adopters keep their old accounting for such balances and show them on separate lines.",
+    "IFRS 20, issued in May 2026, replaces it from 1 January 2029. All companies in its scope record regulatory assets and liabilities if they more likely than not exist, measured at discounted future cash flows. Early use is allowed.",
+    "US GAAP already does this for companies whose rates cover their own costs (ASC 980)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "public_sector.ipsas",
+   "title": "Public sector accounting (IPSAS)",
+   "kind": "concept",
+   "description": "Standards for governments: accrual and cash basis.",
+   "keywords": [
+    "ipsas",
+    "public sector accounting",
+    "government accounting",
+    "cash basis ipsas",
+    "accrual accounting government",
+    "service potential",
+    "ipsasb conceptual framework",
+    "gasb",
+    "fasab"
+   ],
+   "everyday": "accounts of a city, ministry or government",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IPSAS 1, Cash Basis IPSAS, IPSASB Conceptual Framework"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C8"
+   ],
+   "related": [
+    "nonprofit.standards"
+   ],
+   "content": [
+    "IPSAS are accrual standards for governments and public bodies, mostly built on IFRS. They do not cover state-owned businesses run for profit.",
+    "Conceptual framework: users are those who receive services and those who provide resources. Reports serve accountability as well as decisions. An asset may give service potential, not only cash.",
+    "IPSAS 1 statements: financial position, financial performance, changes in net assets, cash flows, notes, and a comparison with the budget if that is public.",
+    "Cash basis standard: a statement of cash receipts and payments with all cash the body controls, payments by others on its behalf, and the policies used.",
+    "Since 1 January 2026: IPSAS 47 on revenue, 48 on transfers paid, and 49 on retirement plans. A climate standard, IPSASB SRS 1, applies from 2028.",
+    "US: states and cities follow GASB, the federal government follows FASAB."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "digital_assets.accounting",
+   "title": "Crypto and other digital assets",
+   "kind": "concept",
+   "description": "How to record coins, tokens and coins held for others.",
+   "keywords": [
+    "cryptocurrency",
+    "bitcoin",
+    "digital assets",
+    "crypto assets",
+    "stablecoin",
+    "token accounting",
+    "mining rewards",
+    "asu 2023-08",
+    "crypto held for customers"
+   ],
+   "everyday": "we hold bitcoin or ether, crypto coins, tokens",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRIC agenda decision, June 2019; IAS 2, IAS 38"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 350-60"
+    }
+   ],
+   "syllabus": [
+    "CFAP-1.C9"
+   ],
+   "related": [
+    "intangibles.recognition",
+    "fair_value.levels"
+   ],
+   "content": [
+    "IFRS: coins such as bitcoin are not cash or a financial asset. Held for sale in the ordinary course: inventory. Otherwise an intangible asset, at cost less losses, or at fair value with gains in OCI if there is an active market.",
+    "A broker-trader measures at fair value less costs to sell through profit.",
+    "US GAAP since years after 15 December 2024: fungible coins that meet the scope are at fair value through profit each period, on their own line (ASC 350-60).",
+    "Tokens with a claim to cash or shares follow the rules for financial instruments. A stablecoin counts as a cash equivalent only if it meets the normal test. FASB proposals of 2026 on stablecoins and wrapped tokens were not final in December 2026.",
+    "Coins kept for customers: work out who controls them, and disclose the risk of loss."
+   ],
+   "reviewed": false
+  }
+ ]
+}

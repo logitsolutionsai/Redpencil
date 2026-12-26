@@ -1,0 +1,724 @@
+{
+ "about": "Long problems that join several subjects. In inputs, {\"from\": \"step.path\"} takes a result of an earlier step. Expected values were worked out apart from the engine.",
+ "cases": [
+  {
+   "id": "CASE-1",
+   "title": "Buying a competitor",
+   "story": "A company can buy 80% of a competitor for 1,200 in cash, borrowed at 6%. Its own shares are worth 750 (beta 1.2, risk-free rate 4%, market premium 5%) and its debt 250, costing 4.5% after tax. The target should earn free cash flows of 100, 110 and 120, then grow 2% a year. It owes 300 and has 20 in cash. Its net assets are worth 900. The buyer earned 1,000 on 500 shares; the buyer's share of the target's profit is 120, before 24 of extra depreciation. Tax is 25%. Is the price right, and what happens to the accounts?",
+   "steps": [
+    {
+     "step": "equity_cost",
+     "rule": "finance.cost_of_equity",
+     "inputs": {
+      "method": "capm",
+      "risk_free_percent": 4,
+      "beta": 1.2,
+      "market_premium_percent": 5
+     },
+     "expected": {
+      "cost_of_equity_percent": 10
+     }
+    },
+    {
+     "step": "wacc",
+     "rule": "finance.wacc",
+     "inputs": {
+      "sources": [
+       {
+        "name": "Shares",
+        "market_value": 750,
+        "cost_percent_after_tax": {
+         "from": "equity_cost.cost_of_equity_percent"
+        }
+       },
+       {
+        "name": "Debt",
+        "market_value": 250,
+        "cost_percent_after_tax": 4.5
+       }
+      ]
+     },
+     "expected": {
+      "wacc_percent": 8.625
+     }
+    },
+    {
+     "step": "value",
+     "rule": "valuation.free_cash_flow",
+     "inputs": {
+      "forecast": [
+       {
+        "free_cash_flow": 100
+       },
+       {
+        "free_cash_flow": 110
+       },
+       {
+        "free_cash_flow": 120
+       }
+      ],
+      "discount_rate_percent": {
+       "from": "wacc.wacc_percent"
+      },
+      "terminal_growth_percent": 2,
+      "debt": 300,
+      "cash": 20
+     },
+     "expected": {
+      "company_value": 1720.381856,
+      "equity_value": 1440.381856
+     }
+    },
+    {
+     "step": "goodwill",
+     "rule": "group.goodwill",
+     "inputs": {
+      "net_assets_fair_value": 900,
+      "ownership_percent": 80,
+      "cash_paid": 1200,
+      "nci_method": "proportionate"
+     },
+     "expected": {
+      "goodwill": 480,
+      "non_controlling_interest": 180
+     },
+     "framework": "ifrs"
+    },
+    {
+     "step": "per_share",
+     "rule": "assurance.pro_forma_profit",
+     "inputs": {
+      "company_profit": 1000,
+      "acquired_profit": 120,
+      "company_shares": 500,
+      "tax_rate_percent": 25,
+      "adjustments": [
+       {
+        "name": "Interest",
+        "amount": -72
+       },
+       {
+        "name": "Extra depreciation",
+        "amount": -24
+       }
+      ]
+     },
+     "expected": {
+      "pro_forma_profit": 1048,
+      "earnings_per_share_pro_forma": 2.096,
+      "change_percent": 4.8
+     }
+    }
+   ],
+   "answer": "80% of the value is about 1,152, so 1,200 is some 48 too much unless savings from the deal are worth more. Profit per share rises 4.8%, but that alone does not make it a good deal."
+  },
+  {
+   "id": "CASE-2",
+   "title": "Year end of a US corporation and its audit",
+   "story": "A calendar-year US corporation has a book profit before tax of 500,000 for 2025. That is after 10,000 depreciation on a machine bought in March 2025 for 100,000 (10 years, 5-year tax class, no bonus or section 179) and a new warranty liability of 15,000 that is not yet deductible. It had 100,000 shares and issued 50,000 more on 1 July. The auditor finds that the warranty liability is 30,000 too low, and management will not change it. Work out tax, profit per share and the opinion.",
+   "steps": [
+    {
+     "step": "tax_depreciation",
+     "rule": "us_tax.depreciation",
+     "inputs": {
+      "cost": 100000,
+      "asset_class": "5_year",
+      "placed_in_service": "2025-03-01",
+      "bonus": false
+     },
+     "expected": {
+      "schedule.0.total": 20000,
+      "schedule.0.basis_left": 80000
+     }
+    },
+    {
+     "step": "current_tax",
+     "rule": "us_tax.corporation",
+     "inputs": {
+      "tax_year": 2025,
+      "income_before_special_deductions": 505000
+     },
+     "expected": {
+      "tax": 106050
+     }
+    },
+    {
+     "step": "deferred",
+     "rule": "tax.deferred",
+     "inputs": {
+      "items": [
+       {
+        "name": "Machine",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": {
+         "from": "tax_depreciation.schedule.0.basis_left"
+        }
+       },
+       {
+        "name": "Warranty",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       }
+      ],
+      "tax_rate_percent": 21,
+      "current_tax": {
+       "from": "current_tax.tax"
+      }
+     },
+     "expected": {
+      "deferred_tax_liability": 2100,
+      "deferred_tax_asset": 3150,
+      "tax_expense_in_profit": 105000
+     },
+     "framework": "us_gaap"
+    },
+    {
+     "step": "per_share",
+     "rule": "eps.earnings_per_share",
+     "inputs": {
+      "profit": 395000,
+      "opening_shares": 100000,
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31",
+      "share_events": [
+       {
+        "date": "2025-07-01",
+        "type": "issue",
+        "shares": 50000
+       }
+      ]
+     },
+     "expected": {
+      "basic_eps": 3.16
+     },
+     "framework": "us_gaap"
+    },
+    {
+     "step": "materiality",
+     "rule": "audit.materiality",
+     "inputs": {
+      "benchmark": "profit_before_tax",
+      "amount": 500000,
+      "percent": 5
+     },
+     "expected": {
+      "overall_materiality": 25000,
+      "clearly_trivial": 1250
+     }
+    },
+    {
+     "step": "errors",
+     "rule": "audit.misstatements",
+     "inputs": {
+      "items": [
+       {
+        "name": "Warranty",
+        "closing_effect": 30000
+       }
+      ],
+      "materiality": {
+       "from": "materiality.overall_materiality"
+      },
+      "trivial": {
+       "from": "materiality.clearly_trivial"
+      }
+     },
+     "expected": {
+      "uncorrected_total": 30000,
+      "material": true
+     }
+    },
+    {
+     "step": "opinion",
+     "rule": "audit.opinion",
+     "inputs": {
+      "standards": "us_private",
+      "issues": [
+       {
+        "name": "Warranty",
+        "kind": "misstatement",
+        "material": {
+         "from": "errors.material"
+        }
+       }
+      ]
+     },
+     "expected": {
+      "opinion": "qualified"
+     }
+    }
+   ],
+   "answer": "Tax expense is 105,000, which is 21% of 500,000. Profit per share is 3.16. The warranty error is over materiality, so the opinion is qualified."
+  },
+  {
+   "id": "CASE-3",
+   "title": "A shop chain short of cash",
+   "story": "An unlisted shop chain has working capital of -50, retained losses of 100, operating profit 20, equity 60, liabilities 740 and assets 800. It holds 40 in cash and has a bank line of 60 that ends in month 5. Receipts for the next four months: 100, 100, 110, 180. Payments: 130, 125, 120, 120. A group of shops (goodwill 40, fittings 160, right-of-use assets 100) should bring 60 a year for five years; 12% is the right rate. Management refuses to write the shops down, but does describe the doubt about the future properly. The write-down is material and not pervasive.",
+   "steps": [
+    {
+     "step": "score",
+     "rule": "credit.risk",
+     "inputs": {
+      "altman": {
+       "working_capital": -50,
+       "retained_earnings": -100,
+       "operating_profit": 20,
+       "equity": 60,
+       "total_assets": 800,
+       "total_liabilities": 740,
+       "model": "other_company"
+      }
+     },
+     "expected": {
+      "z_score": -0.564365,
+      "zone": "distress"
+     }
+    },
+    {
+     "step": "cash",
+     "rule": "audit.cash_headroom",
+     "inputs": {
+      "opening_cash": 40,
+      "credit_line": 60,
+      "months": [
+       {
+        "receipts": 100,
+        "payments": 130
+       },
+       {
+        "receipts": 100,
+        "payments": 125
+       },
+       {
+        "receipts": 110,
+        "payments": 120
+       },
+       {
+        "receipts": 180,
+        "payments": 120
+       }
+      ]
+     },
+     "expected": {
+      "lowest_headroom": 35,
+      "lowest_month": 3,
+      "receipts_can_fall_percent": 11.290323,
+      "enough": true
+     }
+    },
+    {
+     "step": "without_the_line",
+     "rule": "audit.cash_headroom",
+     "inputs": {
+      "opening_cash": 40,
+      "months": [
+       {
+        "receipts": 100,
+        "payments": 130
+       },
+       {
+        "receipts": 100,
+        "payments": 125
+       },
+       {
+        "receipts": 110,
+        "payments": 120
+       },
+       {
+        "receipts": 180,
+        "payments": 120
+       }
+      ]
+     },
+     "expected": {
+      "first_month_short": 2,
+      "enough": false
+     }
+    },
+    {
+     "step": "value_in_use",
+     "rule": "tvm.annuity",
+     "inputs": {
+      "rate_percent_per_period": 12,
+      "periods": 5,
+      "timing": "end",
+      "payment": 60
+     },
+     "expected": {
+      "present_value": 216.29
+     }
+    },
+    {
+     "step": "write_down",
+     "rule": "assets.cash_generating_unit",
+     "inputs": {
+      "assets": [
+       {
+        "name": "Goodwill",
+        "kind": "goodwill",
+        "carrying_amount": 40
+       },
+       {
+        "name": "Fittings",
+        "kind": "asset",
+        "carrying_amount": 160
+       },
+       {
+        "name": "Right-of-use",
+        "kind": "asset",
+        "carrying_amount": 100
+       }
+      ],
+      "recoverable_amount": {
+       "from": "value_in_use.present_value"
+      }
+     },
+     "expected": {
+      "impairment_loss": 83.71,
+      "goodwill_loss": 40,
+      "items.1.loss": 26.9,
+      "items.2.loss": 16.81
+     },
+     "framework": "ifrs"
+    },
+    {
+     "step": "opinion",
+     "rule": "audit.opinion",
+     "inputs": {
+      "standards": "isa",
+      "issues": [
+       {
+        "name": "Shops",
+        "kind": "misstatement",
+        "material": true
+       }
+      ],
+      "going_concern": {
+       "basis_appropriate": true,
+       "material_uncertainty": true,
+       "disclosed_adequately": true
+      }
+     },
+     "expected": {
+      "opinion": "qualified",
+      "extra_sections.0": "Material Uncertainty Related to Going Concern"
+     }
+    }
+   ],
+   "answer": "Cash lasts only with the bank line, so its renewal is a material uncertainty. The shops must be written down by 83.71. Without that the opinion is qualified, with a separate section on going concern."
+  },
+  {
+   "id": "CASE-4",
+   "title": "Export sale in euros",
+   "story": "A US exporter will get EUR 1,000,000 in six months. The spot rate is 1.10 dollars and the forward rate 1.09. Euro loans cost 5% a year and dollar deposits earn 3%. It takes the best hedge. At year end, three months before payment, the forward rate is 1.07 and dollars yield 4%. At payment the rate is 1.05. The forward is a perfect cash flow hedge of the sale.",
+   "steps": [
+    {
+     "step": "choice",
+     "rule": "hedging.currency",
+     "inputs": {
+      "direction": "receipt",
+      "amount": 1000000,
+      "months": 6,
+      "spot_rate": 1.1,
+      "forward_rate": 1.09,
+      "money_market": {
+       "foreign_borrowing_rate_percent": 5,
+       "home_deposit_rate_percent": 3
+      },
+      "spot_at_settlement": 1.05
+     },
+     "expected": {
+      "home_currency.forward": 1090000,
+      "home_currency.money_market": 1089268.29,
+      "best_hedge": "forward"
+     }
+    },
+    {
+     "step": "contract",
+     "rule": "derivatives.forward",
+     "inputs": {
+      "direction": "sell",
+      "amount": 1000000,
+      "contract_rate": {
+       "from": "choice.effective_rates.forward"
+      },
+      "dates": [
+       {
+        "date": "start",
+        "forward_rate": 1.09
+       },
+       {
+        "date": "year end",
+        "forward_rate": 1.07,
+        "years_left": 0.25,
+        "discount_rate_percent": 4
+       },
+       {
+        "date": "payment",
+        "forward_rate": 1.05
+       }
+      ]
+     },
+     "expected": {
+      "dates.1.fair_value": 19804.85,
+      "dates.2.gain": 20195.15,
+      "total_gain": 40000
+     }
+    },
+    {
+     "step": "hedge",
+     "rule": "hedge_accounting.cash_flow",
+     "inputs": {
+      "periods": [
+       {
+        "change_in_instrument": {
+         "from": "contract.dates.1.gain"
+        },
+        "change_in_item": -19804.85
+       },
+       {
+        "change_in_instrument": {
+         "from": "contract.dates.2.gain"
+        },
+        "change_in_item": -20195.15
+       }
+      ],
+      "ends_in": "profit"
+     },
+     "expected": {
+      "periods.0.to_oci": 19804.85,
+      "periods.1.reserve": 40000,
+      "reserve": 0,
+      "total_ineffective": 0
+     },
+     "framework": "us_gaap"
+    }
+   ],
+   "answer": "The forward is best, by 731.71. The gain of 40,000 waits in other comprehensive income and moves to profit with the sale, which so brings 1,090,000."
+  },
+  {
+   "id": "CASE-5",
+   "title": "Group accounts and their audit",
+   "story": "A parent paid 2,400 for 75% of a subsidiary when it had share capital 1,000 and retained earnings 600. Property was then worth 200 more; 40 of that has been used up. The subsidiary sold goods to the parent, with 60 profit still in stock. Prepare the group balance sheet, split materiality of 1% of total assets, and judge two uncorrected overstatements of 70 and 60.",
+   "steps": [
+    {
+     "step": "group",
+     "rule": "group.consolidate",
+     "inputs": {
+      "parent": {
+       "assets": {
+        "Property": 6000,
+        "Investment in subsidiary": 2400,
+        "Inventory": 1000,
+        "Cash": 600
+       },
+       "liabilities": {
+        "Loans": 3000
+       },
+       "equity": {
+        "share_capital": 4000,
+        "retained_earnings": 3000
+       }
+      },
+      "subsidiary": {
+       "assets": {
+        "Property": 2000,
+        "Inventory": 800,
+        "Cash": 200
+       },
+       "liabilities": {
+        "Loans": 800
+       },
+       "equity": {
+        "share_capital": 1000,
+        "retained_earnings": 1200
+       }
+      },
+      "ownership_percent": 75,
+      "equity_at_acquisition": {
+       "share_capital": 1000,
+       "retained_earnings": 600
+      },
+      "nci_method": "proportionate",
+      "fair_value_adjustments": [
+       {
+        "line": "Property",
+        "amount": 200,
+        "used_since": 40
+       }
+      ],
+      "unrealised_profits": [
+       {
+        "line": "Inventory",
+        "amount": 60,
+        "seller": "subsidiary"
+       }
+      ]
+     },
+     "expected": {
+      "goodwill": 1050,
+      "non_controlling_interest": 575,
+      "retained_earnings": 3375,
+      "total_assets": 11750
+     },
+     "framework": "ifrs"
+    },
+    {
+     "step": "materiality",
+     "rule": "audit.materiality",
+     "inputs": {
+      "benchmark": "total_assets",
+      "amount": {
+       "from": "group.total_assets"
+      },
+      "percent": 1
+     },
+     "expected": {
+      "overall_materiality": 117.5,
+      "performance_materiality": 88.13
+     }
+    },
+    {
+     "step": "components",
+     "rule": "audit.component_materiality",
+     "inputs": {
+      "group_performance_materiality": {
+       "from": "materiality.performance_materiality"
+      },
+      "components": [
+       {
+        "name": "Parent",
+        "size": 10000
+       },
+       {
+        "name": "Subsidiary",
+        "size": 3000
+       }
+      ]
+     },
+     "expected": {
+      "components.0.performance_materiality": 77.3,
+      "components.1.performance_materiality": 42.34
+     }
+    },
+    {
+     "step": "errors",
+     "rule": "audit.misstatements",
+     "inputs": {
+      "items": [
+       {
+        "name": "Stock",
+        "closing_effect": 70
+       },
+       {
+        "name": "Receivables",
+        "closing_effect": 60
+       }
+      ],
+      "materiality": {
+       "from": "materiality.overall_materiality"
+      }
+     },
+     "expected": {
+      "uncorrected_total": 130,
+      "material": true
+     }
+    },
+    {
+     "step": "opinion",
+     "rule": "audit.opinion",
+     "inputs": {
+      "standards": "isa",
+      "issues": [
+       {
+        "name": "Stock and receivables",
+        "kind": "misstatement",
+        "material": {
+         "from": "errors.material"
+        }
+       }
+      ]
+     },
+     "expected": {
+      "opinion": "qualified"
+     }
+    }
+   ],
+   "answer": "Total assets are 11,750. Each error is below materiality of 117.5, but together they are 130, so the opinion is qualified."
+  },
+  {
+   "id": "CASE-6",
+   "title": "Replacing gas heating",
+   "story": "A plant can spend 300,000 to stop burning 100,000 therms of gas a year. That saves 120,000 a year after tax for three years. Capital costs 10%. A carbon price of 50, 60 and 70 dollars a tonne is expected in years 1 to 3.",
+   "steps": [
+    {
+     "step": "tonnes",
+     "rule": "emissions.inventory",
+     "inputs": {
+      "activities": [
+       {
+        "name": "Gas",
+        "scope": 1,
+        "amount": 100000,
+        "factor": "natural_gas_therm"
+       }
+      ]
+     },
+     "expected": {
+      "scope_1": 531.143
+     }
+    },
+    {
+     "step": "carbon",
+     "rule": "climate.carbon_price_scenarios",
+     "inputs": {
+      "scenarios": [
+       {
+        "name": "Expected",
+        "emissions": [
+         {
+          "from": "tonnes.scope_1"
+         },
+         {
+          "from": "tonnes.scope_1"
+         },
+         {
+          "from": "tonnes.scope_1"
+         }
+        ],
+        "prices": [
+         50,
+         60,
+         70
+        ]
+       }
+      ],
+      "discount_rate_percent": 10
+     },
+     "expected": {
+      "scenarios.0.present_value": 78414.424869
+     }
+    },
+    {
+     "step": "project",
+     "rule": "appraisal.npv",
+     "inputs": {
+      "rate_percent": 10,
+      "cash_flows": [
+       -300000,
+       120000,
+       120000,
+       120000
+      ]
+     },
+     "expected": {
+      "npv": -1577.76
+     }
+    }
+   ],
+   "answer": "On fuel alone the project just fails, by 1,578. The saved carbon cost is worth 78,414, so with the carbon price it is clearly worth doing."
+  }
+ ]
+}

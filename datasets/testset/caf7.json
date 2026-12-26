@@ -1,0 +1,1060 @@
+{
+ "about": "Hand-worked problems for CAF-7 (business insights and analysis).",
+ "cases": [
+  {
+   "id": "CAF-7-001",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_equity",
+   "problem": "Share price 2.50, last dividend 0.20, growth 5%.",
+   "inputs": {
+    "method": "dividend_growth",
+    "share_price": 2.5,
+    "last_dividend": 0.2,
+    "growth_percent": 5
+   },
+   "expected": {
+    "cost_of_equity_percent": 13.4
+   }
+  },
+  {
+   "id": "CAF-7-002",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_equity",
+   "problem": "Price 133.10. Dividends of the last four years: 10, 11, 12.10 and 13.31.",
+   "inputs": {
+    "method": "dividend_growth",
+    "share_price": 133.1,
+    "last_dividend": 13.31,
+    "past_dividends": [
+     10,
+     11,
+     12.1,
+     13.31
+    ]
+   },
+   "expected": {
+    "growth_percent": 10,
+    "cost_of_equity_percent": 21
+   }
+  },
+  {
+   "id": "CAF-7-003",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_equity",
+   "problem": "Risk-free 4%, beta 1.2, market return 10%.",
+   "inputs": {
+    "method": "capm",
+    "risk_free_percent": 4,
+    "beta": 1.2,
+    "market_return_percent": 10
+   },
+   "expected": {
+    "cost_of_equity_percent": 11.2
+   }
+  },
+  {
+   "id": "CAF-7-004",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_equity",
+   "tag": "edge",
+   "problem": "Dividend method without growth.",
+   "inputs": {
+    "method": "dividend_growth",
+    "share_price": 2.5,
+    "last_dividend": 0.2
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-005",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_debt",
+   "problem": "8% irredeemable debt at 80, tax 25%.",
+   "inputs": {
+    "kind": "irredeemable",
+    "interest_percent": 8,
+    "market_price": 80,
+    "tax_rate_percent": 25
+   },
+   "expected": {
+    "before_tax_percent": 10,
+    "after_tax_percent": 7.5
+   }
+  },
+  {
+   "id": "CAF-7-006",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_debt",
+   "problem": "10% debt at 100, repaid at 100 in 5 years, tax 30%.",
+   "inputs": {
+    "kind": "redeemable",
+    "interest_percent": 10,
+    "market_price": 100,
+    "years": 5,
+    "tax_rate_percent": 30
+   },
+   "expected": {
+    "before_tax_percent": 10,
+    "after_tax_percent": 7
+   }
+  },
+  {
+   "id": "CAF-7-007",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_debt",
+   "problem": "The same with interest twice a year and no tax.",
+   "inputs": {
+    "kind": "redeemable",
+    "interest_percent": 10,
+    "market_price": 100,
+    "years": 5,
+    "payments_per_year": 2
+   },
+   "expected": {
+    "before_tax_percent": 10.25,
+    "quoted_yield_percent": 10
+   }
+  },
+  {
+   "id": "CAF-7-008",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.cost_of_debt",
+   "tag": "edge",
+   "problem": "9% preference shares at 90, tax 25%.",
+   "inputs": {
+    "kind": "preference_shares",
+    "interest_percent": 9,
+    "market_price": 90,
+    "tax_rate_percent": 25
+   },
+   "expected": {
+    "after_tax_percent": 10
+   }
+  },
+  {
+   "id": "CAF-7-009",
+   "outcome": "CAF-7.B2",
+   "rule": "finance.wacc",
+   "problem": "Equity worth 600 at 15% and debt worth 400 at 5% after tax.",
+   "inputs": {
+    "sources": [
+     {
+      "name": "Equity",
+      "market_value": 600,
+      "cost_percent_after_tax": 15
+     },
+     {
+      "name": "Debt",
+      "market_value": 400,
+      "cost_percent_after_tax": 5
+     }
+    ]
+   },
+   "expected": {
+    "wacc_percent": 11
+   }
+  },
+  {
+   "id": "CAF-7-010",
+   "outcome": "CAF-7.B3",
+   "rule": "finance.beta",
+   "problem": "Covariance 0.0018, market variance 0.0012, risk-free 4%, market 10%, forecast 15%.",
+   "inputs": {
+    "covariance_with_market": 0.0018,
+    "market_variance": 0.0012,
+    "risk_free_percent": 4,
+    "market_return_percent": 10,
+    "forecast_return_percent": 15
+   },
+   "expected": {
+    "beta": 1.5,
+    "required_return_percent": 13,
+    "alpha_percent": 2,
+    "view": "underpriced: buy"
+   }
+  },
+  {
+   "id": "CAF-7-011",
+   "outcome": "CAF-7.B3",
+   "rule": "finance.beta",
+   "problem": "Beta of a similar company 1.4 (debt 1, equity 2, tax 20%). Ours has debt 1 and equity 1. Risk-free 4%, market 9%.",
+   "inputs": {
+    "beta": 1.4,
+    "ungear": {
+     "debt": 1,
+     "equity": 2,
+     "tax_rate_percent": 20
+    },
+    "regear": {
+     "debt": 1,
+     "equity": 1,
+     "tax_rate_percent": 20
+    },
+    "risk_free_percent": 4,
+    "market_return_percent": 9
+   },
+   "expected": {
+    "asset_beta": 1,
+    "geared_beta": 1.8,
+    "required_return_percent": 13
+   }
+  },
+  {
+   "id": "CAF-7-012",
+   "outcome": "CAF-7.B3",
+   "rule": "finance.beta",
+   "problem": "Portfolio: 300 at beta 0.8 and 100 at beta 1.6.",
+   "inputs": {
+    "portfolio": [
+     {
+      "value": 300,
+      "beta": 0.8
+     },
+     {
+      "value": 100,
+      "beta": 1.6
+     }
+    ]
+   },
+   "expected": {
+    "beta": 1
+   }
+  },
+  {
+   "id": "CAF-7-013",
+   "outcome": "CAF-7.B3",
+   "rule": "finance.beta",
+   "tag": "edge",
+   "problem": "No beta and no data.",
+   "inputs": {
+    "risk_free_percent": 4
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-014",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "problem": "1,000 now for 500 a year over 3 years at 10%.",
+   "inputs": {
+    "initial_cost": 1000,
+    "years": 3,
+    "lines": [
+     {
+      "name": "Net income",
+      "yearly_amount": 500
+     }
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "npv": 243.43,
+    "irr_percent": 23.375193,
+    "decision": "accept"
+   }
+  },
+  {
+   "id": "CAF-7-015",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "problem": "The same with 30% tax and straight-line tax depreciation.",
+   "inputs": {
+    "initial_cost": 1000,
+    "years": 3,
+    "lines": [
+     {
+      "name": "Net income",
+      "yearly_amount": 500
+     }
+    ],
+    "discount_rate_percent": 10,
+    "tax_rate_percent": 30,
+    "tax_depreciation": {
+     "method": "straight_line"
+    }
+   },
+   "expected": {
+    "npv": 119.08,
+    "net_cash_flows": [
+     -1000,
+     450,
+     450,
+     450
+    ]
+   }
+  },
+  {
+   "id": "CAF-7-016",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "problem": "The first project with working capital of 100, released at the end.",
+   "inputs": {
+    "initial_cost": 1000,
+    "years": 3,
+    "lines": [
+     {
+      "name": "Net income",
+      "yearly_amount": 500
+     }
+    ],
+    "discount_rate_percent": 10,
+    "working_capital": [
+     100
+    ]
+   },
+   "expected": {
+    "npv": 218.56,
+    "net_cash_flows": [
+     -1100,
+     500,
+     500,
+     600
+    ]
+   }
+  },
+  {
+   "id": "CAF-7-017",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "tag": "edge",
+   "problem": "Only tax effects: 1,000 spent, sold for 100 after 2 years, 50% reducing balance, tax 40% paid a year late.",
+   "inputs": {
+    "initial_cost": 1000,
+    "years": 2,
+    "lines": [
+     {
+      "name": "Income",
+      "yearly_amount": 0
+     }
+    ],
+    "discount_rate_percent": 10,
+    "tax_rate_percent": 40,
+    "tax_delay_years": 1,
+    "residual_value": 100,
+    "tax_depreciation": {
+     "method": "reducing_balance",
+     "rate_percent": 50
+    }
+   },
+   "expected": {
+    "tax_depreciation": [
+     500,
+     400
+    ],
+    "net_cash_flows": [
+     -1000,
+     0,
+     300,
+     160
+    ],
+    "npv": -631.86
+   }
+  },
+  {
+   "id": "CAF-7-018",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "tag": "edge",
+   "problem": "Income of 100 in today's prices rising 10% a year for 2 years, 200 spent, money rate 10%.",
+   "inputs": {
+    "initial_cost": 200,
+    "years": 2,
+    "lines": [
+     {
+      "name": "Income",
+      "yearly_amount": 100,
+      "growth_percent": 10,
+      "in_todays_prices": true
+     }
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "npv": 0,
+    "decision": "break even"
+   }
+  },
+  {
+   "id": "CAF-7-019",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.project",
+   "tag": "edge",
+   "problem": "Real rate of 5% without inflation.",
+   "inputs": {
+    "initial_cost": 1000,
+    "years": 3,
+    "lines": [
+     {
+      "name": "Net income",
+      "yearly_amount": 500
+     }
+    ],
+    "discount_rate_percent": 10,
+    "rate_is_real": true
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-020",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.capital_rationing",
+   "problem": "300 to invest. A: 100 for NPV 30, B: 200 for 50, C: 150 for 40. Parts are possible.",
+   "inputs": {
+    "budget": 300,
+    "projects": [
+     {
+      "name": "A",
+      "investment": 100,
+      "npv": 30
+     },
+     {
+      "name": "B",
+      "investment": 200,
+      "npv": 50
+     },
+     {
+      "name": "C",
+      "investment": 150,
+      "npv": 40
+     }
+    ]
+   },
+   "expected": {
+    "total_npv": 82.5,
+    "plan.2.name": "B",
+    "plan.2.share_percent": 25
+   }
+  },
+  {
+   "id": "CAF-7-021",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.capital_rationing",
+   "problem": "The same, all or nothing.",
+   "inputs": {
+    "budget": 300,
+    "projects": [
+     {
+      "name": "A",
+      "investment": 100,
+      "npv": 30
+     },
+     {
+      "name": "B",
+      "investment": 200,
+      "npv": 50
+     },
+     {
+      "name": "C",
+      "investment": 150,
+      "npv": 40
+     }
+    ],
+    "divisible": false
+   },
+   "expected": {
+    "total_npv": 80,
+    "money_left": 0
+   }
+  },
+  {
+   "id": "CAF-7-022",
+   "outcome": "CAF-7.C3",
+   "rule": "appraisal.replacement_cycle",
+   "problem": "Van for 1,000. Running costs 100, 200, 300. Resale 700, 500, 200. Rate 10%.",
+   "inputs": {
+    "cost": 1000,
+    "discount_rate_percent": 10,
+    "running_costs": [
+     100,
+     200,
+     300
+    ],
+    "resale_values": [
+     700,
+     500,
+     200
+    ]
+   },
+   "expected": {
+    "options.0.equivalent_annual_cost": 500,
+    "options.1.equivalent_annual_cost": 485.71,
+    "options.2.equivalent_annual_cost": 535.35,
+    "best_cycle_years": 2
+   }
+  },
+  {
+   "id": "CAF-7-023",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.need",
+   "problem": "Sales 3,650. Stock 30 days at 60% of sales, receivables 45 days, payables 40 days at 50%.",
+   "inputs": {
+    "revenue": 3650,
+    "items": [
+     {
+      "name": "Stock",
+      "kind": "asset",
+      "days": 30,
+      "percent_of_revenue": 60
+     },
+     {
+      "name": "Receivables",
+      "kind": "asset",
+      "days": 45,
+      "percent_of_revenue": 100
+     },
+     {
+      "name": "Payables",
+      "kind": "liability",
+      "days": 40,
+      "percent_of_revenue": 50
+     }
+    ]
+   },
+   "expected": {
+    "working_capital_needed": 430,
+    "cash_cycle_days": 35
+   }
+  },
+  {
+   "id": "CAF-7-024",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.early_payment",
+   "problem": "Terms 2/10 net 30. The company borrows at 12%.",
+   "inputs": {
+    "discount_percent": 2,
+    "discount_days": 10,
+    "full_days": 30,
+    "borrowing_rate_percent": 12
+   },
+   "expected": {
+    "simple_annual_cost_percent": 37.244898,
+    "customer_should": "take the discount"
+   }
+  },
+  {
+   "id": "CAF-7-025",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.credit_policy",
+   "problem": "Sales rise from 1,000 to 1,200 if credit goes from 36.5 to 73 days. Contribution 20%, bad debts 1% to 2%, finance 10%, extra costs 5.",
+   "inputs": {
+    "current_sales": 1000,
+    "current_days": 36.5,
+    "new_sales": 1200,
+    "new_days": 73,
+    "contribution_percent": 20,
+    "current_bad_debt_percent": 1,
+    "new_bad_debt_percent": 2,
+    "finance_rate_percent": 10,
+    "extra_yearly_costs": 5
+   },
+   "expected": {
+    "net_benefit": 7,
+    "worthwhile": true,
+    "receivables_after": 240
+   }
+  },
+  {
+   "id": "CAF-7-026",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.factoring",
+   "problem": "Sales 365,000, 60 days now and 30 with a factor. Fee 2%, 80% advanced at 12%, own rate 10%, saves 5,000 of costs and 3,000 of bad debts.",
+   "inputs": {
+    "credit_sales": 365000,
+    "current_days": 60,
+    "factor_days": 30,
+    "fee_percent": 2,
+    "advance_percent": 80,
+    "advance_rate_percent": 12,
+    "finance_rate_percent": 10,
+    "costs_saved": 5000,
+    "bad_debts_saved": 3000
+   },
+   "expected": {
+    "net_benefit": 3220,
+    "advance": 24000
+   }
+  },
+  {
+   "id": "CAF-7-027",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.cash_model",
+   "problem": "Baumol: 100,000 needed a year, 50 for each transfer, 10% interest.",
+   "inputs": {
+    "model": "baumol",
+    "yearly_cash_need": 100000,
+    "transaction_cost": 50,
+    "interest_rate_percent": 10
+   },
+   "expected": {
+    "transfer_amount": 10000,
+    "transfers_per_year": 10,
+    "yearly_cost": 1000
+   }
+  },
+  {
+   "id": "CAF-7-028",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.cash_model",
+   "problem": "Miller-Orr: 4 a transfer, daily variance 900, 3.65% a year, lower limit 100.",
+   "inputs": {
+    "model": "miller_orr",
+    "transaction_cost": 4,
+    "daily_variance": 900,
+    "interest_rate_percent": 3.65,
+    "lower_limit": 100
+   },
+   "expected": {
+    "spread": 900,
+    "upper_limit": 1000,
+    "return_point": 400
+   }
+  },
+  {
+   "id": "CAF-7-029",
+   "outcome": "CAF-7.C2",
+   "rule": "working_capital.cash_model",
+   "tag": "edge",
+   "problem": "Miller-Orr without the variance.",
+   "inputs": {
+    "model": "miller_orr",
+    "transaction_cost": 4,
+    "interest_rate_percent": 3.65
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-030",
+   "outcome": "CAF-7.C1",
+   "rule": "budget.cash",
+   "problem": "Sales of 200 and 300 (100 in December), 40% cash and 60% a month later. Payments 250 and 150. Opening 50, keep at least 20.",
+   "inputs": {
+    "periods": [
+     "January",
+     "February"
+    ],
+    "opening_balance": 50,
+    "receipts": [
+     {
+      "name": "Sales",
+      "amounts": [
+       200,
+       300
+      ],
+      "pattern_percent": [
+       40,
+       60
+      ],
+      "amounts_before": [
+       100
+      ]
+     }
+    ],
+    "payments": [
+     {
+      "name": "Costs",
+      "amounts": [
+       250,
+       150
+      ]
+     }
+    ],
+    "minimum_balance": 20
+   },
+   "expected": {
+    "periods.0.receipts": 140,
+    "periods.0.closing": -60,
+    "closing_balance": 30,
+    "finance_needed": 80,
+    "lowest_in": "January"
+   }
+  },
+  {
+   "id": "CAF-7-031",
+   "outcome": "CAF-7.C1",
+   "rule": "budget.cash",
+   "tag": "edge",
+   "problem": "Collection pattern without last month's sales.",
+   "inputs": {
+    "periods": [
+     "January"
+    ],
+    "opening_balance": 0,
+    "receipts": [
+     {
+      "name": "Sales",
+      "amounts": [
+       200
+      ],
+      "pattern_percent": [
+       40,
+       60
+      ]
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-032",
+   "outcome": "CAF-7.C1",
+   "rule": "budget.production",
+   "problem": "Sales 100, 120, 150. Opening stock 10, closing stock 10% of next sales. 2 kg at 3 a unit, 40 kg in stock, closing 50% of next use. Half an hour at 10.",
+   "inputs": {
+    "sales_units": [
+     100,
+     120,
+     150
+    ],
+    "opening_finished_goods": 10,
+    "closing_percent_of_next_sales": 10,
+    "materials": [
+     {
+      "name": "M",
+      "quantity_per_unit": 2,
+      "price": 3,
+      "opening_stock": 40,
+      "closing_percent_of_next_use": 50
+     }
+    ],
+    "labour_hours_per_unit": 0.5,
+    "labour_rate": 10
+   },
+   "expected": {
+    "production.0.production": 102,
+    "production.1.production": 123,
+    "production.0.labour_cost": 510,
+    "purchases.0.purchases": 287,
+    "purchases.0.cost": 861
+   }
+  },
+  {
+   "id": "CAF-7-033",
+   "outcome": "CAF-7.C1",
+   "rule": "budget.flexible",
+   "problem": "Budget 100 units, actual 120. Price 10 (sales 1,150), material 4 (500), rent 200 (190).",
+   "inputs": {
+    "budgeted_units": 100,
+    "actual_units": 120,
+    "lines": [
+     {
+      "name": "Sales",
+      "kind": "income",
+      "per_unit": 10,
+      "actual": 1150
+     },
+     {
+      "name": "Material",
+      "kind": "cost",
+      "per_unit": 4,
+      "actual": 500
+     },
+     {
+      "name": "Rent",
+      "kind": "cost",
+      "fixed": 200,
+      "actual": 190
+     }
+    ]
+   },
+   "expected": {
+    "original_profit": 400,
+    "flexed_profit": 520,
+    "actual_profit": 460,
+    "lines.1.type": "adverse",
+    "lines.2.variance": 10
+   }
+  },
+  {
+   "id": "CAF-7-034",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.currency",
+   "problem": "1,000,000 foreign to pay in 3 months. Spot 1.10, forward 1.12, foreign deposits 4%, home loans 8%, futures 1.115 (125,000 each) closing at 1.162, call at 1.12 for 0.01. Spot later 1.16.",
+   "inputs": {
+    "direction": "payment",
+    "amount": 1000000,
+    "months": 3,
+    "spot_rate": 1.1,
+    "forward_rate": 1.12,
+    "money_market": {
+     "foreign_deposit_rate_percent": 4,
+     "home_borrowing_rate_percent": 8
+    },
+    "futures": {
+     "contract_size": 125000,
+     "price_now": 1.115,
+     "price_at_close": 1.162
+    },
+    "option": {
+     "strike_rate": 1.12,
+     "premium_per_unit": 0.01
+    },
+    "spot_at_settlement": 1.16
+   },
+   "expected": {
+    "home_currency.forward": 1120000,
+    "home_currency.money_market": 1110891.09,
+    "home_currency.futures": 1113000,
+    "home_currency.option": 1130000,
+    "home_currency.no_hedge": 1160000,
+    "best_hedge": "money_market"
+   }
+  },
+  {
+   "id": "CAF-7-035",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.currency",
+   "problem": "100,000 foreign to receive. Forward 1.22, put at 1.20 for 0.02, spot later 1.30.",
+   "inputs": {
+    "direction": "receipt",
+    "amount": 100000,
+    "months": 6,
+    "spot_rate": 1.21,
+    "forward_rate": 1.22,
+    "option": {
+     "strike_rate": 1.2,
+     "premium_per_unit": 0.02
+    },
+    "spot_at_settlement": 1.3
+   },
+   "expected": {
+    "home_currency.option": 128000,
+    "best_hedge": "option"
+   }
+  },
+  {
+   "id": "CAF-7-036",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.currency",
+   "tag": "edge",
+   "problem": "Futures closed 3 months before they end: the closing price comes from the basis.",
+   "inputs": {
+    "direction": "payment",
+    "amount": 100000,
+    "months": 3,
+    "spot_rate": 1.1,
+    "futures": {
+     "contract_size": 50000,
+     "price_now": 1.112,
+     "months_to_expiry_now": 6
+    },
+    "spot_at_settlement": 1.15
+   },
+   "expected": {
+    "home_currency.futures": 110600
+   }
+  },
+  {
+   "id": "CAF-7-037",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.currency",
+   "tag": "edge",
+   "problem": "Receipt with rates for a payment.",
+   "inputs": {
+    "direction": "receipt",
+    "amount": 100000,
+    "months": 3,
+    "spot_rate": 1.1,
+    "money_market": {
+     "foreign_deposit_rate_percent": 4,
+     "home_borrowing_rate_percent": 8
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-7-038",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.interest_rate",
+   "problem": "Loan of 10,000,000 for 6 months at the market rate plus 1%. Market later 7%. FRA 6.2%, futures 93.60 closing at 93.00, cap 6.5% for 0.3% a year.",
+   "inputs": {
+    "direction": "borrowing",
+    "amount": 10000000,
+    "loan_months": 6,
+    "market_rate_at_start_percent": 7,
+    "spread_percent": 1,
+    "fra_rate_percent": 6.2,
+    "futures": {
+     "contract_size": 1000000,
+     "price_now": 93.6,
+     "price_at_close": 93
+    },
+    "option": {
+     "strike_rate_percent": 6.5,
+     "premium_percent_a_year": 0.3
+    }
+   },
+   "expected": {
+    "interest.no_hedge": 400000,
+    "interest.fra": 360000,
+    "interest.futures": 370000,
+    "interest.option": 390000,
+    "effective_rates_percent.fra": 7.2,
+    "best": "fra"
+   }
+  },
+  {
+   "id": "CAF-7-039",
+   "outcome": "CAF-7.B4",
+   "rule": "hedging.interest_rate",
+   "problem": "Deposit of 1,000,000 for 3 months. FRA 4%, market later 3%.",
+   "inputs": {
+    "direction": "deposit",
+    "amount": 1000000,
+    "loan_months": 3,
+    "market_rate_at_start_percent": 3,
+    "fra_rate_percent": 4
+   },
+   "expected": {
+    "interest.fra": 10000,
+    "interest.no_hedge": 7500,
+    "best": "fra"
+   }
+  },
+  {
+   "id": "CAF-7-040",
+   "outcome": "CAF-7.Ab1",
+   "rule": "strategy.growth_share",
+   "problem": "X has 30% against 15% for the best rival, in a market growing 12%. Y has 10% against 20%, growing 3%.",
+   "inputs": {
+    "products": [
+     {
+      "name": "X",
+      "market_share": 30,
+      "largest_rival_share": 15,
+      "market_growth_percent": 12
+     },
+     {
+      "name": "Y",
+      "market_share": 10,
+      "largest_rival_share": 20,
+      "market_growth_percent": 3
+     }
+    ]
+   },
+   "expected": {
+    "products.0.place": "star",
+    "products.1.place": "dog",
+    "products.1.relative_market_share": 0.5
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "cost of equity with the dividend growth model",
+   "expect": "finance.cost_of_equity"
+  },
+  {
+   "query": "after-tax cost of redeemable bonds",
+   "expect": "finance.cost_of_debt"
+  },
+  {
+   "query": "calculate wacc",
+   "expect": "finance.wacc"
+  },
+  {
+   "query": "ungear and regear beta for a new project",
+   "expect": "finance.beta"
+  },
+  {
+   "query": "npv of a project with tax, inflation and working capital",
+   "expect": "appraisal.project"
+  },
+  {
+   "query": "capital rationing with divisible projects",
+   "expect": "appraisal.capital_rationing"
+  },
+  {
+   "query": "optimum asset replacement cycle",
+   "expect": "appraisal.replacement_cycle"
+  },
+  {
+   "query": "working capital requirement from operating cycle days",
+   "expect": "working_capital.need"
+  },
+  {
+   "query": "cost of trade credit 2/10 net 30",
+   "expect": "working_capital.early_payment"
+  },
+  {
+   "query": "should we extend credit period to customers",
+   "expect": "working_capital.credit_policy"
+  },
+  {
+   "query": "factoring of receivables without recourse",
+   "expect": "working_capital.factoring"
+  },
+  {
+   "query": "miller-orr cash model",
+   "expect": "working_capital.cash_model"
+  },
+  {
+   "query": "monthly cash budget with collection pattern",
+   "expect": "budget.cash"
+  },
+  {
+   "query": "production budget and material purchases budget",
+   "expect": "budget.production"
+  },
+  {
+   "query": "flexible budget compared with actual results",
+   "expect": "budget.flexible"
+  },
+  {
+   "query": "money market hedge for a payment in euros",
+   "expect": "hedging.currency"
+  },
+  {
+   "query": "forward rate agreement for a loan",
+   "expect": "hedging.interest_rate"
+  },
+  {
+   "query": "bcg matrix cash cow",
+   "expect": "strategy.growth_share"
+  },
+  {
+   "query": "pestel analysis",
+   "expect": "strategy.external"
+  },
+  {
+   "query": "disruptive technology",
+   "expect": "strategy.disruption"
+  },
+  {
+   "query": "porter five forces threat of new entrants",
+   "expect": "strategy.five_forces"
+  },
+  {
+   "query": "swot analysis and product life cycle",
+   "expect": "strategy.internal"
+  },
+  {
+   "query": "value chain primary activities",
+   "expect": "strategy.value_chain"
+  },
+  {
+   "query": "tucker 5 question model",
+   "expect": "ethics.decision_models"
+  },
+  {
+   "query": "iso 31000 risk management",
+   "expect": "risk.management"
+  },
+  {
+   "query": "difference between forward and futures contract",
+   "expect": "risk.hedging_tools"
+  },
+  {
+   "query": "zero-based budgeting",
+   "expect": "budget.planning"
+  },
+  {
+   "query": "signs of overtrading",
+   "expect": "working_capital.management"
+  },
+  {
+   "query": "three pillars of sustainability",
+   "expect": "sustainability.pillars"
+  }
+ ],
+ "out_of_scope": []
+}

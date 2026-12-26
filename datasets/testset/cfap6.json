@@ -1,0 +1,1153 @@
+{
+ "about": "CFAP-6 Audit, assurance and data. Expected values come from scipy, hand calculations and the text of the standards.",
+ "cases": [
+  {
+   "id": "CFAP-6-001",
+   "outcome": "CFAP-6.A4",
+   "rule": "stats.chi_square",
+   "problem": "Error rates in three branches: is there a link?",
+   "inputs": {
+    "table": [
+     [
+      30,
+      20,
+      10
+     ],
+     [
+      20,
+      30,
+      40
+     ]
+    ]
+   },
+   "expected": {
+    "chi_square": 16.666667,
+    "degrees_of_freedom": 2,
+    "critical_value": 5.991465,
+    "p_value_percent": 0.024037,
+    "reject": true,
+    "strength_of_link": 0.333333
+   }
+  },
+  {
+   "id": "CFAP-6-002",
+   "outcome": "CFAP-6.A4",
+   "rule": "stats.chi_square",
+   "problem": "Is a die fair?",
+   "inputs": {
+    "observed": [
+     22,
+     17,
+     20,
+     26,
+     22,
+     13
+    ]
+   },
+   "expected": {
+    "chi_square": 5.1,
+    "degrees_of_freedom": 5,
+    "critical_value": 11.070498,
+    "p_value_percent": 40.379846,
+    "reject": false
+   }
+  },
+  {
+   "id": "CFAP-6-003",
+   "outcome": "CFAP-6.A4",
+   "rule": "stats.chi_square",
+   "problem": "Sales mix against plan at 1%",
+   "inputs": {
+    "observed": [
+     100,
+     60,
+     40
+    ],
+    "expected_percent": [
+     45,
+     35,
+     20
+    ],
+    "significance_percent": 1
+   },
+   "expected": {
+    "chi_square": 2.539683,
+    "critical_value": 9.21034,
+    "reject": false
+   }
+  },
+  {
+   "id": "CFAP-6-004",
+   "outcome": "CFAP-6.A4",
+   "rule": "stats.chi_square",
+   "tag": "edge",
+   "problem": "Totals do not match",
+   "inputs": {
+    "observed": [
+     10,
+     20
+    ],
+    "expected": [
+     10,
+     30
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-6-005",
+   "outcome": "CFAP-6.A1",
+   "rule": "audit.group_scope",
+   "problem": "Five companies",
+   "inputs": {
+    "components": [
+     {
+      "name": "A",
+      "revenue": 600,
+      "assets": 500
+     },
+     {
+      "name": "B",
+      "revenue": 200,
+      "assets": 100
+     },
+     {
+      "name": "C",
+      "revenue": 120,
+      "assets": 350,
+      "risk": "one_area"
+     },
+     {
+      "name": "D",
+      "revenue": 50,
+      "assets": 30,
+      "risk": "high"
+     },
+     {
+      "name": "E",
+      "revenue": 30,
+      "assets": 20
+     }
+    ]
+   },
+   "expected": {
+    "components.0.work": "full audit",
+    "components.2.work": "full audit",
+    "components.3.reason": "risk",
+    "components.4.work": "group level only",
+    "coverage_percent.revenue": 97,
+    "coverage_percent.assets": 98
+   }
+  },
+  {
+   "id": "CFAP-6-006",
+   "outcome": "CFAP-6.A2",
+   "rule": "audit.group_scope",
+   "tag": "edge",
+   "problem": "Many small companies: work added for coverage",
+   "inputs": {
+    "components": [
+     {
+      "name": "S0",
+      "revenue": 10
+     },
+     {
+      "name": "S1",
+      "revenue": 10
+     },
+     {
+      "name": "S2",
+      "revenue": 10
+     },
+     {
+      "name": "S3",
+      "revenue": 10
+     },
+     {
+      "name": "S4",
+      "revenue": 10
+     },
+     {
+      "name": "S5",
+      "revenue": 10
+     },
+     {
+      "name": "S6",
+      "revenue": 10
+     },
+     {
+      "name": "S7",
+      "revenue": 10
+     },
+     {
+      "name": "S8",
+      "revenue": 10
+     },
+     {
+      "name": "S9",
+      "revenue": 10
+     }
+    ],
+    "target_coverage_percent": 60
+   },
+   "expected": {
+    "coverage_percent.revenue": 60,
+    "components.0.reason": "needed for coverage",
+    "components.9.work": "group level only"
+   }
+  },
+  {
+   "id": "CFAP-6-007",
+   "outcome": "CFAP-6.A9",
+   "rule": "audit.component_materiality",
+   "problem": "Square root method",
+   "inputs": {
+    "group_performance_materiality": 75000,
+    "components": [
+     {
+      "name": "A",
+      "size": 50
+     },
+     {
+      "name": "B",
+      "size": 30
+     },
+     {
+      "name": "C",
+      "size": 20,
+      "local_materiality": 30000
+     }
+    ]
+   },
+   "expected": {
+    "components.0.performance_materiality": 53033.01,
+    "components.1.performance_materiality": 41079.19,
+    "components.2.performance_materiality": 30000,
+    "components.2.capped": true
+   }
+  },
+  {
+   "id": "CFAP-6-008",
+   "outcome": "CFAP-6.A1",
+   "rule": "audit.component_materiality",
+   "problem": "Proportional with multiple 2: the largest hits the cap",
+   "inputs": {
+    "group_performance_materiality": 75000,
+    "method": "proportional",
+    "multiple": 2,
+    "components": [
+     {
+      "name": "A",
+      "size": 50
+     },
+     {
+      "name": "B",
+      "size": 30
+     },
+     {
+      "name": "C",
+      "size": 20
+     }
+    ]
+   },
+   "expected": {
+    "components.0.performance_materiality": 67500,
+    "components.1.performance_materiality": 45000,
+    "components.2.performance_materiality": 30000,
+    "simple_sum": 142500
+   }
+  },
+  {
+   "id": "CFAP-6-009",
+   "outcome": "CFAP-6.A4",
+   "rule": "audit.analytic_test",
+   "problem": "Revenue predicted from units",
+   "inputs": {
+    "recorded": 240,
+    "history": [
+     {
+      "driver": 10,
+      "amount": 105
+     },
+     {
+      "driver": 12,
+      "amount": 118
+     },
+     {
+      "driver": 14,
+      "amount": 142
+     },
+     {
+      "driver": 16,
+      "amount": 159
+     },
+     {
+      "driver": 18,
+      "amount": 183
+     },
+     {
+      "driver": 20,
+      "amount": 199
+     }
+    ],
+    "driver": 22
+   },
+   "expected": {
+    "per_unit_of_driver": 9.742857,
+    "expected": 219.2,
+    "range_high": 230.156703,
+    "fit_percent": 99.500278,
+    "difference": 20.8,
+    "investigate": true
+   }
+  },
+  {
+   "id": "CFAP-6-010",
+   "outcome": "CFAP-6.A6",
+   "rule": "audit.analytic_test",
+   "problem": "Hotel rooms: expected amount known",
+   "inputs": {
+    "recorded": 1840000,
+    "expected": 1800000,
+    "threshold": 50000
+   },
+   "expected": {
+    "difference": 40000,
+    "difference_percent": 2.222222,
+    "investigate": false
+   }
+  },
+  {
+   "id": "CFAP-6-011",
+   "outcome": "CFAP-6.A6",
+   "rule": "audit.analytic_test",
+   "tag": "edge",
+   "problem": "No threshold",
+   "inputs": {
+    "recorded": 1840000,
+    "expected": 1800000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-6-012",
+   "outcome": "CFAP-6.A11",
+   "rule": "audit.cash_headroom",
+   "problem": "Tight in month 2",
+   "inputs": {
+    "opening_cash": 100,
+    "credit_line": 50,
+    "minimum_cash": 20,
+    "months": [
+     {
+      "receipts": 200,
+      "payments": 250
+     },
+     {
+      "receipts": 200,
+      "payments": 260
+     },
+     {
+      "receipts": 300,
+      "payments": 220
+     }
+    ]
+   },
+   "expected": {
+    "headroom.0": 80,
+    "headroom.1": 20,
+    "headroom.2": 100,
+    "lowest_month": 2,
+    "receipts_can_fall_percent": 5,
+    "enough": true
+   }
+  },
+  {
+   "id": "CFAP-6-013",
+   "outcome": "CFAP-6.A11",
+   "rule": "audit.cash_headroom",
+   "problem": "Receipts 10% lower",
+   "inputs": {
+    "opening_cash": 100,
+    "credit_line": 50,
+    "minimum_cash": 20,
+    "months": [
+     {
+      "receipts": 200,
+      "payments": 250
+     },
+     {
+      "receipts": 200,
+      "payments": 260
+     },
+     {
+      "receipts": 300,
+      "payments": 220
+     }
+    ],
+    "receipts_fall_percent": 10
+   },
+   "expected": {
+    "lowest_headroom": -20,
+    "first_month_short": 2,
+    "enough": false
+   }
+  },
+  {
+   "id": "CFAP-6-014",
+   "outcome": "CFAP-6.A6",
+   "rule": "audit.estimate_range",
+   "problem": "Provision under the range, always too low before",
+   "inputs": {
+    "management_amount": 800,
+    "range_low": 900,
+    "range_high": 1200,
+    "performance_materiality": 250,
+    "past": [
+     {
+      "estimate": 100,
+      "actual": 120
+     },
+     {
+      "estimate": 200,
+      "actual": 210
+     },
+     {
+      "estimate": 400,
+      "actual": 460
+     }
+    ]
+   },
+   "expected": {
+    "misstatement": -100,
+    "range_wider_than_materiality": true,
+    "average_error_percent": 13.333333,
+    "possible_bias": true
+   }
+  },
+  {
+   "id": "CFAP-6-015",
+   "outcome": "CFAP-6.A2",
+   "rule": "audit.estimate_range",
+   "tag": "edge",
+   "problem": "Exactly at the end of the range",
+   "inputs": {
+    "management_amount": 900,
+    "range_low": 900,
+    "range_high": 1200
+   },
+   "expected": {
+    "misstatement": 0
+   }
+  },
+  {
+   "id": "CFAP-6-016",
+   "outcome": "CFAP-6.A3",
+   "rule": "audit.journal_tests",
+   "problem": "Four entries",
+   "inputs": {
+    "period_end": "2026-12-31",
+    "closing_day": "2027-01-10",
+    "approval_limit": 50000,
+    "entries": [
+     {
+      "id": "J1",
+      "date": "2026-12-31",
+      "entered": "2027-01-16",
+      "amount": 250000,
+      "account": "Revenue",
+      "prepared_by": "CFO",
+      "approved_by": "CFO",
+      "description": "adj"
+     },
+     {
+      "id": "J2",
+      "date": "2026-11-10",
+      "amount": 48500,
+      "account": "Repairs",
+      "prepared_by": "Ann",
+      "approved_by": "Bob",
+      "description": "roof"
+     },
+     {
+      "id": "J3",
+      "date": "2026-11-11",
+      "amount": 1234.5,
+      "account": "Rent",
+      "prepared_by": "Ann",
+      "approved_by": "Bob",
+      "description": "May"
+     },
+     {
+      "id": "J4",
+      "date": "2026-11-12",
+      "amount": 300,
+      "account": "Travel",
+      "prepared_by": "Ann",
+      "approved_by": "Bob"
+     }
+    ]
+   },
+   "expected": {
+    "flagged": 3,
+    "entries.0.id": "J1",
+    "entries.0.points": 4,
+    "by_test.weekend": 1,
+    "by_test.just under the approval limit": 1,
+    "by_test.no description": 1
+   }
+  },
+  {
+   "id": "CFAP-6-017",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.fee_dependence",
+   "problem": "Listed client over 15% for two years",
+   "inputs": {
+    "public_interest": true,
+    "years": [
+     {
+      "client_fees": 10,
+      "firm_fees": 100
+     },
+     {
+      "client_fees": 16,
+      "firm_fees": 100
+     },
+     {
+      "client_fees": 17,
+      "firm_fees": 100
+     }
+    ]
+   },
+   "expected": {
+    "years_above_in_a_row": 2,
+    "action": "review of the audit by an outside accountant before the opinion, and publish the fact and the fees"
+   }
+  },
+  {
+   "id": "CFAP-6-018",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.fee_dependence",
+   "problem": "Private client at 25%",
+   "inputs": {
+    "public_interest": false,
+    "years": [
+     {
+      "client_fees": 25,
+      "firm_fees": 100
+     },
+     {
+      "client_fees": 25,
+      "firm_fees": 100
+     }
+    ]
+   },
+   "expected": {
+    "years_above_in_a_row": 0,
+    "action": "none from this test"
+   }
+  },
+  {
+   "id": "CFAP-6-019",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.fee_dependence",
+   "tag": "edge",
+   "problem": "Exactly 15%, EU limit on other services",
+   "inputs": {
+    "public_interest": true,
+    "years": [
+     {
+      "client_fees": 15,
+      "firm_fees": 100
+     }
+    ],
+    "other_service_fees": 80,
+    "audit_fees_last_three_years": [
+     90,
+     100,
+     110
+    ]
+   },
+   "expected": {
+    "years_above_in_a_row": 0,
+    "eu_limit_for_other_services": 70,
+    "eu_limit_kept": false
+   }
+  },
+  {
+   "id": "CFAP-6-020",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.partner_rotation",
+   "problem": "Three years as partner, four as reviewer",
+   "inputs": {
+    "rules": "iesba",
+    "engagement_partner_years": 3,
+    "quality_reviewer_years": 4
+   },
+   "expected": {
+    "must_stop": true,
+    "years_away": 5
+   }
+  },
+  {
+   "id": "CFAP-6-021",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.partner_rotation",
+   "problem": "Two years as partner, three as reviewer",
+   "inputs": {
+    "rules": "iesba",
+    "engagement_partner_years": 2,
+    "quality_reviewer_years": 3
+   },
+   "expected": {
+    "years_left": 2,
+    "years_away": 3
+   }
+  },
+  {
+   "id": "CFAP-6-022",
+   "outcome": "CFAP-6.D1",
+   "rule": "audit.partner_rotation",
+   "problem": "US lead partner in the fifth year",
+   "inputs": {
+    "rules": "us_sec",
+    "engagement_partner_years": 5
+   },
+   "expected": {
+    "must_stop": true,
+    "years_away": 5
+   }
+  },
+  {
+   "id": "CFAP-6-023",
+   "outcome": "CFAP-6.C5",
+   "rule": "audit.single_audit",
+   "problem": "City with six programs",
+   "inputs": {
+    "programs": [
+     {
+      "name": "Health",
+      "spent": 20000000,
+      "low_risk": true
+     },
+     {
+      "name": "School",
+      "spent": 8000000
+     },
+     {
+      "name": "Roads",
+      "spent": 2000000,
+      "low_risk": true
+     },
+     {
+      "name": "Food",
+      "spent": 600000,
+      "high_risk": true
+     },
+     {
+      "name": "Jobs",
+      "spent": 400000,
+      "high_risk": true
+     },
+     {
+      "name": "Arts",
+      "spent": 100000
+     }
+    ]
+   },
+   "expected": {
+    "type_a_line": 1000000,
+    "major_programs": [
+     "School",
+     "Food",
+     "Health"
+    ],
+    "added_for_coverage": [
+     "Health"
+    ],
+    "coverage_percent": 91.961415
+   }
+  },
+  {
+   "id": "CFAP-6-024",
+   "outcome": "CFAP-6.C5",
+   "rule": "audit.single_audit",
+   "problem": "Low-risk city",
+   "inputs": {
+    "programs": [
+     {
+      "name": "Health",
+      "spent": 20000000,
+      "low_risk": true
+     },
+     {
+      "name": "School",
+      "spent": 8000000
+     },
+     {
+      "name": "Roads",
+      "spent": 2000000,
+      "low_risk": true
+     },
+     {
+      "name": "Food",
+      "spent": 600000,
+      "high_risk": true
+     },
+     {
+      "name": "Jobs",
+      "spent": 400000,
+      "high_risk": true
+     },
+     {
+      "name": "Arts",
+      "spent": 100000
+     }
+    ],
+    "low_risk_auditee": true
+   },
+   "expected": {
+    "major_programs": [
+     "School",
+     "Food"
+    ],
+    "coverage_percent": 27.652733
+   }
+  },
+  {
+   "id": "CFAP-6-025",
+   "outcome": "CFAP-6.C5",
+   "rule": "audit.single_audit",
+   "tag": "edge",
+   "problem": "Just under one million",
+   "inputs": {
+    "programs": [
+     {
+      "name": "X",
+      "spent": 999999
+     }
+    ]
+   },
+   "expected": {
+    "required": false
+   }
+  },
+  {
+   "id": "CFAP-6-026",
+   "outcome": "CFAP-6.A2",
+   "rule": "forensic.manipulation_score",
+   "problem": "Receivables and accruals rise",
+   "inputs": {
+    "this_year": {
+     "receivables": 150,
+     "sales": 1200,
+     "cost_of_sales": 800,
+     "current_assets": 500,
+     "property_plant": 400,
+     "total_assets": 1100,
+     "depreciation": 40,
+     "selling_and_admin": 130,
+     "net_income": 90,
+     "operating_cash_flow": 30,
+     "current_liabilities": 250,
+     "long_term_debt": 300
+    },
+    "last_year": {
+     "receivables": 100,
+     "sales": 1000,
+     "cost_of_sales": 600,
+     "current_assets": 450,
+     "property_plant": 380,
+     "total_assets": 1000,
+     "depreciation": 42,
+     "selling_and_admin": 110,
+     "current_liabilities": 220,
+     "long_term_debt": 250
+    }
+   },
+   "expected": {
+    "index.receivables": 1.25,
+    "index.gross_margin": 1.2,
+    "index.accruals": 0.054545,
+    "score": -1.690062,
+    "warning": true
+   }
+  },
+  {
+   "id": "CFAP-6-027",
+   "outcome": "CFAP-6.C5",
+   "rule": "forensic.unexplained_income",
+   "problem": "Net worth method",
+   "inputs": {
+    "method": "net_worth",
+    "known_income": 60000,
+    "opening": {
+     "assets": 200000,
+     "debts": 50000
+    },
+    "closing": {
+     "assets": 380000,
+     "debts": 80000
+    },
+    "living_costs": 40000,
+    "gifts_and_loans": 10000
+   },
+   "expected": {
+    "money_received": 190000,
+    "unexplained": 120000
+   }
+  },
+  {
+   "id": "CFAP-6-028",
+   "outcome": "CFAP-6.C5",
+   "rule": "forensic.unexplained_income",
+   "problem": "Bank deposits explained",
+   "inputs": {
+    "method": "bank_deposits",
+    "known_income": 90000,
+    "deposits": 100000,
+    "transfers": 20000,
+    "cash_spent": 5000
+   },
+   "expected": {
+    "money_received": 85000,
+    "unexplained": 0,
+    "explained": true
+   }
+  },
+  {
+   "id": "CFAP-6-029",
+   "outcome": "CFAP-6.C5",
+   "rule": "forensic.lost_profits",
+   "problem": "One past and one future year",
+   "inputs": {
+    "periods": [
+     {
+      "expected_sales": 1000,
+      "actual_sales": 600,
+      "years_from_now": -1
+     },
+     {
+      "expected_sales": 1100,
+      "actual_sales": 800,
+      "years_from_now": 1
+     }
+    ],
+    "saved_costs_percent": 60,
+    "extra_costs": 20,
+    "discount_rate_percent": 10,
+    "interest_rate_percent": 5
+   },
+   "expected": {
+    "periods.0.value_now": 168,
+    "periods.1.value_now": 109.09,
+    "damages": 297.09
+   }
+  },
+  {
+   "id": "CFAP-6-030",
+   "outcome": "CFAP-6.C9",
+   "rule": "assurance.pro_forma_profit",
+   "problem": "Purchase paid with debt and shares",
+   "inputs": {
+    "company_profit": 1000,
+    "acquired_profit": 300,
+    "company_shares": 500,
+    "new_shares": 100,
+    "tax_rate_percent": 25,
+    "adjustments": [
+     {
+      "name": "Interest",
+      "amount": -80
+     },
+     {
+      "name": "Extra depreciation",
+      "amount": -40
+     },
+     {
+      "name": "Deal costs",
+      "amount": -50,
+      "taxed": false
+     }
+    ],
+    "sales": {
+     "company": 9000,
+     "acquired": 3000,
+     "between_them": 500
+    }
+   },
+   "expected": {
+    "pro_forma_profit": 1160,
+    "earnings_per_share_before": 2,
+    "earnings_per_share_pro_forma": 1.933333,
+    "change_percent": -3.333333,
+    "pro_forma_sales": 11500
+   }
+  },
+  {
+   "id": "CFAP-6-031",
+   "outcome": "CFAP-6.A16",
+   "rule": "audit.misstatements",
+   "problem": "Materiality 100. Revenue booked early 90, provision missing 40, one small difference 3.",
+   "inputs": {
+    "materiality": 100,
+    "trivial": 5,
+    "items": [
+     {
+      "name": "Early revenue",
+      "closing_effect": 90
+     },
+     {
+      "name": "Missing provision",
+      "closing_effect": 40
+     },
+     {
+      "name": "Small",
+      "closing_effect": 3
+     }
+    ]
+   },
+   "expected": {
+    "uncorrected_total": 130,
+    "effect_on_this_year": 130,
+    "material": true
+   }
+  },
+  {
+   "id": "CFAP-6-032",
+   "outcome": "CFAP-6.A14",
+   "rule": "audit.subsequent_event",
+   "problem": "Group audit: a component's main customer fails after the report but before issue. The debt was already doubtful at year end.",
+   "inputs": {
+    "period_end": "2026-12-31",
+    "report_date": "2027-03-05",
+    "issue_date": "2027-03-12",
+    "known_date": "2027-03-08",
+    "condition_existed_at_period_end": true
+   },
+   "expected": {
+    "stage": "after the report, before issue",
+    "accounts": "adjust the figures"
+   }
+  },
+  {
+   "id": "CFAP-6-033",
+   "outcome": "CFAP-6.B1",
+   "rule": "audit.opinion",
+   "problem": "Group accounts: goodwill materially overstated, and a foreign component that nobody was allowed to audit. Neither is pervasive.",
+   "inputs": {
+    "standards": "isa",
+    "listed": true,
+    "issues": [
+     {
+      "name": "Goodwill",
+      "kind": "misstatement",
+      "material": true
+     },
+     {
+      "name": "Foreign component",
+      "kind": "no_evidence",
+      "material": true
+     }
+    ]
+   },
+   "expected": {
+    "opinion": "qualified"
+   }
+  },
+  {
+   "id": "CFAP-6-034",
+   "outcome": "CFAP-6.B2",
+   "rule": "audit.opinion",
+   "problem": "Listed bank: going concern doubt is real but the notes are silent, and the gap changes the whole picture",
+   "inputs": {
+    "standards": "isa",
+    "listed": true,
+    "going_concern": {
+     "basis_appropriate": true,
+     "material_uncertainty": true,
+     "disclosed_adequately": false,
+     "gap_pervasive": true
+    }
+   },
+   "expected": {
+    "opinion": "adverse"
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "chi square goodness of fit",
+   "expect": "stats.chi_square"
+  },
+  {
+   "query": "which subsidiaries need a full scope audit",
+   "expect": "audit.group_scope"
+  },
+  {
+   "query": "allocate materiality to components",
+   "expect": "audit.component_materiality"
+  },
+  {
+   "query": "regression based substantive analytical procedure",
+   "expect": "audit.analytic_test"
+  },
+  {
+   "query": "cash runway for going concern with stress test",
+   "expect": "audit.cash_headroom"
+  },
+  {
+   "query": "auditor's range for an accounting estimate",
+   "expect": "audit.estimate_range"
+  },
+  {
+   "query": "test manual journal entries for fraud",
+   "expect": "audit.journal_tests"
+  },
+  {
+   "query": "audit client is 20% of the firm's total fees",
+   "expect": "audit.fee_dependence"
+  },
+  {
+   "query": "cooling-off period for audit partner",
+   "expect": "audit.partner_rotation"
+  },
+  {
+   "query": "single audit major programs",
+   "expect": "audit.single_audit"
+  },
+  {
+   "query": "beneish m-score",
+   "expect": "forensic.manipulation_score"
+  },
+  {
+   "query": "net worth method hidden income",
+   "expect": "forensic.unexplained_income"
+  },
+  {
+   "query": "lost profits damages claim",
+   "expect": "forensic.lost_profits"
+  },
+  {
+   "query": "pro forma earnings per share for a prospectus",
+   "expect": "assurance.pro_forma_profit"
+  },
+  {
+   "query": "audit of consolidated financial statements with component auditors",
+   "expect": "audit.group"
+  },
+  {
+   "query": "ransomware attack at audit client",
+   "expect": "audit.cyber_risk"
+  },
+  {
+   "query": "weak access controls in the erp, what to recommend",
+   "expect": "audit.it_controls"
+  },
+  {
+   "query": "process mining and data analytics in audit planning",
+   "expect": "audit.data_strategy"
+  },
+  {
+   "query": "contradictory audit evidence",
+   "expect": "audit.conflicting_evidence"
+  },
+  {
+   "query": "client breaks environmental law, auditor's duty",
+   "expect": "audit.laws"
+  },
+  {
+   "query": "client outsources payroll, soc 1 report",
+   "expect": "audit.service_organisation"
+  },
+  {
+   "query": "opening balances first year audit",
+   "expect": "audit.first_year"
+  },
+  {
+   "query": "audit of impairment test assumptions",
+   "expect": "audit.estimates"
+  },
+  {
+   "query": "management letter control deficiencies",
+   "expect": "audit.governance_letters"
+  },
+  {
+   "query": "critique this draft audit report",
+   "expect": "audit.report_cases"
+  },
+  {
+   "query": "prior year qualification not resolved corresponding figures",
+   "expect": "audit.comparatives"
+  },
+  {
+   "query": "chairman's statement contradicts the accounts",
+   "expect": "audit.other_information"
+  },
+  {
+   "query": "matters to consider and evidence in an audit scenario with ifrs",
+   "expect": "audit.accounting_cases"
+  },
+  {
+   "query": "audit of cash basis accounts for a regulator",
+   "expect": "audit.special_purpose"
+  },
+  {
+   "query": "report on summary financial statements",
+   "expect": "audit.summary"
+  },
+  {
+   "query": "review of quarterly figures by the auditor",
+   "expect": "assurance.interim_review"
+  },
+  {
+   "query": "isae 3000 engagement on performance indicators",
+   "expect": "assurance.performing"
+  },
+  {
+   "query": "examine a profit forecast for the bank",
+   "expect": "assurance.prospective"
+  },
+  {
+   "query": "soc 2 report",
+   "expect": "assurance.service_report"
+  },
+  {
+   "query": "assurance on greenhouse gas statement",
+   "expect": "assurance.greenhouse"
+  },
+  {
+   "query": "reporting accountant prospectus pro forma information",
+   "expect": "assurance.pro_forma_report"
+  },
+  {
+   "query": "agreed-upon procedures report of factual findings",
+   "expect": "assurance.agreed_procedures"
+  },
+  {
+   "query": "compile financial statements without assurance",
+   "expect": "assurance.compilation"
+  },
+  {
+   "query": "yellow book government audit",
+   "expect": "audit.government"
+  },
+  {
+   "query": "forensic investigation of fraud",
+   "expect": "forensic.engagements"
+  },
+  {
+   "query": "client offers job to audit manager",
+   "expect": "ethics.cases"
+  },
+  {
+   "query": "root cause analysis of audit quality findings",
+   "expect": "audit.quality_cases"
+  },
+  {
+   "query": "disciplinary action for professional misconduct",
+   "expect": "ethics.misconduct"
+  }
+ ],
+ "out_of_scope": []
+}

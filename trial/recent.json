@@ -1,0 +1,60 @@
+[
+ {
+  "id": "R1",
+  "topic": "recent rules",
+  "problem": "A single US taxpayer aged 40 has wages of $90,000 in 2026 and nothing else. They take the standard deduction. Find the federal income tax for 2026 (exact brackets, not the tax table).",
+  "answer": {
+   "tax": 10970
+  }
+ },
+ {
+  "id": "R2",
+  "topic": "recent rules",
+  "problem": "A US employee earns $200,000 in wages in 2026 from one employer. Find the employee's social security tax and regular Medicare tax withheld for the year.",
+  "answer": {
+   "social_security": 11439,
+   "medicare": 2900
+  }
+ },
+ {
+  "id": "R3",
+  "topic": "recent rules",
+  "problem": "An individual owed the IRS $100,000 from 15 January 2026 and paid it on 31 July 2026. Find the underpayment interest, using the published IRS rates for those quarters and daily compounding.",
+  "answer": {
+   "interest": 3591.44
+  }
+ },
+ {
+  "id": "R4",
+  "topic": "recent rules",
+  "problem": "A US citizen lives in Japan for all of 2026 as a bona fide resident with a salary of $150,000. Find the largest foreign earned income exclusion for 2026 (no housing).",
+  "answer": {
+   "exclusion": 132900
+  }
+ },
+ {
+  "id": "R5",
+  "topic": "recent rules",
+  "problem": "An acquisition with a value of $130 million closes in June 2026. Find the basic size-of-transaction threshold of the US HSR Act then in force, in millions of dollars, and set filing to 1 if a filing is needed and 0 if not.",
+  "answer": {
+   "threshold_millions": 133.9,
+   "filing": 0
+  }
+ },
+ {
+  "id": "R6",
+  "topic": "recent rules",
+  "problem": "A married couple filing jointly has modified adjusted gross income of $300,000 in 2026 and paid $60,000 in state income and property tax. They itemize. Find the deduction for state and local taxes.",
+  "answer": {
+   "deduction": 40400
+  }
+ },
+ {
+  "id": "R7",
+  "topic": "recent rules",
+  "problem": "A single US taxpayer aged 67, not blind, has modified adjusted gross income of $80,000 in 2025 and does not itemize. Find the total of the standard deduction and the new deduction for seniors.",
+  "answer": {
+   "total": 23450
+  }
+ }
+]

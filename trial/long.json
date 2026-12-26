@@ -1,0 +1,67 @@
+[
+ {
+  "id": "L1",
+  "topic": "long case",
+  "problem": "A company can buy 80% of a competitor for 1,200 in cash, borrowed at 6%. Its own shares are worth 750 (beta 1.2, risk-free rate 4%, market premium 5%) and its debt 250, costing 4.5% after tax. The target should earn free cash flows of 100, 110 and 120, then grow 2% a year. It owes 300 and has 20 in cash. Its net assets are worth 900. The buyer earned 1,000 on 500 shares; the buyer's share of the target's profit is 120, before 24 of extra depreciation. Tax is 25%. Is the price right, and what happens to the accounts? Measure the non-controlling interest at its share of net assets. Find WACC in percent, the equity value of the whole target, goodwill, and pro forma earnings per share after the deal (all interest and extra depreciation after tax).",
+  "answer": {
+   "wacc": 8.63,
+   "equity_value": 1440.38,
+   "goodwill": 480,
+   "eps": 2.1
+  }
+ },
+ {
+  "id": "L2",
+  "topic": "long case",
+  "problem": "A calendar-year US corporation has a book profit before tax of 500,000 for 2025. That is after 10,000 depreciation on a machine bought in March 2025 for 100,000 (10 years, 5-year tax class, no bonus or section 179) and a new warranty liability of 15,000 that is not yet deductible. It had 100,000 shares and issued 50,000 more on 1 July. The auditor finds that the warranty liability is 30,000 too low, and management will not change it. Work out tax, profit per share and the opinion. There are no other book-tax differences and the tax rate is 21%. Overall materiality is 5% of profit before tax. Report the company's own figures, without the correction. Find current tax, the net deferred tax asset, basic earnings per share, and set qualified to 1 if the opinion is qualified, else 0. The error is not pervasive.",
+  "answer": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  }
+ },
+ {
+  "id": "L3",
+  "topic": "long case",
+  "problem": "An unlisted shop chain has working capital of -50, retained losses of 100, operating profit 20, equity 60, liabilities 740 and assets 800. It holds 40 in cash and has a bank line of 60 that ends in month 5. Receipts for the next four months: 100, 100, 110, 180. Payments: 130, 125, 120, 120. A group of shops (goodwill 40, fittings 160, right-of-use assets 100) should bring 60 a year for five years; 12% is the right rate. Management refuses to write the shops down, but does describe the doubt about the future properly. The write-down is material and not pervasive. Use IFRS and the Z-score for non-manufacturers: 6.56, 3.26, 6.72 and 1.05, with no constant. Find the Z-score, the lowest headroom over the four months (cash plus bank line), the impairment loss, and the loss that falls on the fittings.",
+  "answer": {
+   "z_score": -0.56,
+   "lowest_headroom": 35,
+   "impairment_loss": 83.71,
+   "fittings_loss": 26.9
+  }
+ },
+ {
+  "id": "L4",
+  "topic": "long case",
+  "problem": "A US exporter will get EUR 1,000,000 in six months. The spot rate is 1.10 dollars and the forward rate 1.09. Euro loans cost 5% a year and dollar deposits earn 3%. It takes the best hedge. At year end, three months before payment, the forward rate is 1.07 and dollars yield 4%. At payment the rate is 1.05. The forward is a perfect cash flow hedge of the sale. Compare the forward with a money market hedge (simple interest for six months). The fair value of the forward is discounted at 4% a year, compounded yearly. Find the dollars from the forward, from the money market hedge, and the fair value of the forward at year end.",
+  "answer": {
+   "forward": 1090000,
+   "money_market": 1089268.29,
+   "fair_value": 19804.85
+  }
+ },
+ {
+  "id": "L5",
+  "topic": "long case",
+  "problem": "A parent paid 2,400 for 75% of a subsidiary when it had share capital 1,000 and retained earnings 600. Property was then worth 200 more; 40 of that has been used up. The subsidiary sold goods to the parent, with 60 profit still in stock. Prepare the group balance sheet, split materiality of 1% of total assets, and judge two uncorrected overstatements of 70 and 60. At year end the parent has property 6,000, the investment 2,400, inventory 1,000, cash 600, loans 3,000, share capital 4,000 and retained earnings 3,000. The subsidiary has property 2,000, inventory 800, cash 200, loans 800, share capital 1,000 and retained earnings 1,200. Use IFRS, with the non-controlling interest at its share of net assets. Find goodwill, the non-controlling interest, group retained earnings, total assets, and overall materiality.",
+  "answer": {
+   "goodwill": 1050,
+   "nci": 575,
+   "retained_earnings": 3375,
+   "total_assets": 11750,
+   "materiality": 117.5
+  }
+ },
+ {
+  "id": "L6",
+  "topic": "long case",
+  "problem": "A plant can spend 300,000 to stop burning 100,000 therms of gas a year. That saves 120,000 a year after tax for three years. Capital costs 10%. A carbon price of 50, 60 and 70 dollars a tonne is expected in years 1 to 3. Gas gives 5.31143 kg CO2e a therm. Cash comes at year ends. Find the tonnes saved a year, the NPV without the carbon price, and the present value of the carbon cost saved.",
+  "answer": {
+   "tonnes": 531.14,
+   "npv": -1577.76,
+   "carbon_value": 78414.42
+  }
+ }
+]

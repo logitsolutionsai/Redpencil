@@ -1,0 +1,2781 @@
+{
+ "outcomes": {
+  "CAF-8.Aa1": {
+   "text": "Audit standard setters",
+   "kind": "concept"
+  },
+  "CAF-8.Aa2": {
+   "text": "Types and limits of audit",
+   "kind": "concept"
+  },
+  "CAF-8.Aa3": {
+   "text": "True and fair view, scepticism, judgement, stewardship",
+   "kind": "concept"
+  },
+  "CAF-8.Aa4": {
+   "text": "Responsibilities",
+   "kind": "concept"
+  },
+  "CAF-8.Ab1": {
+   "text": "Assurance elements and levels",
+   "kind": "concept"
+  },
+  "CAF-8.Ab2": {
+   "text": "Non-assurance services",
+   "kind": "concept"
+  },
+  "CAF-8.Ab3": {
+   "text": "Sustainability assurance",
+   "kind": "concept"
+  },
+  "CAF-8.Ab4": {
+   "text": "Material misstatement in assurance",
+   "kind": "concept"
+  },
+  "CAF-8.Ab5": {
+   "text": "Assurance procedures and automated tools",
+   "kind": "concept"
+  },
+  "CAF-8.Ab6": {
+   "text": "Relevant and reliable evidence",
+   "kind": "concept"
+  },
+  "CAF-8.Ab7": {
+   "text": "Contradictory evidence",
+   "kind": "concept"
+  },
+  "CAF-8.Ab8": {
+   "text": "Connected information",
+   "kind": "concept"
+  },
+  "CAF-8.Ab9": {
+   "text": "Whether enough evidence is documented",
+   "kind": "concept"
+  },
+  "CAF-8.Ac1": {
+   "text": "Engagement letter",
+   "kind": "concept"
+  },
+  "CAF-8.Ac2": {
+   "text": "Recurring audits",
+   "kind": "concept"
+  },
+  "CAF-8.Ac3": {
+   "text": "Preconditions",
+   "kind": "concept"
+  },
+  "CAF-8.Ad1": {
+   "text": "Purpose of quality management",
+   "kind": "concept"
+  },
+  "CAF-8.Ad2": {
+   "text": "Quality procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Ae1": {
+   "text": "Appointment and removal",
+   "kind": "concept"
+  },
+  "CAF-8.Ae2": {
+   "text": "Rights and duties",
+   "kind": "concept"
+  },
+  "CAF-8.Af1": {
+   "text": "Principles and threats",
+   "kind": "concept"
+  },
+  "CAF-8.Af2": {
+   "text": "Safeguards",
+   "kind": "concept"
+  },
+  "CAF-8.Af3": {
+   "text": "Matters for the firm to consider",
+   "kind": "concept"
+  },
+  "CAF-8.Ba1": {
+   "text": "Strategy and plan",
+   "kind": "concept"
+  },
+  "CAF-8.Ba2": {
+   "text": "Preliminary activities",
+   "kind": "concept"
+  },
+  "CAF-8.Ba3": {
+   "text": "Initial audits",
+   "kind": "concept"
+  },
+  "CAF-8.Ba4": {
+   "text": "Interim and final audit",
+   "kind": "concept"
+  },
+  "CAF-8.Bb1": {
+   "text": "Documentation: custody and retention",
+   "kind": "calculation"
+  },
+  "CAF-8.Bb2": {
+   "text": "Types of working papers",
+   "kind": "concept"
+  },
+  "CAF-8.Bb3": {
+   "text": "Form and content",
+   "kind": "concept"
+  },
+  "CAF-8.Bc1": {
+   "text": "Audit risk and components",
+   "kind": "calculation"
+  },
+  "CAF-8.Bc2": {
+   "text": "Risk and response in a scenario",
+   "kind": "concept"
+  },
+  "CAF-8.Bc3": {
+   "text": "Why understand the entity",
+   "kind": "concept"
+  },
+  "CAF-8.Bc4": {
+   "text": "What to understand",
+   "kind": "concept"
+  },
+  "CAF-8.Bc5": {
+   "text": "How to understand",
+   "kind": "concept"
+  },
+  "CAF-8.Bc6": {
+   "text": "Risk assessment procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Bc7": {
+   "text": "Documenting risks",
+   "kind": "concept"
+  },
+  "CAF-8.Bd1": {
+   "text": "Materiality concepts",
+   "kind": "concept"
+  },
+  "CAF-8.Bd2": {
+   "text": "Calculating materiality",
+   "kind": "calculation"
+  },
+  "CAF-8.Bd3": {
+   "text": "Applying materiality",
+   "kind": "concept"
+  },
+  "CAF-8.Bd4": {
+   "text": "Documenting materiality",
+   "kind": "concept"
+  },
+  "CAF-8.Be1": {
+   "text": "Fraud and error",
+   "kind": "concept"
+  },
+  "CAF-8.Be2": {
+   "text": "Types of fraud",
+   "kind": "concept"
+  },
+  "CAF-8.Be3": {
+   "text": "Responsibility for fraud",
+   "kind": "concept"
+  },
+  "CAF-8.Be4": {
+   "text": "Fraud risk assessment",
+   "kind": "concept"
+  },
+  "CAF-8.Be5": {
+   "text": "Response to fraud risk",
+   "kind": "concept"
+  },
+  "CAF-8.Be6": {
+   "text": "Fraud risk factors",
+   "kind": "concept"
+  },
+  "CAF-8.Ca1": {
+   "text": "Evidence and methods",
+   "kind": "concept"
+  },
+  "CAF-8.Ca2": {
+   "text": "Sufficient and appropriate",
+   "kind": "concept"
+  },
+  "CAF-8.Ca3": {
+   "text": "Types of procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Ca4": {
+   "text": "Assertions",
+   "kind": "concept"
+  },
+  "CAF-8.Cb1": {
+   "text": "Confirmation types",
+   "kind": "concept"
+  },
+  "CAF-8.Cb2": {
+   "text": "Design",
+   "kind": "concept"
+  },
+  "CAF-8.Cb3": {
+   "text": "Replies and no replies",
+   "kind": "concept"
+  },
+  "CAF-8.Cb4": {
+   "text": "Management refuses",
+   "kind": "concept"
+  },
+  "CAF-8.Cb5": {
+   "text": "Exceptions",
+   "kind": "concept"
+  },
+  "CAF-8.Cc1": {
+   "text": "Types of analytical procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Cc2": {
+   "text": "Use as substantive procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Cc3": {
+   "text": "At planning and conclusion",
+   "kind": "concept"
+  },
+  "CAF-8.Cc4": {
+   "text": "Ratios and audit risk",
+   "kind": "concept"
+  },
+  "CAF-8.Cd1": {
+   "text": "Purpose of sampling",
+   "kind": "concept"
+  },
+  "CAF-8.Cd2": {
+   "text": "Selecting items",
+   "kind": "concept"
+  },
+  "CAF-8.Cd3": {
+   "text": "Statistical and other methods",
+   "kind": "calculation"
+  },
+  "CAF-8.Cd4": {
+   "text": "Sampling risk",
+   "kind": "concept"
+  },
+  "CAF-8.Cd5": {
+   "text": "Stratification",
+   "kind": "calculation"
+  },
+  "CAF-8.Cd6": {
+   "text": "Expected and tolerable rates",
+   "kind": "calculation"
+  },
+  "CAF-8.Cd7": {
+   "text": "Work on the sample",
+   "kind": "concept"
+  },
+  "CAF-8.Cd8": {
+   "text": "Projection and evaluation",
+   "kind": "calculation"
+  },
+  "CAF-8.Ce1": {
+   "text": "Procedures for each item",
+   "kind": "concept"
+  },
+  "CAF-8.Ce2": {
+   "text": "Procedures for each assertion",
+   "kind": "concept"
+  },
+  "CAF-8.Cf1": {
+   "text": "Internal control components",
+   "kind": "concept"
+  },
+  "CAF-8.Cf2": {
+   "text": "Objectives and limits",
+   "kind": "concept"
+  },
+  "CAF-8.Cf3": {
+   "text": "Documenting controls",
+   "kind": "concept"
+  },
+  "CAF-8.Cf4": {
+   "text": "Walkthrough and tests of controls",
+   "kind": "concept"
+  },
+  "CAF-8.Cf5": {
+   "text": "Small entities",
+   "kind": "concept"
+  },
+  "CAF-8.Cf6": {
+   "text": "Risks, controls and tests by cycle",
+   "kind": "concept"
+  },
+  "CAF-8.Cg1": {
+   "text": "Computer-assisted techniques",
+   "kind": "concept"
+  },
+  "CAF-8.Cg2": {
+   "text": "General and application controls",
+   "kind": "concept"
+  },
+  "CAF-8.Cg3": {
+   "text": "Data analytics",
+   "kind": "calculation"
+  },
+  "CAF-8.Ch1": {
+   "text": "Internal audit",
+   "kind": "concept"
+  },
+  "CAF-8.Ch2": {
+   "text": "External and internal audit",
+   "kind": "concept"
+  },
+  "CAF-8.Ch3": {
+   "text": "Using internal auditors",
+   "kind": "concept"
+  },
+  "CAF-8.Ch4": {
+   "text": "Where to use an expert",
+   "kind": "concept"
+  },
+  "CAF-8.Ch5": {
+   "text": "Competence and objectivity of an expert",
+   "kind": "concept"
+  },
+  "CAF-8.Ch6": {
+   "text": "Adequacy of an expert's work",
+   "kind": "concept"
+  },
+  "CAF-8.Ch7": {
+   "text": "Reference to an expert",
+   "kind": "concept"
+  },
+  "CAF-8.Ci1": {
+   "text": "Related parties",
+   "kind": "concept"
+  },
+  "CAF-8.Ci2": {
+   "text": "Risks from related parties",
+   "kind": "concept"
+  },
+  "CAF-8.Ci3": {
+   "text": "Procedures for related parties",
+   "kind": "concept"
+  },
+  "CAF-8.Da1": {
+   "text": "Subsequent events",
+   "kind": "concept"
+  },
+  "CAF-8.Da2": {
+   "text": "Duties by date",
+   "kind": "calculation"
+  },
+  "CAF-8.Db1": {
+   "text": "Written representations",
+   "kind": "concept"
+  },
+  "CAF-8.Db2": {
+   "text": "Doubt about reliability",
+   "kind": "concept"
+  },
+  "CAF-8.Db3": {
+   "text": "Not provided",
+   "kind": "concept"
+  },
+  "CAF-8.Db4": {
+   "text": "Effect on the report",
+   "kind": "concept"
+  },
+  "CAF-8.Dc1": {
+   "text": "Going concern",
+   "kind": "concept"
+  },
+  "CAF-8.Dc2": {
+   "text": "Responsibilities",
+   "kind": "concept"
+  },
+  "CAF-8.Dc3": {
+   "text": "Indicators",
+   "kind": "concept"
+  },
+  "CAF-8.Dc4": {
+   "text": "Procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Dc5": {
+   "text": "Effect on the report",
+   "kind": "calculation"
+  },
+  "CAF-8.Dd1": {
+   "text": "Identified and uncorrected misstatements",
+   "kind": "concept"
+  },
+  "CAF-8.Dd2": {
+   "text": "Evaluating misstatements",
+   "kind": "calculation"
+  },
+  "CAF-8.Dd3": {
+   "text": "Effect on the opinion",
+   "kind": "calculation"
+  },
+  "CAF-8.De1": {
+   "text": "Modified and unmodified opinions",
+   "kind": "calculation"
+  },
+  "CAF-8.De2": {
+   "text": "Contents of the report",
+   "kind": "concept"
+  },
+  "CAF-8.De3": {
+   "text": "Other reporting duties",
+   "kind": "concept"
+  },
+  "CAF-8.De4": {
+   "text": "KAM, EOM and OM paragraphs",
+   "kind": "concept"
+  },
+  "CAF-8.De5": {
+   "text": "When EOM and OM are needed",
+   "kind": "concept"
+  },
+  "CAF-8.De6": {
+   "text": "Relation to the rest of the report",
+   "kind": "concept"
+  },
+  "CAF-8.De7": {
+   "text": "Opinion in a scenario",
+   "kind": "calculation"
+  },
+  "CAF-8.Df1": {
+   "text": "Review engagements",
+   "kind": "concept"
+  },
+  "CAF-8.Df2": {
+   "text": "Audit and review compared",
+   "kind": "concept"
+  },
+  "CAF-8.Df3": {
+   "text": "Review procedures",
+   "kind": "concept"
+  },
+  "CAF-8.Dg1": {
+   "text": "Sustainability reporting in assurance",
+   "kind": "concept"
+  },
+  "CAF-8.Dg2": {
+   "text": "Ethics for sustainability assurance",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "audit.materiality",
+   "title": "Audit materiality",
+   "kind": "calculation",
+   "description": "Overall, performance and clearly trivial amounts.",
+   "keywords": [
+    "materiality",
+    "performance materiality",
+    "planning materiality",
+    "clearly trivial",
+    "calculate materiality",
+    "benchmark percentage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 320; US: AU-C 320, PCAOB AS 2105"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bd2",
+    "CFAP-6.A1"
+   ],
+   "function": "audit:materiality",
+   "framework_sensitive": false,
+   "related": [
+    "audit.materiality_concepts",
+    "audit.misstatements"
+   ],
+   "pitfalls": [
+    "Fix it again if results turn out very different from the forecast."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "benchmark",
+     "amount"
+    ],
+    "properties": {
+     "benchmark": {
+      "enum": [
+       "profit_before_tax",
+       "revenue",
+       "total_assets",
+       "equity",
+       "expenses"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "description": "Take out one-off items first"
+     },
+     "percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "performance_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Default 75. Lower if risk is high"
+     },
+     "trivial_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default 5"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.risk",
+   "title": "Audit risk and detection risk",
+   "kind": "calculation",
+   "description": "Audit risk model in percentages or levels.",
+   "keywords": [
+    "audit risk model",
+    "detection risk",
+    "inherent risk",
+    "control risk",
+    "acceptable audit risk",
+    "audit risk calculation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 200, ISA 315 and ISA 330"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bc1",
+    "CFAP-6.A2"
+   ],
+   "function": "audit:audit_risk",
+   "framework_sensitive": false,
+   "related": [
+    "audit.risk_response"
+   ],
+   "pitfalls": [
+    "The auditor assesses inherent and control risk but only sets detection risk."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "acceptable_risk_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "inherent_risk_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "control_risk_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "inherent": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "control": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.control_sample_size",
+   "title": "Sample size for tests of controls",
+   "kind": "calculation",
+   "description": "Attribute sample size from tolerable and expected failure rates.",
+   "keywords": [
+    "attribute sampling",
+    "sample size for test of controls",
+    "tolerable deviation rate",
+    "expected deviation rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530. Binomial distribution"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd6"
+   ],
+   "function": "audit:control_sample_size",
+   "framework_sensitive": false,
+   "related": [
+    "audit.control_sample_result",
+    "audit.sampling"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "risk_percent",
+     "tolerable_rate_percent"
+    ],
+    "properties": {
+     "risk_percent": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50,
+      "description": "Risk of relying too much, often 5 or 10"
+     },
+     "tolerable_rate_percent": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 99
+     },
+     "expected_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default 0"
+     },
+     "population": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.control_sample_result",
+   "title": "Result of a test of controls",
+   "kind": "calculation",
+   "description": "Failure rate, upper limit and whether to rely on the control.",
+   "keywords": [
+    "evaluate attribute sample",
+    "upper deviation limit",
+    "computed upper deviation rate",
+    "deviations found in sample",
+    "control failures found"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530. Binomial distribution"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd6",
+    "CAF-8.Cd8"
+   ],
+   "function": "audit:control_sample_result",
+   "framework_sensitive": false,
+   "related": [
+    "audit.control_sample_size"
+   ],
+   "pitfalls": [
+    "A rate below the tolerable rate is not enough. The upper limit must be below it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sample_size",
+     "failures",
+     "risk_percent",
+     "tolerable_rate_percent"
+    ],
+    "properties": {
+     "sample_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     },
+     "failures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+     },
+     "risk_percent": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50
+     },
+     "tolerable_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.monetary_sample_size",
+   "title": "Monetary unit sample size",
+   "kind": "calculation",
+   "description": "Confidence factor, interval and size for a value-weighted sample.",
+   "keywords": [
+    "monetary unit sampling",
+    "mus sample size",
+    "sampling interval",
+    "pps sampling",
+    "probability proportional to size",
+    "confidence factor",
+    "tolerable misstatement sample size"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530. Poisson and gamma distributions"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd3"
+   ],
+   "function": "audit:monetary_sample_size",
+   "framework_sensitive": false,
+   "related": [
+    "audit.monetary_sample_result"
+   ],
+   "pitfalls": [
+    "Some textbooks use an expansion factor instead. Follow the table if the problem gives one."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "book_value",
+     "tolerable_misstatement",
+     "risk_percent"
+    ],
+    "properties": {
+     "book_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "tolerable_misstatement": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "risk_percent": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50,
+      "description": "Risk of accepting a wrong balance"
+     },
+     "expected_misstatement": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.monetary_sample_result",
+   "title": "Result of a monetary unit sample",
+   "kind": "calculation",
+   "description": "Projected misstatement and upper limit from errors found.",
+   "keywords": [
+    "evaluate mus sample",
+    "tainting",
+    "upper misstatement limit",
+    "basic precision",
+    "incremental allowance",
+    "projected misstatement monetary unit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530. Poisson distribution"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd8"
+   ],
+   "function": "audit:monetary_sample_result",
+   "framework_sensitive": false,
+   "related": [
+    "audit.monetary_sample_size",
+    "audit.misstatements"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sampling_interval",
+     "risk_percent",
+     "tolerable_misstatement"
+    ],
+    "properties": {
+     "sampling_interval": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "risk_percent": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50
+     },
+     "tolerable_misstatement": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "misstatements": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "book",
+        "audited"
+       ],
+       "properties": {
+        "book": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "audited": {
+         "type": "number"
+        }
+       }
+      },
+      "description": "Only the items with an error"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.project_misstatement",
+   "title": "Projecting errors from a sample",
+   "kind": "calculation",
+   "description": "Ratio or difference projection, with strata.",
+   "keywords": [
+    "project misstatement",
+    "extrapolate error",
+    "ratio estimation",
+    "difference estimation",
+    "projected error to population"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd8",
+    "CAF-8.Cd5"
+   ],
+   "function": "audit:project_misstatement",
+   "framework_sensitive": false,
+   "related": [
+    "audit.misstatements"
+   ],
+   "pitfalls": [
+    "Do not project errors in items tested in full."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "strata"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "ratio",
+       "difference"
+      ],
+      "description": "ratio: errors grow with value. difference: about the same for each item"
+     },
+     "strata": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "misstatement"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "misstatement": {
+         "type": "number",
+         "description": "Net error in the sample, overstatement positive"
+        },
+        "population_value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "sample_value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "population_count": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "sample_count": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "tested_in_full": {
+      "type": "number",
+      "description": "Error in items all of which were tested"
+     },
+     "tolerable_misstatement": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.misstatements",
+   "title": "Evaluating uncorrected misstatements",
+   "kind": "calculation",
+   "description": "Adds up what is not corrected, with errors carried from last year.",
+   "keywords": [
+    "uncorrected misstatements",
+    "evaluate misstatements",
+    "summary of unadjusted differences",
+    "iron curtain",
+    "rollover method",
+    "sab 108"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 450; US: AU-C 450, SEC SAB Topics 1.M and 1.N"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Dd2",
+    "CFAP-6.A16",
+    "CFAP-6.B1"
+   ],
+   "function": "audit:misstatements",
+   "framework_sensitive": false,
+   "related": [
+    "audit.opinion",
+    "audit.materiality"
+   ],
+   "pitfalls": [
+    "Look at gross, by line and by note as well as in total."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items",
+     "materiality"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "closing_effect"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "closing_effect": {
+         "type": "number",
+         "description": "Error in profit or net assets at the end of this year, overstatement positive"
+        },
+        "opening_effect": {
+         "type": "number",
+         "description": "The part already there at the start of the year"
+        },
+        "corrected": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "materiality": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "trivial": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.opinion",
+   "title": "Which audit opinion",
+   "kind": "calculation",
+   "description": "Opinion, basis heading and extra sections from the facts.",
+   "keywords": [
+    "audit opinion",
+    "qualified opinion",
+    "adverse opinion",
+    "disclaimer of opinion",
+    "unmodified opinion",
+    "auditor's opinion",
+    "modify report",
+    "scope limitation",
+    "material but not pervasive",
+    "except for"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 570, 700, 701, 705 and 706; US: AU-C 570, 700 to 706, PCAOB AS 3101 and AS 3105"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.De7",
+    "CAF-8.De1",
+    "CAF-8.Dc5",
+    "CAF-8.Dd3",
+    "CFAP-6.B1",
+    "CFAP-6.B2"
+   ],
+   "function": "audit:opinion",
+   "framework_sensitive": false,
+   "related": [
+    "audit.report",
+    "audit.going_concern"
+   ],
+   "pitfalls": [
+    "Ask first whether it is material, then whether it is pervasive."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "standards"
+    ],
+    "properties": {
+     "standards": {
+      "enum": [
+       "isa",
+       "us_private",
+       "us_public"
+      ],
+      "description": "us_private: AICPA standards. us_public: PCAOB standards, for SEC registrants"
+     },
+     "issues": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "material"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "misstatement",
+          "no_evidence"
+         ]
+        },
+        "material": {
+         "type": "boolean"
+        },
+        "pervasive": {
+         "type": "boolean",
+         "description": "Spreads through the accounts, a large part of them, or key to understanding"
+        }
+       }
+      }
+     },
+     "going_concern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "basis_appropriate",
+       "material_uncertainty"
+      ],
+      "properties": {
+       "basis_appropriate": {
+        "type": "boolean",
+        "description": "False: the entity will stop or has no real choice but to"
+       },
+       "material_uncertainty": {
+        "type": "boolean",
+        "description": "US: substantial doubt remains"
+       },
+       "disclosed_adequately": {
+        "type": "boolean"
+       },
+       "gap_pervasive": {
+        "type": "boolean",
+        "description": "The missing disclosure or evidence is pervasive"
+       },
+       "assessment_refused": {
+        "type": "boolean",
+        "description": "Management will not make or extend its assessment"
+       }
+      }
+     },
+     "listed": {
+      "type": "boolean",
+      "description": "Listed, or key audit matters are otherwise required"
+     },
+     "emphasis": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "other_matters": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.subsequent_event",
+   "title": "Auditor's duty for a subsequent event",
+   "kind": "calculation",
+   "description": "What to do by the date a fact became known.",
+   "keywords": [
+    "subsequent events audit",
+    "events after the auditor's report",
+    "dual dating",
+    "facts discovered after issue",
+    "reissue of audit report",
+    "after the balance sheet date auditor"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 560; US: AU-C 560, PCAOB AS 2801 and AS 2905"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Da2",
+    "CFAP-6.A14"
+   ],
+   "function": "audit:subsequent_event",
+   "framework_sensitive": false,
+   "related": [
+    "events.after_reporting",
+    "audit.subsequent_events"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "period_end",
+     "report_date",
+     "issue_date",
+     "known_date",
+     "condition_existed_at_period_end"
+    ],
+    "properties": {
+     "period_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "report_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "issue_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "known_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "condition_existed_at_period_end": {
+      "type": "boolean"
+     },
+     "material": {
+      "type": "boolean",
+      "description": "Default true"
+     },
+     "management_acts": {
+      "type": "boolean",
+      "description": "Default true: management corrects the accounts"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.file_deadline",
+   "title": "Audit file deadlines",
+   "kind": "calculation",
+   "description": "When the file must be complete and how long to keep it.",
+   "keywords": [
+    "audit file assembly",
+    "how long to keep audit working papers",
+    "working papers retained",
+    "documentation completion date",
+    "retain working papers",
+    "audit file retention period",
+    "60 days"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 230 and ISQM 1; US: AU-C 230, PCAOB AS 1215"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bb1"
+   ],
+   "function": "audit:file_deadline",
+   "framework_sensitive": false,
+   "related": [
+    "audit.documentation"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "standards",
+     "start_date"
+    ],
+    "properties": {
+     "standards": {
+      "enum": [
+       "isa",
+       "us_private",
+       "us_public"
+      ],
+      "description": "us_private: AICPA standards. us_public: PCAOB standards, for SEC registrants"
+     },
+     "start_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Report date (ISA) or report release date (US)"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.data_tests",
+   "title": "Data tests on transactions",
+   "kind": "calculation",
+   "description": "First-digit (Benford) test, repeated amounts, and gaps or repeats in numbers.",
+   "keywords": [
+    "benford's law",
+    "first digit test",
+    "duplicate payments",
+    "missing invoice numbers",
+    "sequence gap test",
+    "audit data analytics test"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Benford's law; chi-square test"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cg3",
+    "CFAP-6.A4"
+   ],
+   "function": "audit:data_tests",
+   "framework_sensitive": false,
+   "related": [
+    "audit.computer_tools",
+    "audit.fraud"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "amounts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+       "type": "number"
+      }
+     },
+     "document_numbers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000000000000
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.basics",
+   "title": "What an external audit is",
+   "kind": "concept",
+   "description": "Purpose, types, limits, and who sets the standards.",
+   "keywords": [
+    "external audit",
+    "purpose of audit",
+    "inherent limitations of audit",
+    "reasonable assurance",
+    "iaasb",
+    "audit standard setter",
+    "pcaob",
+    "true and fair view",
+    "professional skepticism",
+    "professional scepticism",
+    "professional judgement",
+    "stewardship",
+    "types of audit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 200; US: AU-C 200, PCAOB AS 1000"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Aa1",
+    "CAF-8.Aa2",
+    "CAF-8.Aa3"
+   ],
+   "related": [
+    "audit.responsibilities",
+    "audit.assurance"
+   ],
+   "content": [
+    "An audit gives reasonable (high, not absolute) assurance that the accounts as a whole are free from material misstatement, and reports an opinion.",
+    "Types: financial, compliance, operational. Statutory audits are required by law; others are by choice.",
+    "Limits: sampling, judgement and estimates, evidence that persuades but does not prove, hidden fraud, limits of controls, time and cost.",
+    "'True and fair' (or 'presents fairly' in the US) means following the framework, without material error, and showing the substance.",
+    "Scepticism: a questioning mind, alert to conflicting evidence. Judgement: using training and experience to decide. Stewardship: managers answer to owners for what they were given.",
+    "The IAASB sets international standards (ISA, ISRE, ISAE, ISSA, ISQM) in the public interest, after public drafts. In the US the AICPA's Auditing Standards Board covers private companies, and the PCAOB covers SEC registrants."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.responsibilities",
+   "title": "Who is responsible for what",
+   "kind": "concept",
+   "description": "Management, those charged with governance and the auditor.",
+   "keywords": [
+    "auditor's responsibility",
+    "responsibilities of management and auditor",
+    "management responsibility for financial statements",
+    "those charged with governance",
+    "expectation gap"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 200 and ISA 260"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Aa4"
+   ],
+   "related": [
+    "audit.basics",
+    "audit.fraud"
+   ],
+   "content": [
+    "Management prepares the accounts, runs internal control, prevents fraud and gives the auditor access and information.",
+    "Those charged with governance (board, audit committee) oversee reporting, controls and the auditor.",
+    "The auditor plans and performs the audit, gives an opinion and reports weaknesses, but does not prepare the accounts or guarantee the future.",
+    "The expectation gap is the difference between what the public thinks an audit does and what it does."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.assurance",
+   "title": "Assurance and other engagements",
+   "kind": "concept",
+   "description": "Five elements, levels of assurance, and services without assurance.",
+   "keywords": [
+    "assurance engagement",
+    "elements of assurance",
+    "limited assurance",
+    "reasonable assurance engagement",
+    "agreed-upon procedures",
+    "compilation engagement",
+    "non-assurance services",
+    "attestation",
+    "direct engagement",
+    "three party relationship"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IAASB International Framework for Assurance Engagements; ISAE 3000; US: AICPA attestation standards"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ab1",
+    "CAF-8.Ab2",
+    "CAF-8.Ab4",
+    "CFAP-6.C5"
+   ],
+   "related": [
+    "audit.review",
+    "audit.ethics"
+   ],
+   "content": [
+    "Five elements: three parties (practitioner, responsible party, users), a subject, suitable criteria, evidence, a written conclusion.",
+    "Good criteria are relevant, complete, reliable, neutral and understandable.",
+    "Reasonable assurance: positive words ('in our opinion'). Limited: less work, negative words ('nothing has come to our attention').",
+    "Attestation: another party measures the subject. Direct: the practitioner does.",
+    "Phases: accept, plan, gather evidence, evaluate, report.",
+    "No assurance: bookkeeping and preparing accounts, compilations, agreed-upon procedures (facts only), tax returns, valuations, recruitment. For audit clients some of these threaten independence or are banned.",
+    "A misstatement is material if it could change the decisions of users. It changes the conclusion in the same way as in an audit."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.sustainability_assurance",
+   "title": "Sustainability assurance",
+   "kind": "concept",
+   "description": "Checking sustainability information, and the ethics rules for it.",
+   "keywords": [
+    "sustainability assurance",
+    "issa 5000",
+    "esg assurance",
+    "assurance on emissions",
+    "greenwashing",
+    "iessa"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISSA 5000; IESBA International Ethics Standards for Sustainability Assurance"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ab3",
+    "CAF-8.Dg1",
+    "CAF-8.Dg2",
+    "CFAP-3.C1",
+    "CFAP-6.C5",
+    "CFAP-6.C8"
+   ],
+   "related": [
+    "sustainability.esg",
+    "audit.assurance"
+   ],
+   "content": [
+    "ISSA 5000 covers limited and reasonable assurance on any sustainability topic and framework. It applies to information for periods beginning on or after 15 December 2026, or as at a date on or after then.",
+    "Steps: check the engagement is acceptable, understand the entity and its reporting boundary, set materiality for each topic (numbers and words), assess risks, gather evidence, conclude, report.",
+    "Special difficulties: data from suppliers, estimates, forward-looking statements, new controls, several kinds of unit, selective reporting (greenwashing).",
+    "Reports follow frameworks such as IFRS S1 and S2, GRI or the EU's ESRS. The accounts and the sustainability report must agree with each other.",
+    "Ethics: the IESBA's sustainability ethics standards ask for the same level of independence as for audits. Watch self-review if the firm built the data or system, fees, and pressure to use kinder words.",
+    "Whether assurance is required depends on the country."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.evidence",
+   "title": "Audit evidence, procedures and assertions",
+   "kind": "concept",
+   "description": "Sufficient and appropriate evidence, kinds of procedures, and what each assertion claims.",
+   "keywords": [
+    "audit evidence",
+    "sufficient appropriate evidence",
+    "assertions",
+    "existence completeness valuation",
+    "inspection observation inquiry",
+    "recalculation",
+    "reperformance",
+    "contradictory evidence",
+    "reliability of evidence",
+    "connected information",
+    "occurrence cut-off"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 500 and ISA 315; US: AU-C 500, PCAOB AS 1105"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ab5",
+    "CAF-8.Ab6",
+    "CAF-8.Ab7",
+    "CAF-8.Ab8",
+    "CAF-8.Ab9",
+    "CAF-8.Ca1",
+    "CAF-8.Ca2",
+    "CAF-8.Ca3",
+    "CAF-8.Ca4",
+    "CFAP-6.A6"
+   ],
+   "related": [
+    "audit.confirmations",
+    "audit.documentation",
+    "audit.procedures_income"
+   ],
+   "content": [
+    "Sufficient is quantity, appropriate is quality (relevant and reliable). Higher risk needs more, better evidence needs less, but quantity cannot repair poor quality.",
+    "More reliable: from outside, obtained directly by the auditor, written, original, or made under good controls.",
+    "Procedures: inspection, observation, external confirmation, recalculation, reperformance, analytical procedures, inquiry. Inquiry alone is never enough.",
+    "Assertions for transactions: occurrence, completeness, accuracy, cut-off, classification, presentation. For balances: existence, rights and obligations, completeness, accuracy and valuation, classification, presentation.",
+    "Direction matters: from the ledger to documents tests existence or occurrence. From documents to the ledger tests completeness.",
+    "If evidence conflicts, do more work to find out why, think again about risk and other evidence from the same source, and record how it was settled.",
+    "Read connected information together: accounts, budgets, tax returns, minutes, sustainability data. A mismatch is a lead.",
+    "Before concluding ask: is each risk answered, does the evidence agree, and could another experienced auditor see from the file why the conclusion follows?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.engagement_terms",
+   "title": "Agreeing the terms of an audit",
+   "kind": "concept",
+   "description": "Preconditions, engagement letter and repeat audits.",
+   "keywords": [
+    "engagement letter",
+    "preconditions for an audit",
+    "recurring audit",
+    "terms of engagement",
+    "change in engagement terms"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 210; US: AU-C 210"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ac1",
+    "CAF-8.Ac2",
+    "CAF-8.Ac3"
+   ],
+   "related": [
+    "audit.planning"
+   ],
+   "content": [
+    "Preconditions: an acceptable reporting framework, and management accepts its duties for the accounts, controls, access and information.",
+    "If they are missing, discuss, and do not accept unless law requires it. Do not accept if management limits the work so much that a disclaimer is expected.",
+    "The letter states: aim and scope, duties of each side, the framework, form of the report, and that some errors may not be found. Often also fees, staff, experts, timing.",
+    "It avoids misunderstanding and shows that the terms were accepted.",
+    "Repeat audits: a new letter is needed if there are signs of misunderstanding, new terms, new management or owners, changed size, law or framework.",
+    "Agree to change an audit to a lower service only for a good reason, never to avoid a bad report."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.quality",
+   "title": "Quality management",
+   "kind": "concept",
+   "description": "Firm and engagement level quality.",
+   "keywords": [
+    "quality control in audit",
+    "quality management",
+    "isqm 1",
+    "isqm 2",
+    "engagement quality review",
+    "acceptance and continuance of clients",
+    "monitoring of audit quality",
+    "isa 220",
+    "sqms",
+    "qc 1000"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISQM 1, ISQM 2 and ISA 220; US: SQMS 1 and 2, PCAOB QC 1000"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ad1",
+    "CAF-8.Ad2",
+    "CFAP-6.D2"
+   ],
+   "related": [
+    "audit.ethics",
+    "audit.engagement_terms"
+   ],
+   "content": [
+    "Aim: the firm and staff follow standards and law, and reports are right.",
+    "ISQM 1 parts: risk assessment, governance, ethics, acceptance and continuance, performing engagements, resources, information, monitoring and correction.",
+    "Before accepting: is the client honest, do we have skill, time and staff, are we independent, can we meet the law?",
+    "During: the partner leads and reviews, juniors are supervised, hard matters are consulted on, differences are settled before the report.",
+    "An engagement quality reviewer from outside the team is needed for listed entities and other cases of high risk.",
+    "Monitoring: inspect finished files, find the root cause, fix it.",
+    "US: private-company firms follow the AICPA's SQMS 1 and 2, in place since 15 December 2025. The PCAOB's QC 1000 applies from 15 December 2026."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.appointment",
+   "title": "Appointing and removing auditors, rights and duties",
+   "kind": "concept",
+   "description": "Who appoints, who can act, rights and duties.",
+   "keywords": [
+    "appointment of auditor",
+    "removal of auditor",
+    "resignation of auditor",
+    "rights of auditor",
+    "disqualification of auditor",
+    "qualification of auditors",
+    "form 8-k auditor change",
+    "auditor's fee"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 200; US: Sarbanes-Oxley Act s.301; SEC Form 8-K Item 4.01"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ae1",
+    "CAF-8.Ae2"
+   ],
+   "related": [
+    "audit.ethics",
+    "law.company_reporting"
+   ],
+   "content": [
+    "Usual pattern: owners or the audit committee appoint. Outgoing auditors may explain themselves, and new ones ask them for reasons not to accept.",
+    "Usual rights: all books and information at all times, answers from officers, attending and speaking at owners' meetings about the accounts.",
+    "Usual duties: report an opinion, say what law requires, act with care, stay independent, keep secrets.",
+    "US public companies: the audit committee appoints, pays and oversees the auditor (Sarbanes-Oxley s.301). The firm must be registered with the PCAOB. A change is reported on Form 8-K within four business days, with any disagreements.",
+    "US private companies: no general law requires an audit. Lenders, investors, regulators or grant rules often do. Auditors need a state CPA licence.",
+    "Company law in many countries sets first auditors, terms, notices, fees and who may not act (for example employees, or people in debt to the company). Check the local act."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.ethics",
+   "title": "Auditor independence, threats and safeguards",
+   "kind": "concept",
+   "description": "Five threats and what to do.",
+   "keywords": [
+    "auditor independence",
+    "threats to independence",
+    "self-interest threat",
+    "self-review threat",
+    "familiarity threat",
+    "advocacy threat",
+    "intimidation threat",
+    "safeguards",
+    "partner rotation",
+    "contingent fee",
+    "gifts from audit client",
+    "professional clearance",
+    "conflicts of interest"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code; US: AICPA Code, SEC Regulation S-X Rule 2-01, Sarbanes-Oxley Act s.201 to 203"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Af1",
+    "CAF-8.Af2",
+    "CAF-8.Af3",
+    "CFAP-6.D1"
+   ],
+   "related": [
+    "ethics.code",
+    "ethics.decision_models"
+   ],
+   "content": [
+    "Principles: integrity, objectivity, competence and care, confidentiality, professional behaviour.",
+    "Threats: self-interest (shares, loans, large or late fees), self-review (checking own work), advocacy (acting for the client), familiarity (long or close ties), intimidation (pressure).",
+    "Method: identify, evaluate, then remove the cause, apply safeguards, or refuse or leave. Independence is both in mind and in appearance.",
+    "Safeguards: other staff do the other service, an outside review, rotation, splitting work, telling the audit committee.",
+    "Matters for a firm: changing auditors (ask the old one), second opinions, fees that are too low or depend on results, one client paying too much of the income, gifts, advertising, custody of client money, conflicts between clients, staff joining clients.",
+    "IESBA: contingent fees for audits are banned. Key partners of public interest entities rotate after seven years.",
+    "US: SEC rules rotate lead and review partners after five years and ban listed services such as bookkeeping, valuations and internal audit for audit clients. Other services need approval by the audit committee."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.planning",
+   "title": "Planning an audit",
+   "kind": "concept",
+   "description": "Strategy, plan, first audits, interim and final work.",
+   "keywords": [
+    "audit planning",
+    "audit strategy",
+    "audit plan",
+    "initial audit engagement",
+    "opening balances",
+    "interim audit",
+    "final audit",
+    "preliminary engagement activities"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 300 and ISA 510; US: AU-C 300 and 510, PCAOB AS 2101"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ba1",
+    "CAF-8.Ba2",
+    "CAF-8.Ba3",
+    "CAF-8.Ba4"
+   ],
+   "related": [
+    "audit.risk_response",
+    "audit.materiality_concepts"
+   ],
+   "content": [
+    "Planning points effort at the risky areas, chooses the right team, helps supervision and finishes on time.",
+    "Before planning: decide on keeping the client, check ethics and independence, agree the terms.",
+    "Strategy: scope, timing and direction (framework, sites, materiality, risky areas, staff, use of experts). Plan: the nature, timing and extent of detailed procedures. Both change as facts come in.",
+    "First audits: talk to the previous auditor, and test that opening balances are right and policies are the same. If opening balances cannot be checked, the opinion may be modified.",
+    "Interim: understand the business, assess risk, test controls, test part of the transactions. Final: balances, counts, confirmations, cut-off, estimates, subsequent events, going concern, report. After interim tests, cover the time up to year end."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.documentation",
+   "title": "Audit documentation",
+   "kind": "concept",
+   "description": "Working papers: why, what, who owns them.",
+   "keywords": [
+    "working papers",
+    "audit documentation",
+    "permanent file",
+    "current file",
+    "ownership of working papers",
+    "confidentiality of working papers",
+    "audit file contents"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 230; US: AU-C 230, PCAOB AS 1215"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bb1",
+    "CAF-8.Bb2",
+    "CAF-8.Bb3",
+    "CAF-8.Ab9",
+    "CAF-8.Bd4",
+    "CAF-8.Bc7",
+    "CFAP-6.A8"
+   ],
+   "related": [
+    "audit.file_deadline",
+    "audit.evidence"
+   ],
+   "content": [
+    "Aim: evidence for the opinion and that standards were followed. It helps planning, review, quality checks and later audits.",
+    "Test: could an experienced auditor with no link to the audit understand the work, results and main judgements?",
+    "Contents: who did and reviewed what and when, items tested, results, conclusions, conflicts and how they were settled.",
+    "Permanent file: constitution, contracts, history, systems. Current file: this year's plan, risks, materiality, tests, letters, conclusions.",
+    "Form depends on size, risk, method, judgement needed and tools. Standard and automatic papers save time, but must be fitted to the client.",
+    "Record materiality figures, how they were chosen and any change. Record risks, who discussed them and the response to each.",
+    "They belong to the auditor. Contents are secret unless the client agrees or law requires."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.risk_response",
+   "title": "Assessing and answering risks",
+   "kind": "concept",
+   "description": "Understanding the business, finding risks and responding.",
+   "keywords": [
+    "audit risks and responses",
+    "risk assessment procedures",
+    "understanding the entity",
+    "isa 315",
+    "isa 330",
+    "significant risk",
+    "assertion level risk",
+    "overall responses",
+    "business risk versus audit risk"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019) and ISA 330; US: AU-C 315 and 330, PCAOB AS 2110 and AS 2301"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bc2",
+    "CAF-8.Bc3",
+    "CAF-8.Bc4",
+    "CAF-8.Bc5",
+    "CAF-8.Bc6",
+    "CAF-8.Bc7",
+    "CFAP-6.A2",
+    "CFAP-6.A3"
+   ],
+   "related": [
+    "audit.risk",
+    "audit.analytical_procedures"
+   ],
+   "content": [
+    "Understand: the business and industry, ownership, goals and risks, accounting policies, results, and internal control. This shows where errors are likely.",
+    "How: questions to staff, analytical procedures, observation and inspection, past experience, and a team discussion.",
+    "Risk factors: complexity, subjectivity, change, uncertainty, and bias or fraud. Risks near the top of the range are significant risks.",
+    "Audit risk is about a wrong opinion. In an exam answer state the fact, the account and assertion at risk and the direction of error, then the auditor's response, not management's.",
+    "Examples: a new system -> data lost in the move -> test the transfer. Bonus on profit -> income recorded early -> cut-off tests. Falling prices -> stock too high -> compare with later sales. Loan condition -> bias -> review estimates and ratios.",
+    "Overall responses: scepticism, experienced staff, more supervision, surprise. For assertions: change the nature, timing and extent of tests.",
+    "Test controls if you plan to rely on them, or if other tests alone are not enough."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.materiality_concepts",
+   "title": "Materiality concepts",
+   "kind": "concept",
+   "description": "What is material by size and nature, and how it is used.",
+   "keywords": [
+    "concept of materiality",
+    "qualitative materiality",
+    "revision of materiality",
+    "materiality by nature"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 320; US: AU-C 320, PCAOB AS 2105"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Bd1",
+    "CAF-8.Bd3",
+    "CAF-8.Bd4"
+   ],
+   "related": [
+    "audit.materiality",
+    "audit.misstatements"
+   ],
+   "content": [
+    "Something is material if it could reasonably be expected to influence users' decisions.",
+    "Judge by size and by nature. By nature: managers' pay, related parties, illegal acts, breaking loan terms, turning loss into profit.",
+    "Performance materiality is lower, so that small errors not found do not together exceed the whole. Set it lower for new clients, weak controls or past errors.",
+    "A lower amount may be set for a particular balance or note.",
+    "Use it to plan tests, judge misstatements and decide the opinion. Lower materiality means more work.",
+    "Revise it when new facts would have led to a different figure at the start, and reconsider the work already done.",
+    "Benchmark: steady profit makers use profit before tax; others revenue, assets, or expenses for non-profits."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.fraud",
+   "title": "Fraud and error",
+   "kind": "concept",
+   "description": "Types, triangle, duties and response.",
+   "keywords": [
+    "fraud and error",
+    "fraudulent financial reporting",
+    "misappropriation of assets",
+    "fraud triangle",
+    "fraud risk factors",
+    "management override",
+    "journal entry testing",
+    "isa 240",
+    "whistleblower",
+    "tone at the top",
+    "fake employees",
+    "fake invoices",
+    "stole money"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 240; US: AU-C 240, PCAOB AS 2401"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Be1",
+    "CAF-8.Be2",
+    "CAF-8.Be3",
+    "CAF-8.Be4",
+    "CAF-8.Be5",
+    "CAF-8.Be6",
+    "CFAP-6.A3"
+   ],
+   "related": [
+    "audit.risk_response",
+    "audit.data_tests"
+   ],
+   "content": [
+    "Fraud is on purpose, error is not.",
+    "Two types: false reporting (made-up sales, hidden debts, biased estimates) and theft of assets (cash, stock, fake suppliers or staff).",
+    "Fraud needs pressure, opportunity and an excuse. Warning signs: targets hard to meet, bonus on results, one powerful manager, weak controls, missing papers, last-minute entries, unusual related party deals, a lifestyle above salary.",
+    "Management and those charged with governance must prevent and find it. The auditor must get reasonable assurance of no material misstatement from fraud or error, but fraud is harder to find because it is hidden.",
+    "Assess: ask management, internal audit and the board; discuss in the team; look for unusual ratios; presume a risk in revenue unless there is good reason not to.",
+    "Respond: experienced staff, surprise tests. Always test journals, estimates for bias, and unusual deals, because management can override controls.",
+    "If found: work out the effect, tell the right level above those involved, consider duties to report outside and take legal advice.",
+    "ISA 240 (Revised) applies to periods beginning on or after 15 December 2026 and asks for more on fraud in the report of listed entities."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.confirmations",
+   "title": "External confirmations",
+   "kind": "concept",
+   "description": "Positive and negative requests, no reply, refusal and exceptions.",
+   "keywords": [
+    "external confirmation",
+    "positive confirmation",
+    "negative confirmation",
+    "debtor circularisation",
+    "bank confirmation letter",
+    "accounts receivable confirmation",
+    "confirmation exception",
+    "no reply to confirmation",
+    "management refuses confirmation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 505; US: AU-C 505, PCAOB AS 2310"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cb1",
+    "CAF-8.Cb2",
+    "CAF-8.Cb3",
+    "CAF-8.Cb4",
+    "CAF-8.Cb5"
+   ],
+   "related": [
+    "audit.evidence",
+    "audit.procedures_position"
+   ],
+   "content": [
+    "A direct written reply from a third party to the auditor. Used for banks, receivables, payables, lawyers, stock held by others.",
+    "Positive: reply in every case, either agreeing a figure or filling it in (blank form is stronger). Negative: reply only if you disagree.",
+    "Use negative alone only if risk is low, controls work, there are many small similar balances, few differences are expected, and people will read it.",
+    "The auditor picks the items, checks addresses, sends and receives. Choose old, large, zero, credit and disputed balances too.",
+    "No reply to a positive request: send again, then do other work, such as later receipts, delivery notes and invoices. No reply to a negative request proves little.",
+    "Doubt about a reply: check the source by phone or directly.",
+    "Management refuses: ask why, judge if it is reasonable, rethink risk and fraud, do other work. If it is not reasonable or other work is not possible, tell the board and consider the opinion.",
+    "An exception is a difference. Find out if it is timing (goods or cash on the way), an error, a dispute or fraud, and project true errors.",
+    "A receivable confirmation shows existence, not that it will be paid."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.analytical_procedures",
+   "title": "Analytical procedures",
+   "kind": "concept",
+   "description": "Comparing figures and reading ratios for risk.",
+   "keywords": [
+    "analytical procedures",
+    "substantive analytical procedures",
+    "ratio analysis for audit risk",
+    "expectation and threshold",
+    "proof in total",
+    "reasonableness test",
+    "final analytical review"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 520; US: AU-C 520, PCAOB AS 2305"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cc1",
+    "CAF-8.Cc2",
+    "CAF-8.Cc3",
+    "CAF-8.Cc4"
+   ],
+   "related": [
+    "analysis.ratios",
+    "analysis.interpretation"
+   ],
+   "content": [
+    "Kinds: compare with past years, budget, industry, related figures (interest with loans), non-money data (sales with floor space), and regression.",
+    "Required at planning (find risks) and near the end (does it all make sense). Optional as a main test.",
+    "As a main test: is it suitable for the assertion, is the data reliable, is the expectation precise enough, and what difference is acceptable? Investigate larger ones with proof, not only explanations.",
+    "Works best for large, regular items: payroll, rent, interest, depreciation.",
+    "Reading ratios: gross margin up without reason: sales overstated, stock too high or costs missing. Receivable days up: bad debts or false sales. Stock days up: old stock. Payable days up: cash trouble; down: missing payables. Current ratio down: going concern.",
+    "Expected payroll = last year x (1 + pay rise) x average staff now / before."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.sampling",
+   "title": "Audit sampling",
+   "kind": "concept",
+   "description": "Choosing and testing part of a population.",
+   "keywords": [
+    "audit sampling",
+    "sampling risk",
+    "non-sampling risk",
+    "stratification audit",
+    "haphazard selection",
+    "systematic selection",
+    "random selection",
+    "block selection",
+    "100% testing",
+    "statistical sampling",
+    "non-statistical sampling",
+    "sample selection methods audit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 530; US: AU-C 530, PCAOB AS 2315"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cd1",
+    "CAF-8.Cd2",
+    "CAF-8.Cd3",
+    "CAF-8.Cd4",
+    "CAF-8.Cd5",
+    "CAF-8.Cd6",
+    "CAF-8.Cd7"
+   ],
+   "related": [
+    "audit.control_sample_size",
+    "audit.monetary_sample_size",
+    "audit.project_misstatement"
+   ],
+   "content": [
+    "Sampling tests less than all items, each with a chance to be chosen, to conclude on the whole.",
+    "Test all items if they are few and large, risk is high, or a computer can do it. Picking special items (large, odd) is not sampling, so do not project it.",
+    "Statistical: random choice and probability to measure risk. Non-statistical: judgement. Both can be valid.",
+    "Selection: random, systematic (every nth, random start), monetary unit, haphazard (no pattern, but not statistical). Block selection is rarely suitable.",
+    "Sampling risk: the sample misleads. Accepting wrongly hurts the opinion, rejecting wrongly wastes work. Non-sampling risk: wrong test or mistake.",
+    "Bigger sample: higher risk, lower tolerable error, more expected error. Population size matters little.",
+    "Stratify: split into groups that are alike, usually by value, to cut the sample.",
+    "Test every item chosen. If a document is missing and nothing else proves it, treat it as an error. Find cause and type. A true one-off (anomaly) is very rare."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.procedures_income",
+   "title": "Procedures for income and expenses",
+   "kind": "concept",
+   "description": "Tests for sales, purchases, payroll, interest and other costs.",
+   "keywords": [
+    "audit of revenue",
+    "audit procedures for sales",
+    "audit of payroll",
+    "audit of expenses",
+    "substantive procedures income statement",
+    "cut-off test",
+    "audit of cost of sales",
+    "audit of interest"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 330 and ISA 500"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ce1",
+    "CAF-8.Ce2"
+   ],
+   "related": [
+    "audit.procedures_position",
+    "audit.evidence"
+   ],
+   "content": [
+    "Sales. Occurrence: from ledger to order, delivery note and invoice. Completeness: from delivery notes to ledger. Accuracy: prices to approved list, recalculate. Cut-off: deliveries just before and after year end. Look at credit notes after year end. Compare margins.",
+    "Cost of sales and purchases: from ledger to order, goods received note and invoice; from goods received to ledger; cut-off; agree stock movement.",
+    "Payroll: agree staff to contracts, recalculate pay and taxes, check starters and leavers, proof in total, agree to bank payments, look for staff who do not exist.",
+    "Bad debts: later receipts, ageing, approval of write-offs, last year's estimate against the outcome.",
+    "Interest: average loan x rate, agree to agreements and bank confirmation.",
+    "Other costs: compare by month and budget, inspect invoices, look for assets charged as repairs and personal costs, and for missing accruals in later payments."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.procedures_position",
+   "title": "Procedures for assets, liabilities and equity",
+   "kind": "concept",
+   "description": "Tests for cash, fixed assets, receivables, stock, payables, loans, provisions and equity.",
+   "keywords": [
+    "audit of inventory",
+    "stock count attendance",
+    "inventory observation",
+    "audit of receivables",
+    "audit of payables",
+    "audit of fixed assets",
+    "audit of bank balances",
+    "audit of cash in hand",
+    "search for unrecorded liabilities",
+    "audit of provisions",
+    "audit of share capital",
+    "audit of loans",
+    "audit of intangible assets"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 330, 500 and 501; US: AU-C 501, PCAOB AS 2510"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ce1",
+    "CAF-8.Ce2"
+   ],
+   "related": [
+    "audit.procedures_income",
+    "audit.confirmations"
+   ],
+   "content": [
+    "Cash: count all cash at the same time with the holder present. Bank: confirmation letter, test the reconciliation, trace items to the next statement, look for loans and charges.",
+    "Fixed assets: from register to asset (existence) and asset to register (completeness), title deeds, invoices for additions, approval, recalculate depreciation, disposals and profit, impairment signs, repairs.",
+    "Intangibles: contracts or registrations, conditions for development costs, useful life, impairment test.",
+    "Receivables: confirmations, later receipts, ageing, credit notes, cut-off.",
+    "Stock: attend the count, check instructions, test counts both ways, note old goods and last delivery numbers, agree to final sheets, test cost and later selling prices, confirm stock held by others. If you missed the count, count at another date and work back.",
+    "Payables: the main risk is that some are missing. Check later payments and invoices, supplier statements, goods received not invoiced.",
+    "Loans: agreements, lender confirmation, interest, security, conditions, split of current part.",
+    "Provisions and contingencies: letters from lawyers, minutes, management's estimate and past accuracy, events after year end.",
+    "Equity: constitution, minutes for issues and dividends, share register, legal limits, movements in reserves."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.internal_control",
+   "title": "Internal control",
+   "kind": "concept",
+   "description": "Components, limits, recording, walkthroughs and small businesses.",
+   "keywords": [
+    "internal control",
+    "components of internal control",
+    "control environment",
+    "coso",
+    "limitations of internal control",
+    "walkthrough test",
+    "test of controls",
+    "narrative notes flowchart",
+    "internal control questionnaire",
+    "segregation of duties",
+    "small company controls",
+    "section 404",
+    "material weakness",
+    "significant deficiency"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 265 and 330; COSO 2013; US: PCAOB AS 2201"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cf1",
+    "CAF-8.Cf2",
+    "CAF-8.Cf3",
+    "CAF-8.Cf4",
+    "CAF-8.Cf5",
+    "CFAP-6.A5"
+   ],
+   "related": [
+    "audit.cycles",
+    "systems.controls"
+   ],
+   "content": [
+    "A process by the board, managers and staff to give reasonable assurance on reporting, operations and following the law.",
+    "Five parts (COSO and ISA 315): control environment, risk assessment, information and communication, control activities, monitoring.",
+    "Control activities: approval, reconciliation, checks, physical protection, separating duties (approve, hold, record).",
+    "Limits: human error, working together to cheat, override by managers, cost, unusual transactions, change over time.",
+    "Recording: narrative notes (simple, long), flowcharts (clear, need skill), questionnaires (complete, standard), evaluation forms.",
+    "Walkthrough: follow one transaction through the system, to confirm understanding. Test of controls: check that a control worked through the period.",
+    "Methods for tests of controls: inquiry with observation, inspection or reperformance.",
+    "Small businesses: few staff to split duties. The owner's close supervision helps, but the owner can override. Expect more substantive tests.",
+    "US public companies: management reports on control over financial reporting (s.404(a)). For accelerated filers the auditor also gives an opinion on it (s.404(b)). A material weakness means an adverse opinion on control."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.cycles",
+   "title": "Controls and tests by cycle",
+   "kind": "concept",
+   "description": "Risk, control and test for sales, purchases, stock, cash, payroll and capital spending.",
+   "keywords": [
+    "sales cycle controls",
+    "purchase cycle controls",
+    "payroll controls",
+    "inventory controls",
+    "cash controls",
+    "revenue cycle",
+    "purchase to pay",
+    "three-way match",
+    "transaction cycle",
+    "capital expenditure controls"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019) and ISA 330"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cf6"
+   ],
+   "related": [
+    "audit.internal_control",
+    "audit.control_sample_size"
+   ],
+   "content": [
+    "Sales. Risk: sale to a bad payer -> credit check and limit -> try an order above the limit. Risk: goods sent, not billed -> numbered delivery notes matched to invoices -> check the sequence and the unmatched report.",
+    "Purchases. Risk: goods not needed or fake supplier -> approved orders and supplier list -> inspect approvals. Risk: paying for goods not received -> match order, goods received note and invoice -> reperform the match.",
+    "Stock. Risk: theft or old stock -> locked stores, regular counts, ageing review -> attend a count, inspect follow-up of differences.",
+    "Cash and bank. Risk: receipts stolen -> two people open post, bank daily, someone else reconciles -> observe, reperform reconciliations. Risk: false payments -> two approvers, change of bank details checked by phone -> inspect a sample.",
+    "Payroll. Risk: staff who do not exist, wrong rates -> personnel sets up staff, manager approves hours and payroll -> compare staff with contracts, inspect approvals.",
+    "Capital and running costs. Risk: not approved or put in the wrong class -> budget, approval levels, written policy, asset register -> inspect approvals, compare the register with assets.",
+    "In an answer give one risk, one control that stops it, and a test that shows the control works."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.computer_tools",
+   "title": "Computer-assisted techniques and data analytics",
+   "kind": "concept",
+   "description": "Audit software, test data, and testing whole populations.",
+   "keywords": [
+    "caats",
+    "computer-assisted audit techniques",
+    "test data",
+    "audit software",
+    "automated tools and techniques",
+    "audit data analytics advantages",
+    "embedded audit module",
+    "integrated test facility"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 330 and 500"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Cg1",
+    "CAF-8.Cg3",
+    "CAF-8.Ab5",
+    "CFAP-6.A4"
+   ],
+   "related": [
+    "audit.data_tests",
+    "systems.controls",
+    "data.analytics"
+   ],
+   "content": [
+    "Audit software reads the client's data: recalculates, sorts, finds gaps, repeats and odd items, picks samples, compares files.",
+    "Test data: the auditor enters valid and false items to see if controls in the program work. It shows only that moment, and must not stay in live records.",
+    "Data analytics tests whole populations and shows patterns, for example all journals by user, time and amount.",
+    "Good: more coverage, speed, focus on risk, better insight. Bad: set-up cost, skills, getting clean data, privacy, too many odd items, false comfort.",
+    "Always check that the data is complete and right before using it: agree totals to the ledger.",
+    "Odd items are leads. Each group needs follow-up and a conclusion."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.using_others",
+   "title": "Internal auditors and experts",
+   "kind": "concept",
+   "description": "Using the work of internal audit and of an auditor's expert.",
+   "keywords": [
+    "internal audit",
+    "internal auditor versus external auditor",
+    "direct assistance",
+    "auditor's expert",
+    "using the work of an expert",
+    "isa 610",
+    "isa 620",
+    "competence of expert"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 610 (Revised 2013) and ISA 620; US: AU-C 610 and 620, PCAOB AS 2605 and AS 1210"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ch1",
+    "CAF-8.Ch2",
+    "CAF-8.Ch3",
+    "CAF-8.Ch4",
+    "CAF-8.Ch5",
+    "CAF-8.Ch6",
+    "CAF-8.Ch7",
+    "CFAP-6.A9"
+   ],
+   "related": [
+    "audit.evidence"
+   ],
+   "content": [
+    "Internal audit checks risk, controls and governance, value for money and special cases for the organisation. It should report to the audit committee.",
+    "External: independent, appointed by owners, opinion on accounts, required by law or lenders. Internal: works for the organisation, scope set by it, reports inside.",
+    "Before using internal audit's work: is it objective, competent and systematic? Then review and repeat some of it. Do not use it for the main judgements or the riskiest areas.",
+    "Direct assistance (they work under the auditor): get written agreement, supervise and review. Some countries ban it.",
+    "Expert: skill outside accounting, such as valuing property, gems, pensions, oil reserves or legal claims.",
+    "Check competence (qualification, body, experience), capability (time, resources) and objectivity (interests, links). Agree scope and duties in writing.",
+    "Evaluate the work: do findings make sense and agree with other evidence, are assumptions, methods and source data sound? If not, ask for more, or modify.",
+    "The auditor alone is responsible. An unmodified report does not name the expert unless law requires. A modified one may, if it helps, and must say that responsibility is not reduced."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.related_parties",
+   "title": "Related parties in an audit",
+   "kind": "concept",
+   "description": "Who they are, the risk and the work.",
+   "keywords": [
+    "related party transactions audit",
+    "related parties",
+    "isa 550",
+    "transactions with directors",
+    "undisclosed related party",
+    "arm's length",
+    "audit of related parties",
+    "audit of related party transactions"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 550 and IAS 24; US: AU-C 550, PCAOB AS 2410, ASC 850"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Ci1",
+    "CAF-8.Ci2",
+    "CAF-8.Ci3",
+    "CFAP-6.A12"
+   ],
+   "related": [
+    "audit.fraud",
+    "audit.representations"
+   ],
+   "content": [
+    "Related: a person or business that controls, shares control of, or strongly influences the entity, or the reverse. Examples: parent, sister and associate companies, directors, key managers, close family and their companies.",
+    "Risk: complex structures, prices not at market level, hidden links, deals to move profit or money, missing disclosure.",
+    "Find them: ask management for names and changes, team discussion, minutes, share registers, bank and legal letters, contracts, tax papers, large or odd deals near year end.",
+    "Respond: inspect contracts and approval, ask for the business reason, confirm terms, test any claim of 'market terms', check disclosure.",
+    "If a new one is found: tell the team, ask why controls missed it, look for its transactions, and think about fraud.",
+    "Get written representations that all are disclosed."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.subsequent_events",
+   "title": "Subsequent events and the auditor",
+   "kind": "concept",
+   "description": "Active duty before the report, then only a duty to react.",
+   "keywords": [
+    "auditor subsequent events responsibility",
+    "procedures for subsequent events",
+    "events up to audit report date"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 560; US: AU-C 560, PCAOB AS 2801"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Da1",
+    "CFAP-6.A14"
+   ],
+   "related": [
+    "audit.subsequent_event",
+    "events.after_reporting"
+   ],
+   "content": [
+    "Up to the report date the auditor must look: ask management, read minutes and later accounts, budgets, legal letters, and get written representations.",
+    "Events that show conditions at period end change the figures (a customer fails, a court case is settled). Events on new conditions are only disclosed (fire, new shares).",
+    "After the report date there is no duty to look, but facts that come to light must be dealt with.",
+    "After issue, act only on facts that existed at the report date and would have changed the report."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.representations",
+   "title": "Written representations",
+   "kind": "concept",
+   "description": "Management's letter and what if it is refused or not trusted.",
+   "keywords": [
+    "written representations",
+    "management representation letter",
+    "letter of representation",
+    "management refuses to sign representation",
+    "isa 580"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 580; US: AU-C 580, PCAOB AS 2805"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Db1",
+    "CAF-8.Db2",
+    "CAF-8.Db3",
+    "CAF-8.Db4",
+    "CFAP-6.A13"
+   ],
+   "related": [
+    "audit.opinion"
+   ],
+   "content": [
+    "Written statements by management that it has met its duties for the accounts, gave all information, and recorded all transactions, plus specific matters.",
+    "They are needed evidence but not enough alone, and do not replace evidence that should exist.",
+    "Date: as near as possible to, and not after, the report date. In the US they are dated as of the report date.",
+    "Doubt about honesty or care: think again about other evidence. If they conflict with it, do more work. If still not settled, rethink risk and the opinion.",
+    "Disclaim if the auditor doubts management's integrity so much that the statements on its duties cannot be relied on, or if management will not give them. Under US rules the auditor may instead withdraw.",
+    "If only a specific one is refused: discuss, rethink integrity and other evidence, and decide the effect on the opinion."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.going_concern",
+   "title": "Going concern in an audit",
+   "kind": "concept",
+   "description": "Signs, duties, procedures and report effect.",
+   "keywords": [
+    "going concern",
+    "going concern indicators",
+    "substantial doubt",
+    "material uncertainty going concern",
+    "isa 570",
+    "twelve months assessment",
+    "letter of support"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 570; IAS 1; US: AU-C 570, PCAOB AS 2415, ASC 205-40"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Dc1",
+    "CAF-8.Dc2",
+    "CAF-8.Dc3",
+    "CAF-8.Dc4",
+    "CAF-8.Dc5",
+    "CFAP-6.A11"
+   ],
+   "related": [
+    "audit.opinion"
+   ],
+   "content": [
+    "The accounts assume that the entity will go on, unless it will be closed or has no real choice but to.",
+    "Management assesses it. IFRS looks at least 12 months from the period end; US GAAP one year from the date the accounts are issued. The auditor checks the assessment and concludes.",
+    "ISA 570 (Revised 2024), for periods beginning on or after 15 December 2026, asks for an assessment of at least 12 months from the date of approval of the accounts.",
+    "Money signs: net liabilities, loans due that cannot be renewed, negative cash flows, broken loan terms, late payment. Operating signs: loss of key staff, market or supplier. Other: large lawsuits, law changes, disasters not insured.",
+    "Work: discuss, test cash forecasts and assumptions against facts and past accuracy, read loan terms and minutes, look at later results. If there are signs: test plans (can assets be sold, will the owner pay?), confirm support in writing, get representations.",
+    "Report: basis wrong -> adverse. Uncertainty well disclosed -> opinion not changed, with a separate section. Not well disclosed -> qualified or adverse. Management will not assess -> qualified or disclaimer."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.misstatement_types",
+   "title": "Kinds of misstatements and their effect",
+   "kind": "concept",
+   "description": "Factual, judgemental and projected errors, from finding to opinion.",
+   "keywords": [
+    "factual misstatement",
+    "judgmental misstatement",
+    "projected misstatement type",
+    "identified misstatements",
+    "effect of uncorrected misstatements on opinion"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 450; US: AU-C 450, PCAOB AS 2810"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Dd1",
+    "CAF-8.Dd2",
+    "CAF-8.Dd3"
+   ],
+   "related": [
+    "audit.misstatements",
+    "audit.opinion"
+   ],
+   "content": [
+    "Factual: no doubt. Judgemental: management's estimate or policy is not reasonable. Projected: best estimate from a sample.",
+    "Collect all but the clearly trivial. Ask if they show other errors, and if the total nears materiality change the plan.",
+    "Tell management in time and ask for correction. If refused, understand why.",
+    "Then judge the uncorrected ones by size and nature, alone and together, with those from earlier years.",
+    "Tell those charged with governance the effect on the opinion, and get a written statement that management thinks they are not material.",
+    "Not material: no change. Material: qualified, or adverse if pervasive."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.report",
+   "title": "The auditor's report",
+   "kind": "concept",
+   "description": "Contents, order, KAM, emphasis and other matter paragraphs.",
+   "keywords": [
+    "audit report contents",
+    "key audit matters",
+    "emphasis of matter",
+    "other matter paragraph",
+    "critical audit matters",
+    "format of auditor's report",
+    "basis for opinion paragraph",
+    "other information",
+    "additional reporting responsibilities"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 700, 701, 706 and 720; US: AU-C 700, 701, 706 and 720, PCAOB AS 3101"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.De2",
+    "CAF-8.De3",
+    "CAF-8.De4",
+    "CAF-8.De5",
+    "CAF-8.De6",
+    "CFAP-6.B2"
+   ],
+   "related": [
+    "audit.opinion"
+   ],
+   "content": [
+    "Order: title, addressee, opinion, basis for opinion, going concern (if needed), key audit matters, other information, duties of management, duties of the auditor, other legal reports, partner's name, signature, address, date.",
+    "The date is not before all evidence is in and the accounts are approved.",
+    "Key audit matters: those of most significance this year, chosen from matters discussed with the board. Say why and how it was dealt with. Required for listed entities. They are not a substitute for a modified opinion and are not given in a disclaimer.",
+    "PCAOB: critical audit matters are material and involved especially challenging judgement.",
+    "Emphasis of matter: points to something properly in the accounts that is key to understanding, such as a major disaster or a special-purpose framework. The opinion is not changed.",
+    "Other matter: something not in the accounts but relevant to users, such as last year being audited by someone else.",
+    "If a matter is a key audit matter, it goes there and not in an emphasis paragraph. Going concern uncertainty has its own section.",
+    "Other duties: read the annual report for conflicts with the accounts, and report what local law asks, in a separate section. In the US that includes control over financial reporting for many public companies, and extra reports under Government Auditing Standards."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.review",
+   "title": "Review engagements",
+   "kind": "concept",
+   "description": "Limited assurance on accounts, compared with an audit.",
+   "keywords": [
+    "review engagement",
+    "isre 2400",
+    "limited assurance review",
+    "difference between audit and review",
+    "review of financial statements",
+    "ssars",
+    "compilation versus review"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISRE 2400 (Revised); US: AR-C 90"
+    }
+   ],
+   "syllabus": [
+    "CAF-8.Df1",
+    "CAF-8.Df2",
+    "CAF-8.Df3",
+    "CFAP-6.C4"
+   ],
+   "related": [
+    "audit.assurance"
+   ],
+   "content": [
+    "A review gives limited assurance: is there anything to suggest that the accounts are not right?",
+    "Work is mainly questions and analytical procedures. No tests of controls, few outside confirmations, no stock count as a rule.",
+    "More work is needed if something looks materially wrong.",
+    "Conclusion in negative words: 'nothing has come to our attention'. It can be qualified, adverse or disclaimed.",
+    "Against an audit: lower assurance, less evidence, lower cost, more risk of not finding errors. Ethics, terms, understanding, materiality and documentation still apply.",
+    "Steps: accept, set materiality, understand, ask and analyse the key areas, deal with related parties, fraud, going concern and later events, get representations, conclude.",
+    "US: private-company reviews follow the AICPA's SSARS (AR-C 90). Independence is required for a review. A compilation gives no assurance."
+   ],
+   "reviewed": false
+  }
+ ]
+}

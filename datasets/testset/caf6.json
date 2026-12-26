@@ -1,0 +1,2122 @@
+{
+ "about": "Hand-worked problems for CAF-6 (corporate reporting), under IFRS and US GAAP.",
+ "cases": [
+  {
+   "id": "CAF-6-001",
+   "outcome": "CAF-6.A1",
+   "rule": "group.goodwill",
+   "framework": "ifrs",
+   "problem": "80% bought for 500 cash, shares worth 200 and 110 payable in a year (10%). Net assets 700. Non-controlling interest at its share.",
+   "inputs": {
+    "net_assets_fair_value": 700,
+    "ownership_percent": 80,
+    "cash_paid": 500,
+    "shares_issued_value": 200,
+    "deferred_payment": 110,
+    "deferred_years": 1,
+    "discount_rate_percent": 10,
+    "nci_method": "proportionate"
+   },
+   "expected": {
+    "consideration": 800,
+    "non_controlling_interest": 140,
+    "goodwill": 240
+   }
+  },
+  {
+   "id": "CAF-6-002",
+   "outcome": "CAF-6.A1",
+   "rule": "group.goodwill",
+   "framework": "us_gaap",
+   "problem": "Same, with non-controlling interest at a fair value of 180, under US GAAP.",
+   "inputs": {
+    "net_assets_fair_value": 700,
+    "ownership_percent": 80,
+    "cash_paid": 500,
+    "shares_issued_value": 200,
+    "deferred_payment": 110,
+    "deferred_years": 1,
+    "discount_rate_percent": 10,
+    "nci_fair_value": 180
+   },
+   "expected": {
+    "goodwill": 280
+   }
+  },
+  {
+   "id": "CAF-6-003",
+   "outcome": "CAF-6.A1",
+   "rule": "group.goodwill",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "US GAAP with the proportionate method.",
+   "inputs": {
+    "net_assets_fair_value": 700,
+    "ownership_percent": 80,
+    "cash_paid": 500,
+    "shares_issued_value": 200,
+    "deferred_payment": 110,
+    "deferred_years": 1,
+    "discount_rate_percent": 10,
+    "nci_method": "proportionate"
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-6-004",
+   "outcome": "CAF-6.A1",
+   "rule": "group.goodwill",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "The whole company, worth 700, bought for 500.",
+   "inputs": {
+    "net_assets_fair_value": 700,
+    "ownership_percent": 100,
+    "cash_paid": 500
+   },
+   "expected": {
+    "goodwill": 0,
+    "bargain_purchase_gain": 200
+   }
+  },
+  {
+   "id": "CAF-6-005",
+   "outcome": "CAF-6.A1",
+   "rule": "group.consolidate",
+   "framework": "ifrs",
+   "problem": "80% bought for 400 when retained earnings were 100. Property was worth 50 more (10 used since). Goodwill impaired by 20. Unrealised profit of 10 on the subsidiary's sales. The parent is owed 30, the subsidiary shows 25, cash in transit. Non-controlling interest at fair value, 90.",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Property": 500,
+      "Investment in subsidiary": 400,
+      "Inventory": 100,
+      "Receivables": 80,
+      "Cash": 20
+     },
+     "liabilities": {
+      "Payables": 100
+     },
+     "equity": {
+      "share_capital": 500,
+      "retained_earnings": 500
+     }
+    },
+    "subsidiary": {
+     "assets": {
+      "Property": 300,
+      "Inventory": 80,
+      "Receivables": 60,
+      "Cash": 10
+     },
+     "liabilities": {
+      "Payables": 90
+     },
+     "equity": {
+      "share_capital": 200,
+      "retained_earnings": 160
+     }
+    },
+    "ownership_percent": 80,
+    "equity_at_acquisition": {
+     "share_capital": 200,
+     "retained_earnings": 100
+    },
+    "fair_value_adjustments": [
+     {
+      "line": "Property",
+      "amount": 50,
+      "used_since": 10
+     }
+    ],
+    "goodwill_impairment": 20,
+    "unrealised_profits": [
+     {
+      "line": "Inventory",
+      "amount": 10,
+      "seller": "subsidiary"
+     }
+    ],
+    "intercompany_balances": [
+     {
+      "receivable_line": "Receivables",
+      "payable_line": "Payables",
+      "receivable_amount": 30,
+      "payable_amount": 25,
+      "in_transit_line": "Cash"
+     }
+    ],
+    "nci_method": "fair_value",
+    "nci_fair_value": 90
+   },
+   "expected": {
+    "goodwill": 120,
+    "non_controlling_interest": 94,
+    "retained_earnings": 516,
+    "assets.Property": 840,
+    "assets.Cash": 35,
+    "total_assets": 1275
+   }
+  },
+  {
+   "id": "CAF-6-006",
+   "outcome": "CAF-6.A1",
+   "rule": "group.consolidate",
+   "framework": "ifrs",
+   "problem": "80% bought for 400 when retained earnings were 100. Property was worth 50 more (10 used since). Goodwill impaired by 20. Unrealised profit of 10 on the subsidiary's sales. The parent is owed 30, the subsidiary shows 25, cash in transit. Non-controlling interest at its share of net assets.",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Property": 500,
+      "Investment in subsidiary": 400,
+      "Inventory": 100,
+      "Receivables": 80,
+      "Cash": 20
+     },
+     "liabilities": {
+      "Payables": 100
+     },
+     "equity": {
+      "share_capital": 500,
+      "retained_earnings": 500
+     }
+    },
+    "subsidiary": {
+     "assets": {
+      "Property": 300,
+      "Inventory": 80,
+      "Receivables": 60,
+      "Cash": 10
+     },
+     "liabilities": {
+      "Payables": 90
+     },
+     "equity": {
+      "share_capital": 200,
+      "retained_earnings": 160
+     }
+    },
+    "ownership_percent": 80,
+    "equity_at_acquisition": {
+     "share_capital": 200,
+     "retained_earnings": 100
+    },
+    "fair_value_adjustments": [
+     {
+      "line": "Property",
+      "amount": 50,
+      "used_since": 10
+     }
+    ],
+    "goodwill_impairment": 20,
+    "unrealised_profits": [
+     {
+      "line": "Inventory",
+      "amount": 10,
+      "seller": "subsidiary"
+     }
+    ],
+    "intercompany_balances": [
+     {
+      "receivable_line": "Receivables",
+      "payable_line": "Payables",
+      "receivable_amount": 30,
+      "payable_amount": 25,
+      "in_transit_line": "Cash"
+     }
+    ],
+    "nci_method": "proportionate"
+   },
+   "expected": {
+    "goodwill": 100,
+    "non_controlling_interest": 78,
+    "retained_earnings": 512,
+    "total_assets": 1255
+   }
+  },
+  {
+   "id": "CAF-6-007",
+   "outcome": "CAF-6.A1",
+   "rule": "group.consolidate",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Method for non-controlling interest not given.",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Property": 500,
+      "Investment in subsidiary": 400,
+      "Inventory": 100,
+      "Receivables": 80,
+      "Cash": 20
+     },
+     "liabilities": {
+      "Payables": 100
+     },
+     "equity": {
+      "share_capital": 500,
+      "retained_earnings": 500
+     }
+    },
+    "subsidiary": {
+     "assets": {
+      "Property": 300,
+      "Inventory": 80,
+      "Receivables": 60,
+      "Cash": 10
+     },
+     "liabilities": {
+      "Payables": 90
+     },
+     "equity": {
+      "share_capital": 200,
+      "retained_earnings": 160
+     }
+    },
+    "ownership_percent": 80,
+    "equity_at_acquisition": {
+     "share_capital": 200,
+     "retained_earnings": 100
+    },
+    "fair_value_adjustments": [
+     {
+      "line": "Property",
+      "amount": 50,
+      "used_since": 10
+     }
+    ],
+    "goodwill_impairment": 20,
+    "unrealised_profits": [
+     {
+      "line": "Inventory",
+      "amount": 10,
+      "seller": "subsidiary"
+     }
+    ],
+    "intercompany_balances": [
+     {
+      "receivable_line": "Receivables",
+      "payable_line": "Payables",
+      "receivable_amount": 30,
+      "payable_amount": 25,
+      "in_transit_line": "Cash"
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-008",
+   "outcome": "CAF-6.A1",
+   "rule": "group.consolidate",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "The subsidiary issued shares after it was bought.",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Property": 500,
+      "Investment in subsidiary": 400,
+      "Inventory": 100,
+      "Receivables": 80,
+      "Cash": 20
+     },
+     "liabilities": {
+      "Payables": 100
+     },
+     "equity": {
+      "share_capital": 500,
+      "retained_earnings": 500
+     }
+    },
+    "subsidiary": {
+     "assets": {
+      "Property": 300,
+      "Inventory": 80,
+      "Receivables": 60,
+      "Cash": 10
+     },
+     "liabilities": {
+      "Payables": 90
+     },
+     "equity": {
+      "share_capital": 200,
+      "retained_earnings": 160
+     }
+    },
+    "ownership_percent": 80,
+    "equity_at_acquisition": {
+     "share_capital": 150,
+     "retained_earnings": 100
+    },
+    "fair_value_adjustments": [
+     {
+      "line": "Property",
+      "amount": 50,
+      "used_since": 10
+     }
+    ],
+    "goodwill_impairment": 20,
+    "unrealised_profits": [
+     {
+      "line": "Inventory",
+      "amount": 10,
+      "seller": "subsidiary"
+     }
+    ],
+    "intercompany_balances": [
+     {
+      "receivable_line": "Receivables",
+      "payable_line": "Payables",
+      "receivable_amount": 30,
+      "payable_amount": 25,
+      "in_transit_line": "Cash"
+     }
+    ],
+    "nci_method": "proportionate"
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-6-009",
+   "outcome": "CAF-6.A1",
+   "rule": "group.consolidate_profit",
+   "problem": "80% owned for 8 months. Sales within the group 50, unrealised profit 5 (sold by the subsidiary), extra depreciation 3, goodwill impairment 10 shared with non-controlling interest, dividend received 16.",
+   "inputs": {
+    "parent": {
+     "revenue": 1000,
+     "cost_of_sales": 600,
+     "administrative_expenses": 100,
+     "income_tax": 60,
+     "other_income": 16
+    },
+    "subsidiary": {
+     "revenue": 600,
+     "cost_of_sales": 360,
+     "administrative_expenses": 60,
+     "income_tax": 45
+    },
+    "ownership_percent": 80,
+    "months_owned": 8,
+    "sales_within_group": 50,
+    "unrealised_profits": [
+     {
+      "increase": 5,
+      "seller": "subsidiary"
+     }
+    ],
+    "extra_depreciation": 3,
+    "goodwill_impairment": 10,
+    "nci_shares_impairment": true,
+    "dividend_from_subsidiary": 16
+   },
+   "expected": {
+    "revenue": 1350,
+    "cost_of_sales": 798,
+    "profit_before_tax": 402,
+    "profit": 312,
+    "profit_of_non_controlling_interest": 14.4,
+    "profit_of_owners": 297.6
+   }
+  },
+  {
+   "id": "CAF-6-010",
+   "outcome": "CAF-6.A2",
+   "rule": "group.equity_method",
+   "problem": "30% bought for 200. Since then: profits 100, dividends 40, OCI 10. Unrealised profit 10, impairment 5.",
+   "inputs": {
+    "cost": 200,
+    "ownership_percent": 30,
+    "profits_since_acquisition": 100,
+    "dividends_since_acquisition": 40,
+    "other_comprehensive_income_since_acquisition": 10,
+    "unrealised_profit": 10,
+    "impairment": 5
+   },
+   "expected": {
+    "carrying_amount": 213,
+    "share_of_profit_since_acquisition": 27,
+    "dividends_received": 12
+   }
+  },
+  {
+   "id": "CAF-6-011",
+   "outcome": "CAF-6.A2",
+   "rule": "group.equity_method",
+   "tag": "edge",
+   "problem": "25% bought for 50. The associate has lost 300 since.",
+   "inputs": {
+    "cost": 50,
+    "ownership_percent": 25,
+    "profits_since_acquisition": -300
+   },
+   "expected": {
+    "carrying_amount": 0,
+    "losses_not_recognised": 25
+   }
+  },
+  {
+   "id": "CAF-6-012",
+   "outcome": "CAF-6.A4",
+   "rule": "eps.earnings_per_share",
+   "problem": "Profit 1,000,000, preference dividends 100,000, 1,000,000 shares. 200,000 issued on 1 April, 1 for 5 bonus on 1 July. Last year's EPS was 0.60.",
+   "inputs": {
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31",
+    "profit": 1000000,
+    "preference_dividends": 100000,
+    "opening_shares": 1000000,
+    "share_events": [
+     {
+      "date": "2025-04-01",
+      "type": "issue",
+      "shares": 200000
+     },
+     {
+      "date": "2025-07-01",
+      "type": "bonus",
+      "shares": 240000
+     }
+    ],
+    "previous_eps": 0.6
+   },
+   "expected": {
+    "weighted_average_shares": 1380000,
+    "basic_eps": 0.652174,
+    "previous_eps_restated": 0.5
+   }
+  },
+  {
+   "id": "CAF-6-013",
+   "outcome": "CAF-6.A4",
+   "rule": "eps.earnings_per_share",
+   "problem": "Profit 1,500,000, 500,000 shares. 1 for 5 rights issue at 5 on 1 March when the price was 11.",
+   "inputs": {
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31",
+    "profit": 1500000,
+    "opening_shares": 500000,
+    "share_events": [
+     {
+      "date": "2025-03-01",
+      "type": "rights",
+      "shares": 100000,
+      "price": 5,
+      "market_price_before": 11
+     }
+    ]
+   },
+   "expected": {
+    "weighted_average_shares": 591666.666667,
+    "basic_eps": 2.535211
+   }
+  },
+  {
+   "id": "CAF-6-014",
+   "outcome": "CAF-6.A4",
+   "rule": "eps.earnings_per_share",
+   "problem": "Profit 100,000 and 100,000 shares, with options, a convertible bond and convertible preference shares.",
+   "inputs": {
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31",
+    "profit": 100000,
+    "opening_shares": 100000,
+    "potential_shares": [
+     {
+      "name": "Preference",
+      "kind": "convertible",
+      "shares": 10000,
+      "income_saved_after_tax": 12000
+     },
+     {
+      "name": "Bond",
+      "kind": "convertible",
+      "shares": 40000,
+      "income_saved_after_tax": 24000
+     },
+     {
+      "name": "Options",
+      "kind": "options",
+      "shares": 20000,
+      "exercise_price": 15,
+      "average_market_price": 20
+     }
+    ]
+   },
+   "expected": {
+    "basic_eps": 1,
+    "diluted_eps": 0.855172,
+    "dilutive_items": [
+     "Options",
+     "Bond"
+    ]
+   }
+  },
+  {
+   "id": "CAF-6-015",
+   "outcome": "CAF-6.A4",
+   "rule": "eps.earnings_per_share",
+   "tag": "edge",
+   "problem": "A loss of 50,000: nothing dilutes.",
+   "inputs": {
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31",
+    "profit": -50000,
+    "opening_shares": 100000,
+    "potential_shares": [
+     {
+      "name": "Preference",
+      "kind": "convertible",
+      "shares": 10000,
+      "income_saved_after_tax": 12000
+     },
+     {
+      "name": "Bond",
+      "kind": "convertible",
+      "shares": 40000,
+      "income_saved_after_tax": 24000
+     },
+     {
+      "name": "Options",
+      "kind": "options",
+      "shares": 20000,
+      "exercise_price": 15,
+      "average_market_price": 20
+     }
+    ]
+   },
+   "expected": {
+    "diluted_eps": -0.5,
+    "dilutive_items": []
+   }
+  },
+  {
+   "id": "CAF-6-016",
+   "outcome": "CAF-6.B1",
+   "rule": "tax.deferred",
+   "framework": "ifrs",
+   "problem": "Equipment 500 (tax base 400), warranty provision 50, rate 25%. Opening net liability 8. Revaluation gain of 20 in OCI. Current tax 60.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Equipment",
+      "kind": "asset",
+      "carrying_amount": 500,
+      "tax_base": 400
+     },
+     {
+      "name": "Warranty",
+      "kind": "liability",
+      "carrying_amount": 50,
+      "tax_base": 0
+     }
+    ],
+    "tax_rate_percent": 25,
+    "opening_net_liability": 8,
+    "other_comprehensive_income_before_tax": 20,
+    "current_tax": 60
+   },
+   "expected": {
+    "deferred_tax_liability": 25,
+    "deferred_tax_asset": 12.5,
+    "charge_to_profit": -0.5,
+    "charge_to_oci": 5,
+    "tax_expense_in_profit": 59.5
+   }
+  },
+  {
+   "id": "CAF-6-017",
+   "outcome": "CAF-6.B1",
+   "rule": "tax.deferred",
+   "framework": "us_gaap",
+   "problem": "Tax losses of 100, of which 40 will probably be used, at 25%.",
+   "inputs": {
+    "items": [],
+    "tax_rate_percent": 25,
+    "tax_losses": 100,
+    "tax_losses_expected_to_be_used": 40
+   },
+   "expected": {
+    "deferred_tax_asset": 10,
+    "deferred_tax_not_recognised": 15
+   }
+  },
+  {
+   "id": "CAF-6-018",
+   "outcome": "CAF-6.B1",
+   "rule": "tax.deferred",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Difference that arose when the asset was first recorded.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Equipment",
+      "kind": "asset",
+      "carrying_amount": 500,
+      "tax_base": 400,
+      "exempt": "first_recognition"
+     }
+    ],
+    "tax_rate_percent": 25
+   },
+   "expected": {
+    "net_liability": 0
+   }
+  },
+  {
+   "id": "CAF-6-019",
+   "outcome": "CAF-6.B1",
+   "rule": "tax.deferred",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same exemption under US GAAP.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Equipment",
+      "kind": "asset",
+      "carrying_amount": 500,
+      "tax_base": 400,
+      "exempt": "first_recognition"
+     }
+    ],
+    "tax_rate_percent": 25
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-6-020",
+   "outcome": "CAF-6.B1",
+   "rule": "tax.rate_reconciliation",
+   "problem": "Profit 1,000 at 25%. Fines 40, exempt income 60, last year's tax was 5 too high.",
+   "inputs": {
+    "profit_before_tax": 1000,
+    "tax_rate_percent": 25,
+    "items": [
+     {
+      "name": "Fines",
+      "type": "not_deductible",
+      "amount": 40
+     },
+     {
+      "name": "Exempt income",
+      "type": "not_taxable",
+      "amount": 60
+     },
+     {
+      "name": "Last year",
+      "type": "tax_amount",
+      "amount": -5
+     }
+    ],
+    "tax_expense": 240
+   },
+   "expected": {
+    "tax_expense": 240,
+    "effective_rate_percent": 24
+   }
+  },
+  {
+   "id": "CAF-6-021",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.allocate_price",
+   "problem": "Three products sold together for 100. Alone they cost 50, 25 and 75.",
+   "inputs": {
+    "fixed_price": 100,
+    "obligations": [
+     {
+      "name": "A",
+      "standalone_price": 50,
+      "percent_satisfied": 100
+     },
+     {
+      "name": "B",
+      "standalone_price": 25
+     },
+     {
+      "name": "C",
+      "standalone_price": 75
+     }
+    ]
+   },
+   "expected": {
+    "obligations.0.allocated": 33.33,
+    "obligations.1.allocated": 16.67,
+    "obligations.2.allocated": 50,
+    "revenue_to_date": 33.33
+   }
+  },
+  {
+   "id": "CAF-6-022",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.allocate_price",
+   "problem": "A, B and C (40, 55, 45) sold for 100. B and C are often sold together for 60.",
+   "inputs": {
+    "fixed_price": 100,
+    "discount_belongs_to": [
+     "B",
+     "C"
+    ],
+    "obligations": [
+     {
+      "name": "A",
+      "standalone_price": 40
+     },
+     {
+      "name": "B",
+      "standalone_price": 55
+     },
+     {
+      "name": "C",
+      "standalone_price": 45
+     }
+    ]
+   },
+   "expected": {
+    "obligations.0.allocated": 40,
+    "obligations.1.allocated": 33,
+    "obligations.2.allocated": 27
+   }
+  },
+  {
+   "id": "CAF-6-023",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.allocate_price",
+   "problem": "Price 1,000 plus a bonus of 100 with a 60% chance: most likely amount.",
+   "inputs": {
+    "fixed_price": 1000,
+    "variable_outcomes": [
+     {
+      "amount": 100,
+      "probability": 0.6
+     },
+     {
+      "amount": 0,
+      "probability": 0.4
+     }
+    ],
+    "obligations": [
+     {
+      "name": "Work",
+      "standalone_price": 1
+     }
+    ],
+    "variable_method": "most_likely"
+   },
+   "expected": {
+    "transaction_price": 1100
+   }
+  },
+  {
+   "id": "CAF-6-024",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.allocate_price",
+   "tag": "edge",
+   "problem": "The same bonus at expected value, limited to 50.",
+   "inputs": {
+    "fixed_price": 1000,
+    "variable_outcomes": [
+     {
+      "amount": 100,
+      "probability": 0.6
+     },
+     {
+      "amount": 0,
+      "probability": 0.4
+     }
+    ],
+    "obligations": [
+     {
+      "name": "Work",
+      "standalone_price": 1
+     }
+    ],
+    "variable_method": "expected_value",
+    "variable_limit": 50
+   },
+   "expected": {
+    "transaction_price": 1050
+   }
+  },
+  {
+   "id": "CAF-6-025",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.allocate_price",
+   "tag": "edge",
+   "problem": "Bonus without a method.",
+   "inputs": {
+    "fixed_price": 1000,
+    "variable_outcomes": [
+     {
+      "amount": 100,
+      "probability": 0.6
+     },
+     {
+      "amount": 0,
+      "probability": 0.4
+     }
+    ],
+    "obligations": [
+     {
+      "name": "Work",
+      "standalone_price": 1
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-026",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.over_time",
+   "problem": "Contract of 1,000. Costs 300 so far and 500 to come. Billed 400, received 350.",
+   "inputs": {
+    "contract_price": 1000,
+    "costs_to_date": 300,
+    "costs_to_complete": 500,
+    "billed_to_date": 400,
+    "received_to_date": 350
+   },
+   "expected": {
+    "percent_complete": 37.5,
+    "revenue_this_year": 375,
+    "profit_this_year": 75,
+    "contract_liability": 25,
+    "receivable": 50
+   }
+  },
+  {
+   "id": "CAF-6-027",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.over_time",
+   "tag": "edge",
+   "problem": "Contract of 1,000 that will cost 1,200, half done.",
+   "inputs": {
+    "contract_price": 1000,
+    "costs_to_date": 600,
+    "costs_to_complete": 600
+   },
+   "expected": {
+    "revenue_to_date": 500,
+    "loss_provision": 100,
+    "profit_this_year": -200
+   }
+  },
+  {
+   "id": "CAF-6-028",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.over_time",
+   "problem": "Contract of 5,000. Costs so far 2,000, of which lifts of 1,500 are not yet installed. 2,000 still to spend.",
+   "inputs": {
+    "contract_price": 5000,
+    "costs_to_date": 2000,
+    "costs_to_complete": 2000,
+    "uninstalled_materials": 1500
+   },
+   "expected": {
+    "percent_complete": 20,
+    "revenue_to_date": 2200,
+    "profit_this_year": 200
+   }
+  },
+  {
+   "id": "CAF-6-029",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.over_time",
+   "tag": "edge",
+   "problem": "A new contract whose outcome cannot be judged. Costs 300 will be recovered.",
+   "inputs": {
+    "contract_price": 1000,
+    "costs_to_date": 300,
+    "outcome_measurable": false
+   },
+   "expected": {
+    "revenue_to_date": 300,
+    "profit_this_year": 0
+   }
+  },
+  {
+   "id": "CAF-6-030",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.returns",
+   "problem": "100 units sold at 100, cost 60, 3% will come back.",
+   "inputs": {
+    "units": 100,
+    "price": 100,
+    "unit_cost": 60,
+    "expected_return_percent": 3
+   },
+   "expected": {
+    "revenue": 9700,
+    "refund_liability": 300,
+    "cost_of_sales": 5820,
+    "right_to_returned_goods": 180
+   }
+  },
+  {
+   "id": "CAF-6-031",
+   "outcome": "CAF-6.B2",
+   "rule": "revenue.deferred_payment",
+   "problem": "Goods sold for 121, payable after two years, at 10%.",
+   "inputs": {
+    "payments": [
+     0,
+     121
+    ],
+    "rate_percent": 10
+   },
+   "expected": {
+    "revenue": 100,
+    "total_interest": 21
+   }
+  },
+  {
+   "id": "CAF-6-032",
+   "outcome": "CAF-6.B3",
+   "rule": "intangibles.costs",
+   "framework": "ifrs",
+   "problem": "Research 100, development 200 before and 300 after the conditions were met. Used for 6 months of a 5-year life.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Lab study",
+      "amount": 100,
+      "category": "research"
+     },
+     {
+      "name": "Early work",
+      "amount": 200,
+      "category": "development_before_criteria"
+     },
+     {
+      "name": "Later work",
+      "amount": 300,
+      "category": "development_after_criteria"
+     }
+    ],
+    "amortisation_years": 5,
+    "months_used_this_year": 6
+   },
+   "expected": {
+    "intangible_asset": 300,
+    "expensed": 300,
+    "amortisation": 30
+   }
+  },
+  {
+   "id": "CAF-6-033",
+   "outcome": "CAF-6.B3",
+   "rule": "intangibles.costs",
+   "framework": "us_gaap",
+   "problem": "The same under US GAAP.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Lab study",
+      "amount": 100,
+      "category": "research"
+     },
+     {
+      "name": "Early work",
+      "amount": 200,
+      "category": "development_before_criteria"
+     },
+     {
+      "name": "Later work",
+      "amount": 300,
+      "category": "development_after_criteria"
+     }
+    ]
+   },
+   "expected": {
+    "intangible_asset": 0,
+    "expensed": 600
+   }
+  },
+  {
+   "id": "CAF-6-034",
+   "outcome": "CAF-6.B3",
+   "rule": "intangibles.costs",
+   "framework": "ifrs",
+   "problem": "A website that takes orders: planning 20, building 50.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Plan",
+      "amount": 20,
+      "category": "website_planning"
+     },
+     {
+      "name": "Servers and code",
+      "amount": 50,
+      "category": "website_infrastructure"
+     }
+    ],
+    "website_earns_money": true
+   },
+   "expected": {
+    "intangible_asset": 50,
+    "expensed": 20
+   }
+  },
+  {
+   "id": "CAF-6-035",
+   "outcome": "CAF-6.B3",
+   "rule": "intangibles.costs",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "A website that only advertises.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Plan",
+      "amount": 20,
+      "category": "website_planning"
+     },
+     {
+      "name": "Servers and code",
+      "amount": 50,
+      "category": "website_infrastructure"
+     }
+    ],
+    "website_earns_money": false
+   },
+   "expected": {
+    "intangible_asset": 0
+   }
+  },
+  {
+   "id": "CAF-6-036",
+   "outcome": "CAF-6.B3",
+   "rule": "intangibles.costs",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Website, purpose not stated.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Plan",
+      "amount": 20,
+      "category": "website_planning"
+     },
+     {
+      "name": "Servers and code",
+      "amount": 50,
+      "category": "website_infrastructure"
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-037",
+   "outcome": "CAF-6.C1",
+   "rule": "segments.reportable",
+   "problem": "Five segments. Two pass the 10% tests, but they bring only 73.5% of external revenue.",
+   "inputs": {
+    "segments": [
+     {
+      "name": "A",
+      "external_revenue": 400,
+      "internal_revenue": 200,
+      "profit": 60,
+      "assets": 400
+     },
+     {
+      "name": "B",
+      "external_revenue": 100,
+      "internal_revenue": 100,
+      "profit": -50,
+      "assets": 150
+     },
+     {
+      "name": "C",
+      "external_revenue": 60,
+      "internal_revenue": 0,
+      "profit": 4,
+      "assets": 40
+     },
+     {
+      "name": "D",
+      "external_revenue": 50,
+      "internal_revenue": 0,
+      "profit": 3,
+      "assets": 30
+     },
+     {
+      "name": "E",
+      "external_revenue": 70,
+      "internal_revenue": 0,
+      "profit": 5,
+      "assets": 50
+     }
+    ]
+   },
+   "expected": {
+    "reportable": [
+     "A",
+     "B",
+     "E"
+    ],
+    "external_revenue_covered_percent": 83.823529,
+    "limits.revenue": 98,
+    "limits.profit": 7.2
+   }
+  },
+  {
+   "id": "CAF-6-038",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "ifrs",
+   "problem": "Five yearly payments of 10,000 in arrears at 6%.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end"
+   },
+   "expected": {
+    "lease_liability": 42123.64,
+    "right_of_use_asset": 42123.64,
+    "schedule.0.interest": 2527.42,
+    "schedule.0.depreciation": 8424.73,
+    "schedule.4.liability": 0
+   }
+  },
+  {
+   "id": "CAF-6-039",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "ifrs",
+   "problem": "Ten yearly payments of 50,000 in advance at 5%. Direct costs 20,000, incentive 5,000.",
+   "inputs": {
+    "payments": [
+     50000,
+     50000,
+     50000,
+     50000,
+     50000,
+     50000,
+     50000,
+     50000,
+     50000,
+     50000
+    ],
+    "rate_percent_per_period": 5,
+    "timing": "start",
+    "initial_direct_costs": 20000,
+    "incentives_received": 5000
+   },
+   "expected": {
+    "lease_liability": 355391.08,
+    "right_of_use_asset": 420391.08
+   }
+  },
+  {
+   "id": "CAF-6-040",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "us_gaap",
+   "problem": "US operating lease, same five payments.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end",
+    "classification": "operating"
+   },
+   "expected": {
+    "schedule.0.lease_cost": 10000,
+    "schedule.0.depreciation": 7472.58,
+    "schedule.4.right_of_use_asset": 0
+   }
+  },
+  {
+   "id": "CAF-6-041",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "us_gaap",
+   "problem": "US operating lease with rising rent: 10,000, 12,000, 14,000.",
+   "inputs": {
+    "payments": [
+     10000,
+     12000,
+     14000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end",
+    "classification": "operating"
+   },
+   "expected": {
+    "schedule.0.lease_cost": 12000,
+    "schedule.2.lease_cost": 12000
+   }
+  },
+  {
+   "id": "CAF-6-042",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "US lease without its class.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end"
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-043",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "IFRS lessee asking for an operating lease.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end",
+    "classification": "operating"
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-6-044",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessee",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Low-value laptop lease, 100 a month for 12 months.",
+   "inputs": {
+    "payments": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 1,
+    "timing": "end",
+    "exemption": "low_value"
+   },
+   "expected": {
+    "expense_per_period": 100,
+    "lease_liability": 0
+   }
+  },
+  {
+   "id": "CAF-6-045",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessor",
+   "framework": "ifrs",
+   "problem": "Finance lease of five payments of 10,000 in arrears at 6%.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end",
+    "classification": "finance"
+   },
+   "expected": {
+    "net_investment": 42123.64,
+    "unearned_finance_income": 7876.36,
+    "schedule.4.net_investment": 0
+   }
+  },
+  {
+   "id": "CAF-6-046",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessor",
+   "framework": "ifrs",
+   "problem": "A dealer leases out a machine that cost 30,000 and is worth 45,860, with an unguaranteed residual of 5,000.",
+   "inputs": {
+    "payments": [
+     10000,
+     10000,
+     10000,
+     10000,
+     10000
+    ],
+    "rate_percent_per_period": 6,
+    "timing": "end",
+    "classification": "finance",
+    "manufacturer_or_dealer": true,
+    "asset_fair_value": 45860,
+    "asset_carrying_amount": 30000,
+    "unguaranteed_residual": 5000
+   },
+   "expected": {
+    "net_investment": 45859.93,
+    "sales_revenue": 42123.64,
+    "cost_of_sales": 26263.71,
+    "selling_profit": 15859.93
+   }
+  },
+  {
+   "id": "CAF-6-047",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.lessor",
+   "framework": "ifrs",
+   "problem": "Operating lease with rents of 0, 100 and 200.",
+   "inputs": {
+    "classification": "operating",
+    "payments": [
+     0,
+     100,
+     200
+    ],
+    "timing": "end"
+   },
+   "expected": {
+    "income_per_period": 100
+   }
+  },
+  {
+   "id": "CAF-6-048",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.classification",
+   "framework": "us_gaap",
+   "problem": "4-year lease of an asset with 5 years left, payments worth 80% of fair value.",
+   "inputs": {
+    "lease_term_years": 4,
+    "asset_life_years": 5,
+    "payments_present_value": 80,
+    "asset_fair_value": 100
+   },
+   "expected": {
+    "classification": "finance",
+    "term_percent_of_life": 80
+   }
+  },
+  {
+   "id": "CAF-6-049",
+   "outcome": "CAF-6.C2",
+   "rule": "leases.classification",
+   "framework": "ifrs",
+   "problem": "3-year lease of an asset with 10 years left, payments worth 40%.",
+   "inputs": {
+    "lease_term_years": 3,
+    "asset_life_years": 10,
+    "payments_present_value": 40,
+    "asset_fair_value": 100
+   },
+   "expected": {
+    "classification": "operating"
+   }
+  },
+  {
+   "id": "CAF-6-050",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.amortised_cost",
+   "problem": "Bonds of 1,000 at 5% for 3 years when the market rate is 6%.",
+   "inputs": {
+    "party": "issuer",
+    "face_value": 1000,
+    "coupon_rate_percent": 5,
+    "periods": 3,
+    "market_rate_percent": 6
+   },
+   "expected": {
+    "initial_amount": 973.27,
+    "schedule.0.interest": 58.4,
+    "schedule.0.closing": 981.67,
+    "schedule.2.closing": 0,
+    "total_interest": 176.73
+   }
+  },
+  {
+   "id": "CAF-6-051",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.amortised_cost",
+   "problem": "A zero-coupon bond bought for 100 with costs of 10, paying 133.1 after 2 years: the rate is 10%.",
+   "inputs": {
+    "party": "holder",
+    "face_value": 133.1,
+    "coupon_rate_percent": 0,
+    "periods": 2,
+    "issue_price": 100,
+    "transaction_costs": 10
+   },
+   "expected": {
+    "initial_amount": 110,
+    "effective_rate_percent": 10,
+    "schedule.0.interest": 11
+   }
+  },
+  {
+   "id": "CAF-6-052",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.amortised_cost",
+   "tag": "edge",
+   "problem": "Neither price nor market rate.",
+   "inputs": {
+    "party": "issuer",
+    "face_value": 1000,
+    "coupon_rate_percent": 5,
+    "periods": 3
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-053",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.convertible",
+   "framework": "ifrs",
+   "problem": "Convertible bonds of 2,000,000 at 6% for 3 years. Plain debt would pay 9%.",
+   "inputs": {
+    "face_value": 2000000,
+    "coupon_rate_percent": 6,
+    "periods": 3,
+    "market_rate_without_conversion_percent": 9
+   },
+   "expected": {
+    "liability": 1848122.32,
+    "equity": 151877.68
+   }
+  },
+  {
+   "id": "CAF-6-054",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.convertible",
+   "framework": "us_gaap",
+   "problem": "The same under US GAAP.",
+   "inputs": {
+    "face_value": 2000000,
+    "coupon_rate_percent": 6,
+    "periods": 3,
+    "market_rate_without_conversion_percent": 9
+   },
+   "expected": {
+    "liability": 2000000,
+    "equity": 0
+   }
+  },
+  {
+   "id": "CAF-6-055",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.fair_value",
+   "framework": "ifrs",
+   "problem": "Shares for trading bought for 1,000 with costs of 10, now worth 1,100.",
+   "inputs": {
+    "category": "fair_value_through_profit",
+    "purchase_price": 1000,
+    "transaction_costs": 10,
+    "fair_value": 1100
+   },
+   "expected": {
+    "gain_in_profit": 100,
+    "costs_expensed": 10,
+    "gain_in_oci": 0
+   }
+  },
+  {
+   "id": "CAF-6-056",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.fair_value",
+   "framework": "ifrs",
+   "problem": "The same shares under the OCI choice.",
+   "inputs": {
+    "category": "fair_value_through_oci_equity",
+    "purchase_price": 1000,
+    "transaction_costs": 10,
+    "fair_value": 1100
+   },
+   "expected": {
+    "initial_amount": 1010,
+    "gain_in_oci": 90,
+    "gain_in_profit": 0
+   }
+  },
+  {
+   "id": "CAF-6-057",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.fair_value",
+   "framework": "ifrs",
+   "problem": "A bond at fair value through OCI, carried at 1,100 with earlier gains of 90, is sold for 1,120.",
+   "inputs": {
+    "category": "fair_value_through_oci_debt",
+    "purchase_price": 1010,
+    "carrying_amount": 1100,
+    "fair_value": 1120,
+    "sale_price": 1120,
+    "earlier_gains_in_oci": 90
+   },
+   "expected": {
+    "gain_in_profit": 110,
+    "gain_in_oci": -90
+   }
+  },
+  {
+   "id": "CAF-6-058",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.fair_value",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "An IFRS category under US GAAP.",
+   "inputs": {
+    "category": "fair_value_through_oci_equity",
+    "purchase_price": 1000,
+    "fair_value": 1100
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-6-059",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.credit_loss",
+   "framework": "ifrs",
+   "problem": "A good loan of 100,000 (1% default chance in 12 months, 40% loss) and one of 50,000 in default (60% loss).",
+   "inputs": {
+    "exposures": [
+     {
+      "name": "Good loan",
+      "balance": 100000,
+      "stage": 1,
+      "twelve_month_default_percent": 1,
+      "loss_if_default_percent": 40
+     },
+     {
+      "name": "Bad loan",
+      "balance": 50000,
+      "stage": 3,
+      "loss_if_default_percent": 60
+     }
+    ]
+   },
+   "expected": {
+    "allowance": 30400,
+    "items.1.interest_is_charged_on": 20000
+   }
+  },
+  {
+   "id": "CAF-6-060",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.credit_loss",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same under US GAAP without lifetime default rates.",
+   "inputs": {
+    "exposures": [
+     {
+      "name": "Good loan",
+      "balance": 100000,
+      "stage": 1,
+      "twelve_month_default_percent": 1,
+      "loss_if_default_percent": 40
+     },
+     {
+      "name": "Bad loan",
+      "balance": 50000,
+      "stage": 3,
+      "loss_if_default_percent": 60
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-061",
+   "outcome": "CAF-6.C3",
+   "rule": "instruments.credit_loss",
+   "framework": "us_gaap",
+   "problem": "Receivables: 10,000 current (1%) and 5,000 overdue (10%). Opening allowance 450, 100 written off.",
+   "inputs": {
+    "ageing": [
+     {
+      "name": "Current",
+      "balance": 10000,
+      "loss_percent": 1
+     },
+     {
+      "name": "Overdue",
+      "balance": 5000,
+      "loss_percent": 10
+     }
+    ],
+    "opening_allowance": 450,
+    "written_off": 100
+   },
+   "expected": {
+    "allowance": 600,
+    "charge_to_profit": 250
+   }
+  },
+  {
+   "id": "CAF-6-062",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "ifrs",
+   "problem": "Warranties: 75% of goods have no fault, 20% cost 1,000,000 in all and 5% cost 4,000,000.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 100,
+    "many_similar_items": true,
+    "outcomes": [
+     {
+      "amount": 0,
+      "probability": 0.75
+     },
+     {
+      "amount": 1000000,
+      "probability": 0.2
+     },
+     {
+      "amount": 4000000,
+      "probability": 0.05
+     }
+    ]
+   },
+   "expected": {
+    "provision": 400000
+   }
+  },
+  {
+   "id": "CAF-6-063",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "ifrs",
+   "problem": "A claim that will cost between 100 and 300, all equally likely, under IFRS.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 90,
+    "low": 100,
+    "high": 300
+   },
+   "expected": {
+    "provision": 200
+   }
+  },
+  {
+   "id": "CAF-6-064",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "us_gaap",
+   "problem": "The same under US GAAP.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 90,
+    "low": 100,
+    "high": 300
+   },
+   "expected": {
+    "provision": 100
+   }
+  },
+  {
+   "id": "CAF-6-065",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "A court case with a 30% chance of losing.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 30,
+    "low": 100,
+    "high": 300
+   },
+   "expected": {
+    "treatment": "disclose_contingent_liability",
+    "provision": 0
+   }
+  },
+  {
+   "id": "CAF-6-066",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "US GAAP with a 60% chance.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 60,
+    "low": 100,
+    "high": 300
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-6-067",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.estimate",
+   "framework": "ifrs",
+   "problem": "100,000 to be paid in 5 years, at 8%.",
+   "inputs": {
+    "present_obligation": true,
+    "probability_percent": 95,
+    "outcomes": [
+     {
+      "amount": 100000,
+      "probability": 1
+     }
+    ],
+    "years_to_payment": 5,
+    "discount_rate_percent": 8
+   },
+   "expected": {
+    "provision": 68058.32,
+    "unwinding_next_year": 5444.67
+   }
+  },
+  {
+   "id": "CAF-6-068",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.decommissioning",
+   "framework": "us_gaap",
+   "problem": "Plant of 1,000,000 to be taken down after 10 years for 200,000, at 5%.",
+   "inputs": {
+    "asset_cost": 1000000,
+    "estimated_cost": 200000,
+    "life_years": 10,
+    "discount_rate_percent": 5,
+    "years": 2
+   },
+   "expected": {
+    "provision_at_start": 122782.65,
+    "asset_at_start": 1122782.65,
+    "schedule.0.finance_cost": 6139.13,
+    "schedule.1.provision": 135367.87
+   }
+  },
+  {
+   "id": "CAF-6-069",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.decommissioning",
+   "framework": "ifrs",
+   "problem": "After 2 years the estimate falls to 150,000.",
+   "inputs": {
+    "asset_cost": 1000000,
+    "estimated_cost": 200000,
+    "life_years": 10,
+    "discount_rate_percent": 5,
+    "years": 2,
+    "changes": [
+     {
+      "at_end_of_year": 2,
+      "estimated_cost": 150000
+     }
+    ]
+   },
+   "expected": {
+    "schedule.1.change_in_provision": -33841.97,
+    "schedule.1.provision": 101525.9
+   }
+  },
+  {
+   "id": "CAF-6-070",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.decommissioning",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same change under US GAAP.",
+   "inputs": {
+    "asset_cost": 1000000,
+    "estimated_cost": 200000,
+    "life_years": 10,
+    "discount_rate_percent": 5,
+    "years": 2,
+    "changes": [
+     {
+      "at_end_of_year": 2,
+      "estimated_cost": 150000
+     }
+    ]
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-6-071",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.onerous_contract",
+   "framework": "ifrs",
+   "problem": "Going on costs 500 and brings 380. Leaving costs 100.",
+   "inputs": {
+    "cost_to_fulfil": 500,
+    "benefits": 380,
+    "cost_to_exit": 100
+   },
+   "expected": {
+    "provision": 100,
+    "onerous": true
+   }
+  },
+  {
+   "id": "CAF-6-072",
+   "outcome": "CAF-6.C4",
+   "rule": "provisions.onerous_contract",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same under US GAAP.",
+   "inputs": {
+    "cost_to_fulfil": 500,
+    "benefits": 380
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-6-073",
+   "outcome": "CAF-6.C6",
+   "rule": "fx.transactions",
+   "problem": "Goods bought for 10,000 foreign at 1.10. Year end rate 1.15, paid at 1.12.",
+   "inputs": {
+    "kind": "payable",
+    "amount": 10000,
+    "rate_at_transaction": 1.1,
+    "changes": [
+     {
+      "date": "Year end",
+      "rate": 1.15
+     },
+     {
+      "date": "Payment",
+      "rate": 1.12,
+      "event": "settlement"
+     }
+    ]
+   },
+   "expected": {
+    "recorded_amount": 11000,
+    "changes.0.gain": -500,
+    "changes.1.gain": 300,
+    "total_gain": -200,
+    "carrying_amount": 0
+   }
+  },
+  {
+   "id": "CAF-6-074",
+   "outcome": "CAF-6.C6",
+   "rule": "fx.transactions",
+   "problem": "Sold for 10,000 at 2.00. 4,000 received at 2.10. Year end rate 2.05.",
+   "inputs": {
+    "kind": "receivable",
+    "amount": 10000,
+    "rate_at_transaction": 2,
+    "changes": [
+     {
+      "date": "June",
+      "rate": 2.1,
+      "event": "settlement",
+      "amount_settled": 4000
+     },
+     {
+      "date": "Year end",
+      "rate": 2.05
+     }
+    ]
+   },
+   "expected": {
+    "total_gain": 700,
+    "carrying_amount": 12300
+   }
+  },
+  {
+   "id": "CAF-6-075",
+   "outcome": "CAF-6.C6",
+   "rule": "fx.transactions",
+   "tag": "edge",
+   "problem": "A machine bought abroad and carried at cost.",
+   "inputs": {
+    "kind": "non_monetary_at_cost",
+    "amount": 10000,
+    "rate_at_transaction": 1.1,
+    "changes": [
+     {
+      "date": "Year end",
+      "rate": 1.3
+     }
+    ]
+   },
+   "expected": {
+    "carrying_amount": 11000,
+    "total_gain": 0
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "goodwill on acquisition of 80% of a company with deferred consideration",
+   "expect": "group.goodwill"
+  },
+  {
+   "query": "prepare consolidated statement of financial position with non-controlling interest",
+   "expect": "group.consolidate"
+  },
+  {
+   "query": "consolidated statement of profit or loss with intra-group sales, subsidiary acquired mid-year",
+   "expect": "group.consolidate_profit"
+  },
+  {
+   "query": "30% associate using the equity method",
+   "expect": "group.equity_method"
+  },
+  {
+   "query": "diluted earnings per share with convertible bonds and options",
+   "expect": "eps.earnings_per_share"
+  },
+  {
+   "query": "weighted average number of shares after a rights issue",
+   "expect": "eps.earnings_per_share"
+  },
+  {
+   "query": "deferred tax on temporary differences",
+   "expect": "tax.deferred"
+  },
+  {
+   "query": "reconcile effective tax rate to standard rate",
+   "expect": "tax.rate_reconciliation"
+  },
+  {
+   "query": "allocate transaction price to performance obligations",
+   "expect": "revenue.allocate_price"
+  },
+  {
+   "query": "percentage of completion for a construction contract",
+   "expect": "revenue.over_time"
+  },
+  {
+   "query": "sale with right of return",
+   "expect": "revenue.returns"
+  },
+  {
+   "query": "significant financing component",
+   "expect": "revenue.deferred_payment"
+  },
+  {
+   "query": "principal or agent",
+   "expect": "revenue.five_steps"
+  },
+  {
+   "query": "capitalise development costs",
+   "expect": "intangibles.costs"
+  },
+  {
+   "query": "website costs",
+   "expect": "intangibles.costs"
+  },
+  {
+   "query": "reportable operating segments 10% test",
+   "expect": "segments.reportable"
+  },
+  {
+   "query": "right-of-use asset and lease liability",
+   "expect": "leases.lessee"
+  },
+  {
+   "query": "lessor net investment finance lease",
+   "expect": "leases.lessor"
+  },
+  {
+   "query": "classify the lease as finance or operating",
+   "expect": "leases.classification"
+  },
+  {
+   "query": "effective interest method for bonds issued at a discount",
+   "expect": "instruments.amortised_cost"
+  },
+  {
+   "query": "convertible bond equity component",
+   "expect": "instruments.convertible"
+  },
+  {
+   "query": "shares held at fvoci",
+   "expect": "instruments.fair_value"
+  },
+  {
+   "query": "expected credit loss with probability of default",
+   "expect": "instruments.credit_loss"
+  },
+  {
+   "query": "warranty provision best estimate",
+   "expect": "provisions.estimate"
+  },
+  {
+   "query": "decommissioning cost of an oil rig",
+   "expect": "provisions.decommissioning"
+  },
+  {
+   "query": "onerous contract",
+   "expect": "provisions.onerous_contract"
+  },
+  {
+   "query": "customer went bankrupt after year end, adjusting event",
+   "expect": "events.after_reporting"
+  },
+  {
+   "query": "goods bought from a foreign supplier, exchange loss",
+   "expect": "fx.transactions"
+  },
+  {
+   "query": "choose functional currency",
+   "expect": "fx.functional_currency"
+  },
+  {
+   "query": "manager puts pressure on accountant, ethical dilemma, threats and safeguards",
+   "expect": "ethics.code"
+  },
+  {
+   "query": "ifrs s1 sustainability disclosure",
+   "expect": "sustainability.esg"
+  },
+  {
+   "query": "when must an investment be consolidated, control",
+   "expect": "group.control"
+  },
+  {
+   "query": "companies act fourth schedule disclosures",
+   "expect": "statements.local_rules"
+  },
+  {
+   "query": "contingent asset insurance claim",
+   "expect": "provisions.contingent_asset"
+  },
+  {
+   "query": "hedge accounting for a forward contract",
+   "expect": "hedge_accounting.cash_flow"
+  },
+  {
+   "query": "sale and leaseback of a building",
+   "expect": "leases.sale_and_leaseback"
+  },
+  {
+   "query": "translate a foreign subsidiary into the presentation currency",
+   "expect": "fx.foreign_subsidiary"
+  }
+ ],
+ "out_of_scope": []
+}

@@ -1,0 +1,1146 @@
+{
+ "about": "Hand-worked problems for CAF-8 (audit and assurance).",
+ "cases": [
+  {
+   "id": "CAF-8-001",
+   "outcome": "CAF-8.Bd2",
+   "rule": "audit.materiality",
+   "problem": "Profit before tax 2,000,000, 5%, performance materiality 75%.",
+   "inputs": {
+    "benchmark": "profit_before_tax",
+    "amount": 2000000,
+    "percent": 5
+   },
+   "expected": {
+    "overall_materiality": 100000,
+    "performance_materiality": 75000,
+    "clearly_trivial": 5000
+   }
+  },
+  {
+   "id": "CAF-8-002",
+   "outcome": "CAF-8.Bd2",
+   "rule": "audit.materiality",
+   "problem": "Revenue 50,000,000, percentage not given.",
+   "inputs": {
+    "benchmark": "revenue",
+    "amount": 50000000,
+    "performance_percent": 50
+   },
+   "expected": {
+    "overall_materiality": 250000,
+    "performance_materiality": 125000,
+    "common_range.1": 500000
+   }
+  },
+  {
+   "id": "CAF-8-003",
+   "outcome": "CAF-8.Bd2",
+   "rule": "audit.materiality",
+   "tag": "edge",
+   "problem": "The company made a loss of 300,000.",
+   "inputs": {
+    "benchmark": "profit_before_tax",
+    "amount": -300000
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-8-004",
+   "outcome": "CAF-8.Bc1",
+   "rule": "audit.risk",
+   "problem": "Audit risk 5%, inherent risk 80%, control risk 50%.",
+   "inputs": {
+    "acceptable_risk_percent": 5,
+    "inherent_risk_percent": 80,
+    "control_risk_percent": 50
+   },
+   "expected": {
+    "risk_of_material_misstatement_percent": 40,
+    "detection_risk_percent": 12.5
+   }
+  },
+  {
+   "id": "CAF-8-005",
+   "outcome": "CAF-8.Bc1",
+   "rule": "audit.risk",
+   "problem": "Inherent and control risk are both high.",
+   "inputs": {
+    "inherent": "high",
+    "control": "high"
+   },
+   "expected": {
+    "acceptable_detection_risk": "lowest",
+    "substantive_work": "most"
+   }
+  },
+  {
+   "id": "CAF-8-006",
+   "outcome": "CAF-8.Bc1",
+   "rule": "audit.risk",
+   "tag": "edge",
+   "problem": "Audit risk 5%, inherent 10%, control 10%.",
+   "inputs": {
+    "acceptable_risk_percent": 5,
+    "inherent_risk_percent": 10,
+    "control_risk_percent": 10
+   },
+   "expected": {
+    "detection_risk_percent": 100
+   }
+  },
+  {
+   "id": "CAF-8-007",
+   "outcome": "CAF-8.Cd6",
+   "rule": "audit.control_sample_size",
+   "problem": "5% risk, tolerable 5%, no failures expected.",
+   "inputs": {
+    "risk_percent": 5,
+    "tolerable_rate_percent": 5
+   },
+   "expected": {
+    "sample_size": 59,
+    "failures_allowed": 0
+   }
+  },
+  {
+   "id": "CAF-8-008",
+   "outcome": "CAF-8.Cd6",
+   "rule": "audit.control_sample_size",
+   "problem": "5% risk, tolerable 5%, expected 1%.",
+   "inputs": {
+    "risk_percent": 5,
+    "tolerable_rate_percent": 5,
+    "expected_rate_percent": 1
+   },
+   "expected": {
+    "sample_size": 93,
+    "failures_allowed": 1
+   }
+  },
+  {
+   "id": "CAF-8-009",
+   "outcome": "CAF-8.Cd6",
+   "rule": "audit.control_sample_size",
+   "tag": "edge",
+   "problem": "Expected failures equal the tolerable rate.",
+   "inputs": {
+    "risk_percent": 5,
+    "tolerable_rate_percent": 5,
+    "expected_rate_percent": 5
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-8-010",
+   "outcome": "CAF-8.Cd6",
+   "rule": "audit.control_sample_size",
+   "tag": "edge",
+   "problem": "Only 12 items in the population.",
+   "inputs": {
+    "risk_percent": 5,
+    "tolerable_rate_percent": 10,
+    "population": 12
+   },
+   "expected": {
+    "sample_size": 12
+   }
+  },
+  {
+   "id": "CAF-8-011",
+   "outcome": "CAF-8.Cd8",
+   "rule": "audit.control_sample_result",
+   "problem": "No failures in 59, 5% risk, tolerable 5%.",
+   "inputs": {
+    "sample_size": 59,
+    "failures": 0,
+    "risk_percent": 5,
+    "tolerable_rate_percent": 5
+   },
+   "expected": {
+    "upper_limit_percent": 4.950761,
+    "rely_on_control": true
+   }
+  },
+  {
+   "id": "CAF-8-012",
+   "outcome": "CAF-8.Cd6",
+   "rule": "audit.control_sample_result",
+   "tag": "edge",
+   "problem": "One failure in 60: 1.67% found against 5% tolerable.",
+   "inputs": {
+    "sample_size": 60,
+    "failures": 1,
+    "risk_percent": 5,
+    "tolerable_rate_percent": 5
+   },
+   "expected": {
+    "failure_rate_percent": 1.666667,
+    "upper_limit_percent": 7.663999,
+    "rely_on_control": false
+   }
+  },
+  {
+   "id": "CAF-8-013",
+   "outcome": "CAF-8.Cd3",
+   "rule": "audit.monetary_sample_size",
+   "problem": "Receivables 2,000,000, tolerable 100,000, 5% risk, no errors expected.",
+   "inputs": {
+    "book_value": 2000000,
+    "tolerable_misstatement": 100000,
+    "risk_percent": 5
+   },
+   "expected": {
+    "confidence_factor": 2.995732,
+    "sampling_interval": 33380.82,
+    "sample_size": 60
+   }
+  },
+  {
+   "id": "CAF-8-014",
+   "outcome": "CAF-8.Cd3",
+   "rule": "audit.monetary_sample_size",
+   "tag": "edge",
+   "problem": "Expected errors 90% of tolerable.",
+   "inputs": {
+    "book_value": 2000000,
+    "tolerable_misstatement": 100000,
+    "risk_percent": 5,
+    "expected_misstatement": 90000
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-8-015",
+   "outcome": "CAF-8.Cd8",
+   "rule": "audit.monetary_sample_result",
+   "problem": "Interval 10,000, 5% risk, tolerable 50,000. An item of 1,000 should be 800, one of 500 should be 450, and one of 15,000 should be 14,000.",
+   "inputs": {
+    "sampling_interval": 10000,
+    "risk_percent": 5,
+    "tolerable_misstatement": 50000,
+    "misstatements": [
+     {
+      "book": 1000,
+      "audited": 800
+     },
+     {
+      "book": 500,
+      "audited": 450
+     },
+     {
+      "book": 15000,
+      "audited": 14000
+     }
+    ]
+   },
+   "expected": {
+    "projected_misstatement": 4000,
+    "basic_precision": 29957.32,
+    "upper_limit": 36005.52,
+    "accept": true
+   }
+  },
+  {
+   "id": "CAF-8-016",
+   "outcome": "CAF-8.Cd8",
+   "rule": "audit.monetary_sample_result",
+   "tag": "edge",
+   "problem": "No errors found.",
+   "inputs": {
+    "sampling_interval": 10000,
+    "risk_percent": 5,
+    "tolerable_misstatement": 30000
+   },
+   "expected": {
+    "projected_misstatement": 0,
+    "upper_limit": 29957.32,
+    "accept": true
+   }
+  },
+  {
+   "id": "CAF-8-017",
+   "outcome": "CAF-8.Cd8",
+   "rule": "audit.project_misstatement",
+   "problem": "Sample of 50,000 from 400,000 has errors of 1,000. Large items tested in full have 3,000. Tolerable 15,000.",
+   "inputs": {
+    "method": "ratio",
+    "strata": [
+     {
+      "name": "Rest",
+      "misstatement": 1000,
+      "population_value": 400000,
+      "sample_value": 50000
+     }
+    ],
+    "tested_in_full": 3000,
+    "tolerable_misstatement": 15000
+   },
+   "expected": {
+    "projected_misstatement": 11000,
+    "above_tolerable": false,
+    "room_for_sampling_risk": 4000
+   }
+  },
+  {
+   "id": "CAF-8-018",
+   "outcome": "CAF-8.Cd5",
+   "rule": "audit.project_misstatement",
+   "problem": "Two strata by the difference method: 600 in 60 of 300 items, 50 in 25 of 1,000.",
+   "inputs": {
+    "method": "difference",
+    "strata": [
+     {
+      "name": "Large",
+      "misstatement": 600,
+      "population_count": 300,
+      "sample_count": 60
+     },
+     {
+      "name": "Small",
+      "misstatement": 50,
+      "population_count": 1000,
+      "sample_count": 25
+     }
+    ]
+   },
+   "expected": {
+    "projected_misstatement": 5000
+   }
+  },
+  {
+   "id": "CAF-8-019",
+   "outcome": "CAF-8.Cd8",
+   "rule": "audit.project_misstatement",
+   "tag": "edge",
+   "problem": "Ratio method without values.",
+   "inputs": {
+    "method": "ratio",
+    "strata": [
+     {
+      "name": "A",
+      "misstatement": 10
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-8-020",
+   "outcome": "CAF-8.Dd2",
+   "rule": "audit.misstatements",
+   "problem": "Materiality 100. An accrual error of 120 at year end, 90 of it from last year.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Accrual",
+      "closing_effect": 120,
+      "opening_effect": 90
+     }
+    ],
+    "materiality": 100
+   },
+   "expected": {
+    "uncorrected_total": 120,
+    "effect_on_this_year": 30,
+    "material": true
+   }
+  },
+  {
+   "id": "CAF-8-021",
+   "outcome": "CAF-8.Dd2",
+   "rule": "audit.misstatements",
+   "tag": "edge",
+   "problem": "Stock over by 150, accrual under by 130, a trivial 2, and 500 corrected. Materiality 100.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Stock",
+      "closing_effect": 150
+     },
+     {
+      "name": "Accrual",
+      "closing_effect": -130
+     },
+     {
+      "name": "Small",
+      "closing_effect": 2
+     },
+     {
+      "name": "Fixed",
+      "closing_effect": 500,
+      "corrected": true
+     }
+    ],
+    "materiality": 100,
+    "trivial": 5
+   },
+   "expected": {
+    "uncorrected_total": 20,
+    "largest_single": 150,
+    "material": true
+   }
+  },
+  {
+   "id": "CAF-8-022",
+   "outcome": "CAF-8.Dd2",
+   "rule": "audit.misstatements",
+   "problem": "Two errors of 30 and 40, materiality 100.",
+   "inputs": {
+    "items": [
+     {
+      "name": "A",
+      "closing_effect": 30
+     },
+     {
+      "name": "B",
+      "closing_effect": 40
+     }
+    ],
+    "materiality": 100
+   },
+   "expected": {
+    "material": false,
+    "room_left": 30
+   }
+  },
+  {
+   "id": "CAF-8-023",
+   "outcome": "CAF-8.De7",
+   "rule": "audit.opinion",
+   "problem": "Stock is materially overstated but the rest is fine. Management refuses to correct it.",
+   "inputs": {
+    "standards": "isa",
+    "issues": [
+     {
+      "name": "Stock",
+      "kind": "misstatement",
+      "material": true
+     }
+    ]
+   },
+   "expected": {
+    "opinion": "qualified",
+    "basis_heading": "Basis for Qualified Opinion"
+   }
+  },
+  {
+   "id": "CAF-8-024",
+   "outcome": "CAF-8.De1",
+   "rule": "audit.opinion",
+   "tag": "edge",
+   "problem": "Records were destroyed and nothing can be checked. Listed company.",
+   "inputs": {
+    "standards": "isa",
+    "listed": true,
+    "issues": [
+     {
+      "name": "Records",
+      "kind": "no_evidence",
+      "material": true,
+      "pervasive": true
+     }
+    ]
+   },
+   "expected": {
+    "opinion": "disclaimer",
+    "extra_sections": []
+   }
+  },
+  {
+   "id": "CAF-8-025",
+   "outcome": "CAF-8.Dc5",
+   "rule": "audit.opinion",
+   "problem": "Going concern uncertainty that is well disclosed.",
+   "inputs": {
+    "standards": "isa",
+    "going_concern": {
+     "basis_appropriate": true,
+     "material_uncertainty": true,
+     "disclosed_adequately": true
+    }
+   },
+   "expected": {
+    "opinion": "unmodified",
+    "extra_sections.0": "Material Uncertainty Related to Going Concern"
+   }
+  },
+  {
+   "id": "CAF-8-026",
+   "outcome": "CAF-8.Dc5",
+   "rule": "audit.opinion",
+   "problem": "The company will be closed but the accounts use the going concern basis.",
+   "inputs": {
+    "standards": "isa",
+    "going_concern": {
+     "basis_appropriate": false,
+     "material_uncertainty": true
+    }
+   },
+   "expected": {
+    "opinion": "adverse"
+   }
+  },
+  {
+   "id": "CAF-8-027",
+   "outcome": "CAF-8.Dd3",
+   "rule": "audit.opinion",
+   "problem": "An uncorrected error that is not material, in a US listed company.",
+   "inputs": {
+    "standards": "us_public",
+    "listed": true,
+    "issues": [
+     {
+      "name": "Rent",
+      "kind": "misstatement",
+      "material": false
+     }
+    ]
+   },
+   "expected": {
+    "opinion": "unmodified",
+    "extra_sections.0": "Critical Audit Matters"
+   }
+  },
+  {
+   "id": "CAF-8-028",
+   "outcome": "CAF-8.De7",
+   "rule": "audit.opinion",
+   "tag": "edge",
+   "problem": "Both a pervasive misstatement and a pervasive lack of evidence.",
+   "inputs": {
+    "standards": "isa",
+    "issues": [
+     {
+      "name": "A",
+      "kind": "misstatement",
+      "material": true,
+      "pervasive": true
+     },
+     {
+      "name": "B",
+      "kind": "no_evidence",
+      "material": true,
+      "pervasive": true
+     }
+    ]
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-8-029",
+   "outcome": "CAF-8.Dc5",
+   "rule": "audit.opinion",
+   "tag": "edge",
+   "problem": "Uncertainty, but nobody says if it is disclosed.",
+   "inputs": {
+    "standards": "isa",
+    "going_concern": {
+     "basis_appropriate": true,
+     "material_uncertainty": true
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-8-030",
+   "outcome": "CAF-8.Da2",
+   "rule": "audit.subsequent_event",
+   "problem": "A customer who owed a lot at year end fails on 1 February. Report 10 March.",
+   "inputs": {
+    "period_end": "2025-12-31",
+    "report_date": "2026-03-10",
+    "issue_date": "2026-03-20",
+    "known_date": "2026-02-01",
+    "condition_existed_at_period_end": true
+   },
+   "expected": {
+    "stage": "before the report",
+    "accounts": "adjust the figures"
+   }
+  },
+  {
+   "id": "CAF-8-031",
+   "outcome": "CAF-8.Da2",
+   "rule": "audit.subsequent_event",
+   "problem": "A fire on 15 March, after the report and before issue.",
+   "inputs": {
+    "period_end": "2025-12-31",
+    "report_date": "2026-03-10",
+    "issue_date": "2026-03-20",
+    "known_date": "2026-03-15",
+    "condition_existed_at_period_end": false
+   },
+   "expected": {
+    "stage": "after the report, before issue",
+    "accounts": "disclose in the notes, do not adjust"
+   }
+  },
+  {
+   "id": "CAF-8-032",
+   "outcome": "CAF-8.Da2",
+   "rule": "audit.subsequent_event",
+   "tag": "edge",
+   "problem": "Report dated before the year end.",
+   "inputs": {
+    "period_end": "2025-12-31",
+    "report_date": "2025-12-01",
+    "issue_date": "2026-03-20",
+    "known_date": "2026-02-01",
+    "condition_existed_at_period_end": true
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-8-033",
+   "outcome": "CAF-8.Bb1",
+   "rule": "audit.file_deadline",
+   "problem": "International standards, report dated 10 March 2026.",
+   "inputs": {
+    "standards": "isa",
+    "start_date": "2026-03-10"
+   },
+   "expected": {
+    "complete_file_by": "2026-05-09",
+    "keep_at_least_until": "2031-03-10"
+   }
+  },
+  {
+   "id": "CAF-8-034",
+   "outcome": "CAF-8.Bb1",
+   "rule": "audit.file_deadline",
+   "tag": "edge",
+   "problem": "US public company, report released on 29 February 2028.",
+   "inputs": {
+    "standards": "us_public",
+    "start_date": "2028-02-29"
+   },
+   "expected": {
+    "complete_file_by": "2028-03-14",
+    "keep_at_least_until": "2035-03-01"
+   }
+  },
+  {
+   "id": "CAF-8-035",
+   "outcome": "CAF-8.Cg3",
+   "rule": "audit.data_tests",
+   "problem": "Invoices 101, 102, 104, 104, 107. Amounts 100, 150, 100.",
+   "inputs": {
+    "document_numbers": [
+     101,
+     102,
+     104,
+     104,
+     107
+    ],
+    "amounts": [
+     100,
+     150,
+     100
+    ]
+   },
+   "expected": {
+    "missing_count": 3,
+    "missing_numbers.1.from": 105,
+    "duplicate_numbers.0": 104,
+    "repeated_amounts.0.times": 2,
+    "first_digits.0.found": 3
+   }
+  },
+  {
+   "id": "CAF-8-036",
+   "outcome": "CAF-8.Cg3",
+   "rule": "audit.data_tests",
+   "tag": "edge",
+   "problem": "300 payments all starting with 9.",
+   "inputs": {
+    "amounts": [
+     9000,
+     9001,
+     9002,
+     9003,
+     9004,
+     9005,
+     9006,
+     9007,
+     9008,
+     9009,
+     9010,
+     9011,
+     9012,
+     9013,
+     9014,
+     9015,
+     9016,
+     9017,
+     9018,
+     9019,
+     9020,
+     9021,
+     9022,
+     9023,
+     9024,
+     9025,
+     9026,
+     9027,
+     9028,
+     9029,
+     9030,
+     9031,
+     9032,
+     9033,
+     9034,
+     9035,
+     9036,
+     9037,
+     9038,
+     9039,
+     9040,
+     9041,
+     9042,
+     9043,
+     9044,
+     9045,
+     9046,
+     9047,
+     9048,
+     9049,
+     9050,
+     9051,
+     9052,
+     9053,
+     9054,
+     9055,
+     9056,
+     9057,
+     9058,
+     9059,
+     9060,
+     9061,
+     9062,
+     9063,
+     9064,
+     9065,
+     9066,
+     9067,
+     9068,
+     9069,
+     9070,
+     9071,
+     9072,
+     9073,
+     9074,
+     9075,
+     9076,
+     9077,
+     9078,
+     9079,
+     9080,
+     9081,
+     9082,
+     9083,
+     9084,
+     9085,
+     9086,
+     9087,
+     9088,
+     9089,
+     9090,
+     9091,
+     9092,
+     9093,
+     9094,
+     9095,
+     9096,
+     9097,
+     9098,
+     9099,
+     9100,
+     9101,
+     9102,
+     9103,
+     9104,
+     9105,
+     9106,
+     9107,
+     9108,
+     9109,
+     9110,
+     9111,
+     9112,
+     9113,
+     9114,
+     9115,
+     9116,
+     9117,
+     9118,
+     9119,
+     9120,
+     9121,
+     9122,
+     9123,
+     9124,
+     9125,
+     9126,
+     9127,
+     9128,
+     9129,
+     9130,
+     9131,
+     9132,
+     9133,
+     9134,
+     9135,
+     9136,
+     9137,
+     9138,
+     9139,
+     9140,
+     9141,
+     9142,
+     9143,
+     9144,
+     9145,
+     9146,
+     9147,
+     9148,
+     9149,
+     9150,
+     9151,
+     9152,
+     9153,
+     9154,
+     9155,
+     9156,
+     9157,
+     9158,
+     9159,
+     9160,
+     9161,
+     9162,
+     9163,
+     9164,
+     9165,
+     9166,
+     9167,
+     9168,
+     9169,
+     9170,
+     9171,
+     9172,
+     9173,
+     9174,
+     9175,
+     9176,
+     9177,
+     9178,
+     9179,
+     9180,
+     9181,
+     9182,
+     9183,
+     9184,
+     9185,
+     9186,
+     9187,
+     9188,
+     9189,
+     9190,
+     9191,
+     9192,
+     9193,
+     9194,
+     9195,
+     9196,
+     9197,
+     9198,
+     9199,
+     9200,
+     9201,
+     9202,
+     9203,
+     9204,
+     9205,
+     9206,
+     9207,
+     9208,
+     9209,
+     9210,
+     9211,
+     9212,
+     9213,
+     9214,
+     9215,
+     9216,
+     9217,
+     9218,
+     9219,
+     9220,
+     9221,
+     9222,
+     9223,
+     9224,
+     9225,
+     9226,
+     9227,
+     9228,
+     9229,
+     9230,
+     9231,
+     9232,
+     9233,
+     9234,
+     9235,
+     9236,
+     9237,
+     9238,
+     9239,
+     9240,
+     9241,
+     9242,
+     9243,
+     9244,
+     9245,
+     9246,
+     9247,
+     9248,
+     9249,
+     9250,
+     9251,
+     9252,
+     9253,
+     9254,
+     9255,
+     9256,
+     9257,
+     9258,
+     9259,
+     9260,
+     9261,
+     9262,
+     9263,
+     9264,
+     9265,
+     9266,
+     9267,
+     9268,
+     9269,
+     9270,
+     9271,
+     9272,
+     9273,
+     9274,
+     9275,
+     9276,
+     9277,
+     9278,
+     9279,
+     9280,
+     9281,
+     9282,
+     9283,
+     9284,
+     9285,
+     9286,
+     9287,
+     9288,
+     9289,
+     9290,
+     9291,
+     9292,
+     9293,
+     9294,
+     9295,
+     9296,
+     9297,
+     9298,
+     9299
+    ]
+   },
+   "expected": {
+    "unusual_at_5_percent": true,
+    "first_digits.8.found": 300
+   }
+  },
+  {
+   "id": "CAF-8-037",
+   "outcome": "CAF-8.Cg3",
+   "rule": "audit.data_tests",
+   "tag": "edge",
+   "problem": "No data.",
+   "inputs": {},
+   "status": "needs_input"
+  }
+ ],
+ "routing": [
+  {
+   "query": "calculate performance materiality",
+   "expect": "audit.materiality"
+  },
+  {
+   "query": "detection risk from inherent and control risk",
+   "expect": "audit.risk"
+  },
+  {
+   "query": "sample size for tests of controls with tolerable deviation rate",
+   "expect": "audit.control_sample_size"
+  },
+  {
+   "query": "upper deviation limit when deviations were found",
+   "expect": "audit.control_sample_result"
+  },
+  {
+   "query": "monetary unit sampling interval",
+   "expect": "audit.monetary_sample_size"
+  },
+  {
+   "query": "tainting and upper misstatement limit",
+   "expect": "audit.monetary_sample_result"
+  },
+  {
+   "query": "project the sample error to the population",
+   "expect": "audit.project_misstatement"
+  },
+  {
+   "query": "rollover and iron curtain methods",
+   "expect": "audit.misstatements"
+  },
+  {
+   "query": "qualified or adverse opinion",
+   "expect": "audit.opinion"
+  },
+  {
+   "query": "fact discovered after the audit report was issued",
+   "expect": "audit.subsequent_event"
+  },
+  {
+   "query": "how long must audit working papers be retained",
+   "expect": "audit.file_deadline"
+  },
+  {
+   "query": "benford's law first digit test",
+   "expect": "audit.data_tests"
+  },
+  {
+   "query": "inherent limitations of an audit",
+   "expect": "audit.basics"
+  },
+  {
+   "query": "responsibilities of management and auditor",
+   "expect": "audit.responsibilities"
+  },
+  {
+   "query": "elements of an assurance engagement",
+   "expect": "audit.assurance"
+  },
+  {
+   "query": "sustainability assurance issa 5000",
+   "expect": "audit.sustainability_assurance"
+  },
+  {
+   "query": "audit assertions and evidence",
+   "expect": "audit.evidence"
+  },
+  {
+   "query": "contents of an engagement letter",
+   "expect": "audit.engagement_terms"
+  },
+  {
+   "query": "isqm 1 quality management",
+   "expect": "audit.quality"
+  },
+  {
+   "query": "removal of an auditor",
+   "expect": "audit.appointment"
+  },
+  {
+   "query": "self-review threat to auditor independence",
+   "expect": "audit.ethics"
+  },
+  {
+   "query": "overall audit strategy and audit plan",
+   "expect": "audit.planning"
+  },
+  {
+   "query": "permanent and current audit file",
+   "expect": "audit.documentation"
+  },
+  {
+   "query": "audit risks and responses in a scenario",
+   "expect": "audit.risk_response"
+  },
+  {
+   "query": "qualitative materiality",
+   "expect": "audit.materiality_concepts"
+  },
+  {
+   "query": "fraud triangle and fraud risk factors",
+   "expect": "audit.fraud"
+  },
+  {
+   "query": "positive and negative confirmation",
+   "expect": "audit.confirmations"
+  },
+  {
+   "query": "substantive analytical procedures",
+   "expect": "audit.analytical_procedures"
+  },
+  {
+   "query": "sampling risk and non-sampling risk",
+   "expect": "audit.sampling"
+  },
+  {
+   "query": "audit procedures for payroll expense",
+   "expect": "audit.procedures_income"
+  },
+  {
+   "query": "audit procedures at a stock count",
+   "expect": "audit.procedures_position"
+  },
+  {
+   "query": "walkthrough test versus test of controls",
+   "expect": "audit.internal_control"
+  },
+  {
+   "query": "controls in the purchase cycle",
+   "expect": "audit.cycles"
+  },
+  {
+   "query": "caats test data and audit software",
+   "expect": "audit.computer_tools"
+  },
+  {
+   "query": "using the work of an auditor's expert",
+   "expect": "audit.using_others"
+  },
+  {
+   "query": "audit of related party transactions",
+   "expect": "audit.related_parties"
+  },
+  {
+   "query": "procedures for subsequent events",
+   "expect": "audit.subsequent_events"
+  },
+  {
+   "query": "management refuses to sign the representation letter",
+   "expect": "audit.representations"
+  },
+  {
+   "query": "going concern indicators",
+   "expect": "audit.going_concern"
+  },
+  {
+   "query": "judgmental misstatement and factual misstatement",
+   "expect": "audit.misstatement_types"
+  },
+  {
+   "query": "emphasis of matter paragraph",
+   "expect": "audit.report"
+  },
+  {
+   "query": "difference between audit and review engagement",
+   "expect": "audit.review"
+  }
+ ],
+ "out_of_scope": []
+}

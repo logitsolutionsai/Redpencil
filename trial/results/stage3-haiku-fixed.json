@@ -1,0 +1,557 @@
+[
+ {
+  "id": "S14",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "want": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "leveraged buyout equity return with cash sweep debt repayment and exit value"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "mergers.leveraged_buyout",
+     "inputs": {
+      "price": 600,
+      "debt": 360,
+      "yearly_cash_before_interest": [
+       95,
+       105,
+       118,
+       126,
+       140
+      ],
+      "interest_rate_percent": 9,
+      "exit_value": 780,
+      "tax_rate_percent": 25
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.6,
+  "cost_usd": 0.00135924,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The sponsor's equity at exit is about 939.69, and the yearly return on equity is about 31.39%.\n\n**Equity invested:** 600 price − 360 debt = 240.\n\n**Debt paydown (interest is after the 25% tax shield, so after-tax interest = interest × 0.75):**\n\n| Year | Interest | Cash after interest | Debt repaid | Debt left |\n|---|---|---|---|---|\n| 1 | 32.40 | 70.70 | 70.70 | 289.30 |\n| 2 | 26.04 | 85.47 | 85.47 | 203.83 |\n| 3 | 18.34 | 104.24 | 104.24 | 99.59 |\n| 4 | 8.96 | 119.28 | 99.59 | 0 |\n| 5 | 0 | 140.00 | 0 | 0 |\n\nIn year 4 the loan is cleared with 19.69 to spare, which stays in the company. Year 5's cash of 140 also stays.\n\n**Equity at exit:** sale price 780 − debt 0 + retained cash (19.69 + 140 = 159.69) = 939.69.\n\n**Return:** the money multiple is 939.69 / 240 = 3.915×. With no interim distributions, the yearly return is 3.915^(1/5) − 1 = 31.39%.\n\n**Assumptions and sources:**\n- The 95–140 cash flows are already after operating tax, and interest saves tax at 25%.\n- No dividends before exit, and cash left after the loan is repaid earns no interest.\n- Calculated with the `mergers.leveraged_buyout` rule (corporate finance theory, universal). This rule has not been reviewed by an accountant.\n\nANSWER: {\"equity_at_exit\": 939.69, \"return_percent\": 31.39}"
+ },
+ {
+  "id": "S21",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "want": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IESBA long association key audit partner rotation cooling-off period"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.partner_rotation",
+     "inputs": {
+      "rules": "iesba",
+      "engagement_partner_years": 4,
+      "quality_reviewer_years": 2,
+      "other_partner_years": 0
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.6,
+  "cost_usd": 0.0016384499999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Answer: 1 more year as a key audit partner, then 5 years away.**\n\n**Steps**\n- Under the IESBA Code (section 540), a key audit partner on a public interest entity may serve at most 7 years in total, across any key audit partner role.\n- The person has already served 4 years as engagement partner and 2 as engagement quality reviewer, with no break. That is 6 years, leaving 1 year (7 − 6).\n- Once the 7-year limit is reached, the cooling-off period applies. The engine applies the longest period for the combined service: 4 years as engagement partner means 5 years away, and the 2 years as quality reviewer count toward the same period. So the person must stay away for 5 years.\n\n**Assumptions and sources**\n- The client is a public interest entity (the question says \"listed\"), so the 7-year limit applies.\n- No earlier break in service, so the count is not restarted.\n- Local law may be stricter than the Code.\n- The engine rule is `audit.partner_rotation` (IESBA Code section 540). It has not been reviewed by an accountant, so check it before relying on it.\n\nANSWER: {\"years_left\": 1.00, \"years_away\": 5.00}"
+ },
+ {
+  "id": "S24",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "want": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "section 163(j) business interest expense limitation adjusted taxable income"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest_limit",
+     "inputs": {
+      "tax_year": 2025,
+      "income_before_interest": 1000000,
+      "interest_expense": 600000,
+      "interest_income": 50000,
+      "depreciation": 400000,
+      "small_business": false
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.7,
+  "cost_usd": 0.00123598,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The corporation can deduct **$470,000** of its 2025 business interest, and **$130,000** is carried forward.\n\n**Steps**\n\n1. **Adjusted taxable income (ATI):** $1,000,000 + $400,000 depreciation added back = **$1,400,000**. For tax years beginning after 2024, ATI adds back depreciation and amortization again.\n2. **Limit:** $50,000 business interest income + 30% × $1,400,000 ($420,000) = **$470,000**.\n3. **Deductible:** the lower of interest expense ($600,000) and the limit ($470,000) = **$470,000**.\n4. **Carryforward:** $600,000 − $470,000 = **$130,000**, carried forward with no time limit.\n\n**Assumptions**\n- The company is not a small business under section 448(c), so the exemption doesn't apply. The problem says it is not exempt.\n- The $1,000,000 is taxable income before any business interest, and it has no other adjustments.\n- No floor plan financing interest, and no carryforward from earlier years.\n\n**Sources:** IRC §163(j) and §448(c); Form 8990 instructions; Public Law 119-21. The engine's `us_tax.interest_limit` rule returned this result as `ok`, but no accountant has reviewed the rule.\n\nANSWER: {\"deductible\": 470000.00, \"carried_forward\": 130000.00}"
+ },
+ {
+  "id": "S14",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "want": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "leveraged buyout debt paydown equity return with cash sweep and interest tax shield"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "mergers.leveraged_buyout"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "mergers.leveraged_buyout",
+     "inputs": {
+      "price": 600,
+      "debt": 360,
+      "yearly_cash_before_interest": [
+       95,
+       105,
+       118,
+       126,
+       140
+      ],
+      "interest_rate_percent": 9,
+      "exit_value": 780,
+      "tax_rate_percent": 25
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.9,
+  "cost_usd": 0.00188631,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Equity at exit is **939.69** and the yearly return on equity is **31.39%**.\n\n**Method:** I used the leveraged buyout rule (`mergers.leveraged_buyout`). It is not framework-sensitive and is marked as not yet reviewed by an accountant.\n\n**Inputs:** price 600, debt 360, equity invested 240, interest 9%, tax rate 25%, cash before interest 95, 105, 118, 126, 140, exit value 780.\n\n**Debt paydown (each year: interest × 0.75 is the after-tax cost, and all remaining cash repays debt):**\n\n| Year | Interest | Cash after interest | Debt repaid | Debt left |\n|---|---|---|---|---|\n| 1 | 32.40 | 70.70 | 70.70 | 289.30 |\n| 2 | 26.04 | 85.47 | 85.47 | 203.83 |\n| 3 | 18.34 | 104.24 | 104.24 | 99.59 |\n| 4 | 8.96 | 119.28 | 99.59 | 0 |\n| 5 | 0 | 140.00 | 0 | 0 |\n\n**Exit:** Year 4 leaves 19.69 of cash after the loan is cleared, and year 5 adds 140, so cash in the company is 159.69. Equity at exit = 780 − 0 debt + 159.69 cash = 939.69.\n\n**Return:** The money multiple is 939.69 / 240 = 3.915×. Over 5 years, the compound annual return is 31.39%. This is the engine's `yearly_return_percent`, which I read as the annual compound (IRR-style) rate.\n\n**Assumptions:** No dividends before exit, cash kept after the loan is repaid earns nothing, and the 25% tax rate applies to interest.\n\nANSWER: {\"equity_at_exit\": 939.69, \"return_percent\": 31.39}"
+ },
+ {
+  "id": "S21",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "want": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IESBA key audit partner rotation cooling-off period engagement quality reviewer"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.partner_rotation",
+     "inputs": {
+      "rules": "iesba",
+      "engagement_partner_years": 4,
+      "quality_reviewer_years": 2,
+      "other_partner_years": 0
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 7.2,
+  "cost_usd": 0.00097008,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The person may serve **1 more year** as a key audit partner, then must stay away for **5 years**.\n\n**Steps**\n- Under the IESBA Code (section 540), a key audit partner on a public interest entity may serve at most 7 years in total across key audit partner roles.\n- Served: 4 years as engagement partner + 2 years as engagement quality reviewer = 6 years, so 7 − 6 = 1 year left.\n- Cooling-off: the engine applies 5 years away, because the 4 years as engagement partner count toward the longer period. The 2 years as quality reviewer would alone require only 3 years away.\n- Since the roles were unbroken, there was no break in the count.\n\n**Assumptions and caveats**\n- The client is a public interest entity (listed companies are in scope).\n- Local law can be stricter, and the rule is not yet reviewed by an accountant, so check local requirements before relying on this.\n- Source: IESBA Code section 540 (the engine's US SEC equivalent is S-X Rule 2-01(c)(6), which I did not apply here).\n\nANSWER: {\"years_left\": 1.00, \"years_away\": 5.00}"
+ },
+ {
+  "id": "S24",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "want": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "section 163(j) business interest expense limitation adjusted taxable income carryforward"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest_limit",
+     "inputs": {
+      "tax_year": 2025,
+      "income_before_interest": 1000000,
+      "interest_expense": 600000,
+      "interest_income": 50000,
+      "depreciation": 400000,
+      "small_business": false
+     },
+     "as_of": "2026-12-26",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.0,
+  "cost_usd": 0.00146634,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The corporation can deduct **$470,000** of its 2025 interest expense and carries forward **$130,000**.\n\n**Steps (section 163(j), 30% limit, 2025 tax year):**\n\n1. **Adjusted taxable income (ATI):** $1,000,000 taxable income before interest + $400,000 depreciation add-back = **$1,400,000**. Depreciation is added back for 2025 because the rule uses the EBITDA-style base that applies from 2025.\n2. **Deduction limit:** business interest income $50,000 + 30% × $1,400,000 ($420,000) = **$470,000**.\n3. **Interest expense of $600,000 exceeds the limit,** so the deduction is $470,000.\n4. **Carryforward:** $600,000 − $470,000 = **$130,000**, carried forward with no time limit.\n\n**Assumptions:**\n- The $1,000,000 excludes business interest, and the $50,000 of interest income is outside it, as the problem states.\n- The company is not a small business exempt under section 448(c), and no floor plan interest applies.\n- No carryforward from earlier years is involved.\n\n**Sources:** IRC §163(j) and §448(c); Form 8990 instructions; Public Law 119-21. The engine's rule `us_tax.interest_limit` is marked as not yet reviewed by an accountant.\n\nANSWER: {\"deductible\": 470000.00, \"carried_forward\": 130000.00}"
+ },
+ {
+  "id": "S14",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "want": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "leveraged buyout equity return with cash sweep debt repayment and exit proceeds"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "mergers.leveraged_buyout",
+     "inputs": {
+      "price": 600,
+      "debt": 360,
+      "yearly_cash_before_interest": [
+       95,
+       105,
+       118,
+       126,
+       140
+      ],
+      "interest_rate_percent": 9,
+      "exit_value": 780,
+      "tax_rate_percent": 25
+     },
+     "as_of": "2026-12-26"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.5,
+  "cost_usd": 0.00182275,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** Equity at exit is **939.69**, and the yearly return on equity is **31.39%**.\n\n**Steps (from the `mergers.leveraged_buyout` rule, status ok):**\n- Equity invested = 600 − 360 = 240.\n- Each year, interest is 9% of the opening loan, and the after-tax cost is interest × (1 − 25%). All remaining cash repays the loan.\n\n| Year | Interest | Cash after interest | Debt repaid | Debt left |\n|---|---|---|---|---|\n| 1 | 32.40 | 70.70 | 70.70 | 289.30 |\n| 2 | 26.04 | 85.47 | 85.47 | 203.83 |\n| 3 | 18.34 | 104.24 | 104.24 | 99.59 |\n| 4 | 8.96 | 119.28 | 99.59 | 0 |\n| 5 | 0 | 140.00 | 0 | 0 |\n\n- In year 4, the loan is fully repaid and 19.69 of cash is left over. That cash stays in the company, as does all of year 5's cash of 140.\n- Cash in the company at exit = 19.69 + 140 = 159.69.\n- Equity at exit = 780 − 0 debt + 159.69 = 939.69.\n- Money multiple = 939.69 / 240 = 3.92×.\n- Yearly return = 3.915^(1/5) − 1 = 31.39%. This is the same as the IRR, since there are no interim distributions.\n\n**Assumptions:**\n- The cash flows are already after tax on operations, so only the interest tax shield is added.\n- Interest is calculated on the opening loan balance each year.\n- No dividends are paid before exit, and cash left after repayment earns no interest.\n- No fees or management equity are included.\n\nThe rule is marked as not reviewed by an accountant.\n\nANSWER: {\"equity_at_exit\": 939.69, \"return_percent\": 31.39}"
+ },
+ {
+  "id": "S21",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "want": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IESBA long association key audit partner rotation cooling-off listed entity"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.partner_rotation",
+     "inputs": {
+      "rules": "iesba",
+      "engagement_partner_years": 4,
+      "quality_reviewer_years": 2,
+      "other_partner_years": 0
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 13.4,
+  "cost_usd": 0.00156601,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The person may serve **1 more year** as a key audit partner, and must then stay away for **5 years**.\n\n**Steps**\n- Under the IESBA Code (section 540), a key audit partner of a listed entity may serve at most 7 cumulative years in any key audit partner role. The engine counts the 4 years as engagement partner and the 2 years as engagement quality reviewer together: 6 years served, so 1 year is left.\n- After the 7-year limit, the cooling-off period is 5 years. The engine applies this because 4 years of the service was as engagement partner, and the time away depends on that mix, not on the last role held.\n\n**Assumptions and sources**\n- The client is a public interest entity (listed), and the 2 years as quality reviewer were continuous with the 4 years as engagement partner, with no break.\n- Source: IESBA Code section 540 (via the `audit.partner_rotation` rule). The rule has not been reviewed by an accountant, so check it against the current Code and any stricter local law before relying on it.\n\nANSWER: {\"years_left\": 1.00, \"years_away\": 5.00}"
+ },
+ {
+  "id": "S24",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "want": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "section 163(j) business interest expense limitation carryforward"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest_limit",
+     "inputs": {
+      "tax_year": 2025,
+      "income_before_interest": 1000000,
+      "interest_expense": 600000,
+      "interest_income": 50000,
+      "depreciation": 400000,
+      "small_business": false
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-26"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.4,
+  "cost_usd": 0.0012903100000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The corporation can deduct **$470,000** of its 2025 business interest and carry forward **$130,000**.\n\n**Steps**\n1. Adjusted taxable income (ATI) = taxable income before interest $1,000,000 + depreciation added back $400,000 = **$1,400,000**.\n2. Limit = business interest income $50,000 + 30% × ATI $1,400,000 = $50,000 + $420,000 = **$470,000**.\n3. Interest expense of $600,000 exceeds the limit, so the deduction is $470,000.\n4. Disallowed interest carried forward = $600,000 − $470,000 = **$130,000**. Carryforwards have no time limit.\n\n**Assumptions**\n- The depreciation add-back applies because the problem's 2025 rules use the EBITDA-style ATI (the engine cites Public Law 119-21 for this).\n- The company is not a small business exempt from 163(j), as the problem states. Average gross receipts were not given, so I treated it as not exempt.\n- No floor plan interest, and no other ATI adjustments apply.\n\n**Source:** `us_tax.interest_limit` (IRC 163(j) and 448(c); Form 8990 instructions; Public Law 119-21). This rule has not been reviewed by an accountant, so check it before relying on it.\n\nANSWER: {\"deductible\": 470000.00, \"carried_forward\": 130000.00}"
+ }
+]

@@ -1,0 +1,448 @@
+{
+ "about": "Hand-worked problems for CAF-3 (data, systems and risks).",
+ "cases": [
+  {
+   "id": "CAF-3-001",
+   "outcome": "CAF-3.A5",
+   "rule": "data.normal_form",
+   "problem": "Order lines: order and product decide quantity; order decides customer and date; customer decides city; product decides price.",
+   "inputs": {
+    "fields": [
+     "order",
+     "product",
+     "quantity",
+     "customer",
+     "date",
+     "city",
+     "price"
+    ],
+    "dependencies": [
+     {
+      "from": [
+       "order",
+       "product"
+      ],
+      "to": [
+       "quantity"
+      ]
+     },
+     {
+      "from": [
+       "order"
+      ],
+      "to": [
+       "customer",
+       "date"
+      ]
+     },
+     {
+      "from": [
+       "customer"
+      ],
+      "to": [
+       "city"
+      ]
+     },
+     {
+      "from": [
+       "product"
+      ],
+      "to": [
+       "price"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "candidate_keys.0.0": "order",
+    "candidate_keys.0.1": "product",
+    "normal_form": "1NF",
+    "third_normal_form_tables.0.key.0": "order",
+    "third_normal_form_tables.2.fields.1": "city"
+   }
+  },
+  {
+   "id": "CAF-3-002",
+   "outcome": "CAF-3.A5",
+   "rule": "data.normal_form",
+   "problem": "Employee number decides name and department; department decides manager.",
+   "inputs": {
+    "fields": [
+     "emp",
+     "name",
+     "dept",
+     "manager"
+    ],
+    "dependencies": [
+     {
+      "from": [
+       "emp"
+      ],
+      "to": [
+       "name",
+       "dept"
+      ]
+     },
+     {
+      "from": [
+       "dept"
+      ],
+      "to": [
+       "manager"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "normal_form": "2NF",
+    "breaks_3nf.0": "dept -> manager"
+   }
+  },
+  {
+   "id": "CAF-3-003",
+   "outcome": "CAF-3.A5",
+   "rule": "data.normal_form",
+   "tag": "edge",
+   "problem": "Street and city decide postcode; postcode decides city.",
+   "inputs": {
+    "fields": [
+     "street",
+     "city",
+     "postcode"
+    ],
+    "dependencies": [
+     {
+      "from": [
+       "street",
+       "city"
+      ],
+      "to": [
+       "postcode"
+      ]
+     },
+     {
+      "from": [
+       "postcode"
+      ],
+      "to": [
+       "city"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "normal_form": "3NF",
+    "breaks_bcnf.0": "postcode -> city",
+    "candidate_keys.1.1": "postcode"
+   }
+  },
+  {
+   "id": "CAF-3-004",
+   "outcome": "CAF-3.A5",
+   "rule": "data.normal_form",
+   "problem": "Customer number decides everything.",
+   "inputs": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "dependencies": [
+     {
+      "from": [
+       "id"
+      ],
+      "to": [
+       "name"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "normal_form": "BCNF"
+   }
+  },
+  {
+   "id": "CAF-3-005",
+   "outcome": "CAF-3.A5",
+   "rule": "data.normal_form",
+   "tag": "edge",
+   "problem": "A dependency names a field that is not in the table.",
+   "inputs": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "dependencies": [
+     {
+      "from": [
+       "id"
+      ],
+      "to": [
+       "email"
+      ]
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-3-006",
+   "outcome": "CAF-3.B9",
+   "rule": "data.model_quality",
+   "problem": "A fraud model: 40 frauds found, 10 false alarms, 20 missed, 930 rightly passed.",
+   "inputs": {
+    "true_positive": 40,
+    "false_positive": 10,
+    "false_negative": 20,
+    "true_negative": 930
+   },
+   "expected": {
+    "accuracy_percent": 97,
+    "precision_percent": 80,
+    "recall_percent": 66.666667,
+    "f1_percent": 72.727273
+   }
+  },
+  {
+   "id": "CAF-3-007",
+   "outcome": "CAF-3.B9",
+   "rule": "data.model_quality",
+   "tag": "edge",
+   "problem": "A model that never reports fraud: 0, 0, 10, 990.",
+   "inputs": {
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 10,
+    "true_negative": 990
+   },
+   "expected": {
+    "accuracy_percent": 99,
+    "precision_percent": null,
+    "recall_percent": 0
+   }
+  },
+  {
+   "id": "CAF-3-008",
+   "outcome": "CAF-3.B7",
+   "rule": "systems.investment_return",
+   "problem": "A system costs 1,000 now and 100 a year for 3 years, and saves 600 a year. Rate 10%.",
+   "inputs": {
+    "costs": [
+     1000,
+     100,
+     100,
+     100
+    ],
+    "benefits": [
+     0,
+     600,
+     600,
+     600
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "total_cost_of_ownership": 1300,
+    "return_on_investment_percent": 38.461538,
+    "payback_years": 2,
+    "npv": 243.43
+   }
+  },
+  {
+   "id": "CAF-3-009",
+   "outcome": "CAF-3.B7",
+   "rule": "systems.investment_return",
+   "tag": "edge",
+   "problem": "Costs 100 now and 10 a year. Benefits 30 a year for 2 years.",
+   "inputs": {
+    "costs": [
+     100,
+     10,
+     10
+    ],
+    "benefits": [
+     0,
+     30,
+     30
+    ]
+   },
+   "expected": {
+    "net_benefit": -60,
+    "return_on_investment_percent": -50,
+    "payback_years": null
+   }
+  },
+  {
+   "id": "CAF-3-010",
+   "outcome": "CAF-3.B2",
+   "rule": "systems.availability",
+   "problem": "Two web servers at 99% each in front of one database at 99.9%.",
+   "inputs": {
+    "parts": [
+     {
+      "name": "Web",
+      "availability_percent": 99,
+      "copies": 2
+     },
+     {
+      "name": "Database",
+      "availability_percent": 99.9
+     }
+    ]
+   },
+   "expected": {
+    "system_availability_percent": 99.89001,
+    "expected_downtime_hours": 9.635124
+   }
+  },
+  {
+   "id": "CAF-3-011",
+   "outcome": "CAF-3.C1",
+   "rule": "systems.availability",
+   "problem": "A server fails every 990 hours on average and takes 10 hours to repair. Downtime in 1,000 hours?",
+   "inputs": {
+    "parts": [
+     {
+      "name": "Server",
+      "hours_between_failures": 990,
+      "hours_to_repair": 10
+     }
+    ],
+    "hours_in_period": 1000
+   },
+   "expected": {
+    "system_availability_percent": 99,
+    "expected_downtime_hours": 10
+   }
+  },
+  {
+   "id": "CAF-3-012",
+   "outcome": "CAF-3.C2",
+   "rule": "security.loss_expectancy",
+   "problem": "Data worth 200,000. An attack costs 40% and comes once in 4 years. A control for 5,000 a year halves the rate.",
+   "inputs": {
+    "asset_value": 200000,
+    "exposure_percent": 40,
+    "times_a_year": 0.25,
+    "control": {
+     "yearly_cost": 5000,
+     "times_a_year": 0.125
+    }
+   },
+   "expected": {
+    "single_loss": 80000,
+    "yearly_loss": 20000,
+    "yearly_loss_with_control": 10000,
+    "yearly_value_of_control": 5000,
+    "worth_buying": true
+   }
+  },
+  {
+   "id": "CAF-3-013",
+   "outcome": "CAF-3.C4",
+   "rule": "security.loss_expectancy",
+   "tag": "edge",
+   "problem": "A control costs exactly what it saves.",
+   "inputs": {
+    "asset_value": 1000,
+    "exposure_percent": 50,
+    "times_a_year": 1,
+    "control": {
+     "yearly_cost": 250,
+     "exposure_percent": 25
+    }
+   },
+   "expected": {
+    "yearly_value_of_control": 0,
+    "worth_buying": false
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "normalise a table to 3nf",
+   "expect": "data.normal_form"
+  },
+  {
+   "query": "precision and recall from a confusion matrix",
+   "expect": "data.model_quality"
+  },
+  {
+   "query": "return on investment of a new it system",
+   "expect": "systems.investment_return"
+  },
+  {
+   "query": "server uptime and downtime with redundancy",
+   "expect": "systems.availability"
+  },
+  {
+   "query": "annualized loss expectancy",
+   "expect": "security.loss_expectancy"
+  },
+  {
+   "query": "structured and unstructured data",
+   "expect": "data.types_sources"
+  },
+  {
+   "query": "data classification and retention policy",
+   "expect": "data.governance"
+  },
+  {
+   "query": "descriptive versus predictive analytics",
+   "expect": "data.analytics"
+  },
+  {
+   "query": "volume velocity variety",
+   "expect": "data.big_data"
+  },
+  {
+   "query": "etl into a data warehouse",
+   "expect": "data.databases"
+  },
+  {
+   "query": "types of dbms relational and nosql",
+   "expect": "data.dbms"
+  },
+  {
+   "query": "it architecture client server",
+   "expect": "systems.architecture"
+  },
+  {
+   "query": "system changeover parallel running or pilot",
+   "expect": "systems.applying_ict"
+  },
+  {
+   "query": "general and application it controls",
+   "expect": "systems.controls"
+  },
+  {
+   "query": "erp modules and benefits",
+   "expect": "systems.erp"
+  },
+  {
+   "query": "saas paas iaas",
+   "expect": "systems.cloud"
+  },
+  {
+   "query": "cobit framework",
+   "expect": "systems.governance"
+  },
+  {
+   "query": "how does blockchain work",
+   "expect": "systems.emerging_technology"
+  },
+  {
+   "query": "difference between machine learning and deep learning",
+   "expect": "systems.ai"
+  },
+  {
+   "query": "disaster recovery rto and rpo",
+   "expect": "systems.it_risk"
+  },
+  {
+   "query": "iso 27001 information security management system",
+   "expect": "security.management"
+  }
+ ],
+ "out_of_scope": []
+}

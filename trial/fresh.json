@@ -1,0 +1,46 @@
+[
+ {
+  "id": "N1",
+  "topic": "depreciation",
+  "problem": "A press was bought on 1 July 2024 for 52,000. Delivery cost 1,500, operator training 3,200, the first year's insurance 1,100 and installation 2,500. Its residual value is 4,000 and its life is 8 years, using straight-line depreciation charged monthly. The year ends on 31 December. Find the carrying amount at 31 December 2026.",
+  "answer": {
+   "carrying_amount": 39750
+  }
+ },
+ {
+  "id": "N2",
+  "topic": "errors",
+  "problem": "A trial balance had debits of 98,400 and credits of 99,360, and the difference was put in a suspense account. Draft profit was 31,000. These errors were found: (a) rent of 760 was entered in the cash book but not posted to the ledger; (b) the purchases account was under-debited by 470, though suppliers' accounts were right; (c) the wages account was over-debited by 270, though the cash book was right; (d) the owner's personal spending of 600 was debited to office expenses. Find the corrected profit and the suspense balance left after the corrections.",
+  "answer": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  }
+ },
+ {
+  "id": "N3",
+  "topic": "receivables",
+  "problem": "Receivables are 150,000 before writing off a bad debt of 2,000. Lunn owes 8,000 of the total: allow for 25% of that balance. Allow 2.5% of all other customers' balances after the write-off, leaving Lunn out completely. The opening allowance was 6,100. During the year 900 was received for a debt written off two years ago. Find the closing allowance and the net expense for the year.",
+  "answer": {
+   "closing_allowance": 5500,
+   "expense": 500
+  }
+ },
+ {
+  "id": "N4",
+  "topic": "inventory",
+  "problem": "Under US GAAP, a business uses LIFO. Opening inventory is 80 units at 9.00. It then buys 120 at 10.00, sells 90, buys 150 at 11.50 and sells 140, in that order. Find cost of goods sold under (i) a perpetual system and (ii) a periodic system.",
+  "answer": {
+   "perpetual": 2510,
+   "periodic": 2525
+  }
+ },
+ {
+  "id": "N5",
+  "topic": "depreciation",
+  "problem": "Under US GAAP, equipment was bought on the first day of the year for 45,000. Freight was 3,000 and training staff to use it cost 1,500. It has a life of 5 years and a salvage value of 3,000. Use the sum-of-the-years'-digits method. Find the depreciation for year 2 and the book value at the end of year 2.",
+  "answer": {
+   "year_2": 12000,
+   "book_value": 21000
+  }
+ }
+]

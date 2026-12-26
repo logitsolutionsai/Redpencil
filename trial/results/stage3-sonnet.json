@@ -1,0 +1,2425 @@
+[
+ {
+  "id": "S1",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "goodwill": 130,
+   "gain": 60
+  },
+  "want": {
+   "goodwill": 130.0,
+   "gain": 60.0
+  },
+  "calls": [],
+  "seconds": 5.0,
+  "cost_usd": 0.008066,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Gain on the earlier holding**\n\nWhen P gains control, IFRS 3 requires the previously held 30% interest to be remeasured to its acquisition-date fair value. The gain goes to profit or loss.\n\nGain = 420 − 360 = **60**\n\n**Goodwill**\n\nThe NCI is 100% − 30% − 40% = 30%, measured at its share of net assets: 30% × 1,300 = 390.\n\n| Component | Amount |\n|---|---|\n| Consideration for the additional 40% | 620 |\n| Fair value of the previously held 30% | 420 |\n| Non-controlling interest | 390 |\n| Less: fair value of identifiable net assets | (1,300) |\n| **Goodwill** | **130** |\n\nThe question gives no other comprehensive income balances relating to the associate. Any such balances would be reclassified to profit or loss or transferred within equity, as if P had disposed of the interest, which could change the total amount reported in profit or loss. I have assumed there are none.\n\nANSWER: {\"goodwill\": 130, \"gain\": 60}"
+ },
+ {
+  "id": "S1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "goodwill": 130,
+   "gain": 60
+  },
+  "want": {
+   "goodwill": 130.0,
+   "gain": 60.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "business combination achieved in stages, goodwill and remeasurement of previously held interest"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "group.step_acquisition",
+     "framework": "ifrs",
+     "inputs": {
+      "earlier_percent": 30,
+      "earlier_kind": "associate",
+      "earlier_carrying_amount": 360,
+      "earlier_fair_value": 420,
+      "bought_percent": 40,
+      "price_paid": 620,
+      "net_assets_fair_value": 1300,
+      "nci_method": "proportionate"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.6,
+  "cost_usd": 0.0321085,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Goodwill is 130 and the gain on the earlier holding is 60**, recognised in profit or loss.\n\nP now holds 70% (30% + 40%), so it has control. This is a business combination achieved in stages (IFRS 3.41–42).\n\n**Gain on the earlier 30% holding**\n\nThe associate is remeasured to fair value on the day control is gained: 420 − 360 = **60**.\n\n**Goodwill**\n\n| Item | Amount |\n|---|---|\n| Price paid for the additional 40% | 620 |\n| Fair value of the earlier 30% | 420 |\n| Non-controlling interest (30% × 1,300) | 390 |\n| Less identifiable net assets | (1,300) |\n| **Goodwill** | **130** |\n\n**Journal entry on consolidation**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Net assets of S | 1,300 | |\n| Goodwill | 130 | |\n| Cash or shares issued | | 620 |\n| Investment in associate | | 360 |\n| Non-controlling interest | | 390 |\n| Gain in profit or loss | | 60 |\n\n**Assumptions**\n- The question mentions no other comprehensive income (OCI) on the associate, such as translation differences. Any such amount that can be reclassified would also move to profit or loss and change the gain.\n- Acquisition costs, if any, are expensed.\n\nThe finance engine calculated these figures, and debits equal credits. No accountant has reviewed the engine's rule.\n\nANSWER: {\"goodwill\": 130, \"gain\": 60}"
+ },
+ {
+  "id": "S2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "year_2": 102000,
+   "year_3": 104700
+  },
+  "want": {
+   "year_2": 102000.0,
+   "year_3": 104700.0
+  },
+  "calls": [],
+  "seconds": 5.5,
+  "cost_usd": 0.008238,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Employees expected to vest (actual at year 3) | 400 − 20 − 40 = 340 | 400 − 20 − 25 − 15 = 340 | 400 − 20 − 25 − 12 = 343 |\n| Total expected cost (employees × 100 × 9) | 306,000 | 306,000 | 308,700 |\n| Fraction of vesting period served | 1/3 | 2/3 | 3/3 |\n| Cumulative expense | 102,000 | 204,000 | 308,700 |\n| **Expense for the year** | 102,000 | **102,000** | **104,700** |\n\nUnder IFRS 2, the service condition is reflected by revising the number of options expected to vest. The grant-date fair value of 9 is not remeasured. Each year's expense is the cumulative amount to date less the amount already recognised.\n\nANSWER: {\"year_2\": 102000, \"year_3\": 104700}"
+ },
+ {
+  "id": "S2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "year_2": 102000,
+   "year_3": 104700
+  },
+  "want": {
+   "year_2": 102000.0,
+   "year_3": 104700.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "share-based payment equity-settled share options service condition cumulative expense by year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "share_payment.equity_settled",
+     "framework": "ifrs",
+     "inputs": {
+      "employees": 400,
+      "instruments_each": 100,
+      "fair_value": 9,
+      "vesting_years": 3,
+      "years": [
+       {
+        "left": 20,
+        "expected_to_leave": 40
+       },
+       {
+        "left": 25,
+        "expected_to_leave": 15
+       },
+       {
+        "left": 12,
+        "expected_to_leave": 0
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.8,
+  "cost_usd": 0.0252396,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Year 2 expense is 102,000 and year 3 expense is 104,700** (IFRS 2, equity-settled).\n\nThe charge each year is the cumulative cost to date less the amount already recognised. The cumulative cost is the number of employees expected to vest × 100 options × 9 × the fraction of the 3-year vesting period that has passed.\n\n| Year | Employees expected to vest | Cumulative expense | Expense for the year |\n|---|---|---|---|\n| 1 | 400 − 20 − 40 = 340 | 340 × 100 × 9 × 1/3 = 102,000 | 102,000 |\n| 2 | 400 − 20 − 25 − 15 = 340 | 340 × 100 × 9 × 2/3 = 204,000 | **102,000** |\n| 3 | 400 − 20 − 25 − 12 = 343 (actual) | 343 × 100 × 9 = 308,700 | **104,700** |\n\nYear 3 entry: debit staff costs 104,700, credit equity (share-based payment) 104,700.\n\n**Assumptions**\n- The \"expected to leave\" figures (40 in year 1 and 15 in year 2) are the further leavers still expected before vesting, as at each year end.\n- The grant-date fair value of 9 is not remeasured.\n\n**Source:** IFRS 2.10–29. The finance engine's rule for this calculation has not been reviewed by an accountant.\n\nANSWER: {\"year_2\": 102000, \"year_3\": 104700}"
+ },
+ {
+  "id": "S3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "profit_or_loss": 498,
+   "oci_loss": 52
+  },
+  "want": {
+   "profit_or_loss": 498.0,
+   "oci_loss": 52.0
+  },
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.0072180000000000005,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under IAS 19, profit or loss includes service cost and net interest. Remeasurements go to OCI.\n\n**Profit or loss**\n- Current service cost: 450\n- Net interest: 6% × (5,000 − 4,200) = 48\n- Total: **498**\n\nThis assumes no contributions or benefit payments during the year affect the interest calculation, which is consistent with both occurring at year end. The question's \"at the year end\" covers the company's payment and, as read here, the benefit payments too.\n\n**Net deficit reconciliation**\n- Opening net deficit: 5,000 − 4,200 = 800\n- Add the profit or loss charge: 498\n- Less contributions: 500\n- Expected closing deficit: 798\n- Actual closing deficit: 5,600 − 4,750 = 850\n- Remeasurement loss in OCI: 850 − 798 = **52**\n\nBenefits paid reduce both the obligation and the assets equally, so they do not affect the net figure.\n\nANSWER: {\"profit_or_loss\": 498, \"oci_loss\": 52}"
+ },
+ {
+  "id": "S3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "profit_or_loss": 498,
+   "oci_loss": 52
+  },
+  "want": {
+   "profit_or_loss": 498.0,
+   "oci_loss": 52.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "defined benefit pension plan remeasurement, net interest, service cost (IAS 19)"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "employee.defined_benefit",
+     "framework": "ifrs",
+     "inputs": {
+      "opening_obligation": 5000,
+      "opening_assets": 4200,
+      "closing_obligation": 5600,
+      "closing_assets": 4750,
+      "discount_rate_percent": 6,
+      "current_service_cost": 450,
+      "contributions": 500,
+      "benefits_paid": 300
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.4,
+  "cost_usd": 0.0249026,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Under IFRS (IAS 19), the cost in profit or loss is 498 and the net remeasurement loss in OCI is 52.**\n\n**Profit or loss**\n\n| Item | Amount |\n|---|---|\n| Current service cost | 450 |\n| Interest on the obligation (6% × 5,000) | 300 |\n| Less interest income on plan assets (6% × 4,200) | (252) |\n| **Total cost** | **498** |\n\n**OCI**\n\n| Item | Amount |\n|---|---|\n| Expected closing obligation (5,000 + 450 + 300 − 300) | 5,450 |\n| Actuarial loss on the obligation (5,600 − 5,450) | 150 |\n| Actual return on assets (4,750 − 4,200 − 500 + 300) | 350 |\n| Less return already counted as interest income | (252) |\n| Gain on assets above interest | (98) |\n| **Net remeasurement loss (150 − 98)** | **52** |\n\n**Check:** the opening net liability of 800, plus the 498 cost and the 52 OCI loss, less the 500 contribution, gives 850. This matches the closing net liability (5,600 − 4,750).\n\n**Assumptions**\n- Contributions and benefits are paid at the year end, as the question states, so they carry no interest.\n- There is no past service cost, settlement or asset ceiling effect, since none is mentioned.\n\n**Source:** IAS 19.55–130. The figures come from the finance engine's `employee.defined_benefit` rule, which no accountant has reviewed.\n\nANSWER: {\"profit_or_loss\": 498, \"oci_loss\": 52}"
+ },
+ {
+  "id": "S4",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "exchange_difference": 87.5
+  },
+  "want": {
+   "exchange_difference": 87.5
+  },
+  "calls": [],
+  "seconds": 3.2,
+  "cost_usd": 0.00707,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Translate the net assets at the rates that apply to each component, then compare with the closing-rate translation.\n\n| Item | Foreign currency | Rate | Parent currency |\n|---|---|---|---|\n| Opening net assets | 800 | 1.20 | 960.00 |\n| Profit for the year | 150 | 1.25 | 187.50 |\n| Expected total | 950 | | 1,147.50 |\n| Closing net assets | 950 | 1.30 | 1,235.00 |\n\n**Exchange difference = 1,235.00 − 1,147.50 = 87.50 gain**\n\nThis splits into:\n- **Opening net assets:** 800 × (1.30 − 1.20) = 80.00\n- **Profit:** 150 × (1.30 − 1.25) = 7.50\n\nThis assumes the usual presentation-currency translation method (IAS 21 or ASC 830 current rate method), with profit translated at the average rate. Under that method, the gain goes to other comprehensive income.\n\nANSWER: {\"exchange_difference\": 87.50}"
+ },
+ {
+  "id": "S4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "exchange_difference": 87.5
+  },
+  "want": {
+   "exchange_difference": 87.5
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "foreign operation translation exchange difference on net assets (opening net assets and profit)"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "fx.foreign_subsidiary",
+     "framework": "ifrs",
+     "inputs": {
+      "opening_net_assets": 800,
+      "profit": 150,
+      "opening_rate": 1.2,
+      "average_rate": 1.25,
+      "closing_rate": 1.3
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.9,
+  "cost_usd": 0.0236349,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The exchange difference for the year is a gain of 87.50 in the parent's currency.**\n\n| Component | Calculation | Amount |\n|---|---|---|\n| Opening net assets, retranslated | 800 × (1.30 − 1.20) | 80.00 |\n| Profit, retranslated from average to closing rate | 150 × (1.30 − 1.25) | 7.50 |\n| **Exchange difference (gain)** | | **87.50** |\n\n**Check:** closing net assets are 950 × 1.30 = 1,235.00. Opening net assets of 960.00 (800 × 1.20) plus profit of 187.50 (150 × 1.25) plus the difference of 87.50 also gives 1,235.00.\n\n**Assumptions**\n- The subsidiary's functional currency is its own foreign currency, so the closing-rate method applies. If it were the parent's currency, remeasurement would apply instead and the answer could differ.\n- The quoted rates are units of the parent's currency for one unit of foreign currency.\n- No framework was named. I ran the calculation under IFRS (IAS 21.38–47), and the closing-rate approach is also the US GAAP one (ASC 830-30).\n- The difference goes to other comprehensive income and is reclassified to profit or loss when the foreign operation is disposed of.\n- There is no goodwill, other comprehensive income or non-controlling interest, as none is mentioned.\n\nThe engine rule used (`fx.foreign_subsidiary`) has not been reviewed by an accountant.\n\nANSWER: {\"exchange_difference\": 87.50}"
+ },
+ {
+  "id": "S5",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "right_of_use": 239.56,
+   "gain": 240.29
+  },
+  "want": {
+   "right_of_use": 239.56,
+   "gain": 240.29
+  },
+  "calls": [],
+  "seconds": 4.4,
+  "cost_usd": 0.008824,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Approach (IFRS 16, paragraph 100(a)):** The transfer is a sale at fair value, so no adjustment for off-market terms is needed. The seller-lessee measures the right-of-use asset as the proportion of the old carrying amount that relates to the rights it keeps. It recognises a gain only on the rights transferred to the buyer.\n\n**1. Lease liability (present value of the payments)**\n\n100 × (1 − 1.08⁻⁵) / 0.08 = 399.27\n\n**2. Right-of-use asset**\n\n600 × 399.27 / 1,000 = **239.56**\n\n**3. Gain recognised immediately**\n\n- Total gain: 1,000 − 600 = 400\n- Gain on the rights transferred: 400 × (1,000 − 399.27) / 1,000 = **240.29**\n\n**Journal entry at the sale date**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Cash | 1,000.00 | |\n| Right-of-use asset | 239.56 | |\n| Building | | 600.00 |\n| Lease liability | | 399.27 |\n| Gain on sale | | 240.29 |\n\nANSWER: {\"right_of_use\": 239.56, \"gain\": 240.29}"
+ },
+ {
+  "id": "S5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "right_of_use": 239.56,
+   "gain": 240.29
+  },
+  "want": {
+   "right_of_use": 239.56,
+   "gain": 240.29
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sale and leaseback transfer is a sale, right-of-use asset retained portion and gain"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "leases.sale_and_leaseback",
+     "framework": "ifrs",
+     "inputs": {
+      "sale_price": 1000,
+      "fair_value": 1000,
+      "carrying_amount": 600,
+      "payments": [
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "rate_percent_per_period": 8,
+      "timing": "end",
+      "is_a_sale": true
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.8,
+  "cost_usd": 0.0216422,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The right-of-use asset is **239.56** and the gain recognised at once is **240.29** (IFRS 16.98–103).\n\n1. **Lease liability** is the present value of 5 payments of 100 at 8%, paid at year end: **399.27**.\n2. **Right-of-use asset** is the share of the carrying amount that the seller keeps: 600 × 399.27 / 1,000 = **239.56**.\n3. **Total gain** is 1,000 − 600 = 400.\n4. **Gain recognised** covers only the rights passed to the buyer: 400 × (1,000 − 399.27) / 1,000 = **240.29**.\n\n**Journal entry**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Cash | 1,000.00 | |\n| Right-of-use asset | 239.56 | |\n| Building | | 600.00 |\n| Lease liability | | 399.27 |\n| Gain on sale | | 240.29 |\n\nDebits and credits both total 1,239.56.\n\n**Assumptions:** The payments are fixed, and 8% is the rate to use for discounting. The sale is at fair value, so there is no extra financing or prepaid rent to adjust for. The finance engine did the calculation; no accountant has reviewed its rule.\n\nANSWER: {\"right_of_use\": 239.56, \"gain\": 240.29}"
+ },
+ {
+  "id": "S6",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "put": 4.48
+  },
+  "want": {
+   "put": 4.48
+  },
+  "calls": [],
+  "seconds": 4.1,
+  "cost_usd": 0.008479999999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The European put is worth about **4.48**.\n\n**Inputs:** S = 48, K = 50, T = 0.5, r = 0.05, σ = 0.30, no dividends.\n\n**d₁ and d₂**\n\n- d₁ = [ln(48/50) + (0.05 + 0.30²/2)(0.5)] / (0.30√0.5) = 0.0315\n- d₂ = d₁ − 0.30√0.5 = −0.1807\n\n**Normal probabilities**\n\n- N(−d₁) = 0.4874\n- N(−d₂) = 0.5717\n\n**Put price**\n\nP = K·e^(−rT)·N(−d₂) − S·N(−d₁)\n\nP = 48.7655 × 0.5717 − 48 × 0.4874\n\nP = 27.878 − 23.397 = **4.48**\n\nANSWER: {\"put\": 4.48}"
+ },
+ {
+  "id": "S6",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "put": 4.48
+  },
+  "want": {
+   "put": 4.48
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "Black-Scholes European option price"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "options.black_scholes",
+     "inputs": {
+      "kind": "put",
+      "spot": 48,
+      "strike": 50,
+      "years": 0.5,
+      "risk_free_percent": 5,
+      "volatility_percent": 30
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.4,
+  "cost_usd": 0.0202151,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The European put is worth **4.48**.\n\n**Inputs**\n- Share price S = 48\n- Strike K = 50\n- Time T = 0.5 years\n- Risk-free rate r = 5%, continuous\n- Volatility σ = 30%\n- No dividends\n\n**Steps**\n1. d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T) = 0.03148\n2. d2 = d1 − σ√T = −0.180652\n3. N(d1) = 0.512557 and N(d2) = 0.428321\n4. Put = K·e^(−rT)·N(−d2) − S·N(−d1) = **4.480959**\n\nThe matching call is 3.715464, and put-call parity holds.\n\n**Notes**\n- The calculation makes the usual Black-Scholes assumptions: exercise only at expiry, and a constant rate and volatility.\n- If you use printed N(d) tables, rounding can make your answer differ slightly.\n- The source is corporate finance theory, as stored in the finance engine's Black-Scholes rule. No accountant has reviewed that rule.\n\nANSWER: {\"put\": 4.48}"
+ },
+ {
+  "id": "S7",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "put": 8.35
+  },
+  "want": {
+   "put": 8.35
+  },
+  "calls": [],
+  "seconds": 8.7,
+  "cost_usd": 0.016038,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**American put value: 8.35**\n\n**Tree parameters** (Δt = 1/3 year)\n\n| Parameter | Value |\n|---|---|\n| Up factor, u = e^(0.35·√Δt) | 1.22394 |\n| Down factor, d = 1/u | 0.81704 |\n| Risk-neutral up probability, p = (e^(0.06·Δt) − d)/(u − d) | 0.49930 |\n| Discount factor per step, e^(−0.06·Δt) | 0.98020 |\n\n**Backward induction**\n\nAt each node, the value is the higher of the discounted expected value (holding) and 62 − S (exercising).\n\n| Step | Share price | Hold value | Exercise value | Put value |\n|---|---|---|---|---|\n| 3 | 110.01 | – | 0 | 0 |\n| 3 | 73.44 | – | 0 | 0 |\n| 3 | 49.02 | – | 12.98 | 12.98 |\n| 3 | 32.72 | – | 29.28 | 29.28 |\n| 2 | 89.88 | 0 | 0 | 0 |\n| 2 | 60.00 | 6.37 | 2.00 | 6.37 |\n| 2 | 40.05 | 20.72 | 21.95 | **21.95 (exercise early)** |\n| 1 | 73.44 | 3.13 | 0 | 3.13 |\n| 1 | 49.02 | 13.89 | 12.98 | 13.89 |\n| 0 | 60.00 | 8.35 | 2.00 | **8.35** |\n\nEarly exercise is optimal only at the lowest node after two steps (share price 40.05).\n\nANSWER: {\"put\": 8.35}"
+ },
+ {
+  "id": "S7",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "put": 8.35
+  },
+  "want": {
+   "put": 8.35
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "American put option binomial tree Cox-Ross-Rubinstein"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "options.binomial",
+     "inputs": {
+      "kind": "put",
+      "spot": 60,
+      "strike": 62,
+      "years": 1,
+      "risk_free_percent": 6,
+      "steps_count": 3,
+      "volatility_percent": 35,
+      "american": true
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.7,
+  "cost_usd": 0.0192687,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The American put is worth about **8.35**.\n\n**Inputs:** share price 60, strike 62, 1 year, 3 steps (each 1/3 year), rate 6% continuously compounded, volatility 35%, no dividends.\n\n**Tree parameters**\n- Up factor u = exp(0.35 × √(1/3)) = 1.223937\n- Down factor d = 1/u = 0.817036\n- Growth per step = exp(0.06 / 3) = 1.020201\n- Risk-neutral probability of an up move = (1.020201 − 0.817036) / (1.223937 − 0.817036) = 0.4993\n\n**Valuation:** The engine worked back through the three steps. At each node it took the higher of the discounted expected value and the immediate exercise value (62 − share price). The result is **8.346222**.\n\n- Early exercise can pay for this put.\n- The initial delta is −0.4408.\n- A three-step tree is only an approximation, and more steps would refine the value.\n\nThe calculation comes from the finance engine's binomial option rule (standard corporate finance theory). No accountant has reviewed that rule.\n\nANSWER: {\"put\": 8.35}"
+ },
+ {
+  "id": "S8",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "price": 93.95,
+   "modified_duration": 6.19
+  },
+  "want": {
+   "price": 93.95,
+   "modified_duration": 6.19
+  },
+  "calls": [],
+  "seconds": 5.2,
+  "cost_usd": 0.00962,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Setup** (half-yearly periods):\n- Coupon per period: 6% × 100 / 2 = 3\n- Yield per period: 7% / 2 = 3.5%\n- Number of periods: 8 × 2 = 16\n\n**Price**\n\nP = 3 × [1 − 1.035⁻¹⁶] / 0.035 + 100 × 1.035⁻¹⁶\nP = 36.28 + 57.67 = **93.95**\n\n**Modified duration**\n\nThe Macaulay duration in periods, with c = 0.03, y = 0.035 and n = 16, is:\n\nD = (1+y)/y − [1 + y + n(c − y)] / [c((1+y)ⁿ − 1) + y]\nD = 29.5714 − 16.7486 = 12.8228 half-years, or 6.4114 years\n\nModified duration = 6.4114 / 1.035 = **6.19 years**\n\nANSWER: {\"price\": 93.95, \"modified_duration\": 6.19}"
+ },
+ {
+  "id": "S8",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "price": 93.95,
+   "modified_duration": 6.19
+  },
+  "want": {
+   "price": 93.95,
+   "modified_duration": 6.19
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "bond price and modified duration, semi-annual coupon"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "bonds.value",
+     "inputs": {
+      "face": 100,
+      "coupon_percent": 6,
+      "years": 8,
+      "payments_per_year": 2,
+      "yield_percent": 7
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.4,
+  "cost_usd": 0.0199276,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Price: 93.95 (per 100 face). Modified duration: 6.19 years.** The bond trades at a discount because its 6% coupon is below the 7% yield.\n\n**Inputs**\n- Coupon: 6 ÷ 2 = 3 every half-year\n- Periods: 8 × 2 = 16\n- Yield per half-year: 7% ÷ 2 = 3.5%\n\n**Steps**\n1. **Price:** the present value of 16 coupons of 3 plus the 100 repaid at the end, discounted at 3.5% a period, is **93.952942**.\n2. **Macaulay duration:** the present-value-weighted average time to the cash flows is **6.411398 years**.\n3. **Modified duration:** 6.411398 ÷ 1.035 = **6.194588 years**. This means a 1 percentage point change in yield moves the price by about 6.19% in the opposite direction.\n\n**Assumptions:** the next coupon is exactly six months away, so there is no accrued interest.\n\n**Source:** standard corporate finance theory, using the finance engine rule `bonds.value`. No accountant has reviewed this rule.\n\nANSWER: {\"price\": 93.95, \"modified_duration\": 6.19}"
+ },
+ {
+  "id": "S9",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "company_value": 833.54,
+   "per_share": 32.93
+  },
+  "want": {
+   "company_value": 833.54,
+   "per_share": 32.93
+  },
+  "calls": [],
+  "seconds": 6.5,
+  "cost_usd": 0.012014,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Company value (enterprise value) is 833.54 million, and each share is worth 32.93.** I have taken \"company value\" to mean enterprise value, before adjusting for debt and cash.\n\n**1. Present value of the forecast cash flows (at 8.5%)**\n\n| Year | FCF (m) | Present value (m) |\n|---|---|---|\n| 1 | 40 | 36.87 |\n| 2 | 46 | 39.07 |\n| 3 | 51 | 39.93 |\n| 4 | 55 | 39.69 |\n| **Total** | | **155.56** |\n\n**2. Terminal value**\n\n- At the end of year 4: 55 × 1.025 / (0.085 − 0.025) = 939.58 million\n- Present value: 939.58 / 1.085⁴ = 677.98 million\n\n**3. Company value**\n\n155.56 + 677.98 = **833.54 million**\n\n**4. Value per share**\n\n- Equity value: 833.54 − 210 debt + 35 cash = 658.54 million\n- Per share: 658.54 / 20 = **32.93**\n\nThe terminal value makes up about 81% of the company value, so the result is sensitive to the WACC and long-term growth assumptions.\n\nANSWER: {\"company_value\": 833.54, \"per_share\": 32.93}"
+ },
+ {
+  "id": "S9",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "company_value": 833.54,
+   "per_share": 32.93
+  },
+  "want": {
+   "company_value": 833.54,
+   "per_share": 32.93
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "discounted free cash flow valuation with terminal value growth, enterprise value to value per share"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "valuation.free_cash_flow",
+     "inputs": {
+      "forecast": [
+       {
+        "free_cash_flow": 40
+       },
+       {
+        "free_cash_flow": 46
+       },
+       {
+        "free_cash_flow": 51
+       },
+       {
+        "free_cash_flow": 55
+       }
+      ],
+      "discount_rate_percent": 8.5,
+      "value_of": "company",
+      "terminal_growth_percent": 2.5,
+      "debt": 210,
+      "cash": 35,
+      "shares": 20
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.4,
+  "cost_usd": 0.022823999999999997,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Company value: 833.54 million. Value per share: 32.93.**\n\n| Step | Million |\n|---|---|\n| Present value of the four years of free cash flow, at 8.5% | 155.56* |\n| Value at end of year 4: 55 × 1.025 / (8.5% − 2.5%) | 939.58 |\n| Present value of that end value | 677.98 |\n| **Company value** (155.56 + 677.98) | **833.54** |\n| Add cash | 35.00 |\n| Less debt | (210.00) |\n| **Equity value** | **658.54** |\n| Value per share (658.535 / 20 million shares) | **32.93** |\n\n*The components are rounded, so they may not add exactly to the totals.\n\n**Assumptions**\n- \"Company value\" means enterprise value, before adding cash and deducting debt.\n- Cash flows fall at each year end and are discounted at the WACC.\n- The debt figure is taken as its market value.\n- There are no preferred shares, minority interests or non-operating assets, as none are mentioned.\n\n**Caution:** the end value makes up about 81% of the company value, so the result is very sensitive to the 8.5% WACC and the 2.5% growth rate.\n\n**Source:** finance-engine rule `valuation.free_cash_flow` (corporate finance theory). No accountant has reviewed this rule.\n\nANSWER: {\"company_value\": 833.54, \"per_share\": 32.93}"
+ },
+ {
+  "id": "S10",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "ex_rights_price": 6.8,
+   "right_per_old_share": 0.6
+  },
+  "want": {
+   "ex_rights_price": 6.8,
+   "right_per_old_share": 0.6
+  },
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.007364,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Holders receive 2 new shares for every 5 held, at a subscription price of 5.30, with a current share price of 7.40.\n\n**Theoretical ex-rights price (TERP)**\n\nFor every 5 old shares:\n\n| | Shares | Value |\n|---|---|---|\n| Existing shares at 7.40 | 5 | 37.00 |\n| New shares at 5.30 | 2 | 10.60 |\n| Total | 7 | 47.60 |\n\nTERP = 47.60 ÷ 7 = **6.80**\n\n**Value of the right attached to one old share**\n\nThe right attached to one old share is the fall in price from cum-rights to ex-rights:\n\n7.40 − 6.80 = **0.60**\n\nAs a check, each new share carries a gain of 6.80 − 5.30 = 1.50. With 2 new shares for every 5 old shares, this is 1.50 × 2 ÷ 5 = 0.60 per old share.\n\nThe figure of 6 million shares is not needed for either result. It would only matter for totals: 2.4 million new shares raising 12.72 million.\n\nANSWER: {\"ex_rights_price\": 6.80, \"right_per_old_share\": 0.60}"
+ },
+ {
+  "id": "S10",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "ex_rights_price": 6.8,
+   "right_per_old_share": 0.6
+  },
+  "want": {
+   "ex_rights_price": 6.8,
+   "right_per_old_share": 0.6
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "rights issue theoretical ex-rights price value of a right"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "equity.rights_issue",
+     "inputs": {
+      "price_before": 7.4,
+      "held_for_rights": 5,
+      "new_for_rights": 2,
+      "issue_price": 5.3,
+      "shares_before": 6000000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.1,
+  "cost_usd": 0.0200955,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Theoretical ex-rights price: 6.80. Value of the right attached to one old share: 0.60.**\n\n**Facts**\n- There are 6 million shares, priced at 7.40 before the issue (taken as the price with rights).\n- The offer is 2 new shares for every 5 held, at 5.30 each.\n\n**Steps**\n1. **Ex-rights price:** (5 × 7.40 + 2 × 5.30) ÷ 7 = 47.60 ÷ 7 = **6.80**\n2. **Value of a right per new share:** 6.80 − 5.30 = 1.50\n3. **Value of the right per old share:** 1.50 × 2 ÷ 5 = **0.60**, which also equals 7.40 − 6.80.\n\nThe issue creates 2.4 million new shares and raises 12.72 million. The company is then worth 57.12 million across 8.4 million shares.\n\n**Assumptions**\n- The 7.40 market price is fair and all rights are taken up.\n- There are no issue costs.\n- The new money does not change the yield the company earns.\n\nThis is standard corporate finance theory, so no IFRS or US GAAP choice is needed. The rule used (`equity.rights_issue`) has not been reviewed by an accountant.\n\nANSWER: {\"ex_rights_price\": 6.80, \"right_per_old_share\": 0.60}"
+ },
+ {
+  "id": "S11",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "value_at_risk": 640316.42
+  },
+  "want": {
+   "value_at_risk": 640316.42
+  },
+  "calls": [],
+  "seconds": 6.3,
+  "cost_usd": 0.012066,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The 10-day 99% value at risk is **640,316.42**.\n\n**Method:** variance-covariance (delta-normal) with a zero mean. I assumed daily returns are independent over time, so volatility scales with √10. The amounts are in the portfolio's currency, which the question doesn't name.\n\n1. **Daily standard deviation of each position**\n   - Shares: 3,000,000 × 1.8% = 54,000\n   - Oil: 2,000,000 × 2.5% = 50,000\n\n2. **Daily portfolio standard deviation**\n   - σ² = 54,000² + 50,000² + 2 × 0.4 × 54,000 × 50,000 = 7,576,000,000\n   - σ = 87,040.22\n\n3. **10-day standard deviation**\n   - 87,040.22 × √10 = 275,245.35\n\n4. **99% value at risk**\n   - The exact quantile is z = 2.326348.\n   - VaR = 2.326348 × 275,245.35 = 640,316.42\n\nANSWER: {\"value_at_risk\": 640316.42}"
+ },
+ {
+  "id": "S11",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "value_at_risk": 640316.42
+  },
+  "want": {
+   "value_at_risk": 640316.42
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "value at risk two-asset portfolio variance-covariance normal distribution"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "risk.value_at_risk"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "risk.value_at_risk",
+     "inputs": {
+      "confidence_percent": 99,
+      "days": 10,
+      "mean_percent": 0,
+      "positions": [
+       {
+        "name": "shares",
+        "value": 3000000,
+        "deviation_percent": 1.8
+       },
+       {
+        "name": "oil",
+        "value": 2000000,
+        "deviation_percent": 2.5
+       }
+      ],
+      "correlations": [
+       {
+        "first": "shares",
+        "second": "oil",
+        "correlation": 0.4
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.4,
+  "cost_usd": 0.0275296,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The 10-day value at risk at 99% is 640,316.42.** This means losses over 10 days should exceed this amount only 1% of the time, if the assumptions below hold.\n\n**Steps** (variance-covariance method)\n1. One-day standard deviation of each position:\n   - Shares: 3,000,000 × 1.8% = 54,000\n   - Oil: 2,000,000 × 2.5% = 50,000\n2. One-day portfolio standard deviation: √(54,000² + 50,000² + 2 × 0.4 × 54,000 × 50,000) = 87,040.22\n3. 10-day standard deviation: 87,040.22 × √10 = 275,245.35\n4. The exact 99% normal quantile is z = 2.326348.\n5. VaR = 2.326348 × 275,245.35 − 0 (mean) = **640,316.42**\n\nDiversification reduces the VaR by 124,765.60, from 765,082.02 for the two positions measured separately.\n\n**Assumptions**\n- Returns are normally distributed and independent from day to day, so risk scales with √10.\n- The mean return is zero, and the positions and correlation stay constant over the 10 days.\n\nReal markets have more extreme days than a normal distribution predicts. VaR also says nothing about how large the loss is beyond the 99% level, so stress tests are a useful addition.\n\nThe figure was calculated with the finance engine's `risk.value_at_risk` rule (source: corporate finance theory). No accountant has reviewed that rule.\n\nANSWER: {\"value_at_risk\": 640316.42}"
+ },
+ {
+  "id": "S12",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "weight_a": 47.99,
+   "weight_b": 52.01,
+   "sharpe": 0.48
+  },
+  "want": {
+   "weight_a": 47.99,
+   "weight_b": 52.01,
+   "sharpe": 0.48
+  },
+  "calls": [],
+  "seconds": 5.6,
+  "cost_usd": 0.011533999999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The best-Sharpe (tangency) portfolio is about **47.99% Share A and 52.01% Share B**, with a Sharpe ratio of about **0.48**.\n\n**Inputs**\n- Excess returns over the 3% risk-free rate: A = 6%, B = 11%\n- Variances (in %²): A = 18² = 324, B = 26² = 676\n- Covariance: 0.3 × 18 × 26 = 140.4\n\n**Weights**\n\nFor two assets, each tangency weight is proportional to the following:\n- A: 6 × 676 − 11 × 140.4 = 2,511.6\n- B: 11 × 324 − 6 × 140.4 = 2,721.6\n\nDividing each by their total, 5,233.2:\n- Weight in A = **47.99%**\n- Weight in B = **52.01%**\n\n**Sharpe ratio**\n- Expected return: 0.4799 × 9% + 0.5201 × 14% ≈ 11.60%\n- Standard deviation: ≈ 18.10%\n- Sharpe ratio: (11.60% − 3%) / 18.10% ≈ **0.48** (0.4752 before rounding)\n\nThis assumes borrowing and lending at the 3% risk-free rate. Both weights are positive, so no short selling is needed.\n\nANSWER: {\"weight_a\": 47.99, \"weight_b\": 52.01, \"sharpe\": 0.48}"
+ },
+ {
+  "id": "S12",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "weight_a": 47.99,
+   "weight_b": 52.01,
+   "sharpe": 0.48
+  },
+  "want": {
+   "weight_a": 47.99,
+   "weight_b": 52.01,
+   "sharpe": 0.48
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "two-asset optimal risky portfolio tangency maximum Sharpe ratio"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "portfolio.best_mix",
+     "inputs": {
+      "assets": [
+       {
+        "name": "A",
+        "return_percent": 9,
+        "deviation_percent": 18
+       },
+       {
+        "name": "B",
+        "return_percent": 14,
+        "deviation_percent": 26
+       }
+      ],
+      "correlations": [
+       {
+        "first": "A",
+        "second": "B",
+        "correlation": 0.3
+       }
+      ],
+      "risk_free_percent": 3
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.4,
+  "cost_usd": 0.022641300000000003,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The best-Sharpe (tangency) portfolio is **47.99% in Share A and 52.01% in Share B**, with a **Sharpe ratio of about 0.48**.\n\n| Measure | Value |\n|---|---|\n| Weight in A | 47.99% |\n| Weight in B | 52.01% |\n| Expected return | 11.60% |\n| Standard deviation | 18.10% |\n| Sharpe ratio | 0.4752 |\n\n**Method**\n1. The Sharpe ratio is (portfolio return − 3%) ÷ portfolio standard deviation.\n2. The portfolio variance is w_A²(18²) + w_B²(26²) + 2·w_A·w_B·0.3·18·26, with w_B = 1 − w_A.\n3. The engine found the weights that maximise this ratio.\n4. As a check on the result, (11.600 − 3) ÷ 18.098 ≈ 0.475.\n\n**Assumptions**\n- Short selling is not allowed. This doesn't affect the answer here, because both weights are positive.\n- The expected returns, standard deviations and correlation are taken as given. The optimal weights are very sensitive to the expected returns.\n\n**Source:** standard corporate finance (mean-variance portfolio theory), using the engine rule `portfolio.best_mix`. No accountant has reviewed this rule.\n\nANSWER: {\"weight_a\": 47.99, \"weight_b\": 52.01, \"sharpe\": 0.48}"
+ },
+ {
+  "id": "S13",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total_npv": 110
+  },
+  "want": {
+   "total_npv": 110.0
+  },
+  "calls": [],
+  "seconds": 4.8,
+  "cost_usd": 0.009238,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**The highest total NPV is 110**, from projects A, C and D.\n\n| Year | Cost of A + C + D | Budget | Unused |\n|---|---|---|---|\n| Now | 70 + 50 + 40 = 160 | 170 | 10 |\n| Next year | 30 + 55 + 25 = 110 | 120 | 10 |\n\nTotal NPV is 42 + 38 + 30 = **110**.\n\n**Why nothing higher is possible**\n\n- **Four or more projects:** every set of four costs more than 170 now. The cheapest set, A, C, D and E, costs 190.\n- **Other sets of three:** the only other one within both budgets is A, D and E, with an NPV of 98.\n- **One or two projects:** the best feasible pair is A and B, with an NPV of 97.\n\nANSWER: {\"total_npv\": 110}"
+ },
+ {
+  "id": "S13",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total_npv": 110
+  },
+  "want": {
+   "total_npv": 110.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "capital rationing multi-period indivisible projects integer selection"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "appraisal.capital_plan"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "appraisal.capital_plan",
+     "inputs": {
+      "divisible": false,
+      "budgets": [
+       170,
+       120
+      ],
+      "projects": [
+       {
+        "name": "A",
+        "npv": 42,
+        "outlays": [
+         70,
+         30
+        ]
+       },
+       {
+        "name": "B",
+        "npv": 55,
+        "outlays": [
+         90,
+         60
+        ]
+       },
+       {
+        "name": "C",
+        "npv": 38,
+        "outlays": [
+         50,
+         55
+        ]
+       },
+       {
+        "name": "D",
+        "npv": 30,
+        "outlays": [
+         40,
+         25
+        ]
+       },
+       {
+        "name": "E",
+        "npv": 26,
+        "outlays": [
+         30,
+         45
+        ]
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.5,
+  "cost_usd": 0.0240922,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The highest total NPV is 110, from projects A, C and D.**\n\n| Project | NPV | Cost now | Cost next year |\n|---|---|---|---|\n| A | 42 | 70 | 30 |\n| C | 38 | 50 | 55 |\n| D | 30 | 40 | 25 |\n| **Total** | **110** | **160** (budget 170) | **110** (budget 120) |\n\n**Method:** This is capital rationing over two years with indivisible projects. The finance engine compared every combination that fits both budgets and kept the one with the highest NPV.\n\n**Assumptions:**\n- Each project is taken in full or not at all, and only once.\n- The 10 left unused in each year is lost, not carried forward.\n- The NPVs given are already in today's values.\n\n**Source:** standard corporate finance theory (engine rule `appraisal.capital_plan`). No accountant has reviewed this rule.\n\nANSWER: {\"total_npv\": 110}"
+ },
+ {
+  "id": "S14",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "want": {
+   "equity_at_exit": 941.02,
+   "return_percent": 31.42
+  },
+  "calls": [],
+  "seconds": 6.9,
+  "cost_usd": 0.013432000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Equity at exit is 939.69, and the yearly return on equity is 31.39%.**\n\nThe fund puts in 600 − 360 = **240** of equity. Because interest saves tax at 25%, its after-tax cost is 9% × 0.75 = 6.75% of the opening loan balance.\n\n| Year | Opening loan | After-tax interest | Cash flow | Loan repaid | Closing loan | Cash kept |\n|---|---|---|---|---|---|---|\n| 1 | 360.00 | 24.30 | 95 | 70.70 | 289.30 | 0 |\n| 2 | 289.30 | 19.53 | 105 | 85.47 | 203.83 | 0 |\n| 3 | 203.83 | 13.76 | 118 | 104.24 | 99.59 | 0 |\n| 4 | 99.59 | 6.72 | 126 | 99.59 | 0 | 19.69 |\n| 5 | 0 | 0 | 140 | 0 | 0 | 140.00 |\n\n**Equity at exit** = sale price 780 + retained cash 159.69 = **939.69**\n\n**Yearly return** = (939.69 / 240)^(1/5) − 1 = **31.39%**\n\nThis assumes the retained cash earns no interest, since none is stated. It also assumes the company has enough taxable profit to use the interest deduction each year, and that no dividends are paid before the sale.\n\nANSWER: {\"equity_at_exit\": 939.69, \"return_percent\": 31.39}"
+ },
+ {
+  "id": "S14",
+  "arm": "engine",
+  "correct": false,
+  "got": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  },
+  "want": {
+   "equity_at_exit": 941.02,
+   "return_percent": 31.42
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "leveraged buyout debt schedule cash sweep exit equity IRR"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "mergers.leveraged_buyout",
+     "inputs": {
+      "price": 600,
+      "debt": 360,
+      "yearly_cash_before_interest": [
+       95,
+       105,
+       118,
+       126,
+       140
+      ],
+      "interest_rate_percent": 9,
+      "exit_value": 780,
+      "tax_rate_percent": 25
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.1,
+  "cost_usd": 0.0250475,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Equity at exit is 939.69, a return of 31.39% a year** on the fund's 240 of equity (600 price less the 360 loan).\n\n| Year | Interest at 9% | Cash after after-tax interest | Loan repaid | Loan left |\n|---|---|---|---|---|\n| 1 | 32.40 | 70.70 | 70.70 | 289.30 |\n| 2 | 26.04 | 85.47 | 85.47 | 203.83 |\n| 3 | 18.34 | 104.24 | 104.24 | 99.59 |\n| 4 | 8.96 | 119.28 | 99.59 | 0.00 |\n| 5 | 0.00 | 140.00 | 0.00 | 0.00 |\n\n**At exit**\n- Cash kept in the company is 19.69 left over from year 4 plus 140.00 from year 5, or 159.69.\n- Equity is the 780 sale price plus 159.69 cash, with no debt left: **939.69**.\n- The money multiple is 939.69 ÷ 240 = 3.92 times.\n- The yearly return is 3.915383^(1/5) − 1 = **31.39%**.\n\n**Assumptions**\n- Interest is charged on the loan balance at the start of each year.\n- The tax saving from interest arises in the same year, and there is enough taxable profit to use it.\n- Retained cash earns no interest.\n- No dividends are paid before the sale, and there are no transaction fees.\n\nThe calculation used the finance engine's leveraged buyout rule, which is based on corporate finance theory. No accountant has reviewed that rule.\n\nANSWER: {\"equity_at_exit\": 939.69, \"return_percent\": 31.39}"
+ },
+ {
+  "id": "S15",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "exclusion": 130000.0
+  },
+  "want": {
+   "exclusion": 130000.0
+  },
+  "calls": [],
+  "seconds": 3.1,
+  "cost_usd": 0.0068520000000000005,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The 2025 foreign earned income exclusion is **$130,000**.\n\n- **Limit:** The maximum exclusion for tax year 2025 is $130,000 per qualifying person.\n- **Qualifying period:** The taxpayer passes the bona fide residence test and lived and worked in Spain for all of 2025, so there is no proration.\n- **Exclusion:** It is the smaller of foreign earned income ($145,000) and the limit ($130,000), which gives $130,000.\n- **Housing:** No housing exclusion is claimed, so it does not reduce the income available for the exclusion.\n\nThe remaining $15,000 of salary stays taxable in the US, subject to any available foreign tax credit for Spanish tax on that portion.\n\nANSWER: {\"exclusion\": 130000.00}"
+ },
+ {
+  "id": "S15",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "exclusion": 130000.0
+  },
+  "want": {
+   "exclusion": 130000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "foreign earned income exclusion"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.foreign_earned_income",
+     "inputs": {
+      "tax_year": 2025,
+      "earned_abroad": 145000,
+      "qualifying_days": 365,
+      "bona_fide_resident": true
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 7.8,
+  "cost_usd": 0.0201437,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The 2025 foreign earned income exclusion is $130,000.** The remaining $15,000 of salary stays taxable.\n\n**Steps**\n1. The bona fide residence test is met for all of 2025, so all 365 days qualify.\n2. The maximum exclusion for 2025 is $130,000 × 365/365 = $130,000.\n3. The exclusion is the lower of that limit and the foreign earned income of $145,000, which gives $130,000.\n4. No housing exclusion is claimed, so nothing is added.\n\n**Assumptions**\n- The full $145,000 is pay for work done in Spain. It is not US government pay, which would not qualify.\n- The taxpayer elects the exclusion on Form 2555.\n\n**Related points**\n- The $15,000 is taxed at the rates that would apply if the excluded income were still counted (stacking).\n- Foreign tax paid on the excluded income can't also be claimed as a foreign tax credit.\n\n**Sources:** IRC §911 and Form 2555. This is US federal law only, and no accountant has reviewed the engine's rule.\n\nANSWER: {\"exclusion\": 130000.00}"
+ },
+ {
+  "id": "S16",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "taxed_now": 45000.0,
+   "new_basis": 310000.0
+  },
+  "want": {
+   "taxed_now": 45000.0,
+   "new_basis": 310000.0
+  },
+  "calls": [],
+  "seconds": 4.7,
+  "cost_usd": 0.0095,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Gain taxed now: $45,000. Basis of the new building: $310,000.**\n\nThis assumes the exchange qualifies under IRC §1031 (both buildings held for investment or business use, and the identification and closing deadlines met) and that there are no exchange expenses, since none are mentioned.\n\n**Realized gain**\n\n| Item | Amount |\n|---|---|\n| New building (fair market value) | $520,000 |\n| Cash received | $45,000 |\n| Total received | $565,000 |\n| Less basis of old building | ($310,000) |\n| **Realized gain** | **$255,000** |\n\n**Gain taxed now**\n\nThe recognized gain is the lesser of the realized gain ($255,000) or the cash boot ($45,000), so it is **$45,000**. The remaining $210,000 is deferred. With no mortgage on the old building, there is no debt relief to count as boot.\n\n**Basis of the new building**\n\n$310,000 old basis − $45,000 cash received + $45,000 gain recognized = **$310,000**\n\nAs a check, the $520,000 fair market value less the $210,000 deferred gain is also $310,000.\n\nPart of the $45,000 could be taxed at different rates, for example as unrecaptured §1250 gain from prior depreciation. That affects the tax rate, not the amount recognized or the basis.\n\nANSWER: {\"taxed_now\": 45000.00, \"new_basis\": 310000.00}"
+ },
+ {
+  "id": "S16",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "taxed_now": 45000,
+   "new_basis": 310000
+  },
+  "want": {
+   "taxed_now": 45000.0,
+   "new_basis": 310000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "like-kind exchange section 1031 recognized gain boot and basis of replacement property"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.like_kind_exchange",
+     "inputs": {
+      "basis_given": 310000,
+      "value_received": 520000,
+      "cash_received": 45000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.9,
+  "cost_usd": 0.0223148,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**$45,000 of gain is taxed now, and the new building's tax basis is $310,000.**\n\n| Step | Amount |\n|---|---|\n| Value received: $520,000 building + $45,000 cash | $565,000 |\n| Less tax basis of the building given up | ($310,000) |\n| Realized gain | $255,000 |\n| Taxed now: the lesser of the realized gain and the cash received | **$45,000** |\n| Deferred gain ($255,000 − $45,000) | $210,000 |\n| New basis: $520,000 value − $210,000 deferred gain | **$310,000** |\n\nAs a cross-check, $310,000 old basis − $45,000 cash received + $45,000 gain recognized = $310,000.\n\n**Assumptions**\n- The exchange qualifies under IRC §1031: both buildings are US real property held for business or investment.\n- There are no selling costs, and no debt on either side. The problem says the old building had no mortgage, and I assumed the new one comes without debt too.\n- The exchange meets the timing rules: the new property is identified within 45 days and received within 180 days, or by the tax return due date if earlier. A deferred exchange should use a qualified intermediary, because taking control of the sale money ends the deferral.\n\nThe $45,000 may be taxed partly as depreciation-related gain. The problem gives no depreciation history, so I haven't split it by character.\n\nThis is US federal law only (IRC §1031, Form 8824). The engine's rule has not been reviewed by an accountant.\n\nANSWER: {\"taxed_now\": 45000, \"new_basis\": 310000}"
+ },
+ {
+  "id": "S17",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "gain_2025": 33600.0,
+   "gain_2026": 134400.0
+  },
+  "want": {
+   "gain_2025": 33600.0,
+   "gain_2026": 134400.0
+  },
+  "calls": [],
+  "seconds": 4.7,
+  "cost_usd": 0.009266,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Capital gain: $33,600 in 2025 and $134,400 in 2026**, both long-term because the land was held for 6 years.\n\n| Step | Amount |\n|---|---|\n| Selling price | $480,000 |\n| Less basis | ($300,000) |\n| Less selling costs | ($12,000) |\n| **Gross profit** | **$168,000** |\n| Contract price (no debt assumed by the buyer is mentioned) | $480,000 |\n| **Gross profit percentage** ($168,000 ÷ $480,000) | **35%** |\n\n| Year | Principal received | × 35% = gain |\n|---|---|---|\n| 2025 | $96,000 | $33,600 |\n| 2026 | $384,000 | $134,400 |\n| **Total** | $480,000 | $168,000 |\n\nThe interest is taxed separately as ordinary income and is not part of the capital gain.\n\nThis assumes that:\n- the stated interest is adequate, so none of the principal is recharacterised as interest;\n- the sale is not to a related party who then resells the land; and\n- the buyer assumes no mortgage or other debt.\n\nANSWER: {\"gain_2025\": 33600.00, \"gain_2026\": 134400.00}"
+ },
+ {
+  "id": "S17",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "gain_2025": 33600,
+   "gain_2026": 134400
+  },
+  "want": {
+   "gain_2025": 33600.0,
+   "gain_2026": 134400.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "installment sale gain recognition gross profit percentage (US tax)"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.instalment_sale",
+     "inputs": {
+      "selling_price": 480000,
+      "basis": 300000,
+      "selling_costs": 12000,
+      "payments": [
+       {
+        "year": 2025,
+        "principal": 96000
+       },
+       {
+        "year": 2026,
+        "principal": 384000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.4,
+  "cost_usd": 0.023288299999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Capital gain taxed: $33,600 in 2025 and $134,400 in 2026.** This is US federal tax under the instalment method (IRC §453).\n\n| Step | Amount |\n|---|---|\n| Selling price | $480,000 |\n| Less basis | ($300,000) |\n| Less selling costs | ($12,000) |\n| **Gross profit** | **$168,000** |\n| Contract price (the buyer takes over no debt) | $480,000 |\n| **Gross profit percentage** (168,000 ÷ 480,000) | **35%** |\n\n| Year | Principal received | Gain at 35% |\n|---|---|---|\n| 2025 | $96,000 | **$33,600** |\n| 2026 | $384,000 | **$134,400** |\n| Total | $480,000 | $168,000 |\n\n**Assumptions and notes**\n- The $96,000 and the remaining $384,000 are principal only. The interest is taxed separately as ordinary income.\n- The land was held for 6 years, so the gain is long-term capital gain. I assumed it was investment land, not held for sale to customers. Land isn't depreciated, so there is no recapture.\n- The buyer is assumed not to be a related party. A related buyer who resells within two years can speed up the gain.\n- The §453A interest charge needs more than $5 million of instalment obligations outstanding at year end, so it doesn't apply on these facts.\n\n**Sources:** IRC §453 and §453A, and IRS Publication 537. The rule used has not been reviewed by an accountant.\n\nANSWER: {\"gain_2025\": 33600, \"gain_2026\": 134400}"
+ },
+ {
+  "id": "S18",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "interest": 1428.62
+  },
+  "want": {
+   "interest": 1428.62
+  },
+  "calls": [],
+  "seconds": 5.7,
+  "cost_usd": 0.010002,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Interest: $1,428.62**\n\nFederal underpayment interest compounds daily under IRC §6622, using the annual rate divided by 365 (2025 is not a leap year).\n\n**Days**, counting from the day after 15 April through 15 October 2025:\n\n| Month | Days |\n|---|---|\n| April | 15 |\n| May | 31 |\n| June | 30 |\n| July | 31 |\n| August | 31 |\n| September | 30 |\n| October | 15 |\n| **Total** | **183** |\n\n**Calculation:**\n\n$40,000 × [(1 + 0.07/365)^183 − 1] = $40,000 × 0.0357155 = **$1,428.62**\n\nThis is interest only. A failure-to-pay penalty would normally also apply, but the question does not ask for it.\n\nANSWER: {\"interest\": 1428.62}"
+ },
+ {
+  "id": "S18",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "interest": 1428.62
+  },
+  "want": {
+   "interest": 1428.62
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IRS underpayment interest compounded daily"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest",
+     "inputs": {
+      "amount": 40000,
+      "from_date": "2025-04-15",
+      "to_date": "2025-10-15",
+      "kind": "owed",
+      "payer": "individual"
+     },
+     "as_of": "2025-10-15"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.8,
+  "cost_usd": 0.0204248,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Interest owed: $1,428.62**, for a total payment of $41,428.62 on 15 October 2025.\n\n**Method**\n\n- Interest runs from the day after the 15 April 2025 due date through the payment date, 15 October 2025. That is 183 days.\n- The rate was 7% throughout, compounded daily over a 365-day year:\n\n| Period | Days | Rate |\n|---|---|---|\n| 16 April to 30 June 2025 | 76 | 7% |\n| 1 July to 30 September 2025 | 92 | 7% |\n| 1 October to 15 October 2025 | 15 | 7% |\n\n- Interest = $40,000 × [(1 + 0.07/365)^183 − 1] = **$1,428.62**\n\n**Assumptions and limits**\n\n- This is US federal law, and 15 April 2025 is treated as the original due date. An extension to file would not stop interest from running.\n- The figure is interest only. Late-payment penalties are separate, carry their own interest, and were not asked for.\n- Sources: IRC §§ 6601, 6621 and 6622, and the IRS quarterly interest rates. The finance engine's rule has not been reviewed by an accountant.\n\nANSWER: {\"interest\": 1428.62}"
+ },
+ {
+  "id": "S19",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "tax": 14149.0
+  },
+  "want": {
+   "tax": 14149.0
+  },
+  "calls": [],
+  "seconds": 6.0,
+  "cost_usd": 0.011192,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**2025 federal income tax: $14,149.00**\n\n**Taxable income**\n\n| Item | Amount |\n|---|---|\n| Wages | $95,000 |\n| Long-term capital gain | 12,000 |\n| Adjusted gross income | 107,000 |\n| Standard deduction (single, 2025, as raised by the One Big Beautiful Bill Act) | (15,750) |\n| **Taxable income** | **$91,250** |\n\nOf this, $12,000 is long-term capital gain and $79,250 is ordinary income.\n\n**Tax on ordinary income ($79,250)**\n\n| Bracket | Calculation | Tax |\n|---|---|---|\n| 10% | $11,925 × 10% | $1,192.50 |\n| 12% | ($48,475 − $11,925) × 12% | 4,386.00 |\n| 22% | ($79,250 − $48,475) × 22% | 6,770.50 |\n| **Subtotal** | | **$12,349.00** |\n\n**Tax on the long-term capital gain ($12,000)**\n\nThe gain sits on top of ordinary income. Ordinary income of $79,250 already exceeds the $48,350 ceiling for the 0% rate, and total taxable income is well below the $533,400 threshold for the 20% rate. The whole gain is therefore taxed at 15%, giving **$1,800.00**.\n\n**Total:** $12,349.00 + $1,800.00 = **$14,149.00**\n\nThe 3.8% net investment income tax does not apply, because modified AGI is below $200,000. This figure is income tax only and excludes payroll (FICA) taxes.\n\nANSWER: {\"tax\": 14149.00}"
+ },
+ {
+  "id": "S19",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "tax": 14149
+  },
+  "want": {
+   "tax": 14149.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US individual income tax return with long-term capital gain preferential rates"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "us_tax.individual_return"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "single",
+      "taxpayer": {
+       "age": 40
+      },
+      "w2s": [
+       {
+        "person": "taxpayer",
+        "wages": 95000
+       }
+      ],
+      "sales": [
+       {
+        "proceeds": 12000,
+        "cost_basis": 0,
+        "term": "long"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.income_tax",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "single",
+      "taxable_income": 91250,
+      "long_term_gain": 12000,
+      "exact": true
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.income_tax",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "single",
+      "taxable_income": 79250,
+      "exact": true
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__check",
+    "input": {
+     "kind": "total",
+     "data": {
+      "parts": [
+       12349,
+       1800
+      ],
+      "stated_total": 14149
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 21.2,
+  "cost_usd": 0.0675817,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The total 2025 federal income tax is **$14,149**, using exact brackets.\n\n**Taxable income**\n\n| Item | Amount |\n|---|---|\n| Wages | $95,000 |\n| Long-term capital gain | $12,000 |\n| Adjusted gross income | $107,000 |\n| Less 2025 standard deduction, single | $15,750 |\n| **Taxable income** | **$91,250** |\n| of which long-term gain | $12,000 |\n| of which ordinary income | $79,250 |\n\n**Tax on ordinary income ($79,250)**\n\n| Bracket | Tax |\n|---|---|\n| 10% on the first $11,925 | $1,192.50 |\n| 12% on $11,925 to $48,475 | $4,386.00 |\n| 22% on $48,475 to $79,250 | $6,770.50 |\n| **Subtotal** | **$12,349.00** |\n\n**Tax on the long-term gain**\n\nThe whole gain is taxed at 15%, giving $1,800. It sits on top of ordinary income, above the 0% ceiling ($48,350) and well below the 20% threshold ($533,400).\n\n**Total: $12,349 + $1,800 = $14,149**\n\n**Notes**\n- The engine's full Form 1040 calculation gives $14,155. The $6 difference is consistent with it using the IRS Tax Table for the ordinary income, while you asked for exact brackets.\n- The engine's exact option doesn't work when there are gains. I therefore used it for the ordinary income only, and applied the 15% rate to the gain myself. I checked the sum with the engine.\n- No alternative minimum tax or net investment income tax applies. State tax and payroll taxes are not included.\n- I assumed the taxpayer is a US citizen or resident for the whole year.\n- Sources are IRC 1(h) and 1(j) and the IRS inflation-adjustment revenue procedures. No accountant has reviewed the engine's rules.\n\nANSWER: {\"tax\": 14149}"
+ },
+ {
+  "id": "S20",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "chi_square": 12.47,
+   "critical_value": 5.99
+  },
+  "want": {
+   "chi_square": 12.46,
+   "critical_value": 5.99
+  },
+  "calls": [],
+  "seconds": 4.0,
+  "cost_usd": 0.008156,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Observed counts (correct, wrong):\n\n| Branch | Correct | Wrong | Total |\n|---|---|---|---|\n| North | 42 | 18 | 60 |\n| East | 35 | 25 | 60 |\n| South | 23 | 37 | 60 |\n| **Total** | 100 | 80 | 180 |\n\n**Expected counts.** Every row total is 60, so each branch has the same expected values:\n- Correct: 60 × 100 / 180 = 33.333\n- Wrong: 60 × 80 / 180 = 26.667\n\n**Chi-square statistic.** The deviations for correct invoices are +8.667, +1.667 and −10.333. The wrong-invoice deviations are the same with opposite signs.\n\nThe sum of squared deviations is 75.111 + 2.778 + 106.778 = 184.667.\n\nχ² = 184.667 × (1/33.333 + 1/26.667) = 184.667 × 0.0675 = **12.465**\n\n**Critical value.** The degrees of freedom are (3 − 1)(2 − 1) = 2. At the 5% level, the critical value is **5.991**.\n\n**Conclusion.** Since 12.47 > 5.99, we reject independence. The proportion of wrong invoices is associated with the branch, and South has the highest error rate (37 of 60).\n\nANSWER: {\"chi_square\": 12.47, \"critical_value\": 5.99}"
+ },
+ {
+  "id": "S20",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "chi_square": 12.47,
+   "critical_value": 5.99
+  },
+  "want": {
+   "chi_square": 12.46,
+   "critical_value": 5.99
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "chi-square test of independence contingency table"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "stats.chi_square",
+     "inputs": {
+      "table": [
+       [
+        42,
+        18
+       ],
+       [
+        35,
+        25
+       ],
+       [
+        23,
+        37
+       ]
+      ],
+      "significance_percent": 5
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.9,
+  "cost_usd": 0.0210852,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The chi-square statistic is 12.47 and the 5% critical value is 5.99.** Since 12.47 exceeds 5.99, independence is rejected: invoice accuracy is associated with branch.\n\n| Branch | Correct (observed / expected) | Wrong (observed / expected) | Total |\n|---|---|---|---|\n| North | 42 / 33.33 | 18 / 26.67 | 60 |\n| East | 35 / 33.33 | 25 / 26.67 | 60 |\n| South | 23 / 33.33 | 37 / 26.67 | 60 |\n| Total | 100 | 80 | 180 |\n\n1. The null hypothesis is that invoice accuracy is independent of branch.\n2. Each expected count is row total × column total ÷ grand total.\n3. χ² = Σ(observed − expected)² ÷ expected = 12.465, which rounds half up to 12.47.\n4. Degrees of freedom are (3 − 1) × (2 − 1) = 2, so the 5% critical value is 5.991.\n\nThe p-value is about 0.20%. This assumes the figures are counts of independent invoices. The result shows an association, not that the branch causes the errors.\n\nThe source is Pearson's chi-square test. The engine's rule has not been reviewed by an accountant.\n\nANSWER: {\"chi_square\": 12.47, \"critical_value\": 5.99}"
+ },
+ {
+  "id": "S21",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "years_left": 1,
+   "years_away": 5
+  },
+  "want": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "calls": [],
+  "seconds": 6.2,
+  "cost_usd": 0.010322,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**The person may serve 1 more year as a key audit partner, and must then stay away for 5 consecutive years.**\n\nThis assumes the person is in an audit role for the listed client, which is a public interest entity under the Code.\n\n1. **Time-on period:** A key audit partner for a public interest entity may serve no more than 7 cumulative years (R540.5). Time as engagement partner and as engagement quality reviewer both count. The person has used 4 + 2 = 6 years, so **1 year remains**.\n\n2. **Cooling-off period:** Where someone has held a combination of key audit partner roles and was engagement partner for 4 or more cumulative years, the cooling-off period is **5 consecutive years** (R540.14). The 4 years as engagement partner meet this threshold, whichever key audit partner role is held in the final year.\n\nLocal laws or regulations can set different rotation periods. This answer applies the Code's general rule and does not consider any such local variation.\n\nANSWER: {\"years_left\": 1, \"years_away\": 5}"
+ },
+ {
+  "id": "S21",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "years_left": 1,
+   "years_away": 5
+  },
+  "want": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IESBA long association key audit partner rotation time-on period cooling-off listed public interest entity engagement quality reviewer"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.partner_rotation",
+     "inputs": {
+      "rules": "iesba",
+      "engagement_partner_years": 4,
+      "quality_reviewer_years": 2
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.9,
+  "cost_usd": 0.020511500000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The person may serve **1 more year** as a key audit partner, and must then stay away for **5 consecutive years**.\n\n1. **Time served:** A listed client is a public interest entity, so the person may serve at most 7 cumulative years in any key audit partner role. Both the engagement partner and engagement quality reviewer roles count, so they have served 4 + 2 = 6 years. That leaves 7 − 6 = 1 year.\n2. **Cooling-off:** Because they were engagement partner for 4 or more of those years, the cooling-off period is 5 consecutive years. The shorter periods for quality reviewers (3 years) or other key audit partners (2 years) do not apply.\n\n**Assumptions and limits**\n- The current IESBA Code (section 540) applies, with no local law or regulator imposing stricter limits or different transitional rules.\n- A short break would not restart the count. Only completing the full cooling-off period does.\n- The result comes from the finance engine's `audit.partner_rotation` rule, which no accountant has reviewed.\n\nANSWER: {\"years_left\": 1, \"years_away\": 5}"
+ },
+ {
+  "id": "S22",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "profit": 950
+  },
+  "want": {
+   "profit": 950.0
+  },
+  "calls": [],
+  "seconds": 5.2,
+  "cost_usd": 0.009598,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**The company can recover $950.**\n\nSection 16(b) matches any purchase and sale made within six months of each other. Courts use the \"lowest price in, highest price out\" method, which gives the largest recoverable profit. All these trades (10 January to 1 May 2026) fall within six months of each other.\n\n| Match | Shares | Sale price | Purchase price | Profit |\n|---|---|---|---|---|\n| 1 April sale with 10 January purchase | 100 | $28 | $20 | $800 |\n| 1 April sale with 10 February purchase | 50 | $28 | $25 | $150 |\n| 1 May sale with 10 February purchase | 50 | $22 | $25 | Loss, ignored |\n| **Recoverable profit** | | | | **$950** |\n\nLosses are not netted against gains. The director's actual overall result would be $800: proceeds of $5,300 less cost of $4,500.\n\nThis assumes none of the trades qualifies for a Rule 16b exemption, and it leaves out any interest a court might add.\n\nANSWER: {\"profit\": 950}"
+ },
+ {
+  "id": "S22",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "profit": 950
+  },
+  "want": {
+   "profit": 950.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "short-swing profit recovery section 16(b) lowest purchase highest sale matching"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "securities.short_swing",
+     "inputs": {
+      "trades": [
+       {
+        "type": "buy",
+        "date": "2026-01-10",
+        "shares": 100,
+        "price": 20
+       },
+       {
+        "type": "buy",
+        "date": "2026-02-10",
+        "shares": 100,
+        "price": 25
+       },
+       {
+        "type": "sell",
+        "date": "2026-04-01",
+        "shares": 150,
+        "price": 28
+       },
+       {
+        "type": "sell",
+        "date": "2026-05-01",
+        "shares": 50,
+        "price": 22
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.3,
+  "cost_usd": 0.021386099999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The company can recover **$950** from the director under section 16(b).\n\n**Matching**\n\nAll the trades fall within less than six months of each other (10 January to 1 May 2026). Purchases and sales are matched to give the highest recoverable profit, so the lowest-priced purchases are paired with the highest-priced sales.\n\n| Bought | Sold | Shares | Gain per share | Profit |\n|---|---|---|---|---|\n| 10 Jan 2026 at $20 | 1 Apr 2026 at $28 | 100 | $8 | $800 |\n| 10 Feb 2026 at $25 | 1 Apr 2026 at $28 | 50 | $3 | $150 |\n| **Total** | | | | **$950** |\n\nThe other 50 shares bought at $25 could only be matched with the 1 May sale at $22. That is a loss, and losses are not set off against the gains.\n\n**Assumptions**\n- The person was a director when these trades were made.\n- None of the trades is exempt, such as a board-approved grant.\n- Whether the director had inside information makes no difference.\n\n**Source:** Securities Exchange Act of 1934, section 16(b). This is US law only. The finance engine rule used (`securities.short_swing`) has not been reviewed by an accountant.\n\nANSWER: {\"profit\": 950}"
+ },
+ {
+  "id": "S23",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "buildings": 192,
+   "machines": 128
+  },
+  "want": {
+   "buildings": 192.0,
+   "machines": 128.0
+  },
+  "calls": [],
+  "seconds": 4.2,
+  "cost_usd": 0.008646000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Total impairment loss**\n\nThe carrying amount of the unit is 60 + 300 + 200 + 100 = 660. The recoverable amount is 400, so the loss is **260**.\n\n**Allocation (IAS 36.104–105)**\n\n1. **Goodwill** absorbs the loss first: 60. This leaves 200 to allocate.\n2. **Pro rata allocation** would give the patent 200 × 100/600 = 33.33, reducing it to 66.67. An asset cannot be written down below its fair value less costs of disposal, here 80. The patent therefore takes only 20.\n3. **Buildings and machines** share the remaining 180 in the ratio 300:200:\n   - Buildings: 180 × 3/5 = 108, giving a carrying amount of **192**\n   - Machines: 180 × 2/5 = 72, giving a carrying amount of **128**\n\n**Check:** 192 + 128 + 80 = 400, which equals the recoverable amount.\n\nANSWER: {\"buildings\": 192, \"machines\": 128}"
+ },
+ {
+  "id": "S23",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "buildings": 192,
+   "machines": 128
+  },
+  "want": {
+   "buildings": 192.0,
+   "machines": 128.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "impairment loss allocation cash-generating unit goodwill pro rata floor fair value less costs of disposal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "assets.cash_generating_unit",
+     "framework": "ifrs",
+     "inputs": {
+      "assets": [
+       {
+        "name": "goodwill",
+        "kind": "goodwill",
+        "carrying_amount": 60
+       },
+       {
+        "name": "buildings",
+        "kind": "asset",
+        "carrying_amount": 300
+       },
+       {
+        "name": "machines",
+        "kind": "asset",
+        "carrying_amount": 200
+       },
+       {
+        "name": "patent",
+        "kind": "asset",
+        "carrying_amount": 100,
+        "floor": 80
+       }
+      ],
+      "recoverable_amount": 400
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.8,
+  "cost_usd": 0.0242366,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "After the write-down, **buildings are carried at 192 and machines at 128** (IFRS, IAS 36).\n\n**1. Impairment loss**\n\nThe carrying amount is 60 + 300 + 200 + 100 = 660. The recoverable amount is 400, so the loss is 260.\n\n**2. Goodwill first**\n\nGoodwill absorbs 60 and falls to nil. The remaining 200 is shared among the other assets in proportion to their carrying amounts.\n\n**3. The patent's floor**\n\nA straight pro-rata share would give the patent 200 × 100/600 = 33.33. That would take it below the 80 it could be sold for after costs. Its loss is therefore limited to 20.\n\n**4. Reallocation**\n\nThe other 180 is shared between buildings and machines in the ratio 300:200.\n\n| Asset | Before | Loss | After |\n|---|---|---|---|\n| Goodwill | 60 | 60 | 0 |\n| Buildings | 300 | 108 | **192** |\n| Machines | 200 | 72 | **128** |\n| Patent | 100 | 20 | 80 |\n| **Total** | **660** | **260** | **400** |\n\n**Assumption:** buildings and machines have no determinable value in use or fair value less costs of disposal, so no floor above zero applies to them.\n\n**Source:** IAS 36.66–108. The finance engine's rule used for this calculation has not been reviewed by an accountant.\n\nANSWER: {\"buildings\": 192, \"machines\": 128}"
+ },
+ {
+  "id": "S24",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "deductible": 470000,
+   "carried_forward": 130000
+  },
+  "want": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "calls": [],
+  "seconds": 5.8,
+  "cost_usd": 0.010456,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Deductible interest in 2025 is $470,000, and $130,000 is carried forward.**\n\nThis assumes a calendar tax year (or one beginning after December 31, 2024) and no floor plan financing interest.\n\n**1. Adjusted taxable income (ATI)**\n\nFor tax years beginning after 2024, the 2025 legislation (the One Big Beautiful Bill Act) restored the add-back of depreciation, amortization and depletion.\n\n| Item | Amount |\n|---|---|\n| Taxable income before any interest | $1,000,000 |\n| Add back depreciation | $400,000 |\n| **ATI** | **$1,400,000** |\n\nBusiness interest income is excluded from ATI. It is already outside the $1,000,000, so no adjustment is needed for it.\n\n**2. Section 163(j) limit**\n\n| Item | Amount |\n|---|---|\n| Business interest income | $50,000 |\n| 30% of ATI ($1,400,000 × 30%) | $420,000 |\n| **Limit** | **$470,000** |\n\n**3. Result**\n\n- **Deductible in 2025:** the lesser of $600,000 and $470,000, which is **$470,000**.\n- **Carried forward:** $600,000 − $470,000 = **$130,000**. It carries forward indefinitely, subject to the limit in each later year.\n\nANSWER: {\"deductible\": 470000, \"carried_forward\": 130000}"
+ },
+ {
+  "id": "S24",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "deductible": 470000,
+   "carried_forward": 130000
+  },
+  "want": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "section 163(j) business interest expense limitation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest_limit",
+     "inputs": {
+      "tax_year": 2025,
+      "average_gross_receipts": 100000000,
+      "income_before_interest": 1000000,
+      "interest_expense": 600000,
+      "interest_income": 50000,
+      "depreciation": 400000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.7,
+  "cost_usd": 0.0237744,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "For 2025 the corporation can deduct **$470,000** of business interest and carries **$130,000** forward with no time limit.\n\n| Step | Amount |\n|---|---|\n| Taxable income before interest | $1,000,000 |\n| Add back depreciation | $400,000 |\n| Adjusted taxable income (ATI) | $1,400,000 |\n| 30% of ATI | $420,000 |\n| Add business interest income | $50,000 |\n| **Section 163(j) limit** | **$470,000** |\n| Business interest expense | $600,000 |\n| **Deductible in 2025** | **$470,000** |\n| **Carried forward** | **$130,000** |\n\n**Assumptions**\n- Depreciation is added back because Public Law 119-21 restored the add-back for tax years beginning after 2024.\n- The calculation needs average gross receipts for the three earlier years, which you didn't give. I used a placeholder of $100,000,000, since you say the corporation is large and not exempt. The figure only decides whether the exemption applies, so it doesn't change the amounts.\n- There is no floor plan financing interest and no interest carried in from earlier years.\n- The $1,000,000 has no loss carryforward deducted in it.\n\n**Sources:** IRC 163(j) and 448(c), the Instructions for Form 8990, and Public Law 119-21. This covers US federal tax only. No accountant has reviewed the engine's rule.\n\nANSWER: {\"deductible\": 470000, \"carried_forward\": 130000}"
+ },
+ {
+  "id": "S25",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.00691,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The call can't be priced because **the share's volatility (σ) isn't given**. Black-Scholes needs five inputs for a share that pays no dividends:\n\n| Input | Value |\n|---|---|\n| Share price, S | 76 |\n| Strike, K | 80 |\n| Time to expiry, T | 0.75 years |\n| Risk-free rate, r | 4% (taken as continuously compounded) |\n| Volatility, σ | **missing** |\n\nThe formula is:\n\n- C = S·N(d₁) − K·e^(−rT)·N(d₂)\n- d₁ = [ln(S/K) + (r + σ²/2)T] / (σ√T)\n- d₂ = d₁ − σ√T\n\nThe price depends heavily on σ, so assuming a value would only produce an arbitrary answer. To get the price, supply the annualised volatility. Alternatively, a market price for another option on the same share with the same expiry would let you infer an implied volatility.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "S25",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "Black-Scholes European call option price, non-dividend share"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.6,
+  "cost_usd": 0.017070799999999997,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "I can't price this call because the share's **volatility** (σ, usually the annual standard deviation of returns) isn't given. Black-Scholes can't be applied without it, and any figure I assumed would decide the answer.\n\n**What the problem gives**\n\n| Input | Value |\n|---|---|\n| Share price (S) | 76 |\n| Strike (K) | 80 |\n| Time to expiry (T) | 0.75 years |\n| Risk-free rate (r) | 4% |\n| Dividends | none |\n| **Volatility (σ)** | **missing** |\n\n**What would solve it**\n\nEither of these is enough:\n- **The volatility.** The price then follows from:\n  - C = S·N(d₁) − K·e^(−rT)·N(d₂)\n  - d₁ = [ln(S/K) + (r + σ²/2)T] / (σ√T)\n  - d₂ = d₁ − σ√T\n- **Data to estimate it**, such as a history of share prices or the market price of a comparable option on the same share, from which an implied volatility can be worked out.\n\nWhen you have the volatility, I can calculate the price. I would take the 4% as a continuously compounded rate unless you say it is an annual effective rate, in which case it becomes ln(1.04).\n\nThe method comes from the engine's `options.black_scholes` rule (corporate finance theory), which no accountant has reviewed. I didn't run a calculation.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "S26",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 6.4,
+  "cost_usd": 0.011585999999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**The tax can't be determined because the filing status is missing.** Filing status sets both the standard deduction and the tax brackets, so $88,000 of wages gives different results:\n\n| Filing status | Standard deduction | Taxable income | Tax (rate schedule) |\n|---|---|---|---|\n| Single or married filing separately | $15,750 | $72,250 | $10,809 |\n| Head of household | $23,625 | $64,375 | $7,385 |\n| Married filing jointly or qualifying surviving spouse | $31,500 | $56,500 | $6,303 |\n\nThese figures assume the taxpayer is under 65, not blind, and claims no credits or other deductions. For joint filers, they also assume the spouse has no income. The IRS Tax Table, which applies to taxable income under $100,000, can differ from the rate schedule by a few dollars.\n\nTo settle the answer, I would need the filing status. Age, blindness, dependents and any eligible credits could also change it.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "S26",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US individual income tax return taxable income standard deduction wages 2025"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "single",
+      "taxpayer": {
+       "age": 40
+      },
+      "w2s": [
+       {
+        "person": "taxpayer",
+        "wages": 88000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "married_joint",
+      "taxpayer": {
+       "age": 40
+      },
+      "spouse": {
+       "age": 40
+      },
+      "w2s": [
+       {
+        "person": "taxpayer",
+        "wages": 88000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "head_of_household",
+      "taxpayer": {
+       "age": 40
+      },
+      "w2s": [
+       {
+        "person": "taxpayer",
+        "wages": 88000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.4,
+  "cost_usd": 0.055245,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**I can't give a single tax figure because the filing status is missing.** It sets both the standard deduction and the tax brackets.\n\nHere is what the 2025 federal income tax would be under three statuses, with $88,000 of wages:\n\n| Filing status | Standard deduction | Taxable income | Federal income tax |\n|---|---|---|---|\n| Single | $15,750 | $72,250 | $10,815 |\n| Married filing jointly (spouse with no income) | $31,500 | $56,500 | $6,306 |\n| Head of household (needs a qualifying person) | $23,625 | $64,375 | $7,385 |\n\n**Assumptions behind the table:**\n- The taxpayer, and any spouse, is 40 years old. Age was not given, and being 65 or older would change the deductions.\n- They are not blind, cannot be claimed as someone else's dependent, and are US citizens or residents all year.\n- There is no other income and there are no adjustments.\n- No dependent credits are included. A head of household has a qualifying person, who might also bring a credit that lowers the tax.\n- The figures are tax before any withholding, and exclude state tax and payroll taxes.\n\nI didn't calculate married filing separately or surviving spouse.\n\n**To get one answer:** tell me the filing status, the taxpayer's age (and the spouse's, if filing jointly) and any dependents.\n\n**Source:** Form 1040 and its instructions, and the Internal Revenue Code sections the engine cites, including IRC 1 and 63. An accountant has not reviewed the engine's rule.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "S27",
+  "arm": "plain",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [],
+  "seconds": 2.9,
+  "cost_usd": 0.0061200000000000004,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "US GAAP (ASC 360, Property, Plant, and Equipment) does not allow the revaluation model for buildings. Property, plant and equipment is carried at historical cost less accumulated depreciation and any impairment losses, so it cannot be written up to the valuer's 2,600,000.\n\nNo revaluation surplus is reported. The building stays at its carrying amount of 2,000,000, subject to the usual depreciation and impairment rules.\n\nFor comparison, IFRS (IAS 16) does permit the revaluation model. Under it, the 600,000 increase would generally go to other comprehensive income as a revaluation surplus, before any deferred tax and assuming no earlier revaluation loss to reverse. That treatment is not available to a US GAAP reporter.\n\nANSWER: NOT_PERMITTED"
+ },
+ {
+  "id": "S27",
+  "arm": "engine",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "revaluation model property, plant and equipment revaluation surplus"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.revaluation",
+     "framework": "us_gaap",
+     "inputs": {
+      "cost": 2000000,
+      "useful_life_years": 1,
+      "years": 1,
+      "model": "revaluation",
+      "events": [
+       {
+        "at_end_of_year": 0,
+        "value": 2600000
+       }
+      ]
+     }
+    },
+    "status": "not_permitted"
+   }
+  ],
+  "seconds": 11.0,
+  "cost_usd": 0.020009600000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The revaluation model isn't permitted under US GAAP, so there is no revaluation surplus to report.**\n\n- **Rule:** US GAAP doesn't allow property, plant and equipment to be revalued upwards. The building stays under the cost model (ASC 360). The finance engine returned `not_permitted` when the revaluation was run under US GAAP.\n- **Accounting treatment:** keep the building at its carrying amount of 2,000,000 and continue to depreciate it. Don't record the 600,000 difference from the valuation in profit or in equity. Impairment testing still applies if there are indicators, but a higher valuation doesn't point to impairment.\n- **Under IFRS:** IAS 16 would allow the revaluation model, but it must be applied to the whole class of buildings, not just this one.\n\nNo accountant has reviewed the engine's rule, so confirm it against ASC 360 before relying on it.\n\nANSWER: NOT_PERMITTED"
+ }
+]

@@ -1,0 +1,1188 @@
+{
+ "outcomes": {
+  "FIN.K": {
+   "text": "Rebuilding accounts from incomplete records",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "funds.private_equity",
+   "title": "Private equity fund multiples and return",
+   "kind": "calculation",
+   "description": "DPI, RVPI, TVPI and the money-weighted return from capital calls and distributions.",
+   "keywords": [
+    "tvpi",
+    "dpi",
+    "rvpi",
+    "private equity fund",
+    "capital calls",
+    "distributed to paid-in",
+    "total value to paid-in",
+    "limited partner return",
+    "paid-in capital multiple"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "CFA Institute, Global Investment Performance Standards"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "funds:private_equity_multiples",
+   "framework_sensitive": false,
+   "related": [
+    "funds.carried_interest",
+    "appraisal.dated_cash_flows"
+   ],
+   "pitfalls": [
+    "Use figures after fees for an investor's return."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "flows",
+     "remaining_value",
+     "valuation_date"
+    ],
+    "properties": {
+     "flows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "date"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "called": {
+         "type": "number",
+         "minimum": 0
+        },
+        "distributed": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "remaining_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Net asset value of what is left"
+     },
+     "valuation_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "committed": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "funds.carried_interest",
+   "title": "Carried interest with hurdle and catch-up",
+   "kind": "calculation",
+   "description": "Splits a fund's proceeds between investors and manager: capital, preferred return, catch-up, carry.",
+   "keywords": [
+    "carried interest",
+    "carry",
+    "hurdle rate",
+    "preferred return",
+    "catch-up",
+    "catch up",
+    "distribution waterfall",
+    "general partner",
+    "2 and 20"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Private equity fund terms"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "funds:carried_interest",
+   "framework_sensitive": false,
+   "related": [
+    "funds.private_equity",
+    "funds.performance_fee"
+   ],
+   "pitfalls": [
+    "Deal-by-deal carry can pay the manager more and earlier, and needs a clawback."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "invested",
+     "proceeds",
+     "years"
+    ],
+    "properties": {
+     "invested": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "proceeds": {
+      "type": "number",
+      "minimum": 0
+     },
+     "years": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "hurdle_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "carry_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100,
+      "description": "20 if left out"
+     },
+     "catch_up_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Share of the catch-up that goes to the manager: 100 if left out, 0 for no catch-up"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "funds.performance_fee",
+   "title": "Hedge fund fees with a high-water mark",
+   "kind": "calculation",
+   "description": "Management and performance fees year by year, with a high-water mark and a hard or soft hurdle.",
+   "keywords": [
+    "performance fee",
+    "incentive fee",
+    "high-water mark",
+    "high water mark",
+    "hedge fund fee",
+    "management fee",
+    "2 and 20",
+    "hard hurdle",
+    "soft hurdle"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Hedge fund fee terms"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "funds:performance_fee",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.performance",
+    "funds.carried_interest"
+   ],
+   "pitfalls": [
+    "Check whether the management fee is charged on the opening or the closing value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "start_value",
+     "returns_percent"
+    ],
+    "properties": {
+     "start_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "returns_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": -100,
+       "maximum": 1000
+      },
+      "description": "Yearly, before fees"
+     },
+     "management_fee_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "performance_fee_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "20 if left out"
+     },
+     "hurdle_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "high_water_mark": {
+      "type": "boolean",
+      "description": "True if left out"
+     },
+     "hurdle_kind": {
+      "enum": [
+       "hard",
+       "soft"
+      ]
+     },
+     "fee_base": {
+      "enum": [
+       "start",
+       "end"
+      ],
+      "description": "Value on which the management fee is charged"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.tranches",
+   "title": "Losses of securitisation tranches",
+   "kind": "calculation",
+   "description": "Attachment points and the loss each tranche bears.",
+   "keywords": [
+    "tranche",
+    "cdo",
+    "collateralized debt obligation",
+    "collateralised debt obligation",
+    "attachment point",
+    "detachment point",
+    "equity tranche",
+    "mezzanine",
+    "senior tranche",
+    "securitisation loss",
+    "subordination"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Hull, Options, Futures, and Other Derivatives"
+    }
+   ],
+   "syllabus": [
+    "FIN.C"
+   ],
+   "function": "funds:tranche_losses",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "mortgage_pool.cash_flows"
+   ],
+   "pitfalls": [
+    "The loss is after recoveries: defaults x (1 - recovery)."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "pool",
+     "loss",
+     "tranches"
+    ],
+    "properties": {
+     "pool": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "loss": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After recoveries"
+     },
+     "tranches": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "size"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "size": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "description": "The most junior first"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.rating_migration",
+   "title": "Rating migration and default over several years",
+   "kind": "calculation",
+   "description": "Multiplies a yearly rating table to get chances of default for longer periods.",
+   "keywords": [
+    "transition matrix",
+    "rating migration",
+    "cumulative default",
+    "markov chain rating",
+    "downgrade probability",
+    "multi-year default probability"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "CreditMetrics technical document"
+    }
+   ],
+   "syllabus": [
+    "FIN.C"
+   ],
+   "function": "funds:rating_migration",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "instruments.credit_loss"
+   ],
+   "pitfalls": [
+    "Spread the rating 'withdrawn' over the others first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ratings",
+     "matrix_percent",
+     "years"
+    ],
+    "properties": {
+     "ratings": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 25,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Best first, default last"
+     },
+     "matrix_percent": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 25,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 25,
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       }
+      },
+      "description": "Row: rating now. Column: rating in a year"
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "banking.rate_gap",
+   "title": "Duration gap and repricing gap of a bank",
+   "kind": "calculation",
+   "description": "What a change in interest rates does to a bank's equity and to its yearly interest margin.",
+   "keywords": [
+    "duration gap",
+    "leverage adjusted duration",
+    "repricing gap",
+    "net interest income sensitivity",
+    "asset liability management",
+    "economic value of equity",
+    "interest rate risk in the banking book"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Saunders and Cornett, Financial Institutions Management"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "funds:duration_gap",
+   "framework_sensitive": false,
+   "related": [
+    "risk.interest_policy",
+    "bonds.rate_risk"
+   ],
+   "pitfalls": [
+    "Leave yield_percent out if the durations are already modified."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets",
+     "liabilities",
+     "rate_change_percent"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "duration": {
+         "type": "number",
+         "minimum": 0
+        },
+        "reprices_within_a_year": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "liabilities": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "duration": {
+         "type": "number",
+         "minimum": 0
+        },
+        "reprices_within_a_year": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "rate_change_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 20
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Present yield, to turn Macaulay into modified duration"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "banking.liquidity",
+   "title": "Liquidity coverage and net stable funding ratios",
+   "kind": "calculation",
+   "description": "Basel III LCR with haircuts and limits, and NSFR.",
+   "keywords": [
+    "liquidity coverage ratio",
+    "lcr",
+    "net stable funding ratio",
+    "nsfr",
+    "high-quality liquid assets",
+    "hqla",
+    "level 2a",
+    "stable funding"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Basel Committee, LCR (2013) and NSFR (2014)"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "funds:bank_liquidity",
+   "framework_sensitive": false,
+   "related": [
+    "banking.capital",
+    "risk.liquidity_credit"
+   ],
+   "pitfalls": [
+    "Some level 2B assets, such as mortgage securities, have a 25% haircut instead of 50%."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "level_1": {
+      "type": "number",
+      "minimum": 0
+     },
+     "level_2a": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before the haircut"
+     },
+     "level_2b": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before the haircut"
+     },
+     "outflows": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Over 30 days, after run-off rates"
+     },
+     "inflows": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Over 30 days, before the 75% limit"
+     },
+     "available_stable_funding": {
+      "type": "number",
+      "minimum": 0
+     },
+     "required_stable_funding": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.immunise",
+   "title": "Immunise a liability with two bonds",
+   "kind": "calculation",
+   "description": "How much of each bond makes value and duration match one future payment.",
+   "keywords": [
+    "immunisation",
+    "immunization",
+    "immunise",
+    "immunize",
+    "duration matching",
+    "liability matching",
+    "liability-driven investment"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Fabozzi, Bond Markets, Analysis, and Strategies"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "funds:immunise",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.rate_risk",
+    "bonds.value"
+   ],
+   "pitfalls": [
+    "Matching the end date is not enough: match the duration."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "liability",
+     "due_in_years",
+     "yield_percent",
+     "bonds"
+    ],
+    "properties": {
+     "liability": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "due_in_years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "bonds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "coupon_percent",
+        "years"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "coupon_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "years": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 100
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.multiple_regression",
+   "title": "Multiple regression and factor models",
+   "kind": "calculation",
+   "description": "Least squares with several factors: coefficients, t statistics, p-values, R-squared and a prediction.",
+   "keywords": [
+    "multiple regression",
+    "multivariate regression",
+    "factor regression",
+    "fama-french regression",
+    "factor loading",
+    "t statistic",
+    "adjusted r-squared",
+    "alpha and beta regression",
+    "ols"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Wooldridge, Introductory Econometrics"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "funds:multiple_regression",
+   "framework_sensitive": false,
+   "related": [
+    "stats.regression",
+    "portfolio.arbitrage_pricing"
+   ],
+   "pitfalls": [
+    "For fund alpha use returns above the risk-free rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "y",
+     "factors"
+    ],
+    "properties": {
+     "y": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 2000,
+      "items": {
+       "type": "number"
+      }
+     },
+     "factors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "values"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "values": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 2000,
+         "items": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     },
+     "factor_values": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Values to predict y for, by factor name"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.black_litterman",
+   "title": "Black-Litterman returns and weights",
+   "kind": "calculation",
+   "description": "Returns implied by the market portfolio, moved towards the investor's views, and the best weights.",
+   "keywords": [
+    "black-litterman",
+    "black litterman",
+    "implied equilibrium returns",
+    "reverse optimisation",
+    "reverse optimization",
+    "investor views"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "He and Litterman (1999)"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "funds:black_litterman",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.best_mix",
+    "portfolio.risk_return"
+   ],
+   "pitfalls": [
+    "Returns are above the risk-free rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets",
+     "correlations",
+     "risk_aversion"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "market_weight_percent",
+        "deviation_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "market_weight_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "deviation_percent": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 500
+        }
+       }
+      }
+     },
+     "correlations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 30,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 30,
+       "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       }
+      }
+     },
+     "risk_aversion": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "tau": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+     },
+     "views": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "weights",
+        "return_percent"
+       ],
+       "properties": {
+        "weights": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         }
+        },
+        "return_percent": {
+         "type": "number",
+         "minimum": -100,
+         "maximum": 1000
+        },
+        "deviation_percent": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "description": "A view 'A beats B by 2%' has weights {A: 1, B: -1} and return_percent 2"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fx.cross_rate",
+   "title": "Cross rates and triangular arbitrage",
+   "kind": "calculation",
+   "description": "Bid and ask of a cross rate from two others, and the profit if the quoted rate is out of line.",
+   "keywords": [
+    "cross rate",
+    "cross exchange rate",
+    "triangular arbitrage",
+    "bid ask cross",
+    "currency arbitrage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "International finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "funds:cross_rate",
+   "framework_sensitive": false,
+   "related": [
+    "fx.forecast",
+    "hedging.currency"
+   ],
+   "pitfalls": [
+    "Turn a rate round before use if it is quoted the other way: bid becomes 1 / ask."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "first",
+     "second"
+    ],
+    "properties": {
+     "first": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "bid",
+       "ask"
+      ],
+      "properties": {
+       "bid": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ask": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "description": "Price of one A in B"
+     },
+     "second": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "bid",
+       "ask"
+      ],
+      "properties": {
+       "bid": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ask": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "description": "Price of one B in C"
+     },
+     "quoted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "bid",
+       "ask"
+      ],
+      "properties": {
+       "bid": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ask": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "description": "Quoted price of one A in C"
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Amount of A to start with"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.warrant",
+   "title": "Warrants with dilution",
+   "kind": "calculation",
+   "description": "Value of a warrant on new shares, allowing for dilution.",
+   "keywords": [
+    "warrant",
+    "warrants",
+    "dilution adjusted option",
+    "warrant pricing",
+    "warrant valuation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Galai and Schneller (1978)"
+    }
+   ],
+   "syllabus": [
+    "FIN.E"
+   ],
+   "function": "funds:warrant",
+   "framework_sensitive": false,
+   "related": [
+    "options.black_scholes",
+    "share_payment.equity_settled"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "share_price",
+     "exercise_price",
+     "years",
+     "risk_free_percent",
+     "volatility_percent",
+     "shares",
+     "warrants"
+    ],
+    "properties": {
+     "share_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "exercise_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 100
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 500
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "warrants": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "shares_per_warrant": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "accounts.incomplete_records",
+   "title": "Incomplete records",
+   "kind": "concept",
+   "description": "How to rebuild missing figures of a business that kept only part of its books.",
+   "keywords": [
+    "incomplete records",
+    "single entry",
+    "missing figure",
+    "reconstruct accounts",
+    "balancing figure",
+    "drawings unknown",
+    "stolen inventory",
+    "lost records"
+   ],
+   "everyday": "the shop kept no proper books, find the missing sales",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Bookkeeping practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.K"
+   ],
+   "related": [
+    "journal.post",
+    "forensic.unexplained_income"
+   ],
+   "content": [
+    "Use the prove tool: write each account as one equation, give what is known, and ask find for the missing figure. It says whether the records fix it, and if not, which other figure would settle it.",
+    "Sales: opening receivables + credit sales - receipts - bad debts - discounts == closing receivables. Purchases: the same with payables.",
+    "Cost of sales: opening inventory + purchases - closing inventory == cost of sales. Mark-up m on cost: sales == cost * (1 + m). Margin g on sales: gross profit == g * sales.",
+    "Stolen or burnt goods: goods that should be there by the margin, less goods found.",
+    "Cash: opening + received - paid - drawings - theft == closing. Owner: opening net assets + profit + capital paid in - drawings == closing net assets.",
+    "If the facts contradict each other, the tool names the facts that do. Report that instead of choosing one."
+   ],
+   "reviewed": false
+  }
+ ]
+}

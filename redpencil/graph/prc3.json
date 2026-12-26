@@ -1,0 +1,1980 @@
+{
+ "outcomes": {
+  "PRC-3.A1": {
+   "text": "Business vision and objectives",
+   "kind": "concept"
+  },
+  "PRC-3.A2": {
+   "text": "Types of business organisation",
+   "kind": "concept"
+  },
+  "PRC-3.A3": {
+   "text": "Laws for partnerships and companies",
+   "kind": "concept"
+  },
+  "PRC-3.B1": {
+   "text": "Organisational structures",
+   "kind": "concept"
+  },
+  "PRC-3.B2": {
+   "text": "Functional areas",
+   "kind": "concept"
+  },
+  "PRC-3.B3": {
+   "text": "Human resources",
+   "kind": "concept"
+  },
+  "PRC-3.B4": {
+   "text": "Information systems",
+   "kind": "concept"
+  },
+  "PRC-3.B5": {
+   "text": "Branding, marketing and selling",
+   "kind": "concept"
+  },
+  "PRC-3.B6": {
+   "text": "Conventional and Islamic banking",
+   "kind": "concept"
+  },
+  "PRC-3.C1": {
+   "text": "Sources of finance",
+   "kind": "concept"
+  },
+  "PRC-3.C2": {
+   "text": "Financial leverage",
+   "kind": "calculation"
+  },
+  "PRC-3.C3": {
+   "text": "Ethics in decisions",
+   "kind": "concept"
+  },
+  "PRC-3.C4": {
+   "text": "Core values",
+   "kind": "concept"
+  },
+  "PRC-3.C5": {
+   "text": "Globalisation",
+   "kind": "concept"
+  },
+  "PRC-3.D1": {
+   "text": "Basic economic concepts",
+   "kind": "concept"
+  },
+  "PRC-3.D2": {
+   "text": "Production possibility frontier",
+   "kind": "concept"
+  },
+  "PRC-3.D3": {
+   "text": "Economic systems",
+   "kind": "concept"
+  },
+  "PRC-3.D4": {
+   "text": "Law of demand",
+   "kind": "concept"
+  },
+  "PRC-3.D5": {
+   "text": "Law of supply",
+   "kind": "concept"
+  },
+  "PRC-3.D6": {
+   "text": "Market equilibrium",
+   "kind": "calculation"
+  },
+  "PRC-3.D7": {
+   "text": "Elasticity",
+   "kind": "calculation"
+  },
+  "PRC-3.D8": {
+   "text": "Costs and revenue of firms",
+   "kind": "calculation"
+  },
+  "PRC-3.D9": {
+   "text": "Market structures",
+   "kind": "concept"
+  },
+  "PRC-3.E1": {
+   "text": "National income",
+   "kind": "calculation"
+  },
+  "PRC-3.E2": {
+   "text": "Consumption, saving and investment",
+   "kind": "concept"
+  },
+  "PRC-3.E3": {
+   "text": "Multiplier and accelerator",
+   "kind": "calculation"
+  },
+  "PRC-3.E4": {
+   "text": "Business cycle",
+   "kind": "concept"
+  },
+  "PRC-3.F1": {
+   "text": "Nature of taxation",
+   "kind": "concept"
+  },
+  "PRC-3.F2": {
+   "text": "Fiscal policy",
+   "kind": "concept"
+  },
+  "PRC-3.F3": {
+   "text": "Money and banking",
+   "kind": "concept"
+  },
+  "PRC-3.F4": {
+   "text": "Central bank",
+   "kind": "concept"
+  },
+  "PRC-3.F5": {
+   "text": "Monetary policy",
+   "kind": "concept"
+  },
+  "PRC-3.F6": {
+   "text": "Inflation",
+   "kind": "calculation"
+  },
+  "PRC-3.F7": {
+   "text": "Unemployment",
+   "kind": "calculation"
+  },
+  "PRC-3.F8": {
+   "text": "Balance of payments",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "business.purpose",
+   "title": "Business vision, mission and objectives",
+   "kind": "concept",
+   "description": "What a business is for and how it sets direction.",
+   "keywords": [
+    "vision",
+    "mission",
+    "objectives",
+    "goals",
+    "smart objectives",
+    "stakeholders",
+    "purpose of business"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.A1"
+   ],
+   "related": [
+    "business.forms"
+   ],
+   "content": [
+    "Vision is where the business wants to be. Mission is why it exists and what it does.",
+    "Objectives turn these into targets, best made specific, measurable, achievable, relevant and time-bound.",
+    "Common aims are profit, growth, survival, market share, service and social responsibility.",
+    "Stakeholders such as owners, staff, customers, lenders and the public can want different things."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.forms",
+   "title": "Types of business organisation",
+   "kind": "concept",
+   "description": "Sole proprietors, partnerships, private and public companies and state-owned companies, with their main legal features.",
+   "keywords": [
+    "sole proprietorship",
+    "sole trader",
+    "partnership features",
+    "private limited company",
+    "public limited company",
+    "corporation",
+    "llc",
+    "limited liability",
+    "separate legal entity",
+    "public sector company",
+    "memorandum",
+    "articles"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "General business law; details depend on the country"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.A2",
+    "PRC-3.A3"
+   ],
+   "related": [
+    "business.purpose",
+    "partnership.distribution"
+   ],
+   "content": [
+    "Sole proprietor: one owner, easy to start, full control, unlimited personal liability.",
+    "General partnership: two or more owners share profits, and each is normally liable for all the firm's debts. A written agreement is wise but often not required.",
+    "Limited company: a legal person separate from its owners. Shareholders usually risk only what they invested, and the company continues when owners change.",
+    "Private companies restrict share transfers and cannot offer shares to the public. Public companies can, and face more disclosure rules.",
+    "Public sector companies are owned or controlled by the state.",
+    "Partnership law covers duties, profit sharing, admission, retirement and ending the firm. Company law covers formation, directors, meetings, accounts and winding up.",
+    "In Pakistan the main laws are the Partnership Act 1932 and the Companies Act 2017. In the USA these are mostly state laws. Check the law of the country concerned."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.structure",
+   "title": "Organisational structures",
+   "kind": "concept",
+   "description": "Functional, divisional, matrix and virtual structures.",
+   "keywords": [
+    "organisational structure",
+    "organizational structure",
+    "functional structure",
+    "divisional structure",
+    "matrix",
+    "virtual organisation",
+    "span of control",
+    "hierarchy"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.B1"
+   ],
+   "related": [
+    "business.functions"
+   ],
+   "content": [
+    "Functional: grouped by skill, such as sales or finance. Efficient, but departments can work in isolation.",
+    "Divisional: grouped by product, region or customer. Responsive, but duplicates functions.",
+    "Matrix: staff report to a functional and a project manager. Flexible, but authority can be unclear.",
+    "Virtual: a small core that works through outside partners and technology. Low fixed cost, but less control."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.functions",
+   "title": "Business functions and human resources",
+   "kind": "concept",
+   "description": "What each department does, and how people are recruited, developed and kept.",
+   "keywords": [
+    "business functions",
+    "production",
+    "operations",
+    "procurement",
+    "finance function",
+    "research and development",
+    "human resources",
+    "recruitment",
+    "training",
+    "retention",
+    "selection",
+    "appraisal",
+    "motivation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.B2",
+    "PRC-3.B3"
+   ],
+   "related": [
+    "business.structure"
+   ],
+   "content": [
+    "Operations makes the product, procurement buys inputs, marketing finds and keeps customers, finance manages money and reporting, HR manages people, IT runs systems and R&D develops new products.",
+    "Recruitment: define the job, attract candidates internally or externally, select fairly, then induct.",
+    "Development: training, coaching, job rotation and regular appraisal.",
+    "Retention: fair pay, progress, good management, recognition and working conditions. High turnover raises cost and loses knowledge."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.information_systems",
+   "title": "Types of information systems",
+   "kind": "concept",
+   "description": "Systems that serve each level of management.",
+   "keywords": [
+    "information system",
+    "tps",
+    "transaction processing system",
+    "mis",
+    "management information system",
+    "decision support system",
+    "executive information system",
+    "erp",
+    "crm",
+    "expert system"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.B4",
+    "CAF-3.B2"
+   ],
+   "related": [
+    "business.functions"
+   ],
+   "content": [
+    "Operational level: transaction processing systems record daily events such as sales and payroll.",
+    "Middle management: management information systems summarise that data in regular reports.",
+    "Decision support systems help model unusual decisions. Executive systems give top managers an overview.",
+    "ERP joins the main functions in one database. CRM manages customer contact.",
+    "Good information is accurate, complete, timely, relevant, understandable and worth its cost."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.marketing",
+   "title": "Marketing, branding and selling",
+   "kind": "concept",
+   "description": "How the three differ and the marketing mix.",
+   "keywords": [
+    "marketing",
+    "branding",
+    "brand",
+    "selling",
+    "marketing mix",
+    "four ps",
+    "promotion",
+    "segmentation",
+    "target market",
+    "positioning"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.B5"
+   ],
+   "related": [
+    "business.functions"
+   ],
+   "content": [
+    "Marketing starts from customer needs. Selling starts from the product and persuades people to buy it.",
+    "Branding gives a product an identity that builds recognition, trust and loyalty.",
+    "Marketing mix: product, price, place and promotion. Services add people, process and physical evidence.",
+    "Segment the market, choose targets, then position the product."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "banking.islamic",
+   "title": "Conventional and Islamic banking",
+   "kind": "concept",
+   "description": "How the two systems earn returns and share risk.",
+   "keywords": [
+    "islamic banking",
+    "conventional banking",
+    "riba",
+    "murabaha",
+    "mudarabah",
+    "musharakah",
+    "ijarah",
+    "sukuk",
+    "takaful",
+    "sharia",
+    "shariah"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Islamic finance principles"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.B6",
+    "CAF-7.B1"
+   ],
+   "related": [
+    "economy.money_banking"
+   ],
+   "content": [
+    "Conventional banks lend money and charge interest. The borrower bears the business risk.",
+    "Islamic banks may not charge interest (riba). They earn from trade, leasing or sharing profit, and avoid excessive uncertainty and forbidden industries.",
+    "Murabaha: cost plus an agreed mark-up. Ijarah: leasing. Musharakah: partners share profit as agreed and loss by capital. Mudarabah: one side gives capital, the other effort; losses fall on the capital provider unless the manager was negligent.",
+    "Sukuk are certificates of ownership in assets rather than debt. A Sharia board reviews products."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "finance.sources",
+   "title": "Sources of finance for a company",
+   "kind": "concept",
+   "description": "Short-term and long-term finance, with advantages and disadvantages.",
+   "keywords": [
+    "sources of finance",
+    "source of finance",
+    "equity finance",
+    "debt finance",
+    "ordinary shares",
+    "preference shares",
+    "debentures",
+    "retained earnings",
+    "overdraft",
+    "trade credit",
+    "venture capital",
+    "factoring",
+    "raise funds"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.C1",
+    "CAF-7.B1"
+   ],
+   "related": [
+    "finance.leverage"
+   ],
+   "content": [
+    "Equity: no fixed repayment and lowers risk, but dilutes control and usually costs most. Dividends are not normally tax deductible.",
+    "Debt: usually cheaper, with interest often tax deductible, but it must be paid whatever the profit and may need security.",
+    "Retained earnings: quick with no issue costs, but limited, and shareholders still expect a return.",
+    "Preference shares: a fixed dividend ahead of ordinary shares, usually without votes.",
+    "Short term: trade credit, overdrafts and factoring. Long term: shares, bonds, bank loans and leases.",
+    "Match the length of the finance to the life of the asset."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "finance.leverage",
+   "title": "Financial and operating leverage",
+   "kind": "calculation",
+   "function": "economics:leverage",
+   "description": "Degrees of leverage, gearing, interest cover and the effect of a profit change on owners.",
+   "keywords": [
+    "financial leverage",
+    "operating leverage",
+    "gearing",
+    "debt to equity",
+    "interest cover",
+    "earnings per share",
+    "trading on equity",
+    "degree of leverage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.C2",
+    "CFAP-4.B1"
+   ],
+   "related": [
+    "finance.sources"
+   ],
+   "pitfalls": [
+    "Leverage helps owners only while assets earn more than debt costs.",
+    "Take preference dividends off separately before working out earnings per ordinary share."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "operating_profit",
+     "interest"
+    ],
+    "properties": {
+     "operating_profit": {
+      "type": "number",
+      "description": "Before interest and tax"
+     },
+     "interest": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contribution": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Adds operating leverage"
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0
+     },
+     "equity": {
+      "type": "number"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "As given in the problem"
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "profit_change_percent": {
+      "type": "number",
+      "description": "Change in operating profit"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "business.ethics",
+   "title": "Business ethics and core values",
+   "kind": "concept",
+   "description": "Why ethics matters in decisions and how core values help.",
+   "keywords": [
+    "business ethics",
+    "ethics",
+    "ethical",
+    "core values",
+    "integrity",
+    "code of conduct",
+    "corporate social responsibility",
+    "whistleblowing"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code of Ethics, fundamental principles (for accountants)"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.C3",
+    "PRC-3.C4",
+    "CFAP-2.D6"
+   ],
+   "related": [],
+   "content": [
+    "Ethics is about what is right, which can go further than what the law demands.",
+    "Useful tests: is it legal, who is harmed, would you defend it in public, and does it fit your values?",
+    "Views differ: judge by results (consequences), by duties and rights, or by character.",
+    "Core values such as integrity, respect and accountability guide staff where rules are silent, build trust and shape culture. They work only if leaders follow them.",
+    "Professional accountants must also show integrity, objectivity, competence and due care, confidentiality and professional behaviour."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "business.globalisation",
+   "title": "Globalisation, multinationals and emerging markets",
+   "kind": "concept",
+   "description": "What drives globalisation and its effects.",
+   "keywords": [
+    "globalisation",
+    "globalization",
+    "multinational",
+    "emerging markets",
+    "foreign direct investment",
+    "outsourcing",
+    "trade barriers"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard business theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.C5"
+   ],
+   "related": [],
+   "content": [
+    "Globalisation is the growing link between economies through trade, investment, people, technology and ideas.",
+    "Drivers: cheaper transport and communication, lower trade barriers and freer movement of capital.",
+    "Multinationals bring investment, jobs and skills, but can crowd out local firms, move profits abroad and gain influence.",
+    "Emerging markets offer fast growth and lower costs, with more currency, political and legal risk."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "economics.basics",
+   "title": "Basic economic concepts",
+   "kind": "concept",
+   "description": "Scarcity, choice, opportunity cost, factors of production and the production possibility frontier.",
+   "keywords": [
+    "scarcity",
+    "opportunity cost",
+    "factors of production",
+    "production possibility frontier",
+    "ppf",
+    "microeconomics",
+    "macroeconomics",
+    "ceteris paribus",
+    "normative",
+    "positive economics"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D1",
+    "PRC-3.D2"
+   ],
+   "related": [
+    "economics.systems"
+   ],
+   "content": [
+    "Wants are unlimited and resources are scarce, so every choice has an opportunity cost: the next best option given up.",
+    "Factors of production and rewards: land (rent), labour (wages), capital (interest) and enterprise (profit).",
+    "The production possibility frontier shows the most of two goods an economy can make with all its resources used well.",
+    "Points inside it waste resources. Points outside cannot be reached yet. Growth moves it outward.",
+    "It usually bows outward because opportunity cost rises as resources move to less suitable uses. A straight line means constant opportunity cost."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "economics.systems",
+   "title": "Economic systems",
+   "kind": "concept",
+   "description": "Planned, market, mixed and Islamic economies.",
+   "keywords": [
+    "planned economy",
+    "command economy",
+    "market economy",
+    "mixed economy",
+    "free market",
+    "islamic economic system",
+    "zakat",
+    "capitalism",
+    "socialism"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D3"
+   ],
+   "related": [
+    "economics.basics"
+   ],
+   "content": [
+    "Planned: the state owns resources and decides output. Can reduce inequality, but weak incentives and shortages are common.",
+    "Market: prices and private owners decide. Efficient and innovative, but can create inequality, monopoly and pollution.",
+    "Mixed: markets with state services and regulation. Most countries are mixed.",
+    "Islamic: private property and trade are allowed within moral limits, with no riba, fair dealing, and sharing of wealth through zakat and inheritance rules."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "economics.demand_supply",
+   "title": "Laws of demand and supply",
+   "kind": "concept",
+   "description": "Why the curves slope as they do, and movements against shifts.",
+   "keywords": [
+    "law of demand",
+    "law of supply",
+    "demand curve",
+    "supply curve",
+    "shift in demand",
+    "determinants of demand",
+    "substitutes",
+    "complements",
+    "giffen",
+    "veblen",
+    "normal good",
+    "inferior good"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D4",
+    "PRC-3.D5"
+   ],
+   "related": [
+    "market.equilibrium",
+    "market.elasticity"
+   ],
+   "content": [
+    "Demand: other things equal, people buy less as price rises, because of income and substitution effects.",
+    "Supply: other things equal, firms offer more as price rises, because it covers higher marginal costs.",
+    "A change in the good's own price moves along the curve. Anything else shifts it.",
+    "Demand shifts with income, tastes, prices of related goods, population and expectations. Supply shifts with input costs, technology, taxes, subsidies, number of sellers and weather.",
+    "Exceptions to the law of demand include Giffen goods and some status goods."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "market.equilibrium",
+   "title": "Market equilibrium, taxes and price controls",
+   "kind": "calculation",
+   "function": "economics:equilibrium",
+   "description": "Equilibrium price and quantity, who bears a tax, and shortages or surpluses from price controls.",
+   "keywords": [
+    "equilibrium price",
+    "equilibrium quantity",
+    "market equilibrium",
+    "price ceiling",
+    "price floor",
+    "shortage",
+    "surplus",
+    "tax incidence",
+    "subsidy",
+    "buffer stock",
+    "demand and supply equations"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D6"
+   ],
+   "related": [
+    "economics.demand_supply",
+    "market.elasticity"
+   ],
+   "pitfalls": [
+    "The equations must give quantity in terms of price. Rearrange them if not.",
+    "A buffer stock buys the surplus to hold prices up and sells to cover a shortage."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "demand_intercept",
+     "demand_slope",
+     "supply_intercept",
+     "supply_slope"
+    ],
+    "properties": {
+     "demand_intercept": {
+      "type": "number",
+      "description": "a in Qd = a - bP"
+     },
+     "demand_slope": {
+      "type": "number",
+      "minimum": 0,
+      "description": "b, as a positive number"
+     },
+     "supply_intercept": {
+      "type": "number",
+      "description": "c in Qs = c + dP. May be negative"
+     },
+     "supply_slope": {
+      "type": "number",
+      "minimum": 0,
+      "description": "d"
+     },
+     "unit_tax": {
+      "type": "number",
+      "description": "Per unit. Negative for a subsidy"
+     },
+     "controlled_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Ceiling, floor or buffer-stock price"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "market.elasticity",
+   "title": "Elasticity of demand and supply",
+   "kind": "calculation",
+   "function": "economics:elasticity",
+   "description": "Price, income and cross elasticity, and what they mean.",
+   "keywords": [
+    "elasticity",
+    "price elasticity",
+    "income elasticity",
+    "cross elasticity",
+    "elastic",
+    "inelastic",
+    "responsiveness",
+    "elasticity of supply"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D7"
+   ],
+   "related": [
+    "market.equilibrium"
+   ],
+   "pitfalls": [
+    "Price elasticity of demand is negative. Its size decides elastic or inelastic.",
+    "Inelastic demand: raising price raises revenue."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "old_quantity",
+     "new_quantity",
+     "old_other",
+     "new_other"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "demand",
+       "supply",
+       "income",
+       "cross"
+      ]
+     },
+     "old_quantity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "new_quantity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "old_other": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Old price, income or price of the other good"
+     },
+     "new_other": {
+      "type": "number",
+      "minimum": 0
+     },
+     "method": {
+      "enum": [
+       "point",
+       "midpoint"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "firm.cost_table",
+   "title": "Cost curves from a table",
+   "kind": "calculation",
+   "function": "economics:cost_table",
+   "description": "Fixed, variable, average and marginal cost at each output, and profit at a market price.",
+   "keywords": [
+    "average cost",
+    "average fixed cost",
+    "average variable cost",
+    "average total cost",
+    "marginal cost table",
+    "short run cost",
+    "perfect competition output"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D8"
+   ],
+   "related": [
+    "firm.economic_profit",
+    "market.structures"
+   ],
+   "pitfalls": [
+    "Marginal cost cuts average cost at its lowest point."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rows"
+    ],
+    "properties": {
+     "rows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "quantity",
+        "total_cost"
+       ],
+       "properties": {
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "total_cost": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market price, if the firm is a price taker"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "firm.economic_profit",
+   "title": "Accounting and economic profit",
+   "kind": "calculation",
+   "function": "economics:economic_profit",
+   "description": "Profit before and after opportunity costs.",
+   "keywords": [
+    "economic profit",
+    "accounting profit",
+    "normal profit",
+    "implicit cost",
+    "explicit cost",
+    "supernormal profit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D8"
+   ],
+   "related": [
+    "firm.cost_table"
+   ],
+   "pitfalls": [
+    "Zero economic profit is normal profit: the owner earns as much as elsewhere."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "revenue",
+     "explicit_costs",
+     "implicit_costs"
+    ],
+    "properties": {
+     "revenue": {
+      "type": "number",
+      "minimum": 0
+     },
+     "explicit_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Paid in money"
+     },
+     "implicit_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Pay and return given up"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "market.structures",
+   "title": "Market structures and equilibrium of firms",
+   "kind": "concept",
+   "description": "Perfect competition, monopoly, monopolistic competition and oligopoly in the short and long run.",
+   "keywords": [
+    "perfect competition",
+    "monopoly",
+    "monopolistic competition",
+    "oligopoly",
+    "imperfect competition",
+    "kinked demand",
+    "cartel",
+    "long run equilibrium",
+    "short run equilibrium",
+    "shut down"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.D9",
+    "CFAP-2.D1"
+   ],
+   "related": [
+    "firm.cost_table",
+    "profit.maximise"
+   ],
+   "content": [
+    "Every firm maximises profit where marginal cost equals marginal revenue, with marginal cost rising. In the short run it shuts down if price is below average variable cost.",
+    "Perfect competition: many firms, identical goods, free entry, price takers. Long run: price = marginal cost = lowest average cost, with normal profit only.",
+    "Monopoly: one seller with barriers to entry. Price is above marginal cost, and abnormal profit can last.",
+    "Monopolistic competition: many firms with differentiated goods and easy entry. Long run: normal profit, with output below lowest average cost.",
+    "Oligopoly: a few large firms that watch each other. Prices can be sticky, and firms may collude or compete on things other than price."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "macro.national_income",
+   "title": "GDP, GNP, national and disposable income",
+   "kind": "calculation",
+   "function": "economics:national_income",
+   "description": "Works from spending to GDP, GNP, NNP, national income, personal and disposable income, and per person.",
+   "keywords": [
+    "gdp",
+    "gross domestic product",
+    "gnp",
+    "gross national product",
+    "nnp",
+    "net national product",
+    "national income",
+    "personal income",
+    "disposable income",
+    "per capita",
+    "expenditure approach"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E1"
+   ],
+   "related": [
+    "macro.gdp_deflator",
+    "macro.multiplier"
+   ],
+   "pitfalls": [
+    "Leave transfer payments out of government spending.",
+    "If only net investment is given, add depreciation."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "consumption",
+     "investment",
+     "government_spending",
+     "exports",
+     "imports"
+    ],
+    "properties": {
+     "consumption": {
+      "type": "number",
+      "minimum": 0
+     },
+     "investment": {
+      "type": "number",
+      "description": "Gross, including stock changes"
+     },
+     "government_spending": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On goods and services"
+     },
+     "exports": {
+      "type": "number",
+      "minimum": 0
+     },
+     "imports": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_factor_income_from_abroad": {
+      "type": "number"
+     },
+     "depreciation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "indirect_taxes": {
+      "type": "number",
+      "minimum": 0
+     },
+     "subsidies": {
+      "type": "number",
+      "minimum": 0
+     },
+     "undistributed_profits": {
+      "type": "number"
+     },
+     "corporate_taxes": {
+      "type": "number",
+      "minimum": 0
+     },
+     "social_contributions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "transfer_payments": {
+      "type": "number",
+      "minimum": 0
+     },
+     "personal_taxes": {
+      "type": "number",
+      "minimum": 0
+     },
+     "population": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.gdp_deflator",
+   "title": "Nominal and real GDP",
+   "kind": "calculation",
+   "function": "economics:gdp_deflator",
+   "description": "Finds nominal GDP, real GDP or the deflator from the other two.",
+   "keywords": [
+    "real gdp",
+    "nominal gdp",
+    "gdp deflator",
+    "constant prices",
+    "current prices"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E1",
+    "PRC-3.F6"
+   ],
+   "related": [
+    "macro.national_income",
+    "index.real_values"
+   ],
+   "pitfalls": [
+    "Growth should be measured with real GDP."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "nominal_gdp": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Give exactly two of the three"
+     },
+     "real_gdp": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "deflator": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Base period = 100"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.consumption_investment",
+   "title": "Consumption, saving and investment",
+   "kind": "concept",
+   "description": "What drives household spending, saving and business investment.",
+   "keywords": [
+    "consumption function",
+    "saving function",
+    "propensity to consume",
+    "propensity to save",
+    "mpc",
+    "mps",
+    "investment function",
+    "marginal efficiency of capital",
+    "autonomous"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E2"
+   ],
+   "related": [
+    "macro.multiplier"
+   ],
+   "content": [
+    "Income is either spent or saved, so MPC + MPS = 1.",
+    "Consumption = a fixed amount + MPC x disposable income. It also depends on wealth, interest rates, credit and confidence.",
+    "Saving is income less consumption, and is negative at very low incomes.",
+    "Investment rises with expected profit and falls as interest rates rise. It swings more than consumption."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "macro.multiplier",
+   "title": "Income multiplier",
+   "kind": "calculation",
+   "function": "economics:multiplier",
+   "description": "Multiplier with saving, tax and imports, and the change in national income.",
+   "keywords": [
+    "multiplier",
+    "keynesian multiplier",
+    "mpc",
+    "mps",
+    "increase in government spending",
+    "tax multiplier",
+    "change in national income"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E3"
+   ],
+   "related": [
+    "macro.accelerator",
+    "macro.consumption_investment"
+   ],
+   "pitfalls": [
+    "If MPS is given, MPC = 1 - MPS."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "marginal_propensity_to_consume"
+    ],
+    "properties": {
+     "marginal_propensity_to_consume": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "spending_change": {
+      "type": "number"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "marginal_propensity_to_import": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "lump_sum_tax_change": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.accelerator",
+   "title": "Accelerator principle",
+   "kind": "calculation",
+   "function": "economics:accelerator",
+   "description": "Investment that results from changes in output.",
+   "keywords": [
+    "accelerator",
+    "capital output ratio",
+    "induced investment",
+    "change in output"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E3"
+   ],
+   "related": [
+    "macro.multiplier"
+   ],
+   "pitfalls": [
+    "Investment can fall when output is still rising, if it rises more slowly."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "capital_output_ratio",
+     "outputs"
+    ],
+    "properties": {
+     "capital_output_ratio": {
+      "type": "number",
+      "minimum": 0
+     },
+     "outputs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "replacement_investment": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per period"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.business_cycle",
+   "title": "Business cycle",
+   "kind": "concept",
+   "description": "Phases of the cycle, output gaps and the indicators used to spot them.",
+   "keywords": [
+    "business cycle",
+    "trade cycle",
+    "boom",
+    "recession",
+    "slump",
+    "depression",
+    "recovery",
+    "expansion",
+    "trough",
+    "peak",
+    "leading indicator",
+    "lagging indicator",
+    "output gap"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.E4"
+   ],
+   "related": [
+    "macro.multiplier"
+   ],
+   "content": [
+    "Expansion leads to a peak, then contraction to a trough, then recovery.",
+    "Leading indicators move first, such as new orders and share prices. Coincident ones move together, such as output. Lagging ones follow, such as unemployment.",
+    "Output gap = actual output less potential output. A negative gap means spare capacity. A positive gap adds to inflation."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "policy.taxation_nature",
+   "title": "Nature and objectives of taxation",
+   "kind": "concept",
+   "description": "Why governments tax and the kinds of tax. No tax calculations.",
+   "keywords": [
+    "nature of taxation",
+    "objectives of taxation",
+    "direct tax",
+    "indirect tax",
+    "progressive tax",
+    "regressive tax",
+    "proportional tax",
+    "canons of taxation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F1",
+    "CAF-2.A1",
+    "CFAP-5.C1"
+   ],
+   "related": [
+    "policy.fiscal",
+    "tax.evasion_avoidance",
+    "vat.overview"
+   ],
+   "content": [
+    "A tax is a compulsory payment to government with no direct service in return.",
+    "Aims: raise revenue, reduce inequality, discourage harmful goods, steer the economy and protect industry.",
+    "Direct taxes fall on income or wealth. Indirect taxes fall on spending and can be passed on.",
+    "Progressive: the rate rises with income. Proportional: the same rate. Regressive: takes a larger share from low incomes.",
+    "Good taxes are fair, certain, convenient and cheap to collect.",
+    "Indirect taxes are easy to collect and hard to avoid but ignore ability to pay. Direct taxes can follow ability to pay but need returns and enforcement."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "policy.fiscal",
+   "title": "Fiscal policy",
+   "kind": "concept",
+   "description": "How governments use spending, taxes and borrowing.",
+   "keywords": [
+    "fiscal policy",
+    "expansionary",
+    "contractionary",
+    "budget deficit",
+    "budget surplus",
+    "government borrowing",
+    "crowding out",
+    "automatic stabiliser"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F2"
+   ],
+   "related": [
+    "policy.monetary",
+    "macro.multiplier"
+   ],
+   "content": [
+    "Expansionary: spend more or tax less to raise demand. Contractionary: the reverse, to cool inflation.",
+    "Aims: growth, jobs, stable prices, fairer incomes and manageable debt.",
+    "Discretionary policy is a deliberate change. Automatic stabilisers, such as welfare and income tax, work without one.",
+    "Limits: time lags, rising debt, and crowding out private investment."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "economy.money_banking",
+   "title": "Money and banking",
+   "kind": "concept",
+   "description": "Functions of money, the money supply and liquidity preference.",
+   "keywords": [
+    "functions of money",
+    "money supply",
+    "demand for money",
+    "liquidity preference",
+    "credit creation",
+    "commercial bank",
+    "medium of exchange",
+    "store of value",
+    "quantity theory"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F3"
+   ],
+   "related": [
+    "policy.central_bank",
+    "policy.monetary"
+   ],
+   "content": [
+    "Money is a medium of exchange, unit of account, store of value and standard for later payment.",
+    "Narrow money is cash and current accounts. Broad money adds savings and time deposits. Definitions vary by country.",
+    "Banks create money by lending. In the simple model the limit is 1 / reserve ratio times new reserves. In practice capital rules, demand for loans and interest rates matter more.",
+    "Keynes: people hold money for transactions, as a precaution and to speculate. The last falls as interest rates rise.",
+    "Interest rates settle where demand for money meets supply. At very low rates, extra money may just be held (the liquidity trap)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "policy.central_bank",
+   "title": "Central banks",
+   "kind": "concept",
+   "description": "What a central bank does, with the State Bank of Pakistan and the US Federal Reserve as examples.",
+   "keywords": [
+    "central bank",
+    "state bank of pakistan",
+    "sbp",
+    "federal reserve",
+    "fed",
+    "lender of last resort",
+    "issue currency",
+    "banker to government"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "State Bank of Pakistan Act 1956 (as amended 2022); US Federal Reserve Act, section 2A"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F4"
+   ],
+   "related": [
+    "policy.monetary"
+   ],
+   "content": [
+    "Issues currency, runs monetary policy, acts as banker to the government and to banks, manages reserves, supervises banks and lends as a last resort.",
+    "State Bank of Pakistan: since the 2022 changes to its Act, price stability is its main objective, then financial stability, then support for growth.",
+    "US Federal Reserve: its goals are maximum employment, stable prices and moderate long-term interest rates.",
+    "Laws and duties change, so check the central bank's website for current facts."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "policy.monetary",
+   "title": "Monetary policy",
+   "kind": "concept",
+   "description": "Goals and tools of monetary policy.",
+   "keywords": [
+    "monetary policy",
+    "policy rate",
+    "open market operations",
+    "reserve requirement",
+    "discount rate policy",
+    "quantitative easing",
+    "tight money",
+    "interest rate policy"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F5"
+   ],
+   "related": [
+    "policy.central_bank",
+    "policy.fiscal"
+   ],
+   "content": [
+    "Aims: stable prices, and often growth, jobs and a stable currency.",
+    "Tools: the policy rate, open market operations, reserve requirements and direct credit controls.",
+    "Tight policy raises rates to slow borrowing and inflation. Loose policy does the reverse.",
+    "Effects take months to appear, and cuts may do little when confidence is weak."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "macro.inflation",
+   "title": "Inflation: causes and effects",
+   "kind": "concept",
+   "description": "Demand-pull and cost-push inflation and who gains or loses.",
+   "keywords": [
+    "causes of inflation",
+    "demand pull",
+    "cost push",
+    "effects of inflation",
+    "deflation",
+    "stagflation",
+    "hyperinflation",
+    "phillips curve"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F6"
+   ],
+   "related": [
+    "index.real_values",
+    "macro.real_interest",
+    "macro.unemployment"
+   ],
+   "content": [
+    "Inflation is a general, lasting rise in prices, measured by indices such as the CPI, producer prices or the GDP deflator.",
+    "Demand-pull: spending grows faster than output. Cost-push: wages, energy or imports cost more. Fast money growth can feed both.",
+    "Savers, lenders at fixed rates and people on fixed incomes lose. Borrowers at fixed rates gain.",
+    "The short-run Phillips curve shows lower unemployment with higher inflation. The trade-off fades once people expect the inflation.",
+    "Stagflation is high inflation with weak growth and high unemployment."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "macro.real_interest",
+   "title": "Real interest rate",
+   "kind": "calculation",
+   "function": "economics:real_interest_rate",
+   "description": "Interest rate after inflation.",
+   "keywords": [
+    "real interest rate",
+    "fisher equation",
+    "inflation adjusted return",
+    "nominal interest rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F6"
+   ],
+   "related": [
+    "macro.inflation"
+   ],
+   "pitfalls": [
+    "Subtracting inflation is only an approximation, and a poor one when inflation is high."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nominal_rate_percent",
+     "inflation_percent"
+    ],
+    "properties": {
+     "nominal_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 100000
+     },
+     "inflation_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 100000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.unemployment_rate",
+   "title": "Unemployment rate",
+   "kind": "calculation",
+   "function": "economics:unemployment_rate",
+   "description": "Unemployed people as a share of the labour force.",
+   "keywords": [
+    "unemployment rate",
+    "labour force",
+    "labor force",
+    "participation rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F7"
+   ],
+   "related": [
+    "macro.unemployment"
+   ],
+   "pitfalls": [
+    "Divide by the labour force, not the whole population."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "unemployed",
+     "employed"
+    ],
+    "properties": {
+     "unemployed": {
+      "type": "number",
+      "minimum": 0
+     },
+     "employed": {
+      "type": "number",
+      "minimum": 0
+     },
+     "working_age_population": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.unemployment",
+   "title": "Types of unemployment",
+   "kind": "concept",
+   "description": "Frictional, structural, cyclical, seasonal and disguised unemployment.",
+   "keywords": [
+    "types of unemployment",
+    "frictional",
+    "structural",
+    "cyclical",
+    "seasonal unemployment",
+    "disguised",
+    "full employment",
+    "natural rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F7"
+   ],
+   "related": [
+    "macro.unemployment_rate"
+   ],
+   "content": [
+    "Frictional: between jobs. Structural: skills or location no longer match the work. Cyclical: too little demand in a downturn. Seasonal: work depends on the time of year.",
+    "Disguised: more people work than are needed, so removing some would not cut output.",
+    "Full employment still includes frictional and structural unemployment."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "macro.balance_of_payments",
+   "title": "Balance of trade and payments",
+   "kind": "calculation",
+   "function": "economics:balance_of_payments",
+   "description": "Trade balance, current account and overall balance.",
+   "keywords": [
+    "balance of payments",
+    "balance of trade",
+    "current account",
+    "trade deficit",
+    "remittances",
+    "capital account",
+    "financial account"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F8"
+   ],
+   "related": [
+    "macro.balance_of_payments_overview"
+   ],
+   "pitfalls": [
+    "Including reserves, the balance of payments always sums to zero."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "goods_exports",
+     "goods_imports"
+    ],
+    "properties": {
+     "goods_exports": {
+      "type": "number",
+      "minimum": 0
+     },
+     "goods_imports": {
+      "type": "number",
+      "minimum": 0
+     },
+     "services_net": {
+      "type": "number"
+     },
+     "primary_income_net": {
+      "type": "number",
+      "description": "Investment income and wages from abroad"
+     },
+     "secondary_income_net": {
+      "type": "number",
+      "description": "Remittances, grants and gifts"
+     },
+     "capital_account": {
+      "type": "number"
+     },
+     "financial_inflows_net": {
+      "type": "number",
+      "description": "Net investment and loans coming in"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "macro.balance_of_payments_overview",
+   "title": "Balance of payments explained",
+   "kind": "concept",
+   "description": "Its parts, causes of a deficit and remedies.",
+   "keywords": [
+    "balance of payments deficit",
+    "devaluation",
+    "depreciation of currency",
+    "import tariff",
+    "pakistan trade trends",
+    "correct a deficit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard economics"
+    }
+   ],
+   "syllabus": [
+    "PRC-3.F8"
+   ],
+   "related": [
+    "macro.balance_of_payments"
+   ],
+   "content": [
+    "The current account covers goods, services, income and transfers. The capital and financial accounts cover assets, investment and loans.",
+    "A deficit can come from high imports, weak export range or price, an overvalued currency or debt payments.",
+    "Remedies: a weaker currency, tighter demand, export support, import limits, and attracting investment. Each has side effects.",
+    "Pakistan has usually had a goods trade deficit, partly offset by remittances from workers abroad. Get current figures from the State Bank of Pakistan. Do not quote them from memory."
+   ],
+   "reviewed": false
+  }
+ ]
+}

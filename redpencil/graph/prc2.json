@@ -1,0 +1,2823 @@
+{
+ "outcomes": {
+  "PRC-2.A1": {
+   "text": "Simultaneous linear equations and graphs",
+   "kind": "calculation"
+  },
+  "PRC-2.A2": {
+   "text": "Quadratic equations",
+   "kind": "calculation"
+  },
+  "PRC-2.A3": {
+   "text": "Costs, contribution and break-even",
+   "kind": "calculation"
+  },
+  "PRC-2.A4": {
+   "text": "Marginal revenue, cost and profit maximisation",
+   "kind": "calculation"
+  },
+  "PRC-2.A5": {
+   "text": "Arithmetic and geometric progressions",
+   "kind": "calculation"
+  },
+  "PRC-2.A6": {
+   "text": "Formulate a linear programme",
+   "kind": "calculation"
+  },
+  "PRC-2.A7": {
+   "text": "Constraints, feasible region and infeasible problems",
+   "kind": "calculation"
+  },
+  "PRC-2.A8": {
+   "text": "Graphical solution of a linear programme",
+   "kind": "calculation"
+  },
+  "PRC-2.B1": {
+   "text": "Simple and compound interest, future values",
+   "kind": "calculation"
+  },
+  "PRC-2.B2": {
+   "text": "Present values and perpetuities",
+   "kind": "calculation"
+  },
+  "PRC-2.B3": {
+   "text": "Financial maths in investment appraisal",
+   "kind": "concept"
+  },
+  "PRC-2.B4": {
+   "text": "Payback period",
+   "kind": "calculation"
+  },
+  "PRC-2.B5": {
+   "text": "Net present value",
+   "kind": "calculation"
+  },
+  "PRC-2.B6": {
+   "text": "Internal rate of return",
+   "kind": "calculation"
+  },
+  "PRC-2.C1": {
+   "text": "Populations, samples and data",
+   "kind": "concept"
+  },
+  "PRC-2.C2": {
+   "text": "Present data",
+   "kind": "calculation"
+  },
+  "PRC-2.C3": {
+   "text": "Central tendency",
+   "kind": "calculation"
+  },
+  "PRC-2.C4": {
+   "text": "Dispersion",
+   "kind": "calculation"
+  },
+  "PRC-2.C5": {
+   "text": "Index numbers",
+   "kind": "calculation"
+  },
+  "PRC-2.C6": {
+   "text": "Inflation, purchasing power, real and nominal wages",
+   "kind": "calculation"
+  },
+  "PRC-2.C7": {
+   "text": "Scatter diagrams",
+   "kind": "concept"
+  },
+  "PRC-2.C8": {
+   "text": "Regression lines and their limits",
+   "kind": "concept"
+  },
+  "PRC-2.C9": {
+   "text": "Least-squares regression",
+   "kind": "calculation"
+  },
+  "PRC-2.C10": {
+   "text": "Correlation",
+   "kind": "calculation"
+  },
+  "PRC-2.D1": {
+   "text": "Counting techniques",
+   "kind": "calculation"
+  },
+  "PRC-2.D2": {
+   "text": "Probability",
+   "kind": "calculation"
+  },
+  "PRC-2.D3": {
+   "text": "Binomial, hypergeometric and Poisson",
+   "kind": "calculation"
+  },
+  "PRC-2.D4": {
+   "text": "Normal distribution",
+   "kind": "calculation"
+  },
+  "PRC-2.D5": {
+   "text": "Expected value",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "algebra.linear_system",
+   "title": "Two simultaneous linear equations",
+   "kind": "calculation",
+   "function": "quant:linear_system",
+   "description": "Solves two equations in x and y, and says if the lines are parallel or the same.",
+   "keywords": [
+    "simultaneous equations",
+    "linear equations",
+    "two unknowns",
+    "solve for x and y",
+    "intersection"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A1"
+   ],
+   "related": [
+    "algebra.line"
+   ],
+   "pitfalls": [
+    "Move every x and y to the left side first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "equations"
+    ],
+    "properties": {
+     "equations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "x",
+        "y",
+        "equals"
+       ],
+       "properties": {
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        },
+        "equals": {
+         "type": "number"
+        }
+       }
+      },
+      "description": "Each written as x + y = equals"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "algebra.line",
+   "title": "Slope and intercepts of a line",
+   "kind": "calculation",
+   "function": "quant:line_through_points",
+   "description": "Finds the slope, intercepts and equation of a line through two points.",
+   "keywords": [
+    "slope",
+    "gradient",
+    "intercept",
+    "straight line",
+    "graph of linear equation",
+    "line through points"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A1"
+   ],
+   "related": [
+    "algebra.linear_system"
+   ],
+   "pitfalls": [
+    "A slope of zero is a flat line. A vertical line has no slope."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "x1",
+     "y1",
+     "x2",
+     "y2"
+    ],
+    "properties": {
+     "x1": {
+      "type": "number"
+     },
+     "y1": {
+      "type": "number"
+     },
+     "x2": {
+      "type": "number"
+     },
+     "y2": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "algebra.quadratic",
+   "title": "Quadratic equation",
+   "kind": "calculation",
+   "function": "quant:quadratic",
+   "description": "Real roots, discriminant and turning point of ax^2 + bx + c = 0.",
+   "keywords": [
+    "quadratic",
+    "roots",
+    "discriminant",
+    "parabola",
+    "ax2",
+    "turning point"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A2"
+   ],
+   "related": [],
+   "pitfalls": [
+    "Rearrange to equal zero first.",
+    "Reject a root that makes no business sense, such as a negative quantity."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "a",
+     "b",
+     "c"
+    ],
+    "properties": {
+     "a": {
+      "type": "number"
+     },
+     "b": {
+      "type": "number"
+     },
+     "c": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "cvp.breakeven",
+   "title": "Break-even and contribution",
+   "kind": "calculation",
+   "function": "quant:breakeven",
+   "description": "Contribution, break-even units and revenue, target profit and margin of safety for one product.",
+   "keywords": [
+    "break even",
+    "breakeven",
+    "break-even",
+    "contribution margin",
+    "margin of safety",
+    "target profit",
+    "fixed cost",
+    "variable cost",
+    "cvp",
+    "cost volume profit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A3",
+    "CAF-5.Ca1"
+   ],
+   "related": [
+    "profit.maximise"
+   ],
+   "pitfalls": [
+    "Round break-even units up, not to the nearest unit.",
+    "A profit target after tax must be turned into a before-tax figure first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "variable_cost",
+     "fixed_costs"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Per unit"
+     },
+     "variable_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit"
+     },
+     "fixed_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total"
+     },
+     "target_profit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before tax"
+     },
+     "units": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Planned or actual sales"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "profit.maximise",
+   "title": "Profit-maximising output from equations",
+   "kind": "calculation",
+   "function": "quant:maximise_profit",
+   "description": "Sets marginal revenue equal to marginal cost for a straight-line demand curve.",
+   "keywords": [
+    "marginal revenue",
+    "marginal cost",
+    "profit maximisation",
+    "profit maximization",
+    "maximise profit",
+    "maximize profit",
+    "demand function",
+    "optimal output",
+    "optimal price"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A4"
+   ],
+   "related": [
+    "profit.marginal_table",
+    "cvp.breakeven"
+   ],
+   "pitfalls": [
+    "The demand equation must give price in terms of quantity. Rearrange it if it gives quantity in terms of price."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "demand_intercept",
+     "demand_slope",
+     "variable_cost"
+    ],
+    "properties": {
+     "demand_intercept": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "a in P = a - bQ"
+     },
+     "demand_slope": {
+      "type": "number",
+      "minimum": 0,
+      "description": "b in P = a - bQ, as a positive number"
+     },
+     "variable_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "c in cost = F + cQ + dQ^2"
+     },
+     "fixed_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "F"
+     },
+     "cost_squared": {
+      "type": "number",
+      "description": "d, usually zero"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "profit.marginal_table",
+   "title": "Marginal revenue and cost from a table",
+   "kind": "calculation",
+   "function": "quant:marginal_table",
+   "description": "Marginal revenue, marginal cost and profit at each listed output.",
+   "keywords": [
+    "marginal revenue",
+    "marginal cost",
+    "marginal profit",
+    "output table",
+    "schedule of output",
+    "best output"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A4"
+   ],
+   "related": [
+    "profit.maximise"
+   ],
+   "pitfalls": [
+    "Marginal figures are per unit, even if output rises in steps."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rows"
+    ],
+    "properties": {
+     "rows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "quantity",
+        "total_revenue",
+        "total_cost"
+       ],
+       "properties": {
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "total_revenue": {
+         "type": "number"
+        },
+        "total_cost": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sequence.arithmetic",
+   "title": "Arithmetic progression",
+   "kind": "calculation",
+   "function": "quant:arithmetic_sequence",
+   "description": "Last term and sum when each term changes by a fixed amount.",
+   "keywords": [
+    "arithmetic progression",
+    "arithmetic sequence",
+    "arithmetic series",
+    "common difference",
+    "increases by the same amount"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A5"
+   ],
+   "related": [
+    "sequence.geometric"
+   ],
+   "pitfalls": [
+    "Term n uses n - 1 steps."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "first",
+     "difference",
+     "terms"
+    ],
+    "properties": {
+     "first": {
+      "type": "number"
+     },
+     "difference": {
+      "type": "number"
+     },
+     "terms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sequence.geometric",
+   "title": "Geometric progression",
+   "kind": "calculation",
+   "function": "quant:geometric_sequence",
+   "description": "Last term, sum and sum to infinity when each term changes by a fixed ratio.",
+   "keywords": [
+    "geometric progression",
+    "geometric sequence",
+    "geometric series",
+    "common ratio",
+    "sum to infinity",
+    "grows by a percentage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A5"
+   ],
+   "related": [
+    "sequence.arithmetic",
+    "tvm.perpetuity"
+   ],
+   "pitfalls": [
+    "A sum to infinity exists only if the ratio is between -1 and 1."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "first",
+     "ratio"
+    ],
+    "properties": {
+     "first": {
+      "type": "number"
+     },
+     "ratio": {
+      "type": "number",
+      "description": "A 5% rise is 1.05, a 20% fall is 0.8"
+     },
+     "terms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "lp.two_variable",
+   "title": "Linear programming with two products",
+   "kind": "calculation",
+   "function": "quant:linear_programme",
+   "description": "Finds the feasible corners and the best one. Reports infeasible, unbounded and multiple solutions, slack and graph intercepts.",
+   "keywords": [
+    "linear programming",
+    "constraint",
+    "feasible region",
+    "objective function",
+    "maximise contribution",
+    "minimise cost",
+    "corner point",
+    "slack",
+    "binding",
+    "graphical solution",
+    "product mix",
+    "limited resources"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.A6",
+    "PRC-2.A7",
+    "PRC-2.A8",
+    "CAF-5.Cc1"
+   ],
+   "related": [],
+   "pitfalls": [
+    "Use contribution per unit, not profit per unit after fixed costs.",
+    "Keep units the same on both sides, such as hours with hours.",
+    "'At least twice as many x as y' is x - 2y >= 0."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "objective",
+     "goal",
+     "constraints"
+    ],
+    "properties": {
+     "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "x",
+       "y"
+      ],
+      "properties": {
+       "x": {
+        "type": "number",
+        "description": "Per unit of x"
+       },
+       "y": {
+        "type": "number",
+        "description": "Per unit of y"
+       }
+      }
+     },
+     "goal": {
+      "enum": [
+       "maximise",
+       "minimise"
+      ]
+     },
+     "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "x",
+        "y",
+        "sense",
+        "limit"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        },
+        "sense": {
+         "enum": [
+          "<=",
+          ">=",
+          "="
+         ]
+        },
+        "limit": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "interest.simple",
+   "title": "Simple interest",
+   "kind": "calculation",
+   "function": "quant:simple_interest",
+   "description": "Finds the amount, principal, rate or time under simple interest.",
+   "keywords": [
+    "simple interest",
+    "flat interest",
+    "interest on principal"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B1"
+   ],
+   "related": [
+    "interest.compound"
+   ],
+   "pitfalls": [
+    "Check whether a year is 360 or 365 days."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "principal": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Give exactly three of principal, rate_percent, years and amount"
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly"
+     },
+     "years": {
+      "type": "number",
+      "minimum": 0,
+      "description": "90 days of 365 is 90/365"
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Principal plus interest"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "interest.compound",
+   "title": "Compound interest and present value of one amount",
+   "kind": "calculation",
+   "function": "quant:single_sum",
+   "description": "Finds the future value, present value, rate or time for a single amount.",
+   "keywords": [
+    "compound interest",
+    "future value",
+    "present value",
+    "discount",
+    "compounded",
+    "quarterly",
+    "monthly",
+    "semi annually",
+    "single amount",
+    "lump sum",
+    "growth rate",
+    "double"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B1",
+    "PRC-2.B2"
+   ],
+   "related": [
+    "interest.effective_rate",
+    "tvm.annuity"
+   ],
+   "pitfalls": [
+    "An effective rate is already yearly: use compounding_per_year 1."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "present_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Give exactly three of present_value, future_value, rate_percent and years"
+     },
+     "future_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Nominal yearly rate"
+     },
+     "years": {
+      "type": "number",
+      "minimum": 0
+     },
+     "compounding_per_year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 366,
+      "description": "12 for monthly, 4 for quarterly. Default 1"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "interest.effective_rate",
+   "title": "Effective annual rate",
+   "kind": "calculation",
+   "function": "quant:effective_rate",
+   "description": "Turns a nominal rate into the true yearly rate.",
+   "keywords": [
+    "effective rate",
+    "effective annual rate",
+    "ear",
+    "apr",
+    "apy",
+    "nominal rate",
+    "equivalent rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B1"
+   ],
+   "related": [
+    "interest.compound"
+   ],
+   "pitfalls": [
+    "If a monthly rate is given, multiply it by 12 to get the nominal rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nominal_rate_percent",
+     "compounding_per_year"
+    ],
+    "properties": {
+     "nominal_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000
+     },
+     "compounding_per_year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 366
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tvm.annuity",
+   "title": "Annuity: level payments",
+   "kind": "calculation",
+   "function": "quant:annuity",
+   "description": "Present value, future value or payment for equal regular payments, including payments in advance and deferred ones.",
+   "keywords": [
+    "annuity",
+    "annuity due",
+    "equal payments",
+    "instalment",
+    "installment",
+    "sinking fund",
+    "regular savings",
+    "deposit each year",
+    "level payment",
+    "deferred annuity",
+    "equal deposits",
+    "monthly deposits",
+    "deposits",
+    "future value of an annuity",
+    "present value of an annuity"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B1",
+    "PRC-2.B2"
+   ],
+   "related": [
+    "tvm.perpetuity",
+    "loan.schedule",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "Match the rate to the payment period.",
+    "'First payment today' means timing start.",
+    "If the first end-of-year payment comes at the end of year 4, deferred_periods is 3."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rate_percent_per_period",
+     "periods",
+     "timing"
+    ],
+    "properties": {
+     "rate_percent_per_period": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate for one payment period: 12% a year paid monthly is 1"
+     },
+     "periods": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000,
+      "description": "Number of payments"
+     },
+     "timing": {
+      "enum": [
+       "end",
+       "start"
+      ],
+      "description": "When each payment falls in its period"
+     },
+     "payment": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Give exactly one of payment, present_value and future_value"
+     },
+     "present_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "future_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "deferred_periods": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000,
+      "description": "Extra periods before the annuity starts"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tvm.perpetuity",
+   "title": "Perpetuity",
+   "kind": "calculation",
+   "function": "quant:perpetuity",
+   "description": "Present value of payments that go on for ever, level or growing.",
+   "keywords": [
+    "perpetuity",
+    "forever",
+    "indefinitely",
+    "growing perpetuity",
+    "scholarship fund",
+    "endowment"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B2"
+   ],
+   "related": [
+    "tvm.annuity"
+   ],
+   "pitfalls": [
+    "The value is one period before the first payment when timing is end."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "payment",
+     "rate_percent",
+     "timing"
+    ],
+    "properties": {
+     "payment": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "First payment"
+     },
+     "rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "timing": {
+      "enum": [
+       "end",
+       "start"
+      ]
+     },
+     "growth_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "description": "Yearly growth"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "loan.schedule",
+   "title": "Loan repayment schedule",
+   "kind": "calculation",
+   "function": "quant:loan_schedule",
+   "description": "Splits each level loan payment into interest and principal.",
+   "keywords": [
+    "loan schedule",
+    "amortisation",
+    "amortization",
+    "loan repayment",
+    "mortgage",
+    "interest and principal",
+    "outstanding balance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B2"
+   ],
+   "related": [
+    "tvm.annuity"
+   ],
+   "pitfalls": [
+    "Match the rate to the payment period."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "principal",
+     "rate_percent_per_period",
+     "periods"
+    ],
+    "properties": {
+     "principal": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent_per_period": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "periods": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 480
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.overview",
+   "title": "Using financial maths to judge investments",
+   "kind": "concept",
+   "description": "How NPV, IRR and payback are used and when they disagree.",
+   "keywords": [
+    "investment appraisal",
+    "capital budgeting",
+    "npv versus irr",
+    "which method",
+    "relevant cash flows"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B3"
+   ],
+   "related": [
+    "appraisal.npv",
+    "appraisal.irr",
+    "appraisal.payback"
+   ],
+   "content": [
+    "NPV shows the value a project adds in today's money. Accept independent projects with a positive NPV.",
+    "IRR is the discount rate that makes NPV zero. For normal cash flows, accept if it is above the cost of capital.",
+    "Payback shows how soon the money comes back. It ignores later cash flows, and the simple version ignores the time value of money.",
+    "If projects exclude each other and the methods disagree, choose the higher NPV.",
+    "Use future cash flows that change because of the decision. Leave out money already spent, depreciation and finance costs."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.npv",
+   "title": "Net present value",
+   "kind": "calculation",
+   "function": "quant:npv",
+   "description": "NPV, profitability index and a table of discounted cash flows.",
+   "keywords": [
+    "npv",
+    "net present value",
+    "discounted cash flow",
+    "discount rate",
+    "cost of capital",
+    "profitability index",
+    "accept or reject project",
+    "uneven cash flows"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B5",
+    "PRC-2.B2",
+    "CAF-7.C3"
+   ],
+   "related": [
+    "appraisal.irr",
+    "appraisal.payback",
+    "appraisal.overview"
+   ],
+   "pitfalls": [
+    "Add scrap value and released working capital to the last cash flow.",
+    "Turn profits into cash flows by adding depreciation back."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rate_percent",
+     "cash_flows"
+    ],
+    "properties": {
+     "rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 10000
+     },
+     "cash_flows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "number"
+      },
+      "description": "First item is today (time 0), negative for an investment"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.irr",
+   "title": "Internal rate of return",
+   "kind": "calculation",
+   "function": "quant:irr",
+   "description": "Finds every IRR and warns if there is more than one. Also gives the interpolated figure used in exams.",
+   "keywords": [
+    "irr",
+    "internal rate of return",
+    "rate of return",
+    "yield on project",
+    "interpolation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B6",
+    "CAF-7.C3"
+   ],
+   "related": [
+    "appraisal.npv",
+    "appraisal.overview"
+   ],
+   "pitfalls": [
+    "If cash flows change sign more than once, decide with NPV."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows"
+    ],
+    "properties": {
+     "cash_flows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "number"
+      },
+      "description": "First item is today (time 0), negative for an investment"
+     },
+     "low_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 10000,
+      "description": "For interpolation"
+     },
+     "high_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 10000,
+      "description": "For interpolation"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.payback",
+   "title": "Payback period",
+   "kind": "calculation",
+   "function": "quant:payback",
+   "description": "Simple and discounted payback.",
+   "keywords": [
+    "payback",
+    "pay back period",
+    "discounted payback",
+    "recover the investment"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard finance theory"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.B4",
+    "CAF-7.C3"
+   ],
+   "related": [
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "0.4 of a year is 4.8 months, not 4 months."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows"
+    ],
+    "properties": {
+     "cash_flows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "number"
+      },
+      "description": "First item is today (time 0), negative for an investment"
+     },
+     "rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 10000,
+      "description": "Adds discounted payback"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.sampling",
+   "title": "Populations, samples and types of data",
+   "kind": "concept",
+   "description": "Sampling methods, ways to collect data, data types and how to present them.",
+   "keywords": [
+    "population",
+    "sample",
+    "sampling",
+    "random sampling",
+    "stratified",
+    "systematic",
+    "cluster",
+    "quota",
+    "primary data",
+    "secondary data",
+    "qualitative",
+    "quantitative",
+    "discrete",
+    "continuous",
+    "questionnaire",
+    "pie chart",
+    "bar chart",
+    "histogram",
+    "ogive"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C1"
+   ],
+   "related": [
+    "stats.frequency",
+    "stats.describe"
+   ],
+   "content": [
+    "A population is the whole group of interest. A sample is the part that is studied.",
+    "Random: every item has an equal chance. Systematic: every nth item. Stratified: a random sample from each subgroup. Cluster: whole groups chosen at random. Quota: set numbers per group, picked by the interviewer, so not random.",
+    "Primary data is collected for the purpose at hand. Secondary data was collected for something else.",
+    "Discrete data takes separate values, such as number of staff. Continuous data can take any value in a range, such as weight.",
+    "Bar charts compare categories, pie charts show shares, histograms show grouped continuous data by area, and an ogive shows cumulative frequency."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "stats.frequency",
+   "title": "Frequency distribution",
+   "kind": "calculation",
+   "function": "quant:frequency_table",
+   "description": "Groups raw data into classes with midpoints, cumulative and relative frequencies, ready for a histogram or ogive.",
+   "keywords": [
+    "frequency distribution",
+    "frequency table",
+    "class interval",
+    "class width",
+    "tally",
+    "histogram",
+    "ogive",
+    "cumulative frequency",
+    "relative frequency",
+    "class boundaries"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C2"
+   ],
+   "related": [
+    "stats.grouped",
+    "stats.stem_leaf"
+   ],
+   "pitfalls": [
+    "Around 5 to 15 classes usually works well."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "data",
+     "class_width"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+       "type": "number"
+      }
+     },
+     "class_width": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "start": {
+      "type": "number",
+      "description": "Lower limit of the first class"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.stem_leaf",
+   "title": "Stem and leaf display",
+   "kind": "calculation",
+   "function": "quant:stem_and_leaf",
+   "description": "Orders data into stems and leaves.",
+   "keywords": [
+    "stem and leaf",
+    "stem",
+    "leaves"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C2"
+   ],
+   "related": [
+    "stats.frequency"
+   ],
+   "pitfalls": [
+    "State the key, such as 4 | 7 = 47."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "data"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "leaf_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "1 if leaves are units, 0.1 if tenths"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.describe",
+   "title": "Averages and spread of raw data",
+   "kind": "calculation",
+   "function": "quant:describe",
+   "description": "Mean, median, modes, geometric and harmonic means, quartiles, variance, standard deviation, coefficient of variation and skewness.",
+   "keywords": [
+    "mean",
+    "median",
+    "mode",
+    "average",
+    "geometric mean",
+    "harmonic mean",
+    "standard deviation",
+    "variance",
+    "quartile",
+    "range",
+    "interquartile",
+    "coefficient of variation",
+    "dispersion",
+    "skewness",
+    "box plot",
+    "box and whisker",
+    "central tendency",
+    "mean deviation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C3",
+    "PRC-2.C4",
+    "PRC-2.C2"
+   ],
+   "related": [
+    "stats.grouped",
+    "stats.weighted_mean"
+   ],
+   "pitfalls": [
+    "Use the sample figures (divide by n - 1) if the data is a sample.",
+    "Use the coefficient of variation to compare spread between groups with different means."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "data"
+    ],
+    "properties": {
+     "data": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+       "type": "number"
+      }
+     },
+     "quartile_method": {
+      "enum": [
+       "exclusive",
+       "inclusive"
+      ],
+      "description": "exclusive uses n + 1, inclusive uses n - 1"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.grouped",
+   "title": "Averages and spread of grouped data",
+   "kind": "calculation",
+   "function": "quant:describe_grouped",
+   "description": "Estimates mean, median, mode, quartiles and standard deviation from a frequency table.",
+   "keywords": [
+    "grouped data",
+    "grouped frequency",
+    "class interval",
+    "median of grouped data",
+    "modal class",
+    "mean of frequency distribution"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C3",
+    "PRC-2.C4"
+   ],
+   "related": [
+    "stats.frequency",
+    "stats.describe"
+   ],
+   "pitfalls": [
+    "Classes such as 10-19 and 20-29 are widened to 9.5-19.5 and so on."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "classes"
+    ],
+    "properties": {
+     "classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "lower",
+        "upper",
+        "frequency"
+       ],
+       "properties": {
+        "lower": {
+         "type": "number"
+        },
+        "upper": {
+         "type": "number"
+        },
+        "frequency": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.weighted_mean",
+   "title": "Weighted average",
+   "kind": "calculation",
+   "function": "quant:weighted_mean",
+   "description": "Average in which some items count for more.",
+   "keywords": [
+    "weighted average",
+    "weighted mean",
+    "weight",
+    "combined mean"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C3"
+   ],
+   "related": [
+    "stats.describe"
+   ],
+   "pitfalls": [
+    "To combine group averages, weight them by group size."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "weight"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "weight": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "index.price_quantity",
+   "title": "Price and quantity index numbers",
+   "kind": "calculation",
+   "function": "quant:price_quantity_index",
+   "description": "Laspeyres, Paasche and Fisher price and quantity indices, plus unweighted ones.",
+   "keywords": [
+    "index number",
+    "laspeyres",
+    "paasche",
+    "fisher",
+    "price index",
+    "quantity index",
+    "price relative",
+    "weighted index",
+    "simple aggregate",
+    "value index"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C5"
+   ],
+   "related": [
+    "index.series",
+    "index.real_values"
+   ],
+   "pitfalls": [
+    "Laspeyres uses base-year quantities, Paasche current-year quantities."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "base_price",
+        "current_price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "base_price": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "current_price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "base_quantity": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "current_quantity": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "index.series",
+   "title": "Index series, chain index and rebasing",
+   "kind": "calculation",
+   "function": "quant:index_series",
+   "description": "Turns yearly values into fixed-base and chain indices, or changes the base year.",
+   "keywords": [
+    "chain index",
+    "fixed base",
+    "base year",
+    "rebase",
+    "change of base",
+    "index series",
+    "year on year change"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C5"
+   ],
+   "related": [
+    "index.price_quantity"
+   ],
+   "pitfalls": [
+    "A move from index 120 to 126 is a 5% rise, not 6%."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "values"
+    ],
+    "properties": {
+     "values": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     },
+     "base_position": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Which item is the base. Default 1"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "index.real_values",
+   "title": "Real wages, inflation and purchasing power",
+   "kind": "calculation",
+   "function": "quant:real_values",
+   "description": "Removes inflation from money amounts and gives inflation and real changes.",
+   "keywords": [
+    "real wage",
+    "real wages",
+    "nominal wage",
+    "real income",
+    "purchasing power",
+    "inflation rate",
+    "deflate",
+    "cost of living",
+    "cpi",
+    "consumer price index",
+    "real terms"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C6",
+    "PRC-3.F6"
+   ],
+   "related": [
+    "index.series"
+   ],
+   "pitfalls": [
+    "Set base_index if the base period's index is not 100."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "nominal",
+        "price_index"
+       ],
+       "properties": {
+        "period": {
+         "type": "string",
+         "minLength": 1
+        },
+        "nominal": {
+         "type": "number",
+         "minimum": 0
+        },
+        "price_index": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "base_index": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Index of the period whose prices you want. Default 100"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.relationships",
+   "title": "Scatter diagrams, regression and correlation explained",
+   "kind": "concept",
+   "description": "What scatter diagrams and regression lines show, and their limits.",
+   "keywords": [
+    "scatter diagram",
+    "scatter plot",
+    "regression line meaning",
+    "limitations of regression",
+    "correlation and causation",
+    "line of best fit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C7",
+    "PRC-2.C8"
+   ],
+   "related": [
+    "stats.regression",
+    "stats.rank_correlation"
+   ],
+   "content": [
+    "A scatter diagram plots pairs of values to show direction, strength and shape of a relationship, and any outliers.",
+    "It does not measure the relationship, and it handles only two variables at a time.",
+    "The least-squares line makes the sum of squared vertical gaps as small as possible. It is used to estimate y from x.",
+    "Regression assumes a straight-line link. Outliers can shift the line a lot, and forecasts outside the data range are risky.",
+    "The regression of y on x is not the same line as x on y. Use the one that predicts the variable you want.",
+    "Correlation does not prove cause."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "stats.regression",
+   "title": "Regression line and correlation",
+   "kind": "calculation",
+   "function": "quant:regression",
+   "description": "Least-squares line, correlation coefficient, coefficient of determination and forecasts.",
+   "keywords": [
+    "regression",
+    "least squares",
+    "line of best fit",
+    "correlation coefficient",
+    "pearson",
+    "coefficient of determination",
+    "r squared",
+    "forecast",
+    "trend line"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C9",
+    "PRC-2.C10",
+    "CAF-5.Aa5"
+   ],
+   "related": [
+    "stats.rank_correlation",
+    "stats.relationships"
+   ],
+   "pitfalls": [
+    "x is the variable used to predict. y is the one predicted."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "points"
+    ],
+    "properties": {
+     "points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "x",
+        "y"
+       ],
+       "properties": {
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "predict_x": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1000,
+      "items": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "stats.rank_correlation",
+   "title": "Rank correlation (Spearman)",
+   "kind": "calculation",
+   "function": "quant:rank_correlation",
+   "description": "Compares two rankings, with tied ranks handled.",
+   "keywords": [
+    "rank correlation",
+    "spearman",
+    "ranks",
+    "judges",
+    "tied ranks"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.C10"
+   ],
+   "related": [
+    "stats.regression"
+   ],
+   "pitfalls": [
+    "If ranks are given instead of scores, enter them as they are. The result is the same."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "points"
+    ],
+    "properties": {
+     "points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "x",
+        "y"
+       ],
+       "properties": {
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "counting.ways",
+   "title": "Permutations, combinations and other counts",
+   "kind": "calculation",
+   "function": "quant:counting",
+   "description": "Counts the ways to choose or arrange items.",
+   "keywords": [
+    "permutation",
+    "combination",
+    "factorial",
+    "how many ways",
+    "arrangement",
+    "committee",
+    "counting",
+    "select",
+    "multiplication rule",
+    "mn counting rule"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard mathematics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D1"
+   ],
+   "related": [
+    "probability.hypergeometric"
+   ],
+   "pitfalls": [
+    "Order matters: permutation. Order does not matter: combination.",
+    "For 'at least' questions, add up the separate cases."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "multiplication",
+       "factorial",
+       "permutation",
+       "combination",
+       "circular",
+       "identical_items",
+       "permutation_with_repetition",
+       "combination_with_repetition"
+      ]
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 170,
+      "description": "Items available"
+     },
+     "r": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 170,
+      "description": "Items chosen"
+     },
+     "choices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000000
+      },
+      "description": "For multiplication: options at each stage"
+     },
+     "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 170,
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 170
+      },
+      "description": "For identical_items: size of each group of the same item, including groups of 1"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.combine",
+   "title": "Probability of two events",
+   "kind": "calculation",
+   "function": "quant:combine_probabilities",
+   "description": "And, or, neither and conditional probabilities for events A and B.",
+   "keywords": [
+    "probability",
+    "conditional probability",
+    "independent events",
+    "mutually exclusive",
+    "addition law",
+    "multiplication law",
+    "complementary",
+    "either or both",
+    "at least one"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D2"
+   ],
+   "related": [
+    "probability.bayes"
+   ],
+   "pitfalls": [
+    "Do not assume that events are independent unless the problem says so or implies it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "p_a",
+     "p_b"
+    ],
+    "properties": {
+     "p_a": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "p_b": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "relation": {
+      "enum": [
+       "independent",
+       "mutually_exclusive"
+      ]
+     },
+     "p_both": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "p_b_given_a": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.bayes",
+   "title": "Bayes' theorem and total probability",
+   "kind": "calculation",
+   "function": "quant:bayes",
+   "description": "Updates the chance of each cause once an event has happened.",
+   "keywords": [
+    "bayes",
+    "posterior",
+    "prior",
+    "total probability",
+    "given that it is defective",
+    "tree diagram",
+    "machine produced defective"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D2"
+   ],
+   "related": [
+    "probability.combine"
+   ],
+   "pitfalls": [
+    "Priors must cover every cause and add up to 1."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "causes"
+    ],
+    "properties": {
+     "causes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "prior",
+        "likelihood"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "prior": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "description": "Chance of this cause"
+        },
+        "likelihood": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "description": "Chance of the event given this cause"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.binomial",
+   "title": "Binomial distribution",
+   "kind": "calculation",
+   "function": "quant:binomial",
+   "description": "Chance of a number of successes in a fixed number of independent trials.",
+   "keywords": [
+    "binomial",
+    "trials",
+    "probability of success",
+    "defective items",
+    "independent trials"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D3"
+   ],
+   "related": [
+    "probability.hypergeometric",
+    "probability.poisson"
+   ],
+   "pitfalls": [
+    "'More than 3' leaves out 3. 'At least 3' includes it.",
+    "If items are drawn without replacement from a small group, use hypergeometric."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "trials",
+     "success_probability"
+    ],
+    "properties": {
+     "trials": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "success_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Gives exactly, at most, less than, more than and at least"
+     },
+     "x_from": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Lowest value counted"
+     },
+     "x_to": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Highest value counted"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.hypergeometric",
+   "title": "Hypergeometric distribution",
+   "kind": "calculation",
+   "function": "quant:hypergeometric",
+   "description": "Chance of a number of successes when drawing without replacement.",
+   "keywords": [
+    "hypergeometric",
+    "without replacement",
+    "drawn from a lot",
+    "selected from a group"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D3"
+   ],
+   "related": [
+    "probability.binomial",
+    "counting.ways"
+   ],
+   "pitfalls": [
+    "Use this when each draw changes the odds for the next one."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "population",
+     "successes",
+     "draws"
+    ],
+    "properties": {
+     "population": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "successes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+     },
+     "draws": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Gives exactly, at most, less than, more than and at least"
+     },
+     "x_from": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Lowest value counted"
+     },
+     "x_to": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Highest value counted"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.poisson",
+   "title": "Poisson distribution",
+   "kind": "calculation",
+   "function": "quant:poisson",
+   "description": "Chance of a number of events in a fixed time or space.",
+   "keywords": [
+    "poisson",
+    "average number per hour",
+    "arrivals",
+    "calls per minute",
+    "rare events"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D3"
+   ],
+   "related": [
+    "probability.binomial"
+   ],
+   "pitfalls": [
+    "Scale the mean: 6 an hour is 2 in 20 minutes."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mean"
+    ],
+    "properties": {
+     "mean": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "description": "For the same interval as the question"
+     },
+     "x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Gives exactly, at most, less than, more than and at least"
+     },
+     "x_from": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Lowest value counted"
+     },
+     "x_to": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Highest value counted"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "probability.normal",
+   "title": "Normal distribution",
+   "kind": "calculation",
+   "function": "quant:normal",
+   "description": "Probability below, above or between values, or the value for a given probability.",
+   "keywords": [
+    "normal distribution",
+    "z score",
+    "standard normal",
+    "bell curve",
+    "normally distributed",
+    "percentile"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D4"
+   ],
+   "related": [
+    "probability.binomial"
+   ],
+   "pitfalls": [
+    "For the top 10%, probability_below is 0.9.",
+    "If variance is given, take its square root first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "mean",
+     "standard_deviation"
+    ],
+    "properties": {
+     "mean": {
+      "type": "number"
+     },
+     "standard_deviation": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "x_from": {
+      "type": "number",
+      "description": "Leave out for 'below'"
+     },
+     "x_to": {
+      "type": "number",
+      "description": "Leave out for 'above'"
+     },
+     "probability_below": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1,
+      "description": "Finds the value with this probability below it"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decision.expected_value",
+   "title": "Expected value and decisions under risk",
+   "kind": "calculation",
+   "function": "quant:expected_value",
+   "description": "Expected value and risk of each option, the best option and the value of perfect information.",
+   "keywords": [
+    "expected value",
+    "expected profit",
+    "expected cost",
+    "decision under risk",
+    "payoff",
+    "perfect information",
+    "decision tree",
+    "expected monetary value"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard statistics"
+    }
+   ],
+   "syllabus": [
+    "PRC-2.D5"
+   ],
+   "related": [
+    "probability.combine"
+   ],
+   "pitfalls": [
+    "Name the states to get the value of perfect information.",
+    "Take off the cost of each option if the payoffs do not include it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "options"
+    ],
+    "properties": {
+     "options": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "outcomes"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "outcomes": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 100,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "value",
+           "probability"
+          ],
+          "properties": {
+           "state": {
+            "type": "string",
+            "minLength": 1
+           },
+           "value": {
+            "type": "number"
+           },
+           "probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "goal": {
+      "enum": [
+       "maximise",
+       "minimise"
+      ],
+      "description": "minimise for costs"
+     }
+    }
+   },
+   "reviewed": false
+  }
+ ]
+}

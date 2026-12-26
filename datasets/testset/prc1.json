@@ -1,0 +1,2195 @@
+{
+ "about": "Original problems written for this project. Expected answers were worked by hand from the problem text, not copied from the engine. Not yet checked by an accountant.",
+ "cases": [
+  {
+   "id": "A3-1",
+   "outcome": "PRC-1.A3",
+   "rule": "journal.post",
+   "problem": "Sara starts a shop with 50,000 cash. She buys goods for 12,000 on credit, sells goods for 9,000 cash, and pays the supplier 5,000. List the trial balance.",
+   "inputs": {
+    "entries": [
+     {
+      "lines": [
+       {
+        "account": "Cash",
+        "debit": 50000
+       },
+       {
+        "account": "Capital",
+        "credit": 50000
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "account": "Purchases",
+        "debit": 12000
+       },
+       {
+        "account": "Payables",
+        "credit": 12000
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "account": "Cash",
+        "debit": 9000
+       },
+       {
+        "account": "Sales",
+        "credit": 9000
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "account": "Payables",
+        "debit": 5000
+       },
+       {
+        "account": "Cash",
+        "credit": 5000
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "total_debit": 66000,
+    "total_credit": 66000,
+    "trial_balance.0.debit": 54000,
+    "trial_balance.3.credit": 7000
+   }
+  },
+  {
+   "id": "A3-2",
+   "outcome": "PRC-1.A3",
+   "rule": "journal.post",
+   "tag": "invalid",
+   "problem": "Record: debit Rent 1,200, credit Cash 1,000.",
+   "inputs": {
+    "entries": [
+     {
+      "lines": [
+       {
+        "account": "Rent",
+        "debit": 1200
+       },
+       {
+        "account": "Cash",
+        "credit": 1000
+       }
+      ]
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "A3-3",
+   "outcome": "PRC-1.A3",
+   "rule": "journal.post",
+   "tag": "edge",
+   "problem": "A customer owed 700 at the start of the month and pays in full. The other opening balance is capital. Show the trial balance.",
+   "inputs": {
+    "opening_balances": [
+     {
+      "account": "Receivables",
+      "debit": 700
+     },
+     {
+      "account": "Capital",
+      "credit": 700
+     }
+    ],
+    "entries": [
+     {
+      "lines": [
+       {
+        "account": "Cash",
+        "debit": 700
+       },
+       {
+        "account": "Receivables",
+        "credit": 700
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "total_debit": 700,
+    "trial_balance.0.account": "Capital",
+    "trial_balance.1.account": "Cash"
+   }
+  },
+  {
+   "id": "B1-1",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "problem": "Receivables are 84,000 before writing off a bad debt of 4,000. Keep a 5% general allowance. The allowance at the start of the year was 3,000. What is the expense for the year?",
+   "inputs": {
+    "gross_receivables": 84000,
+    "write_offs": 4000,
+    "general_rate_percent": 5,
+    "opening_allowance": 3000
+   },
+   "expected": {
+    "closing_allowance": 4000,
+    "change_in_allowance": 1000,
+    "expense": 5000,
+    "net_receivables": 76000
+   }
+  },
+  {
+   "id": "B1-2",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "tag": "edge",
+   "problem": "Receivables are 50,000 with nothing to write off. The allowance falls from 3,500 to 4% of receivables. What goes to profit or loss?",
+   "inputs": {
+    "gross_receivables": 50000,
+    "general_rate_percent": 4,
+    "opening_allowance": 3500
+   },
+   "expected": {
+    "closing_allowance": 2000,
+    "change_in_allowance": -1500,
+    "expense": -1500
+   }
+  },
+  {
+   "id": "B1-3",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "problem": "Receivables are 120,000. Write off 6,000. Allow in full for Zed Ltd, who owes 4,000, and 2% of the rest. The opening allowance was 5,000. 500 was received for a debt written off last year.",
+   "inputs": {
+    "gross_receivables": 120000,
+    "write_offs": 6000,
+    "specific_allowances": [
+     {
+      "customer": "Zed Ltd",
+      "amount": 4000
+     }
+    ],
+    "general_rate_percent": 2,
+    "opening_allowance": 5000,
+    "recoveries": 500
+   },
+   "expected": {
+    "closing_allowance": 6200,
+    "change_in_allowance": 1200,
+    "expense": 6700,
+    "net_receivables": 107800
+   }
+  },
+  {
+   "id": "B1-4",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "problem": "Aged receivables: 0-30 days 60,000 at 1%; 31-60 days 25,000 at 4%; over 60 days 15,000 at 20%. The opening allowance was 3,900.",
+   "inputs": {
+    "gross_receivables": 100000,
+    "ageing": [
+     {
+      "band": "0-30",
+      "amount": 60000,
+      "rate_percent": 1
+     },
+     {
+      "band": "31-60",
+      "amount": 25000,
+      "rate_percent": 4
+     },
+     {
+      "band": "60+",
+      "amount": 15000,
+      "rate_percent": 20
+     }
+    ],
+    "opening_allowance": 3900
+   },
+   "expected": {
+    "closing_allowance": 4600,
+    "expense": 700
+   }
+  },
+  {
+   "id": "B1-5",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "tag": "missing",
+   "problem": "Receivables are 40,000 and the opening allowance was 1,000. Find the expense. (No rate is given.)",
+   "inputs": {
+    "gross_receivables": 40000,
+    "opening_allowance": 1000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "B1-6",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "tag": "invalid",
+   "problem": "Ageing bands total 90,000 but receivables are 100,000.",
+   "inputs": {
+    "gross_receivables": 100000,
+    "ageing": [
+     {
+      "amount": 90000,
+      "rate_percent": 1
+     }
+    ],
+    "opening_allowance": 0
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "B1-7",
+   "outcome": "PRC-1.B1",
+   "rule": "receivables.allowance",
+   "tag": "edge",
+   "problem": "Receivables are 90,000. Pax owes 10,000: allow half. Allow 2% of all other customers' balances. The opening allowance was 6,000.",
+   "inputs": {
+    "gross_receivables": 90000,
+    "specific_allowances": [
+     {
+      "customer": "Pax",
+      "amount": 5000,
+      "balance": 10000
+     }
+    ],
+    "general_rate_percent": 2,
+    "opening_allowance": 6000
+   },
+   "expected": {
+    "closing_allowance": 6600,
+    "expense": 600
+   }
+  },
+  {
+   "id": "B3-6",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "tag": "edge",
+   "problem": "Suspense is 300 credit. Sales were under-credited by 300. The suspense line is written out by the caller.",
+   "inputs": {
+    "errors": [
+     {
+      "correct": [
+       {
+        "account": "Sales",
+        "credit": 300
+       },
+       {
+        "account": "Suspense",
+        "debit": 300
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Sales": "income"
+    },
+    "suspense_balance": -300,
+    "draft_profit": 1000
+   },
+   "expected": {
+    "suspense_after_corrections": 0,
+    "corrected_profit": 1300
+   }
+  },
+  {
+   "id": "B2-1",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.accrual_prepayment",
+   "problem": "Electricity paid in the year was 9,200. 800 was owed at the start and 1,100 at the end. What is the expense?",
+   "inputs": {
+    "kind": "expense",
+    "cash": 9200,
+    "opening_accrued": 800,
+    "closing_accrued": 1100
+   },
+   "expected": {
+    "profit_or_loss_amount": 9500
+   }
+  },
+  {
+   "id": "B2-2",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.accrual_prepayment",
+   "problem": "Rent paid was 26,000. 2,000 was prepaid at the start and 4,000 at the end.",
+   "inputs": {
+    "kind": "expense",
+    "cash": 26000,
+    "opening_prepaid": 2000,
+    "closing_prepaid": 4000
+   },
+   "expected": {
+    "profit_or_loss_amount": 24000
+   }
+  },
+  {
+   "id": "B2-3",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.accrual_prepayment",
+   "problem": "Rent received was 18,000. At the start tenants owed 1,500 and had paid 600 in advance. At the end they owed 900 and had paid 1,000 in advance. What is rental income?",
+   "inputs": {
+    "kind": "income",
+    "cash": 18000,
+    "opening_accrued": 1500,
+    "opening_prepaid": 600,
+    "closing_accrued": 900,
+    "closing_prepaid": 1000
+   },
+   "expected": {
+    "profit_or_loss_amount": 17000
+   }
+  },
+  {
+   "id": "B2-4",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.time_apportion",
+   "problem": "Insurance of 12,000 for the year from 1 April 2025 was paid on that date. The financial year ends on 31 December 2025. How much is prepaid?",
+   "inputs": {
+    "amount": 12000,
+    "period_start": "2025-04-01",
+    "period_end": "2026-03-31",
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31"
+   },
+   "expected": {
+    "before_year": 0,
+    "in_year": 9000,
+    "after_year": 3000,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "B2-5",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.time_apportion",
+   "tag": "edge",
+   "problem": "Interest of 3,000 covers 16 December 2025 to 14 January 2026. The financial year ends on 31 December 2025. How much belongs to the year?",
+   "inputs": {
+    "amount": 3000,
+    "period_start": "2025-12-16",
+    "period_end": "2026-01-14",
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31"
+   },
+   "expected": {
+    "in_year": 1600,
+    "after_year": 1400,
+    "unit": "days"
+   }
+  },
+  {
+   "id": "B2-6",
+   "outcome": "PRC-1.B2",
+   "rule": "adjustments.time_apportion",
+   "tag": "edge",
+   "problem": "A 24-month licence for 4,800 runs from 1 July 2024. The financial year is calendar 2025.",
+   "inputs": {
+    "amount": 4800,
+    "period_start": "2024-07-01",
+    "period_end": "2026-06-30",
+    "year_start": "2025-01-01",
+    "year_end": "2025-12-31"
+   },
+   "expected": {
+    "before_year": 1200,
+    "in_year": 2400,
+    "after_year": 1200
+   }
+  },
+  {
+   "id": "B3-1",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "problem": "Repairs of 2,000 paid by cheque were debited to Machinery. Draft profit is 30,000. Correct it.",
+   "inputs": {
+    "errors": [
+     {
+      "recorded": [
+       {
+        "account": "Machinery",
+        "debit": 2000
+       },
+       {
+        "account": "Bank",
+        "credit": 2000
+       }
+      ],
+      "correct": [
+       {
+        "account": "Repairs",
+        "debit": 2000
+       },
+       {
+        "account": "Bank",
+        "credit": 2000
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Machinery": "asset",
+     "Repairs": "expense",
+     "Bank": "asset"
+    },
+    "draft_profit": 30000
+   },
+   "expected": {
+    "corrected_profit": 28000,
+    "total_effect_on_profit": -2000
+   }
+  },
+  {
+   "id": "B3-2",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "problem": "The trial balance has a suspense credit of 810. A cash sale of 5,430 was entered correctly in the cash book but posted to Sales as 4,530. Discount allowed of 90 was credited to Receivables but never debited to Discount allowed. Clear suspense. Draft profit is 20,000.",
+   "inputs": {
+    "errors": [
+     {
+      "description": "Sales transposed",
+      "recorded": [
+       {
+        "account": "Cash",
+        "debit": 5430
+       },
+       {
+        "account": "Sales",
+        "credit": 4530
+       }
+      ],
+      "correct": [
+       {
+        "account": "Cash",
+        "debit": 5430
+       },
+       {
+        "account": "Sales",
+        "credit": 5430
+       }
+      ]
+     },
+     {
+      "description": "Discount allowed not posted",
+      "recorded": [
+       {
+        "account": "Receivables",
+        "credit": 90
+       }
+      ],
+      "correct": [
+       {
+        "account": "Discount allowed",
+        "debit": 90
+       },
+       {
+        "account": "Receivables",
+        "credit": 90
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Cash": "asset",
+     "Sales": "income",
+     "Discount allowed": "expense",
+     "Receivables": "asset"
+    },
+    "draft_profit": 20000,
+    "suspense_balance": -810
+   },
+   "expected": {
+    "suspense_after_corrections": 0,
+    "corrected_profit": 20810
+   }
+  },
+  {
+   "id": "B3-3",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "tag": "edge",
+   "problem": "A purchase of 1,500 on credit was entered as a sale on credit to the same firm: Receivables debited, Sales credited. What is the effect on profit?",
+   "inputs": {
+    "errors": [
+     {
+      "recorded": [
+       {
+        "account": "Receivables",
+        "debit": 1500
+       },
+       {
+        "account": "Sales",
+        "credit": 1500
+       }
+      ],
+      "correct": [
+       {
+        "account": "Purchases",
+        "debit": 1500
+       },
+       {
+        "account": "Payables",
+        "credit": 1500
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Receivables": "asset",
+     "Sales": "income",
+     "Purchases": "expense",
+     "Payables": "liability"
+    }
+   },
+   "expected": {
+    "total_effect_on_profit": -3000
+   }
+  },
+  {
+   "id": "B3-4",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "tag": "edge",
+   "problem": "A credit sale of 640 was left out completely.",
+   "inputs": {
+    "errors": [
+     {
+      "correct": [
+       {
+        "account": "Receivables",
+        "debit": 640
+       },
+       {
+        "account": "Sales",
+        "credit": 640
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Receivables": "asset",
+     "Sales": "income"
+    }
+   },
+   "expected": {
+    "total_effect_on_profit": 640
+   }
+  },
+  {
+   "id": "B3-5",
+   "outcome": "PRC-1.B3",
+   "rule": "errors.correct",
+   "tag": "trap",
+   "problem": "Suspense is 500 debit. The only error found is Wages of 300 paid in cash but not posted to Wages. Does suspense clear?",
+   "inputs": {
+    "errors": [
+     {
+      "recorded": [
+       {
+        "account": "Cash",
+        "credit": 300
+       }
+      ],
+      "correct": [
+       {
+        "account": "Wages",
+        "debit": 300
+       },
+       {
+        "account": "Cash",
+        "credit": 300
+       }
+      ]
+     }
+    ],
+    "account_types": {
+     "Wages": "expense",
+     "Cash": "asset"
+    },
+    "suspense_balance": 500
+   },
+   "status": "check_failed",
+   "expected": {
+    "suspense_after_corrections": 200
+   }
+  },
+  {
+   "id": "B4-1",
+   "outcome": "PRC-1.B4",
+   "rule": "bank.reconciliation",
+   "problem": "The cash book shows 14,500 and the bank statement 16,150. Unpresented cheques are 3,200, deposits not yet credited 1,400, and bank charges not in the cash book 150. Reconcile.",
+   "inputs": {
+    "cash_book_balance": 14500,
+    "bank_statement_balance": 16150,
+    "cash_book_adjustments": [
+     {
+      "description": "Bank charges",
+      "amount": -150
+     }
+    ],
+    "unpresented_cheques": [
+     {
+      "amount": 3200
+     }
+    ],
+    "outstanding_deposits": [
+     {
+      "amount": 1400
+     }
+    ]
+   },
+   "expected": {
+    "adjusted_cash_book": 14350,
+    "adjusted_bank_balance": 14350
+   }
+  },
+  {
+   "id": "B4-2",
+   "outcome": "PRC-1.B4",
+   "rule": "bank.reconciliation",
+   "tag": "edge",
+   "problem": "The bank statement shows an overdraft of 2,000. Unpresented cheques are 900 and uncredited deposits 1,300. A customer's cheque for 400 was dishonoured and is not in the cash book. What did the cash book show before correction?",
+   "inputs": {
+    "bank_statement_balance": -2000,
+    "unpresented_cheques": [
+     {
+      "amount": 900
+     }
+    ],
+    "outstanding_deposits": [
+     {
+      "amount": 1300
+     }
+    ],
+    "cash_book_adjustments": [
+     {
+      "description": "Dishonoured cheque",
+      "amount": -400
+     }
+    ]
+   },
+   "expected": {
+    "cash_book_balance": -1200,
+    "adjusted_cash_book": -1600
+   }
+  },
+  {
+   "id": "B4-3",
+   "outcome": "PRC-1.B4",
+   "rule": "bank.reconciliation",
+   "tag": "edge",
+   "problem": "The cash book shows 8,000. A cheque issued for 540 was entered as 450. A direct credit of 700 is not recorded. The bank wrongly charged us another customer's cheque of 250. Unpresented cheques are 1,000. What should the bank statement show?",
+   "inputs": {
+    "cash_book_balance": 8000,
+    "cash_book_adjustments": [
+     {
+      "description": "Payables (cheque under-recorded)",
+      "amount": -90
+     },
+     {
+      "description": "Receivables (direct credit)",
+      "amount": 700
+     }
+    ],
+    "bank_errors": [
+     {
+      "description": "Wrong cheque charged",
+      "amount": 250
+     }
+    ],
+    "unpresented_cheques": [
+     {
+      "amount": 1000
+     }
+    ]
+   },
+   "expected": {
+    "adjusted_cash_book": 8610,
+    "bank_statement_balance": 9360
+   }
+  },
+  {
+   "id": "B4-4",
+   "outcome": "PRC-1.B4",
+   "rule": "bank.reconciliation",
+   "tag": "trap",
+   "problem": "The cash book shows 5,000 and the bank statement 5,600. The only known item is an unpresented cheque of 500.",
+   "inputs": {
+    "cash_book_balance": 5000,
+    "bank_statement_balance": 5600,
+    "unpresented_cheques": [
+     {
+      "amount": 500
+     }
+    ]
+   },
+   "status": "check_failed",
+   "expected": {
+    "unreconciled_difference": -100
+   }
+  },
+  {
+   "id": "B4-5",
+   "outcome": "PRC-1.B4",
+   "rule": "bank.reconciliation",
+   "tag": "missing",
+   "problem": "Unpresented cheques are 500. Reconcile the bank.",
+   "inputs": {
+    "unpresented_cheques": [
+     {
+      "amount": 500
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "B5-1",
+   "outcome": "PRC-1.B5",
+   "rule": "trial_balance.adjust",
+   "problem": "Trial balance: Cash 10,000 Dr, Equipment 40,000 Dr, Rent 12,000 Dr, Drawings 5,000 Dr, Sales 37,000 Cr, Capital 30,000 Cr. Adjust: depreciation 4,000; rent prepaid 1,000. Find profit and closing equity.",
+   "inputs": {
+    "accounts": [
+     {
+      "account": "Cash",
+      "type": "asset",
+      "debit": 10000
+     },
+     {
+      "account": "Equipment",
+      "type": "asset",
+      "debit": 40000
+     },
+     {
+      "account": "Rent",
+      "type": "expense",
+      "debit": 12000
+     },
+     {
+      "account": "Drawings",
+      "type": "drawings",
+      "debit": 5000
+     },
+     {
+      "account": "Sales",
+      "type": "income",
+      "credit": 37000
+     },
+     {
+      "account": "Capital",
+      "type": "equity",
+      "credit": 30000
+     }
+    ],
+    "adjustments": [
+     {
+      "lines": [
+       {
+        "account": "Depreciation",
+        "type": "expense",
+        "debit": 4000
+       },
+       {
+        "account": "Accumulated depreciation",
+        "type": "asset",
+        "credit": 4000
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "account": "Prepaid rent",
+        "type": "asset",
+        "debit": 1000
+       },
+       {
+        "account": "Rent",
+        "credit": 1000
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "profit": 22000,
+    "assets": 47000,
+    "closing_equity": 47000,
+    "total_debit": 71000
+   }
+  },
+  {
+   "id": "B5-2",
+   "outcome": "PRC-1.B5",
+   "rule": "trial_balance.adjust",
+   "tag": "invalid",
+   "problem": "The trial balance totals differ: Cash 500 Dr, Capital 450 Cr.",
+   "inputs": {
+    "accounts": [
+     {
+      "account": "Cash",
+      "type": "asset",
+      "debit": 500
+     },
+     {
+      "account": "Capital",
+      "type": "equity",
+      "credit": 450
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "B5-3",
+   "outcome": "PRC-1.B5",
+   "rule": "trial_balance.adjust",
+   "tag": "edge",
+   "problem": "Trial balance: Opening inventory 6,000 Dr, Purchases 30,000 Dr, Bank 9,000 Cr (overdraft), Receivables 11,000 Dr, Sales 28,000 Cr, Capital 10,000 Cr. Closing inventory is 7,000. Find the profit or loss.",
+   "inputs": {
+    "accounts": [
+     {
+      "account": "Opening inventory",
+      "type": "expense",
+      "debit": 6000
+     },
+     {
+      "account": "Purchases",
+      "type": "expense",
+      "debit": 30000
+     },
+     {
+      "account": "Bank overdraft",
+      "type": "liability",
+      "credit": 9000
+     },
+     {
+      "account": "Receivables",
+      "type": "asset",
+      "debit": 11000
+     },
+     {
+      "account": "Sales",
+      "type": "income",
+      "credit": 28000
+     },
+     {
+      "account": "Capital",
+      "type": "equity",
+      "credit": 10000
+     }
+    ],
+    "adjustments": [
+     {
+      "lines": [
+       {
+        "account": "Inventory",
+        "type": "asset",
+        "debit": 7000
+       },
+       {
+        "account": "Cost of sales",
+        "type": "expense",
+        "credit": 7000
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "profit": -1000,
+    "assets": 18000,
+    "liabilities": 9000,
+    "closing_equity": 9000
+   }
+  },
+  {
+   "id": "C1-1",
+   "outcome": "PRC-1.C1",
+   "rule": "partnership.distribution",
+   "problem": "Ali and Beth share profits 3:2. Capitals are 100,000 and 60,000 with 5% interest. Beth gets a salary of 12,000. Interest on drawings: Ali 500, Beth 300. Profit is 50,000. What does each receive?",
+   "inputs": {
+    "profit": 50000,
+    "interest_on_capital_percent": 5,
+    "partners": [
+     {
+      "name": "Ali",
+      "ratio": 3,
+      "capital": 100000,
+      "interest_on_drawings": 500
+     },
+     {
+      "name": "Beth",
+      "ratio": 2,
+      "capital": 60000,
+      "salary": 12000,
+      "interest_on_drawings": 300
+     }
+    ]
+   },
+   "expected": {
+    "residual": 30800,
+    "partners.0.total": 22980,
+    "partners.1.total": 27020
+   }
+  },
+  {
+   "id": "C1-2",
+   "outcome": "PRC-1.C1",
+   "rule": "partnership.distribution",
+   "tag": "edge",
+   "problem": "Cy and Di share equally. Cy has a salary of 20,000. The profit is only 8,000.",
+   "inputs": {
+    "profit": 8000,
+    "partners": [
+     {
+      "name": "Cy",
+      "ratio": 1,
+      "salary": 20000
+     },
+     {
+      "name": "Di",
+      "ratio": 1
+     }
+    ]
+   },
+   "expected": {
+    "residual": -12000,
+    "partners.0.total": 14000,
+    "partners.1.total": -6000
+   }
+  },
+  {
+   "id": "C1-3",
+   "outcome": "PRC-1.C1",
+   "rule": "partnership.distribution",
+   "tag": "edge",
+   "problem": "P, Q and R share 5:3:2. R's profit share is guaranteed to be at least 15,000. Profit is 60,000. P and Q bear any shortfall in their ratio.",
+   "inputs": {
+    "profit": 60000,
+    "partners": [
+     {
+      "name": "P",
+      "ratio": 5
+     },
+     {
+      "name": "Q",
+      "ratio": 3
+     },
+     {
+      "name": "R",
+      "ratio": 2
+     }
+    ],
+    "guarantee": {
+     "partner": "R",
+     "minimum": 15000,
+     "basis": "residual"
+    }
+   },
+   "expected": {
+    "partners.0.total": 28125,
+    "partners.1.total": 16875,
+    "partners.2.total": 15000
+   }
+  },
+  {
+   "id": "C1-4",
+   "outcome": "PRC-1.C1",
+   "rule": "partnership.distribution",
+   "tag": "edge",
+   "problem": "Three equal partners share a profit of 100.",
+   "inputs": {
+    "profit": 100,
+    "partners": [
+     {
+      "name": "A",
+      "ratio": 1
+     },
+     {
+      "name": "B",
+      "ratio": 1
+     },
+     {
+      "name": "C",
+      "ratio": 1
+     }
+    ]
+   },
+   "expected": {
+    "partners.0.total": 33.33,
+    "partners.2.total": 33.34
+   }
+  },
+  {
+   "id": "C1-5",
+   "outcome": "PRC-1.C1",
+   "rule": "partnership.distribution",
+   "tag": "missing",
+   "problem": "E and F share equally with 6% interest on capital. Profit is 10,000. (Capitals are not given.)",
+   "inputs": {
+    "profit": 10000,
+    "interest_on_capital_percent": 6,
+    "partners": [
+     {
+      "name": "E",
+      "ratio": 1
+     },
+     {
+      "name": "F",
+      "ratio": 1
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "C2-1",
+   "outcome": "PRC-1.C2",
+   "rule": "statements.profit_or_loss",
+   "problem": "Sales 200,000; sales returns 5,000; opening inventory 15,000; purchases 110,000; purchase returns 3,000; carriage inwards 2,000; closing inventory 18,000; wages 30,000; carriage outwards 4,000; rent received 6,000; loan interest 2,500. Find gross and net profit.",
+   "inputs": {
+    "sales": 200000,
+    "sales_returns": 5000,
+    "opening_inventory": 15000,
+    "purchases": 110000,
+    "purchase_returns": 3000,
+    "carriage_inwards": 2000,
+    "closing_inventory": 18000,
+    "expenses": {
+     "Wages": 30000,
+     "Carriage outwards": 4000
+    },
+    "other_income": {
+     "Rent received": 6000
+    },
+    "finance_costs": 2500
+   },
+   "expected": {
+    "cost_of_sales": 106000,
+    "gross_profit": 89000,
+    "operating_profit": 61000,
+    "profit": 58500
+   }
+  },
+  {
+   "id": "C2-2",
+   "outcome": "PRC-1.C2",
+   "rule": "statements.profit_or_loss",
+   "tag": "edge",
+   "problem": "Sales 40,000, cost of sales 45,000, expenses 8,000. Find the result.",
+   "inputs": {
+    "sales": 40000,
+    "cost_of_sales": 45000,
+    "expenses": {
+     "All": 8000
+    }
+   },
+   "expected": {
+    "gross_profit": -5000,
+    "profit": -13000
+   }
+  },
+  {
+   "id": "C2-3",
+   "outcome": "PRC-1.C2",
+   "rule": "statements.profit_or_loss",
+   "tag": "missing",
+   "problem": "Sales are 40,000, opening inventory 3,000 and purchases 20,000. Find gross profit. (No closing inventory.)",
+   "inputs": {
+    "sales": 40000,
+    "opening_inventory": 3000,
+    "purchases": 20000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "C3-1",
+   "outcome": "PRC-1.C3",
+   "rule": "statements.financial_position",
+   "problem": "Premises cost 80,000. Vehicles cost 30,000 with 12,000 depreciation. Inventory 9,000, receivables 7,000, cash 2,000. Loan due in five years 25,000. Payables 6,000. Opening capital 75,000, profit 18,000, drawings 8,000.",
+   "inputs": {
+    "non_current_assets": [
+     {
+      "name": "Premises",
+      "cost": 80000
+     },
+     {
+      "name": "Vehicles",
+      "cost": 30000,
+      "accumulated_depreciation": 12000
+     }
+    ],
+    "current_assets": {
+     "Inventory": 9000,
+     "Receivables": 7000,
+     "Cash": 2000
+    },
+    "opening_capital": 75000,
+    "profit": 18000,
+    "drawings": 8000,
+    "non_current_liabilities": {
+     "Loan": 25000
+    },
+    "current_liabilities": {
+     "Payables": 6000
+    }
+   },
+   "expected": {
+    "total_assets": 116000,
+    "closing_capital": 85000,
+    "total_equity_and_liabilities": 116000
+   }
+  },
+  {
+   "id": "C3-2",
+   "outcome": "PRC-1.C3",
+   "rule": "statements.financial_position",
+   "tag": "trap",
+   "problem": "Equipment 20,000, cash 5,000, opening capital 15,000, profit 6,000, payables 3,000. Does it balance?",
+   "inputs": {
+    "non_current_assets": [
+     {
+      "name": "Equipment",
+      "cost": 20000
+     }
+    ],
+    "current_assets": {
+     "Cash": 5000
+    },
+    "opening_capital": 15000,
+    "profit": 6000,
+    "current_liabilities": {
+     "Payables": 3000
+    }
+   },
+   "status": "check_failed",
+   "expected": {
+    "total_assets": 25000,
+    "total_equity_and_liabilities": 24000
+   }
+  },
+  {
+   "id": "D1-1",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "problem": "Opening 100 units at 10. Buy 200 at 12. Sell 150. Buy 100 at 15. Sell 120. Use FIFO under IFRS.",
+   "inputs": {
+    "method": "fifo",
+    "opening_units": 100,
+    "opening_unit_cost": 10,
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 200,
+      "unit_cost": 12
+     },
+     {
+      "type": "sale",
+      "units": 150
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 15
+     },
+     {
+      "type": "sale",
+      "units": 120
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 3040,
+    "closing_inventory": 1860,
+    "closing_units": 130
+   }
+  },
+  {
+   "id": "D1-2",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "problem": "Buy 100 units at 10, then 100 at 14. Sell 100. Buy 100 at 18. Sell 100. Perpetual weighted average under IFRS.",
+   "inputs": {
+    "method": "average",
+    "system": "perpetual",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 10
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 14
+     },
+     {
+      "type": "sale",
+      "units": 100
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 18
+     },
+     {
+      "type": "sale",
+      "units": 100
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 2700,
+    "closing_inventory": 1500
+   }
+  },
+  {
+   "id": "D1-3",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "problem": "The same movements as D1-2 with a periodic weighted average under US GAAP.",
+   "inputs": {
+    "method": "average",
+    "system": "periodic",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 10
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 14
+     },
+     {
+      "type": "sale",
+      "units": 100
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 18
+     },
+     {
+      "type": "sale",
+      "units": 100
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 2800,
+    "closing_inventory": 1400
+   }
+  },
+  {
+   "id": "D1-4",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "problem": "The same movements with perpetual LIFO under US GAAP. Units sell for 25. Find gross profit.",
+   "inputs": {
+    "method": "lifo",
+    "system": "perpetual",
+    "selling_price": 25,
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 10
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 14
+     },
+     {
+      "type": "sale",
+      "units": 100
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 18
+     },
+     {
+      "type": "sale",
+      "units": 100
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 3200,
+    "closing_inventory": 1000,
+    "gross_profit": 1800
+   }
+  },
+  {
+   "id": "D1-5",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "Opening 50 units at 8. Sell 40. Buy 60 at 11. Compare perpetual and periodic LIFO: this case is periodic.",
+   "inputs": {
+    "method": "lifo",
+    "system": "periodic",
+    "opening_units": 50,
+    "opening_unit_cost": 8,
+    "movements": [
+     {
+      "type": "sale",
+      "units": 40
+     },
+     {
+      "type": "purchase",
+      "units": 60,
+      "unit_cost": 11
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 440,
+    "closing_inventory": 620
+   }
+  },
+  {
+   "id": "D1-6",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "tag": "conflict",
+   "problem": "Value inventory using LIFO in IFRS accounts: buy 10 at 5, sell 4.",
+   "inputs": {
+    "method": "lifo",
+    "system": "perpetual",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "sale",
+      "units": 4
+     }
+    ]
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "D1-7",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "tag": "missing",
+   "problem": "Value inventory using LIFO: buy 10 at 5, sell 4. (No framework is given.)",
+   "inputs": {
+    "method": "lifo",
+    "system": "perpetual",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "sale",
+      "units": 4
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "D1-8",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "tag": "invalid",
+   "problem": "FIFO: buy 10 at 5, sell 12.",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "sale",
+      "units": 12
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "D1-9",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "ifrs",
+   "problem": "IFRS. Product A: 100 units, cost 20, sells for 25 with selling costs of 2. Product B: 50 units, cost 30, sells for 32 but needs repairs of 5 and selling costs of 1. Value the inventory.",
+   "inputs": {
+    "items": [
+     {
+      "name": "A",
+      "units": 100,
+      "unit_cost": 20,
+      "selling_price": 25,
+      "costs_to_sell": 2
+     },
+     {
+      "name": "B",
+      "units": 50,
+      "unit_cost": 30,
+      "selling_price": 32,
+      "costs_to_complete": 5,
+      "costs_to_sell": 1
+     }
+    ]
+   },
+   "expected": {
+    "carrying_amount": 3300,
+    "write_down": 200,
+    "reversal": 0
+   }
+  },
+  {
+   "id": "D1-10",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "IFRS. 10 units cost 100 each and were written down by 300 last year. NRV is now 95 each. What happens?",
+   "inputs": {
+    "items": [
+     {
+      "name": "X",
+      "units": 10,
+      "unit_cost": 100,
+      "selling_price": 95,
+      "prior_write_down": 300
+     }
+    ]
+   },
+   "expected": {
+    "carrying_amount": 950,
+    "reversal": 250,
+    "write_down": 0
+   }
+  },
+  {
+   "id": "D1-11",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same facts as D1-10 under US GAAP with FIFO.",
+   "inputs": {
+    "items": [
+     {
+      "name": "X",
+      "units": 10,
+      "unit_cost": 100,
+      "selling_price": 95,
+      "prior_write_down": 300
+     }
+    ],
+    "cost_method": "fifo"
+   },
+   "expected": {
+    "carrying_amount": 700,
+    "reversal": 0,
+    "write_down": 0
+   }
+  },
+  {
+   "id": "D1-12",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "us_gaap",
+   "problem": "US GAAP, LIFO. 100 units cost 50. Selling price 60, selling costs 8, normal profit 10, replacement cost 40. Apply lower of cost or market.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Y",
+      "units": 100,
+      "unit_cost": 50,
+      "selling_price": 60,
+      "costs_to_sell": 8,
+      "normal_profit": 10,
+      "replacement_cost": 40
+     }
+    ],
+    "cost_method": "lifo"
+   },
+   "expected": {
+    "carrying_amount": 4200,
+    "write_down": 800
+   }
+  },
+  {
+   "id": "D1-13",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "us_gaap",
+   "problem": "US GAAP, FIFO, tested in total. A: 10 units, cost 20, NRV 26. B: 10 units, cost 20, NRV 17.",
+   "inputs": {
+    "items": [
+     {
+      "name": "A",
+      "units": 10,
+      "unit_cost": 20,
+      "selling_price": 26
+     },
+     {
+      "name": "B",
+      "units": 10,
+      "unit_cost": 20,
+      "selling_price": 17
+     }
+    ],
+    "basis": "total",
+    "cost_method": "fifo"
+   },
+   "expected": {
+    "carrying_amount": 400,
+    "write_down": 0
+   }
+  },
+  {
+   "id": "D1-14",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.valuation",
+   "framework": "ifrs",
+   "tag": "conflict",
+   "problem": "The same facts as D1-13 under IFRS, tested in total.",
+   "inputs": {
+    "items": [
+     {
+      "name": "A",
+      "units": 10,
+      "unit_cost": 20,
+      "selling_price": 26
+     },
+     {
+      "name": "B",
+      "units": 10,
+      "unit_cost": 20,
+      "selling_price": 17
+     }
+    ],
+    "basis": "total"
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "D1-15",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost",
+   "problem": "Goods cost 40,000 less a 10% trade discount. Import duty 3,000, freight in 1,500, recoverable sales tax 6,000, abnormal waste 700, advertising 900. What is the inventory cost?",
+   "inputs": {
+    "items": [
+     {
+      "description": "Goods",
+      "amount": 40000,
+      "category": "purchase_price"
+     },
+     {
+      "description": "Duty",
+      "amount": 3000,
+      "category": "import_duty"
+     },
+     {
+      "description": "Freight in",
+      "amount": 1500,
+      "category": "transport_in"
+     },
+     {
+      "description": "Sales tax",
+      "amount": 6000,
+      "category": "recoverable_tax"
+     },
+     {
+      "description": "Waste",
+      "amount": 700,
+      "category": "abnormal_waste"
+     },
+     {
+      "description": "Advertising",
+      "amount": 900,
+      "category": "selling"
+     }
+    ],
+    "trade_discount": 4000
+   },
+   "expected": {
+    "cost": 40500,
+    "expensed": 1600,
+    "recoverable_tax": 6000
+   }
+  },
+  {
+   "id": "D1-16",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "as_of": "2001-06-30",
+   "tag": "conflict",
+   "problem": "Value 2001 inventory under US GAAP. (The stored rule version starts later.)",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 1,
+      "unit_cost": 1
+     }
+    ]
+   },
+   "status": "not_in_force"
+  },
+  {
+   "id": "D1-17",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "FIFO: buy 10 at 5 and 10 at 6, sell 12, then a customer returns 3.",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 6
+     },
+     {
+      "type": "sale",
+      "units": 12
+     },
+     {
+      "type": "sale_return",
+      "units": 3
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 45,
+    "closing_inventory": 65,
+    "closing_units": 11
+   }
+  },
+  {
+   "id": "D1-18",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Perpetual average: buy 100 at 10 and 100 at 12, return 50 of the second lot to the supplier, then sell 75.",
+   "inputs": {
+    "method": "average",
+    "system": "perpetual",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 10
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 12
+     },
+     {
+      "type": "purchase_return",
+      "units": 50,
+      "unit_cost": 12
+     },
+     {
+      "type": "sale",
+      "units": 75
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 800,
+    "closing_inventory": 800
+   }
+  },
+  {
+   "id": "D1-19",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "FIFO: buy 10 at 5, lose 2 to theft, sell 4.",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "loss",
+      "units": 2
+     },
+     {
+      "type": "sale",
+      "units": 4
+     }
+    ]
+   },
+   "expected": {
+    "inventory_losses": 10,
+    "cost_of_sales": 20,
+    "closing_inventory": 20
+   }
+  },
+  {
+   "id": "D1-20",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "us_gaap",
+   "tag": "conflict",
+   "problem": "Periodic LIFO with 2 units stolen.",
+   "inputs": {
+    "method": "lifo",
+    "system": "periodic",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "loss",
+      "units": 2
+     },
+     {
+      "type": "sale",
+      "units": 4
+     }
+    ]
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "D1-21",
+   "outcome": "PRC-1.D1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "tag": "invalid",
+   "problem": "FIFO: buy 10 at 5, then return 3 that cost 7.",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 10,
+      "unit_cost": 5
+     },
+     {
+      "type": "purchase_return",
+      "units": 3,
+      "unit_cost": 7
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "D2-1",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "problem": "A machine costs 50,000 with a residual value of 5,000 and a life of 5 years. Straight line. Show two years.",
+   "inputs": {
+    "cost": 50000,
+    "residual_value": 5000,
+    "useful_life_years": 5,
+    "method": "straight_line",
+    "years": 2
+   },
+   "expected": {
+    "schedule.0.charge": 9000,
+    "carrying_amount": 32000
+   }
+  },
+  {
+   "id": "D2-2",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "problem": "A van costs 20,000 and is depreciated at 25% reducing balance for three years.",
+   "inputs": {
+    "cost": 20000,
+    "rate_percent": 25,
+    "method": "reducing_balance",
+    "years": 3
+   },
+   "expected": {
+    "schedule.0.charge": 5000,
+    "schedule.1.charge": 3750,
+    "schedule.2.charge": 2812.5,
+    "carrying_amount": 8437.5
+   }
+  },
+  {
+   "id": "D2-3",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "edge",
+   "problem": "An asset costing 24,000 with a 4-year life was bought on 1 October 2024. The year ends on 31 December. Depreciate monthly for five financial years.",
+   "inputs": {
+    "cost": 24000,
+    "useful_life_years": 4,
+    "method": "straight_line",
+    "years": 5,
+    "start_date": "2024-10-01",
+    "first_year_end": "2024-12-31",
+    "convention": "monthly"
+   },
+   "expected": {
+    "schedule.0.charge": 1500,
+    "schedule.1.charge": 6000,
+    "schedule.4.charge": 4500,
+    "carrying_amount": 0
+   }
+  },
+  {
+   "id": "D2-4",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "edge",
+   "problem": "The same asset is sold on 15 May 2026. No charge applies in the month of disposal.",
+   "inputs": {
+    "cost": 24000,
+    "useful_life_years": 4,
+    "method": "straight_line",
+    "years": 3,
+    "start_date": "2024-10-01",
+    "first_year_end": "2024-12-31",
+    "disposal_date": "2026-05-15",
+    "convention": "monthly"
+   },
+   "expected": {
+    "schedule.2.charge": 2000,
+    "carrying_amount": 14500
+   }
+  },
+  {
+   "id": "D2-5",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "edge",
+   "problem": "Double declining balance: cost 10,000, residual value 1,000, life 5 years. Show five years.",
+   "inputs": {
+    "cost": 10000,
+    "residual_value": 1000,
+    "useful_life_years": 5,
+    "method": "double_declining",
+    "years": 5
+   },
+   "expected": {
+    "schedule.0.charge": 4000,
+    "schedule.3.charge": 864,
+    "schedule.4.charge": 296,
+    "carrying_amount": 1000
+   }
+  },
+  {
+   "id": "D2-6",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "problem": "Sum of the years' digits: cost 16,000, residual value 1,000, life 5 years. Show two years.",
+   "inputs": {
+    "cost": 16000,
+    "residual_value": 1000,
+    "useful_life_years": 5,
+    "method": "sum_of_years_digits",
+    "years": 2
+   },
+   "expected": {
+    "schedule.0.charge": 5000,
+    "schedule.1.charge": 4000
+   }
+  },
+  {
+   "id": "D2-7",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "edge",
+   "problem": "The asset in D2-6 was bought halfway through the first year, on 1 July 2025, with a 31 December year end.",
+   "inputs": {
+    "cost": 16000,
+    "residual_value": 1000,
+    "useful_life_years": 5,
+    "method": "sum_of_years_digits",
+    "years": 2,
+    "start_date": "2025-07-01",
+    "first_year_end": "2025-12-31",
+    "convention": "monthly"
+   },
+   "expected": {
+    "schedule.0.charge": 2500,
+    "schedule.1.charge": 4500
+   }
+  },
+  {
+   "id": "D2-8",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "edge",
+   "problem": "Units of production: cost 33,000, residual value 3,000, 10,000 units expected. Output is 4,000, 5,000 and then 3,000 units.",
+   "inputs": {
+    "cost": 33000,
+    "residual_value": 3000,
+    "method": "units_of_production",
+    "total_units": 10000,
+    "units_per_year": [
+     4000,
+     5000,
+     3000
+    ]
+   },
+   "expected": {
+    "schedule.0.charge": 12000,
+    "schedule.1.charge": 15000,
+    "schedule.2.charge": 3000,
+    "carrying_amount": 3000
+   }
+  },
+  {
+   "id": "D2-9",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.depreciation",
+   "tag": "missing",
+   "problem": "A machine costs 9,000. Depreciate it straight line for 3 years. (No life or rate is given.)",
+   "inputs": {
+    "cost": 9000,
+    "method": "straight_line",
+    "years": 3
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "D2-10",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.revised_depreciation",
+   "problem": "A machine cost 60,000 with a 10-year life and no residual value. After 4 years, it is expected to last 3 more years with a residual value of 6,000. What is the new charge?",
+   "inputs": {
+    "carrying_amount": 36000,
+    "remaining_life_years": 3,
+    "residual_value": 6000
+   },
+   "expected": {
+    "annual_charge": 10000
+   }
+  },
+  {
+   "id": "D2-11",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.disposal",
+   "problem": "An asset cost 40,000 and has 28,000 of depreciation. It is sold for 15,000 with selling costs of 1,000.",
+   "inputs": {
+    "cost": 40000,
+    "accumulated_depreciation": 28000,
+    "proceeds": 15000,
+    "selling_costs": 1000
+   },
+   "expected": {
+    "carrying_amount": 12000,
+    "gain": 2000,
+    "loss": 0
+   }
+  },
+  {
+   "id": "D2-12",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.disposal",
+   "tag": "edge",
+   "problem": "Equipment that cost 9,000 with 6,500 of depreciation is scrapped for nothing. Removal costs 200.",
+   "inputs": {
+    "cost": 9000,
+    "accumulated_depreciation": 6500,
+    "proceeds": 0,
+    "selling_costs": 200
+   },
+   "expected": {
+    "loss": 2700
+   }
+  },
+  {
+   "id": "D2-13",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.disposal",
+   "tag": "edge",
+   "problem": "A van cost 25,000 with 16,000 of depreciation. It is traded in for an allowance of 7,500, with no cash received.",
+   "inputs": {
+    "cost": 25000,
+    "accumulated_depreciation": 16000,
+    "proceeds": 0,
+    "part_exchange_allowance": 7500
+   },
+   "expected": {
+    "loss": 1500
+   }
+  },
+  {
+   "id": "D2-14",
+   "outcome": "PRC-1.D2",
+   "rule": "ppe.cost",
+   "problem": "Machine 100,000 less a 5,000 trade discount, delivery 2,000, installation 3,000, testing 1,000, staff training 4,000, a one-year maintenance contract 2,500, recoverable sales tax 15,000. What is capitalised?",
+   "inputs": {
+    "items": [
+     {
+      "description": "Machine",
+      "amount": 100000,
+      "category": "purchase_price"
+     },
+     {
+      "description": "Delivery",
+      "amount": 2000,
+      "category": "delivery"
+     },
+     {
+      "description": "Installation",
+      "amount": 3000,
+      "category": "installation"
+     },
+     {
+      "description": "Testing",
+      "amount": 1000,
+      "category": "testing"
+     },
+     {
+      "description": "Training",
+      "amount": 4000,
+      "category": "training"
+     },
+     {
+      "description": "Maintenance",
+      "amount": 2500,
+      "category": "maintenance"
+     },
+     {
+      "description": "Sales tax",
+      "amount": 15000,
+      "category": "recoverable_tax"
+     }
+    ],
+    "trade_discount": 5000
+   },
+   "expected": {
+    "cost": 101000,
+    "expensed": 6500,
+    "recoverable_tax": 15000
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "reconcile cash book with bank statement, unpresented cheques",
+   "expect": "bank.reconciliation"
+  },
+  {
+   "query": "outstanding checks and deposits in transit",
+   "expect": "bank.reconciliation"
+  },
+  {
+   "query": "FIFO closing stock value",
+   "expect": "inventory.cost_flow"
+  },
+  {
+   "query": "damaged goods net realizable value",
+   "expect": "inventory.valuation"
+  },
+  {
+   "query": "machine depreciation reducing balance with salvage value",
+   "expect": "ppe.depreciation"
+  },
+  {
+   "query": "gain on sale of asset part exchange",
+   "expect": "ppe.disposal"
+  },
+  {
+   "query": "share profit between partners with interest on capital",
+   "expect": "partnership.distribution"
+  },
+  {
+   "query": "suspense account error correction",
+   "expect": "errors.correct"
+  },
+  {
+   "query": "provision for doubtful debtors",
+   "expect": "receivables.allowance"
+  },
+  {
+   "query": "insurance paid in advance prepaid portion",
+   "expect": "adjustments.time_apportion"
+  },
+  {
+   "query": "prepare income statement gross profit",
+   "expect": "statements.profit_or_loss"
+  },
+  {
+   "query": "prepare a balance sheet",
+   "expect": "statements.financial_position"
+  },
+  {
+   "query": "cost of machine including installation and delivery",
+   "expect": "ppe.cost"
+  },
+  {
+   "query": "useful life revised, change in estimate",
+   "expect": "ppe.revised_depreciation"
+  },
+  {
+   "query": "users of financial statements going concern",
+   "expect": "concepts.foundations"
+  },
+  {
+   "query": "consolidated goodwill on acquisition of a subsidiary",
+   "expect": "group.goodwill"
+  },
+  {
+   "query": "lessee right-of-use asset measurement",
+   "expect": "leases.lessee"
+  },
+  {
+   "query": "deferred tax on accelerated depreciation",
+   "expect": "tax.deferred"
+  },
+  {
+   "query": "auditor's opinion on going concern",
+   "expect": "audit.opinion"
+  },
+  {
+   "query": "revaluation of land under IAS 16",
+   "expect": "ppe.revaluation"
+  }
+ ],
+ "out_of_scope": [
+  "photosynthesis in plants"
+ ]
+}

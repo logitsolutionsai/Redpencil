@@ -1,0 +1,584 @@
+[
+ {
+  "id": "R1",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "tax": 10970.0
+  },
+  "want": {
+   "tax": 10970
+  },
+  "calls": [],
+  "seconds": 3.9,
+  "cost_usd": 0.008154,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**2026 federal income tax: $10,970.00**\n\nThis uses the 2026 single-filer figures (Rev. Proc. 2025-32, reflecting the One Big Beautiful Bill Act) as I know them. I couldn't look them up during this task.\n\n**Taxable income**\n- Wages: $90,000\n- Less standard deduction: $16,100\n- Taxable income: $73,900\n\n**Tax by bracket**\n\n| Rate | Income in bracket | Tax |\n|---|---|---|\n| 10% | $0 to $12,400 | $1,240 |\n| 12% | $12,400 to $50,400 | $4,560 |\n| 22% | $50,400 to $73,900 | $5,170 |\n| **Total** | | **$10,970** |\n\nThis is federal income tax before any withholding, and it excludes Social Security and Medicare payroll taxes. With wages as the only income and age 40, I applied no additional deductions or credits.\n\nANSWER: {\"tax\": 10970.00}"
+ },
+ {
+  "id": "R1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "tax": 10970
+  },
+  "want": {
+   "tax": 10970
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US individual income tax return 2026 single standard deduction wages"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2026,
+      "filing_status": "single",
+      "taxpayer": {
+       "age": 40
+      },
+      "w2s": [
+       {
+        "person": "taxpayer",
+        "wages": 90000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "us_tax.income_tax"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.income_tax",
+     "inputs": {
+      "tax_year": 2026,
+      "filing_status": "single",
+      "taxable_income": 73900,
+      "exact": true
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.5,
+  "cost_usd": 0.0539017,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The federal income tax for 2026 is **$10,970**, using the exact brackets.\n\n**Taxable income**\n\n| Item | Amount |\n|---|---|\n| Wages (also adjusted gross income) | $90,000 |\n| Less standard deduction (single) | $16,100 |\n| **Taxable income** | **$73,900** |\n\n**Tax by bracket**\n\n| Taxable income | Rate | Tax |\n|---|---|---|\n| $0 to $12,400 | 10% | $1,240 |\n| $12,400 to $50,400 | 12% | $4,560 |\n| $50,400 to $73,900 | 22% | $5,170 |\n| **Total** | | **$10,970** |\n\nThe marginal rate is 22% and the effective rate on taxable income is about 14.84%.\n\n**Note:** the full-return calculation shows $10,976 because it uses the IRS Tax Table. You asked for exact brackets, so $10,970 is the figure to use.\n\n**Scope and assumptions**\n- The taxpayer is a US citizen or resident for the whole year, with no dependents, credits or other income.\n- This is federal income tax only. It excludes state tax and the Social Security and Medicare tax withheld from wages.\n\n**Sources:** IRC 1(j) and Rev. Proc. 2025-32. No accountant has reviewed the engine's rules, so check the figure before relying on it.\n\nANSWER: {\"tax\": 10970}"
+ },
+ {
+  "id": "R2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "social_security": 11439.0,
+   "medicare": 2900.0
+  },
+  "want": {
+   "social_security": 11439,
+   "medicare": 2900
+  },
+  "calls": [],
+  "seconds": 3.2,
+  "cost_usd": 0.00685,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "For 2026, the employee has **$11,439.00** of social security tax and **$2,900.00** of regular Medicare tax withheld.\n\n| Tax | Taxable wages | Rate | Withheld |\n|---|---|---|---|\n| Social security | $184,500 (2026 wage base) | 6.2% | $11,439.00 |\n| Regular Medicare | $200,000 (no wage cap) | 1.45% | $2,900.00 |\n\nThe 0.9% Additional Medicare Tax does not apply to withholding here, because the employer starts withholding it only on wages above $200,000.\n\nThis assumes all $200,000 counts as wages for both taxes.\n\nANSWER: {\"social_security\": 11439.00, \"medicare\": 2900.00}"
+ },
+ {
+  "id": "R2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "social_security": 11439.0,
+   "medicare": 2900.0
+  },
+  "want": {
+   "social_security": 11439,
+   "medicare": 2900
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "employee FICA social security and Medicare tax withholding on wages"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.payroll_taxes",
+     "inputs": {
+      "tax_year": 2026,
+      "wages_this_period": 200000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 7.6,
+  "cost_usd": 0.018829899999999997,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "For 2026, $11,439.00 of social security tax and $2,900.00 of regular Medicare tax are withheld, a total of $14,339.00.\n\n| Tax | Wages taxed | Rate | Withheld |\n|---|---|---|---|\n| Social security | $184,500 (2026 wage base limit) | 6.2% | $11,439.00 |\n| Regular Medicare | $200,000 (no limit) | 1.45% | $2,900.00 |\n\n**Assumptions and notes**\n- These are US federal amounts only. Income tax withholding and state taxes are separate.\n- The 0.9% Additional Medicare Tax is not part of regular Medicare. An employer withholds it only on wages above $200,000, so none applies here.\n- The employer also pays matching amounts, which are not withheld from the employee.\n\n**Sources:** IRC §3101 and IRS Publication 15, as stored in the finance engine rule `us_tax.payroll_taxes`. No accountant has reviewed this rule.\n\nANSWER: {\"social_security\": 11439.00, \"medicare\": 2900.00}"
+ },
+ {
+  "id": "R3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "interest": 3591.44
+  },
+  "want": {
+   "interest": 3591.44
+  },
+  "calls": [],
+  "seconds": 11.3,
+  "cost_usd": 0.017952000000000003,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Underpayment interest is $3,591.44**, from 15 January to 31 July 2026.\n\nI couldn't look up the IRS publications here, so the rates come from my own knowledge. Please check them against the IRS quarterly revenue rulings, especially the Q3 rate, which I'm least sure of.\n\n**Method**\n- The rate is the individual (non-corporate) underpayment rate, compounded daily on a 365-day year.\n- Interest starts the day after 15 January and runs through the payment date, 31 July, for 197 days.\n\n| Period (2026) | Days | Annual rate | Balance at end of period (approx.) |\n|---|---|---|---|\n| 16 Jan – 31 Mar | 75 | 7% | $101,448.62 |\n| 1 Apr – 30 Jun | 91 | 6% | $102,977.44 |\n| 1 Jul – 31 Jul | 31 | 7% | $103,591.44 |\n\nEach period's balance is the previous balance × (1 + rate/365)^days, starting from $100,000.\n\nThis figure is interest only. It excludes any failure-to-pay or other penalties and the interest on them.\n\nANSWER: {\"interest\": 3591.44}"
+ },
+ {
+  "id": "R3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "interest": 3591.44
+  },
+  "want": {
+   "interest": 3591.44
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IRS underpayment interest with daily compounding, quarterly federal rates"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.interest",
+     "inputs": {
+      "amount": 100000,
+      "from_date": "2026-01-15",
+      "to_date": "2026-07-31",
+      "kind": "owed",
+      "payer": "individual"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.5,
+  "cost_usd": 0.021556199999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The underpayment interest is $3,591.44**, so the total paid to settle on 31 July 2026 would be $103,591.44.\n\nInterest runs for 197 days, from 16 January to 31 July 2026, and compounds daily:\n\n| Period (2026) | Days | Annual rate |\n|---|---|---|\n| 16 Jan – 31 Mar | 75 | 7% |\n| 1 Apr – 30 Jun | 91 | 6% |\n| 1 Jul – 31 Jul | 31 | 7% |\n\n**Assumptions**\n- 15 January 2026 is the date the tax was originally due. An extension to file would not stop interest.\n- The taxpayer is an individual, so the normal underpayment rate applies.\n- The figure is interest only. It excludes any late-payment or other penalties, and the interest charged on those penalties.\n\n**Sources:** IRC §§6601, 6621 and 6622, and the IRS quarterly interest rates as stored in the finance engine. I did not separately check those rates against the IRS announcements, and no accountant has reviewed the engine's rule. Confirm both before relying on the figure.\n\nANSWER: {\"interest\": 3591.44}"
+ },
+ {
+  "id": "R4",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "exclusion": 132900
+  },
+  "want": {
+   "exclusion": 132900
+  },
+  "calls": [],
+  "seconds": 3.3,
+  "cost_usd": 0.0068839999999999995,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The largest 2026 foreign earned income exclusion here is **$132,900**.\n\n- **Qualification:** A US citizen who is a bona fide resident of Japan for all of 2026 meets the residence test, assuming their tax home is also in Japan.\n- **2026 limit:** The maximum exclusion is $132,900 per qualifying person (Rev. Proc. 2025-32).\n- **Proration:** None is needed, because the qualifying period covers the whole year.\n- **Exclusion:** This is the lesser of the $150,000 salary and the $132,900 limit, so $132,900. The remaining $17,100 stays in gross income.\n\nThe exclusion is elected on Form 2555. No housing exclusion is included, as the question specifies.\n\nANSWER: {\"exclusion\": 132900}"
+ },
+ {
+  "id": "R4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "exclusion": 132900
+  },
+  "want": {
+   "exclusion": 132900
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "foreign earned income exclusion"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.foreign_earned_income",
+     "inputs": {
+      "tax_year": 2026,
+      "earned_abroad": 150000,
+      "qualifying_days": 365,
+      "bona_fide_resident": true
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.0,
+  "cost_usd": 0.0202361,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The largest foreign earned income exclusion for 2026 is **$132,900**, which leaves $17,100 of the $150,000 salary taxable.\n\n**Steps**\n1. A US citizen who is a bona fide resident of Japan for all of 2026 qualifies, with 365 qualifying days.\n2. The 2026 maximum exclusion is $132,900 × 365/365 = $132,900.\n3. The exclusion is the smaller of this limit and the $150,000 earned abroad, so it is $132,900.\n4. No housing exclusion is included, as the question specifies.\n\n**Assumptions and notes**\n- The salary is all pay for work performed in Japan.\n- The exclusion has to be elected on Form 2555.\n- Foreign tax paid on the excluded income can't also be claimed as a foreign tax credit.\n- The $17,100 left over is taxed at the rates that would apply if the excluded income were still counted.\n\n**Sources:** IRC §911 and Form 2555. This covers US federal tax only, and no accountant has reviewed the engine's rule.\n\nANSWER: {\"exclusion\": 132900}"
+ },
+ {
+  "id": "R5",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "threshold_millions": 133.9,
+   "filing": 0
+  },
+  "want": {
+   "threshold_millions": 133.9,
+   "filing": 0
+  },
+  "calls": [],
+  "seconds": 3.1,
+  "cost_usd": 0.00669,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The basic HSR size-of-transaction threshold in force in June 2026 was **$133.9 million**. This is the FTC's 2026 annual adjustment, effective February 17, 2026. I'm relying on my own knowledge here, as I couldn't check it against the FTC notice.\n\nThe $130 million acquisition is below that threshold, so **no HSR filing is needed**. This assumes $130 million is the value of voting securities, non-corporate interests or assets held as a result of the deal, as measured under the HSR rules.\n\nANSWER: {\"threshold_millions\": 133.9, \"filing\": 0}"
+ },
+ {
+  "id": "R5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "threshold_millions": 133.9,
+   "filing": 0
+  },
+  "want": {
+   "threshold_millions": 133.9,
+   "filing": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "HSR Act premerger notification size-of-transaction threshold"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "competition.merger_notification",
+     "inputs": {
+      "deal_value": 130000000,
+      "closing_date": "2026-06-15"
+     },
+     "as_of": "2026-06-15"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.1,
+  "cost_usd": 0.020554,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "No HSR filing is needed. The basic size-of-transaction threshold in force in June 2026 is **$133.9 million**, and the $130 million acquisition doesn't exceed it, so filing = 0.\n\n**Steps**\n1. The thresholds that apply are those in force on the closing date. The revised limits took effect on 17 February 2026.\n2. The basic threshold is $133.9 million. Deals above $535.5 million are reportable regardless of the parties' size.\n3. $130 million is not above $133.9 million, so the size-of-transaction test isn't met. The size-of-person test therefore doesn't matter.\n\n**Assumptions and caveats**\n- I used 15 June 2026 as the closing date, since only the month is given. Any date in June gives the same thresholds.\n- $130 million is taken to be the value of all voting securities and assets the buyer will hold after the deal, including any already held.\n- This is US law only. The antitrust agencies can still challenge a deal that is below the notification thresholds.\n\n**Source:** Clayton Act s.7A; 16 CFR 801–803; FTC threshold notices of January 2025 and 2026, as stored in the finance engine. No accountant has reviewed this rule.\n\nANSWER: {\"threshold_millions\": 133.9, \"filing\": 0}"
+ },
+ {
+  "id": "R6",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "deduction": 40400.0
+  },
+  "want": {
+   "deduction": 40400
+  },
+  "calls": [],
+  "seconds": 3.8,
+  "cost_usd": 0.007437999999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**The state and local tax deduction is $40,400.**\n\nThis applies the federal rules for tax year 2026, as amended by the 2025 One Big Beautiful Bill Act:\n\n1. **Cap:** The SALT limit for joint filers is $40,400 in 2026 ($40,000 in 2025, increased by 1%).\n2. **Income phase-down:** The cap is reduced only when modified AGI exceeds $505,000. At $300,000, no reduction applies.\n3. **Deduction:** It is the lesser of the $60,000 paid and the $40,400 cap, which is $40,400. The remaining $19,600 is not deductible.\n\nThe separate 2026 limit on itemized deductions for taxpayers in the 37% bracket does not affect a couple at this income level.\n\nANSWER: {\"deduction\": 40400.00}"
+ },
+ {
+  "id": "R6",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "deduction": 40400
+  },
+  "want": {
+   "deduction": 40400
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "state and local tax (SALT) itemized deduction limit with MAGI phaseout"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.itemized_deductions",
+     "inputs": {
+      "tax_year": 2026,
+      "filing_status": "married_joint",
+      "adjusted_gross_income": 300000,
+      "state_income_or_sales_tax": 60000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.0,
+  "cost_usd": 0.021998300000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**The state and local tax (SALT) deduction is $40,400.** The other $19,600 of the $60,000 paid is not deductible.\n\n**Steps (US federal, tax year 2026, married filing jointly)**\n1. The SALT cap for 2026 is $40,400.\n2. The cap is reduced only when modified AGI is above a threshold, about $505,000 for 2026. I took that threshold from my own knowledge of Public Law 119-21; the engine's output didn't show it. At $300,000, no reduction applies.\n3. The deduction is the lesser of $60,000 paid and $40,400, so $40,400.\n4. This is more than the $32,200 basic standard deduction, so itemizing is better even with no other itemized deductions.\n\n**Assumptions**\n- The $300,000 modified AGI is also their AGI for the calculation.\n- The $60,000 combines state income and property tax. I entered it as one amount, which doesn't affect the capped result.\n\n**Sources:** IRC §164 and Public Law 119-21. An accountant has not reviewed the engine's rule, so have one check it before relying on the figure.\n\nANSWER: {\"deduction\": 40400}"
+ },
+ {
+  "id": "R7",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total": 23450
+  },
+  "want": {
+   "total": 23450
+  },
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.006974,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The total is **$23,450** for tax year 2025.\n\n| Component | Amount |\n|---|---|\n| Basic standard deduction (single) | $15,750 |\n| Additional standard deduction (age 65 or older, unmarried) | $2,000 |\n| Senior deduction: $6,000 − 6% × ($80,000 − $75,000) = $6,000 − $300 | $5,700 |\n| **Total** | **$23,450** |\n\nThe senior deduction is separate from the standard deduction and is available whether or not the taxpayer itemizes. It assumes the taxpayer meets its other requirement of including a valid Social Security number on the return.\n\nANSWER: {\"total\": 23450}"
+ },
+ {
+  "id": "R7",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total": 23450
+  },
+  "want": {
+   "total": 23450
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "standard deduction and senior deduction individual 2025"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.individual_return",
+     "inputs": {
+      "tax_year": 2025,
+      "filing_status": "single",
+      "taxpayer": {
+       "age": 67,
+       "blind": false
+      },
+      "retirement_income": 80000
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__check",
+    "input": {
+     "kind": "total",
+     "data": {
+      "parts": [
+       17750,
+       5700
+      ],
+      "stated_total": 23450
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 13.5,
+  "cost_usd": 0.0460884,
+  "failed": null,
+  "setup": {
+   "model": "claude-sonnet-5-6",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The total of the standard deduction and the senior deduction for 2025 is **$23,450**.\n\n| Component | Amount |\n|---|---|\n| Standard deduction (single, including the extra amount for age 65 or older) | $17,750 |\n| Senior deduction after phase-out | $5,700 |\n| **Total** | **$23,450** |\n\n**How the figures arise**\n- **Standard deduction:** $15,750 basic plus $2,000 for being 65 or older. There is no blindness addition.\n- **Senior deduction:** $6,000 reduced by 6% of MAGI above $75,000. That is 6% × $5,000 = $300, leaving $5,700.\n\n**Assumptions**\n- This is US federal law for tax year 2025.\n- To run the engine, I entered the $80,000 as retirement income, with no adjustments, so that adjusted gross income and MAGI both equal $80,000. The type of income doesn't affect these two deductions.\n- The taxpayer has a Social Security number valid for work, which the senior deduction requires.\n- The taxpayer is not claimed as a dependent by anyone else.\n\n**Sources:** IRC 63 and 151, and Form 1040 with its instructions. The engine marks this rule as not yet reviewed by an accountant.\n\nANSWER: {\"total\": 23450}"
+ }
+]

@@ -1,0 +1,1660 @@
+{
+ "outcomes": {
+  "CAF-4.A1": {
+   "text": "Legal system and legislation",
+   "kind": "concept"
+  },
+  "CAF-4.B1": {
+   "text": "Offer, acceptance and revocation",
+   "kind": "concept"
+  },
+  "CAF-4.B2": {
+   "text": "Valid, voidable and void contracts",
+   "kind": "concept"
+  },
+  "CAF-4.B3": {
+   "text": "Contingent contracts",
+   "kind": "concept"
+  },
+  "CAF-4.B4": {
+   "text": "Performance of contracts",
+   "kind": "concept"
+  },
+  "CAF-4.B5": {
+   "text": "Quasi-contract",
+   "kind": "concept"
+  },
+  "CAF-4.B6": {
+   "text": "Breach of contract",
+   "kind": "calculation"
+  },
+  "CAF-4.B7": {
+   "text": "Agency",
+   "kind": "concept"
+  },
+  "CAF-4.C1": {
+   "text": "Nature of partnership",
+   "kind": "calculation"
+  },
+  "CAF-4.C2": {
+   "text": "Partners among themselves",
+   "kind": "calculation"
+  },
+  "CAF-4.C3": {
+   "text": "Partners and third parties",
+   "kind": "concept"
+  },
+  "CAF-4.C4": {
+   "text": "Negotiable instruments",
+   "kind": "concept"
+  },
+  "CAF-4.C5": {
+   "text": "Anti-money laundering and arbitration",
+   "kind": "concept"
+  },
+  "CAF-4.D1": {
+   "text": "Forming a company",
+   "kind": "concept"
+  },
+  "CAF-4.D2": {
+   "text": "Issue of shares",
+   "kind": "concept"
+  },
+  "CAF-4.E1": {
+   "text": "Mortgages, charges and secured lending",
+   "kind": "calculation"
+  },
+  "CAF-4.E2": {
+   "text": "Management and disclosure of interests",
+   "kind": "concept"
+  },
+  "CAF-4.F1": {
+   "text": "Meetings",
+   "kind": "calculation"
+  },
+  "CAF-4.F2": {
+   "text": "Directors and chief executive",
+   "kind": "calculation"
+  },
+  "CAF-4.F3": {
+   "text": "Accounts and dividends",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "law.contract_damages",
+   "title": "Damages for breach of contract",
+   "kind": "calculation",
+   "description": "Expectation loss, and seller's and buyer's damages for goods.",
+   "keywords": [
+    "damages for breach",
+    "expectation damages",
+    "cover price damages",
+    "ucc damages",
+    "compensatory damages",
+    "resale damages",
+    "lost profit seller",
+    "consequential damages",
+    "mitigation"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts s.347 to 352; UCC 2-706 to 2-715"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B6"
+   ],
+   "function": "law:contract_damages",
+   "framework_sensitive": false,
+   "related": [
+    "law.breach"
+   ],
+   "pitfalls": [
+    "Punitive damages are not given for breach alone.",
+    "A builder's loss: price unpaid less cost saved."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "measure"
+    ],
+    "properties": {
+     "measure": {
+      "enum": [
+       "expectation",
+       "seller_resale",
+       "seller_market",
+       "seller_lost_volume",
+       "buyer_cover",
+       "buyer_market",
+       "buyer_keeps_goods"
+      ],
+      "description": "expectation: services, building, land. Others: sale of goods"
+     },
+     "loss_in_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Value promised less value received"
+     },
+     "contract_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "resale_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "market_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cover_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Paid for substitute goods"
+     },
+     "lost_profit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "value_as_promised": {
+      "type": "number",
+      "minimum": 0
+     },
+     "value_as_delivered": {
+      "type": "number",
+      "minimum": 0
+     },
+     "incidental_loss": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Such as storage, transport, inspection"
+     },
+     "consequential_loss": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Only if foreseeable"
+     },
+     "cost_saved": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Because of the breach"
+     },
+     "avoidable_loss": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Loss that reasonable steps would have avoided"
+     },
+     "already_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Price paid before the breach"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.partnership_settlement",
+   "title": "Settling a partnership that closes",
+   "kind": "calculation",
+   "description": "Shares the gain or loss, pays creditors, and settles each partner.",
+   "keywords": [
+    "dissolution of partnership",
+    "winding up partnership accounts",
+    "realisation account",
+    "garner v murray",
+    "insolvent partner",
+    "partner deficiency",
+    "settlement of accounts partners",
+    "firm is closing",
+    "bankrupt partner"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Partnership Act (1997) s.401 and 807"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C1",
+    "CAF-4.C2"
+   ],
+   "function": "law:partnership_settlement",
+   "framework_sensitive": false,
+   "related": [
+    "law.partnership",
+    "partnership.distribution"
+   ],
+   "pitfalls": [
+    "Losses are shared as profits are, unless agreed otherwise, not by capital."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "partners",
+     "sale_proceeds",
+     "outside_debts"
+    ],
+    "properties": {
+     "partners": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "capital"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "capital": {
+         "type": "number",
+         "description": "Capital and current account, negative if overdrawn"
+        },
+        "profit_share": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Give for all partners or for none"
+        },
+        "loan": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Lent by the partner to the firm"
+        },
+        "insolvent": {
+         "type": "boolean",
+         "description": "Cannot pay in anything"
+        }
+       }
+      }
+     },
+     "sale_proceeds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash from all assets, including cash held"
+     },
+     "outside_debts": {
+      "type": "number",
+      "minimum": 0
+     },
+     "winding_up_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "book_value_of_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "To check that the figures balance"
+     },
+     "insolvent_loss_shared_by": {
+      "enum": [
+       "profit_share",
+       "capital"
+      ],
+      "description": "profit_share is the US rule and the default"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.creditor_priority",
+   "title": "Order of paying creditors",
+   "kind": "calculation",
+   "description": "Shares sale proceeds among secured, priority and unsecured creditors.",
+   "keywords": [
+    "priority of creditors",
+    "secured creditor",
+    "liquidation of company payment order",
+    "unsecured creditors dividend",
+    "floating charge",
+    "second mortgage",
+    "bankruptcy distribution",
+    "foreclosure proceeds",
+    "who gets paid first",
+    "company is liquidated"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "UCC Article 9; US Bankruptcy Code s.507 and 726"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.E1",
+    "CFAP-2.B3"
+   ],
+   "function": "law:creditor_priority",
+   "framework_sensitive": false,
+   "related": [
+    "law.secured_lending"
+   ],
+   "pitfalls": [
+    "Rank follows the date of perfection or recording, not the date of the loan."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "claims"
+    ],
+    "properties": {
+     "claims": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount",
+        "class"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "class": {
+         "enum": [
+          "secured",
+          "priority",
+          "unsecured"
+         ]
+        },
+        "collateral": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Name of the collateral, for secured claims"
+        },
+        "rank": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 50,
+         "description": "1 is paid first"
+        }
+       }
+      }
+     },
+     "collateral": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "sale_costs": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "other_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not pledged"
+     },
+     "costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Costs of the process"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.dividend_limit",
+   "title": "Largest lawful dividend",
+   "kind": "calculation",
+   "description": "Model Act solvency tests or Delaware surplus test.",
+   "keywords": [
+    "lawful dividend",
+    "unlawful dividend",
+    "legal limit on dividends",
+    "surplus test",
+    "nimble dividend",
+    "equity insolvency test",
+    "distributable profits",
+    "can the company pay a dividend",
+    "declare a dividend",
+    "delaware dividend"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.6.40; Delaware General Corporation Law s.154, 170, 173 and 174"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F3",
+    "CFAP-2.A1"
+   ],
+   "function": "law:dividend_limit",
+   "framework_sensitive": false,
+   "related": [
+    "law.company_reporting"
+   ],
+   "pitfalls": [
+    "Retained earnings are not the test in either law."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "law",
+     "assets",
+     "liabilities"
+    ],
+    "properties": {
+     "law": {
+      "enum": [
+       "mbca",
+       "delaware"
+      ],
+      "description": "mbca: most states. The state of incorporation decides"
+     },
+     "assets": {
+      "type": "number",
+      "minimum": 0
+     },
+     "liabilities": {
+      "type": "number",
+      "minimum": 0
+     },
+     "can_pay_debts_after": {
+      "type": "boolean"
+     },
+     "proposed": {
+      "type": "number",
+      "minimum": 0
+     },
+     "capital": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Legal capital, at least total par value. Delaware only"
+     },
+     "preferred_on_liquidation": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Due to preferred shares before common on winding up"
+     },
+     "profit_this_year": {
+      "type": "number"
+     },
+     "profit_last_year": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.shareholder_vote",
+   "title": "Quorum and result of a vote",
+   "kind": "calculation",
+   "description": "Whether a resolution passes.",
+   "keywords": [
+    "quorum",
+    "resolution passed",
+    "shareholder vote",
+    "majority of outstanding shares",
+    "special resolution",
+    "abstentions",
+    "merger approval vote"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.7.25; Delaware General Corporation Law s.216, 242 and 251"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F1",
+    "CFAP-2.A5"
+   ],
+   "function": "law:shareholder_vote",
+   "framework_sensitive": false,
+   "related": [
+    "law.meetings"
+   ],
+   "pitfalls": [
+    "Under 'majority of present', an abstention counts against."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rule",
+     "votes_outstanding",
+     "votes_present",
+     "votes_for",
+     "votes_against"
+    ],
+    "properties": {
+     "rule": {
+      "enum": [
+       "more_for_than_against",
+       "majority_of_present",
+       "majority_of_outstanding",
+       "two_thirds_of_outstanding"
+      ],
+      "description": "Model Act, ordinary matters: more_for_than_against. Delaware, ordinary: majority_of_present; mergers and charter changes: majority_of_outstanding"
+     },
+     "votes_outstanding": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "votes_present": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In person or by proxy"
+     },
+     "votes_for": {
+      "type": "number",
+      "minimum": 0
+     },
+     "votes_against": {
+      "type": "number",
+      "minimum": 0
+     },
+     "quorum_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "If not given: more than half"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.cumulative_voting",
+   "title": "Cumulative voting",
+   "kind": "calculation",
+   "description": "Shares needed for a seat, or seats that shares are sure to win.",
+   "keywords": [
+    "cumulative voting",
+    "elect a director minority",
+    "shares needed to elect directors",
+    "board seats minority shareholders"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.7.28; Delaware General Corporation Law s.214"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F1",
+    "CAF-4.F2",
+    "CFAP-2.A5"
+   ],
+   "function": "law:cumulative_voting",
+   "framework_sensitive": false,
+   "related": [
+    "law.directors"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "votes_present",
+     "directors"
+    ],
+    "properties": {
+     "votes_present": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Shares that will be voted"
+     },
+     "directors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Seats to fill"
+     },
+     "seats_wanted": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "own_shares": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.meeting_dates",
+   "title": "Notice and record dates of a meeting",
+   "kind": "calculation",
+   "description": "Checks notice and record dates for a shareholders' meeting.",
+   "keywords": [
+    "notice of meeting",
+    "record date",
+    "meeting notice period",
+    "days notice annual meeting",
+    "is the notice valid"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.7.05 and 7.07; Delaware General Corporation Law s.213, 222 and 251"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F1",
+    "CFAP-2.A5"
+   ],
+   "function": "law:meeting_dates",
+   "framework_sensitive": false,
+   "related": [
+    "law.meetings"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "law",
+     "meeting_date",
+     "notice_date"
+    ],
+    "properties": {
+     "law": {
+      "enum": [
+       "mbca",
+       "delaware"
+      ]
+     },
+     "meeting_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "notice_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the notice was sent"
+     },
+     "record_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "merger_vote": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.sources",
+   "title": "The US legal system",
+   "kind": "concept",
+   "description": "Where law comes from, courts, and how it is made.",
+   "keywords": [
+    "sources of law",
+    "legislation",
+    "common law",
+    "federal and state law",
+    "statute",
+    "legal system",
+    "constitution",
+    "precedent",
+    "civil law versus criminal law",
+    "how a bill becomes law",
+    "regulation"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "US Constitution; 28 USC 1331 and 1332"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.A1"
+   ],
+   "related": [
+    "law.contract_formation"
+   ],
+   "content": [
+    "Sources: constitutions, statutes (Congress and states), rules of agencies (such as the SEC and IRS), court decisions (precedent), treaties.",
+    "A valid federal law overrides a state law that conflicts with it. Contract, property, agency, partnership and company law are mostly state law. Securities, bankruptcy and patents are federal.",
+    "A bill passes both houses and is signed by the President, or two thirds of each house overrides a veto. An agency usually publishes a proposed rule, takes comments, then issues a final rule.",
+    "Model laws such as the UCC, MBCA and UPA have force only as each state enacts them.",
+    "Courts: trial, appeal, supreme, in both systems. Federal courts hear federal questions, and cases between citizens of different states over $75,000.",
+    "Civil: a private claim, 'more likely than not', damages. Criminal: the state, 'beyond reasonable doubt', punishment.",
+    "Other countries differ. Name the country and law first."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.contract_formation",
+   "title": "Forming a contract",
+   "kind": "concept",
+   "description": "Offer, acceptance, consideration, and when an offer ends.",
+   "keywords": [
+    "contract law",
+    "offer and acceptance",
+    "revocation of offer",
+    "consideration",
+    "counter-offer",
+    "mailbox rule",
+    "invitation to treat",
+    "essential elements of a contract",
+    "firm offer",
+    "option contract",
+    "promissory estoppel"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts; UCC Article 2"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B1"
+   ],
+   "related": [
+    "law.contract_validity",
+    "law.breach"
+   ],
+   "content": [
+    "Needed: offer, acceptance, consideration, capacity, a legal purpose, and real consent. Some also need writing.",
+    "Offer: clear terms and an intent to be bound, made known to the other. Advertisements and price lists are normally invitations only.",
+    "An offer ends by revocation (when it reaches the other), rejection, counter-offer, time, death or loss of capacity, or destruction of the thing.",
+    "It cannot be revoked if paid for (option), if a merchant promises in writing to keep it open (up to three months, UCC 2-205), or if the other has started the act asked for.",
+    "Acceptance must match the offer. By post it counts when sent, unless the offer says otherwise. For goods, a reply with different terms can still be an acceptance (UCC 2-207). Silence is normally not acceptance.",
+    "Consideration: something of legal value given in exchange. Past acts and duties already owed do not count, but changes to a sale of goods need only good faith (UCC 2-209).",
+    "Without consideration, a promise may bind if the other relied on it reasonably and to their loss.",
+    "UCC Article 2 covers goods. Common law covers services and land."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.contract_validity",
+   "title": "Valid, voidable, void and unenforceable contracts",
+   "kind": "concept",
+   "description": "Capacity, consent, legality and writing.",
+   "keywords": [
+    "void contract",
+    "voidable contract",
+    "misrepresentation",
+    "undue influence",
+    "duress",
+    "minor's contract",
+    "mistake",
+    "statute of frauds",
+    "unenforceable contract",
+    "illegal contract",
+    "unconscionable",
+    "contract with a minor",
+    "under 18",
+    "under age"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts; UCC 2-201 and 2-302"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B2"
+   ],
+   "related": [
+    "law.contract_formation"
+   ],
+   "content": [
+    "Void: no legal effect, such as a contract to commit a crime. Voidable: one side may cancel. Unenforceable: valid, but a court will not help, for example because writing is missing.",
+    "Voidable: minors (they may cancel until a reasonable time after coming of age), mental incapacity, fraud, misrepresentation, threats, undue influence.",
+    "Fraud: false statement of an important fact, known to be false, meant to be relied on, reasonably relied on, with loss.",
+    "Mistake by both on a basic fact: voidable. By one: usually only if the other knew.",
+    "Writing signed by the person to be bound is needed for land, promises that cannot be done within a year, promises to pay another's debt, promises in return for marriage, and goods of $500 or more.",
+    "For goods, part performance, admission, special goods, or a written confirmation between merchants not answered in 10 days can replace writing.",
+    "Limits on competition must be reasonable in time, place and scope, and some states ban many of them. Very unfair terms can be refused (unconscionable)."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.contingent_contracts",
+   "title": "Contingent contracts and conditions",
+   "kind": "concept",
+   "description": "Contracts that depend on an uncertain event.",
+   "keywords": [
+    "contingent contract",
+    "condition precedent",
+    "condition subsequent",
+    "wagering agreement",
+    "conditional contract",
+    "uncertain future event"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts s.224 to 229"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B3"
+   ],
+   "related": [
+    "law.performance"
+   ],
+   "content": [
+    "A contingent contract depends on an uncertain event outside the main promise, such as insurance, or a purchase 'if the loan is approved'.",
+    "Condition precedent: must happen before the duty exists. Condition subsequent: ends a duty. Concurrent: both sides perform together.",
+    "If the event cannot happen, or does not by the agreed time, the duty never starts. If a party blocks the event, the condition is excused.",
+    "A condition stated in the contract must be met strictly. Conditions the court implies need only substantial performance.",
+    "A bet has no interest beyond the bet itself. It is usually void unless state law allows it."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.performance",
+   "title": "Performance and discharge",
+   "kind": "concept",
+   "description": "How contracts end.",
+   "keywords": [
+    "performance of contract",
+    "discharge of contract",
+    "frustration",
+    "impossibility",
+    "impracticability",
+    "substantial performance",
+    "novation",
+    "accord and satisfaction",
+    "assignment of contract",
+    "perfect tender",
+    "statute of limitations"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts; UCC 2-601, 2-615 and 2-725"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B4"
+   ],
+   "related": [
+    "law.breach"
+   ],
+   "content": [
+    "Ends by full performance, agreement, breach, or law.",
+    "Substantial performance: a small, honest fault still earns the price, less the cost of the fault. For goods the buyer may reject if they do not match at all points, but the seller can often put it right.",
+    "By agreement: cancel, replace a party (novation), or accept something else (accord and satisfaction).",
+    "By law: destruction of the subject, death in a personal contract, new law, performance that has become impracticable by an event nobody assumed, purpose lost. A higher price alone is not enough.",
+    "Rights can be passed on (assigned) unless they are personal or the contract bans it. Duties can be delegated unless personal skill matters, but the first party stays liable.",
+    "Time to sue: goods four years from breach (UCC 2-725). Other contracts depend on the state, often three to ten years."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.quasi_contract",
+   "title": "Quasi-contract",
+   "kind": "concept",
+   "description": "Paying for a benefit without a contract.",
+   "keywords": [
+    "quasi contract",
+    "unjust enrichment",
+    "quantum meruit",
+    "restitution",
+    "implied in law contract",
+    "money paid by mistake"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Third) of Restitution and Unjust Enrichment"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B5"
+   ],
+   "related": [
+    "law.contract_validity"
+   ],
+   "content": [
+    "The court orders payment so that nobody is unfairly enriched. There is no real agreement.",
+    "Needed: a benefit given, known and kept by the other, where keeping it free would be unfair.",
+    "Examples: money paid by mistake, emergency medical care, work done under a contract that turned out to be void.",
+    "Amount: the fair value of the benefit, not the contract price.",
+    "Not given to volunteers, for gifts, or where a valid contract covers the matter."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.breach",
+   "title": "Breach and remedies",
+   "kind": "concept",
+   "description": "Kinds of breach and what the other side can get.",
+   "keywords": [
+    "breach of contract",
+    "material breach",
+    "anticipatory breach",
+    "specific performance",
+    "injunction",
+    "liquidated damages",
+    "rescission",
+    "remedies for breach",
+    "penalty clause"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Second) of Contracts; UCC 2-609 to 2-719"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B6"
+   ],
+   "related": [
+    "law.contract_damages"
+   ],
+   "content": [
+    "Material breach: the other may stop, end the contract and claim. Minor breach: must go on, but can claim loss.",
+    "Breach before the date (anticipatory): clear refusal. The other may claim now or wait a reasonable time. For goods, a doubtful party can be asked in writing for assurance, to be given within 30 days at most (UCC 2-609).",
+    "Money: put the party where performance would have put it. Losses must be foreseeable, proved, and not avoidable.",
+    "Agreed damages are valid if reasonable against expected or real loss. If not, they are a penalty and void.",
+    "Specific performance: for land and unique goods, when money is not enough. Not for personal services, but an injunction may stop work for others.",
+    "Cancelling (rescission): both give back what they received.",
+    "Punitive damages need a separate wrong, such as fraud."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.agency",
+   "title": "Agency",
+   "kind": "concept",
+   "description": "Authority, duties and liability.",
+   "keywords": [
+    "agency law",
+    "principal and agent",
+    "apparent authority",
+    "ostensible authority",
+    "implied authority",
+    "ratification",
+    "undisclosed principal",
+    "agent's duties",
+    "termination of agency",
+    "respondeat superior",
+    "power of attorney"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Restatement (Third) of Agency"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.B7"
+   ],
+   "related": [
+    "law.partners_third_parties"
+   ],
+   "content": [
+    "Made by agreement, ratification (accepting an act later, knowing the facts), or apparent authority. No payment is needed.",
+    "Actual authority: told, or implied by the job. Apparent: the principal's own words or acts make others believe it.",
+    "Agent's duties: loyalty, obedience, care, information, accounts. Principal's duties: pay as agreed, repay costs, cover losses.",
+    "Contract liability: principal named: only the principal is bound. Known to exist but not named, or hidden: the agent is liable too.",
+    "An agent without authority is liable to the other side.",
+    "An employer is liable for wrongs by employees within the scope of work, but usually not for independent contractors.",
+    "Ends by completion, time, agreement, revoking, death, bankruptcy. Apparent authority lasts until others know, so tell them. Authority coupled with an interest cannot be revoked."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.partnership",
+   "title": "Partnership: nature and partners' duties",
+   "kind": "concept",
+   "description": "What makes a partnership and the default rules between partners.",
+   "keywords": [
+    "partnership act",
+    "partnership deed",
+    "partnership agreement default rules",
+    "general partnership",
+    "limited liability partnership",
+    "limited partnership",
+    "rights and duties of partners",
+    "no partnership agreement",
+    "dissociation",
+    "is it a partnership"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Partnership Act (1997) s.202, 401, 404, 601 and 801"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C1",
+    "CAF-4.C2"
+   ],
+   "related": [
+    "law.partnership_settlement",
+    "partnership.distribution",
+    "business.forms"
+   ],
+   "content": [
+    "Two or more persons carrying on, as co-owners, a business for profit, whether or not they meant to form a partnership. Sharing profits points to one, unless it is for a debt, wages, rent or interest.",
+    "No writing is needed, but it is wise. An LLP or limited partnership must file with the state.",
+    "In most states the firm is a legal person apart from the partners.",
+    "Without agreement: equal shares of profit, losses as profits, equal say, no pay for work (except winding up), repayment of costs and loans with interest, no interest on capital. All must agree to a new partner or an act outside the ordinary business.",
+    "Duties: loyalty, care (no gross negligence), good faith. No secret profit and no competing.",
+    "A partner who leaves is normally bought out. The firm winds up if the agreement says so, a court orders it, or, in a partnership at will, a partner gives notice to leave.",
+    "Limited partners risk only what they put in. LLP partners are not liable for the firm's debts just because they are partners, but are for their own wrongs."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.partners_third_parties",
+   "title": "Partners and outsiders",
+   "kind": "concept",
+   "description": "When a partner binds the firm and who pays.",
+   "keywords": [
+    "liability of partners",
+    "partner binds the firm",
+    "joint and several liability partners",
+    "incoming partner liability",
+    "retiring partner liability",
+    "partner by estoppel",
+    "holding out",
+    "minor as partner"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Uniform Partnership Act (1997) s.301 to 308 and 703"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C3"
+   ],
+   "related": [
+    "law.agency",
+    "law.partnership"
+   ],
+   "content": [
+    "Each partner is an agent. Acts in the ordinary course bind the firm, unless the partner had no authority and the other side knew.",
+    "Acts outside the ordinary course bind the firm only if the others agreed.",
+    "Partners are jointly and severally liable for the firm's debts and wrongs, but creditors must normally use up the firm's assets first.",
+    "New partner: liable for old debts only up to the money put in. Leaving partner: still liable for old debts, and for new ones for up to two years to people who reasonably think they are still a partner and had no notice.",
+    "A person who is held out as a partner is liable to those who relied on it."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.negotiable_instruments",
+   "title": "Negotiable instruments",
+   "kind": "concept",
+   "description": "Notes, drafts and checks, endorsement and holders.",
+   "keywords": [
+    "negotiable instrument",
+    "promissory note",
+    "bill of exchange",
+    "cheque",
+    "check",
+    "endorsement",
+    "holder in due course",
+    "dishonour",
+    "dishonored check",
+    "forged signature check",
+    "crossing of cheque",
+    "stale check"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "UCC Articles 3 and 4"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C4"
+   ],
+   "related": [
+    "law.contract_formation"
+   ],
+   "content": [
+    "Must be: written and signed, an unconditional promise or order, for a fixed sum of money, payable on demand or at a definite time, to order or to bearer, with no other promise.",
+    "Note: two parties, a promise. Draft (bill): three parties, an order. A check is a draft on a bank, payable on demand.",
+    "Order paper passes by endorsement and delivery, bearer paper by delivery. Endorsements: blank, special (to a named person), restrictive ('for deposit only'), without recourse.",
+    "Holder in due course: gave value, in good faith, without notice of a problem. Takes free of personal defences such as non-delivery, no consideration or ordinary fraud, but not real ones such as minority, forgery, serious threats, illegality, fraud on what was signed, or bankruptcy.",
+    "In many consumer credit contracts a federal rule keeps the buyer's defences alive.",
+    "A bank must normally repay a check with a forged signature of the drawer, unless the customer was careless or did not report in time. It need not pay a check more than six months old.",
+    "Drawers and endorsers are liable if the paper is not paid and, where needed, notice is given."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.aml",
+   "title": "Anti-money laundering",
+   "kind": "concept",
+   "description": "Stages, duties and reports under US law.",
+   "keywords": [
+    "anti-money laundering",
+    "aml",
+    "money laundering stages",
+    "placement layering integration",
+    "suspicious activity report",
+    "currency transaction report",
+    "know your customer",
+    "bank secrecy act",
+    "form 8300",
+    "terrorist financing",
+    "beneficial ownership report",
+    "tipping off",
+    "cash deposit report"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Bank Secrecy Act, 31 USC 5311 to 5336; 31 CFR Chapter X"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C5",
+    "CFAP-2.D3"
+   ],
+   "related": [
+    "ethics.code"
+   ],
+   "content": [
+    "Stages: placement (cash enters), layering (moved to hide the trail), integration (looks lawful).",
+    "A financial institution needs a program: policies, an officer, training, independent testing, and customer checks.",
+    "Know your customer: identify, verify, understand the purpose, keep watching. For companies, find owners of 25% or more and one person in control. Since February 2026 banks need not repeat this at each new account; a rule to make that permanent was proposed in November 2026.",
+    "Currency transaction report: cash above $10,000 in one business day, within 15 days. Splitting to avoid it (structuring) is a crime.",
+    "Suspicious activity report: banks from $5,000, normally within 30 days of finding it. Never tell the customer.",
+    "Any trade or business that receives more than $10,000 in cash in one or related deals files Form 8300 within 15 days.",
+    "Keep records five years. Check names against sanctions lists (OFAC).",
+    "Company ownership reports to FinCEN: under the final rule of 14 August 2026, companies formed in the US are exempt. Some foreign companies registered in the US still file.",
+    "Warning signs: no business reason, odd cash, complex chains, unwilling to give information."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.arbitration",
+   "title": "Arbitration and other ways to settle disputes",
+   "kind": "concept",
+   "description": "Agreements to arbitrate and how awards are enforced or set aside.",
+   "keywords": [
+    "arbitration",
+    "arbitration agreement",
+    "arbitral award",
+    "mediation",
+    "alternative dispute resolution",
+    "set aside arbitration award",
+    "federal arbitration act",
+    "new york convention"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Federal Arbitration Act, 9 USC 1 to 16, 201 and 401"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.C5",
+    "CFAP-2.B1"
+   ],
+   "related": [
+    "law.breach"
+   ],
+   "content": [
+    "Arbitration: a chosen neutral person decides, and it binds. Mediation: a neutral helps the sides agree. Negotiation: no third person.",
+    "Good: private, quick, expert, easier to enforce abroad. Bad: cost, almost no appeal, less access to papers.",
+    "Federal law makes written arbitration clauses in commercial contracts valid, unless general contract rules, such as fraud, defeat them. Courts pause the case and send it to arbitration.",
+    "People can refuse forced arbitration in sexual harassment and assault cases (law of 2022).",
+    "A court sets aside an award only for corruption or fraud, clear bias, serious misconduct, or acting beyond powers, not for a mere mistake. The request must come within three months. A court order to confirm an award can be asked for within one year.",
+    "Awards from most countries are enforced under the New York Convention."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.incorporation",
+   "title": "Forming a company",
+   "kind": "concept",
+   "description": "Steps, documents, effects and piercing the veil.",
+   "keywords": [
+    "incorporation",
+    "articles of incorporation",
+    "certificate of incorporation",
+    "bylaws",
+    "memorandum of association",
+    "promoter liability",
+    "separate legal entity",
+    "piercing the corporate veil",
+    "limited liability company formation",
+    "registered agent",
+    "ultra vires",
+    "set up a corporation",
+    "start a company"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.2.01 to 2.07; Delaware General Corporation Law s.101 to 109"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.D1",
+    "CFAP-2.A1"
+   ],
+   "related": [
+    "business.forms",
+    "us_tax.business_forms",
+    "law.share_issue"
+   ],
+   "content": [
+    "Steps: choose state and type, check the name, file articles with the state and pay, hold the first meeting, adopt bylaws, choose officers, issue shares, get a tax number and licences, register in other states where it does business.",
+    "Articles must state the name, authorised shares, registered office and agent, and the incorporators. Bylaws hold the internal rules and are not filed.",
+    "Effect: a separate person that can own, sue and go on for ever, with owners risking only their investment.",
+    "Promoters who sign before the company exists are personally liable, until the other side agrees to release them (novation). The company is bound only if it adopts the contract.",
+    "Courts look behind the company if owners mix money, ignore formalities, give it far too little capital, or use it for fraud.",
+    "An LLC files articles of organisation and has an operating agreement. It has limited liability and flexible tax.",
+    "S corporation is a tax choice, not another type of company."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.share_issue",
+   "title": "Issuing shares",
+   "kind": "concept",
+   "description": "Authority, payment, securities registration and exemptions.",
+   "keywords": [
+    "issue of shares",
+    "prospectus",
+    "initial public offering",
+    "preemptive rights",
+    "right shares",
+    "regulation d",
+    "securities act registration",
+    "private placement",
+    "par value stock",
+    "treasury stock law",
+    "share capital alteration",
+    "bonus shares"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.6.01 to 6.30; Securities Act of 1933; SEC Regulations A, D and Crowdfunding"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.D2",
+    "CFAP-2.A2"
+   ],
+   "related": [
+    "finance.sources",
+    "law.incorporation"
+   ],
+   "content": [
+    "The board issues shares up to the number authorised in the articles. More needs a change of the articles, voted by shareholders.",
+    "The board sets the price. Payment may be money, property or services. Shares sold below par can leave the buyer liable for the difference.",
+    "First right to buy new shares (pre-emptive) exists only if the articles give it, in most states.",
+    "Offers of securities must be registered with the SEC (Form S-1 with a prospectus) or fit an exemption: Rule 506(b) no public offer, any number of accredited and up to 35 others; Rule 506(c) public offer, only verified accredited buyers; Rule 504 up to $10 million; Regulation A up to $20 or $75 million; crowdfunding up to $5 million, each in 12 months. Limits change, so check the SEC's current rules.",
+    "Form D is due within 15 days of the first sale under Regulation D. States have their own 'blue sky' laws.",
+    "Liability: false registration statements (Securities Act s.11 and 12) and fraud in any purchase or sale (Rule 10b-5), including insider trading.",
+    "Entries for issues are in financial reporting. Preferred shares have fixed rights set in the articles."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.secured_lending",
+   "title": "Mortgages, charges and security interests",
+   "kind": "concept",
+   "description": "Creating, registering and ranking security.",
+   "keywords": [
+    "mortgage law",
+    "charge registration",
+    "security interest",
+    "perfection of security interest",
+    "ucc-1 financing statement",
+    "fixed and floating charge",
+    "purchase money security interest",
+    "foreclosure",
+    "pledge",
+    "lien",
+    "satisfaction of charge"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "UCC Article 9; state recording and foreclosure laws"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.E1"
+   ],
+   "related": [
+    "law.creditor_priority"
+   ],
+   "content": [
+    "Land: a mortgage or deed of trust in writing, recorded in the county. State law decides if first to record wins, and usually protects only a buyer who did not know.",
+    "Other property (UCC Article 9): the interest attaches when the lender gives value, the debtor has rights in the goods, and there is a signed agreement (or possession or control).",
+    "Perfection protects against others: file a financing statement with the state, take possession, or control (bank accounts need control). It lasts five years. Renew in the last six months.",
+    "Rank: usually first to file or perfect. A lender who financed the goods bought wins if it files within 20 days of delivery; for stock it must perfect and tell earlier lenders before delivery.",
+    "An interest over changing stock and receivables is allowed, like a floating charge elsewhere. An ordinary customer still buys free of it.",
+    "On default: take the goods without a breach of the peace, sell in a commercially reasonable way with notice, apply the money, and claim the rest or return the surplus.",
+    "When the debt is paid, the lender must end the filing."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.company_control",
+   "title": "Management powers and disclosure of interests",
+   "kind": "concept",
+   "description": "Who runs a company, conflicts, and reports by insiders.",
+   "keywords": [
+    "disclosure of interest",
+    "interested director transaction",
+    "section 16 reports",
+    "form 4",
+    "schedule 13d",
+    "loans to directors",
+    "insider trading reporting",
+    "short-swing profit",
+    "management and administration of company",
+    "controlling shareholder"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.8.60 to 8.63; Delaware General Corporation Law s.141 and 144; Exchange Act s.13(d), 13(k) and 16"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.E2",
+    "CFAP-2.A3"
+   ],
+   "related": [
+    "law.directors",
+    "audit.related_parties"
+   ],
+   "content": [
+    "The board directs, officers run daily business, shareholders vote on basic matters. Records of shareholders, minutes and accounts must be kept, and shareholders can inspect them for a proper purpose.",
+    "A deal in which a director has an interest stands if, after full disclosure, independent directors or shareholders without an interest approve it, or it is fair to the company.",
+    "Delaware changed its rule (s.144) in 2025 to give clear protection to such deals and to those with controlling shareholders. Its Supreme Court upheld this in February 2026.",
+    "SEC registrants: directors, officers and holders of more than 10% report holdings on Form 3 within 10 days and trades on Form 4 within two business days. Profit on a purchase and sale within six months goes to the company.",
+    "Anyone who gets more than 5% of a voting class files Schedule 13D within five business days, or the shorter 13G if passive.",
+    "Public companies may not make personal loans to directors or executive officers (Sarbanes-Oxley s.402), with few exceptions.",
+    "Disclose related party deals in the accounts and proxy statement."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.meetings",
+   "title": "Shareholders' and board meetings",
+   "kind": "concept",
+   "description": "Annual and special meetings, notice, proxies and minutes.",
+   "keywords": [
+    "annual general meeting",
+    "extraordinary general meeting",
+    "special meeting",
+    "proxy",
+    "minutes of meeting",
+    "written consent",
+    "shareholder resolution",
+    "board meeting quorum",
+    "proxy statement"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.7.01 to 7.32 and 8.20 to 8.24; Delaware General Corporation Law s.211 to 228"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F1",
+    "CFAP-2.A5"
+   ],
+   "related": [
+    "law.shareholder_vote",
+    "law.meeting_dates",
+    "law.cumulative_voting"
+   ],
+   "content": [
+    "Annual meeting: elect directors and other business. If it is not held in time, a shareholder can ask a court to order it (Delaware: 13 months).",
+    "Special meeting: called by the board or those named in the bylaws. Under the Model Act holders of 10% can demand one. Only the business in the notice can be done.",
+    "Notice: 10 to 60 days, with date and place or online link. Attending without protest waives it.",
+    "Quorum: more than half of the votes, unless the articles say otherwise (in Delaware never below one third).",
+    "Votes can be cast by proxy. SEC registrants must send a proxy statement.",
+    "Written consent without a meeting: all holders under the Model Act, enough votes to pass under Delaware law, unless the articles say otherwise.",
+    "Board: a majority is a quorum, and the majority of those present decides. Directors cannot vote by proxy.",
+    "Mergers, sale of nearly all assets, dissolution and changes to the articles need a shareholder vote."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.directors",
+   "title": "Directors and the chief executive",
+   "kind": "concept",
+   "description": "Appointment, removal, duties, liability and independence.",
+   "keywords": [
+    "duties of directors",
+    "appointment of directors",
+    "removal of director",
+    "chief executive officer appointment",
+    "business judgment rule",
+    "fiduciary duty",
+    "duty of care and loyalty",
+    "independent directors",
+    "disqualification of director",
+    "director liability",
+    "audit committee"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "MBCA s.8.01 to 8.42 and 2.02(b); Delaware General Corporation Law s.102(b)(7) and 141; Sarbanes-Oxley Act"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F2",
+    "CFAP-2.A1",
+    "CFAP-2.A4"
+   ],
+   "related": [
+    "law.company_control",
+    "law.cumulative_voting"
+   ],
+   "content": [
+    "Shareholders elect directors, usually each year, or in up to three groups. The board fills gaps. Directors must be individuals.",
+    "Shareholders can remove a director with or without a reason, unless the articles limit it. In Delaware, a board elected in groups can be removed only for a reason, unless the charter says otherwise.",
+    "The board appoints and can dismiss the chief executive and other officers, subject to contract claims.",
+    "Duties: care (informed, as a reasonable person), loyalty (no self-dealing, no taking business chances), good faith, and watching over risk and compliance.",
+    "Business judgement rule: courts do not second-guess an informed, honest decision without a conflict.",
+    "The articles may free directors from paying damages for lack of care, not for disloyalty or bad faith. Companies may cover costs and buy insurance.",
+    "Listed companies: most directors must be independent, and the audit committee wholly so. The chief executive and finance chief certify the reports personally (Sarbanes-Oxley s.302 and 906)."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  },
+  {
+   "id": "law.company_reporting",
+   "title": "Accounts, filings and dividends",
+   "kind": "concept",
+   "description": "Records, SEC reports and rules on dividends.",
+   "keywords": [
+    "sec filing deadlines",
+    "form 10-k",
+    "form 10-q",
+    "annual report to state",
+    "books of account law",
+    "declaration of dividend",
+    "dividend rights shareholder",
+    "interim dividend",
+    "sarbanes-oxley",
+    "who must file with the sec",
+    "filing accounts"
+   ],
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "Securities Exchange Act of 1934 s.12 and 13; SEC Forms 10-K, 10-Q and 8-K; MBCA s.6.40 and 16.20"
+    }
+   ],
+   "syllabus": [
+    "CAF-4.F3",
+    "CFAP-2.A3"
+   ],
+   "related": [
+    "law.dividend_limit",
+    "audit.appointment",
+    "statements.local_rules"
+   ],
+   "content": [
+    "Private companies: keep proper records and give shareholders yearly accounts if they ask (Model Act s.16.20). Most states want a short annual report with a fee, not accounts.",
+    "SEC registrants: listed or registered companies, or those with over $10 million of assets and a class held by 2,000 people, or 500 who are not accredited.",
+    "Form 10-K after year end: 60 days for large accelerated filers, 75 for accelerated, 90 for others. Form 10-Q: 40, 40 and 45 days after the first three quarters. Form 8-K: four business days after a listed event.",
+    "In May 2026 the SEC proposed to let companies report twice a year instead of quarterly. No final rule was found by December 2026, so check.",
+    "The yearly accounts of registrants are audited by a PCAOB firm. Management reports on internal control, and the auditor too for accelerated filers.",
+    "Dividends: the board decides, and shareholders cannot normally force one. Once declared, it is a debt of the company.",
+    "Pay only within the legal limit. Preferred comes first, with arrears if cumulative.",
+    "US law has no rule that dividends come from yearly profit only. Many other countries do."
+   ],
+   "reviewed": false,
+   "jurisdiction": "us"
+  }
+ ]
+}

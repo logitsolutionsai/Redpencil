@@ -1,0 +1,2433 @@
+{
+ "about": "CFAP-4 Strategic business finance. Expected values were worked out by hand or with scipy, apart from the engine.",
+ "cases": [
+  {
+   "id": "CFAP-4-001",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.free_cash_flow",
+   "problem": "Three forecast years, then 3% growth",
+   "inputs": {
+    "forecast": [
+     {
+      "free_cash_flow": 100
+     },
+     {
+      "free_cash_flow": 110
+     },
+     {
+      "free_cash_flow": 121
+     }
+    ],
+    "discount_rate_percent": 10,
+    "terminal_growth_percent": 3,
+    "debt": 300,
+    "cash": 50,
+    "shares": 100
+   },
+   "expected": {
+    "present_value_of_forecast": 272.727273,
+    "company_value": 1610.38961,
+    "equity_value": 1360.38961,
+    "value_per_share": 13.603896
+   }
+  },
+  {
+   "id": "CFAP-4-002",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.free_cash_flow",
+   "problem": "From operating profit, sold at 6 times EBITDA",
+   "inputs": {
+    "forecast": [
+     {
+      "operating_profit": 200,
+      "depreciation": 40,
+      "capital_spending": 60,
+      "working_capital_increase": 10
+     }
+    ],
+    "tax_rate_percent": 25,
+    "discount_rate_percent": 12,
+    "exit_multiple": 6,
+    "exit_earnings": 240
+   },
+   "expected": {
+    "company_value": 1392.857143
+   }
+  },
+  {
+   "id": "CFAP-4-003",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.free_cash_flow",
+   "problem": "Cash flow to owners without growth",
+   "inputs": {
+    "value_of": "equity",
+    "forecast": [
+     {
+      "operating_profit": 200,
+      "depreciation": 40,
+      "capital_spending": 60,
+      "working_capital_increase": 10,
+      "interest": 20,
+      "net_new_debt": 30
+     }
+    ],
+    "tax_rate_percent": 25,
+    "discount_rate_percent": 10,
+    "terminal_growth_percent": 0
+   },
+   "expected": {
+    "equity_value": 1350
+   }
+  },
+  {
+   "id": "CFAP-4-004",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.dividends",
+   "problem": "10% growth for two years, then 4%",
+   "inputs": {
+    "required_return_percent": 12,
+    "last_dividend": 2,
+    "stages": [
+     {
+      "years": 2,
+      "growth_percent": 10
+     }
+    ],
+    "final_growth_percent": 4,
+    "price": 25
+   },
+   "expected": {
+    "end_price": 31.46,
+    "value_per_share": 28.973214,
+    "verdict": "undervalued"
+   }
+  },
+  {
+   "id": "CFAP-4-005",
+   "outcome": "CFAP-4.A4",
+   "rule": "valuation.dividends",
+   "tag": "edge",
+   "problem": "Growth above the return",
+   "inputs": {
+    "required_return_percent": 8,
+    "last_dividend": 2,
+    "final_growth_percent": 9
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-4-006",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.multiples",
+   "problem": "Three multiples",
+   "inputs": {
+    "figures": {
+     "profit_after_tax": 50,
+     "ebitda": 120,
+     "dividends": 20
+    },
+    "multiples": {
+     "price_earnings": 12,
+     "ev_to_ebitda": 8,
+     "dividend_yield_percent": 4
+    },
+    "debt": 200,
+    "cash": 40
+   },
+   "expected": {
+    "equity_values.price_earnings": 600,
+    "equity_values.ev_to_ebitda": 800,
+    "equity_values.dividend_yield_percent": 500,
+    "average": 633.333333
+   }
+  },
+  {
+   "id": "CFAP-4-007",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.multiples",
+   "problem": "Private company, 20% discount",
+   "inputs": {
+    "figures": {
+     "profit_after_tax": 50
+    },
+    "multiples": {
+     "price_earnings": 12
+    },
+    "private_discount_percent": 20,
+    "shares": 100
+   },
+   "expected": {
+    "per_share.price_earnings": 4.8
+   }
+  },
+  {
+   "id": "CFAP-4-008",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.assets",
+   "problem": "Extra profit for four years",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Land",
+      "book": 300,
+      "replacement": 500
+     },
+     {
+      "name": "Stock",
+      "book": 100
+     }
+    ],
+    "liabilities": 150,
+    "average_profit": 80,
+    "normal_return_percent": 10,
+    "profit_years": 4
+   },
+   "expected": {
+    "net_assets": 450,
+    "extra_profit": 35,
+    "goodwill": 140,
+    "value_with_goodwill": 590
+   }
+  },
+  {
+   "id": "CFAP-4-009",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.assets",
+   "problem": "Extra profit for ever at 14%",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Land",
+      "book": 300,
+      "replacement": 500
+     },
+     {
+      "name": "Stock",
+      "book": 100
+     }
+    ],
+    "liabilities": 150,
+    "average_profit": 80,
+    "normal_return_percent": 10,
+    "capitalisation_percent": 14
+   },
+   "expected": {
+    "goodwill": 250
+   }
+  },
+  {
+   "id": "CFAP-4-010",
+   "outcome": "CFAP-4.A4",
+   "rule": "valuation.economic_profit",
+   "problem": "Two years above a 10% cost of capital",
+   "inputs": {
+    "years": [
+     {
+      "profit": 150
+     },
+     {
+      "profit": 160
+     }
+    ],
+    "capital_cost_percent": 10,
+    "opening_capital": 1000,
+    "market_value": 1300
+   },
+   "expected": {
+    "years.0.economic_profit": 50,
+    "present_value_of_economic_profit": 95.041322,
+    "value": 1095.041322,
+    "market_value_added": 300
+   }
+  },
+  {
+   "id": "CFAP-4-011",
+   "outcome": "CFAP-4.A1",
+   "rule": "valuation.economic_profit",
+   "problem": "The second year goes on for ever",
+   "inputs": {
+    "years": [
+     {
+      "profit": 150
+     },
+     {
+      "profit": 160
+     }
+    ],
+    "capital_cost_percent": 10,
+    "opening_capital": 1000,
+    "terminal_growth_percent": 0
+   },
+   "expected": {
+    "value": 1590.909091
+   }
+  },
+  {
+   "id": "CFAP-4-012",
+   "outcome": "CFAP-4.A2",
+   "rule": "valuation.sum_of_parts",
+   "problem": "Two divisions and head office",
+   "inputs": {
+    "parts": [
+     {
+      "name": "A",
+      "profit": 50,
+      "multiple": 10,
+      "net_debt": 100
+     },
+     {
+      "name": "B",
+      "value": 400,
+      "owned_percent": 75
+     }
+    ],
+    "head_office_cost": 10,
+    "head_office_multiple": 8,
+    "group_net_debt": 50,
+    "one_off_costs": 20,
+    "market_value": 500
+   },
+   "expected": {
+    "value_of_parts": 550,
+    "gain_from_splitting": 50,
+    "group_discount_percent": 9.090909,
+    "split": true
+   }
+  },
+  {
+   "id": "CFAP-4-013",
+   "outcome": "CFAP-4.A2",
+   "rule": "mergers.deal",
+   "problem": "Share offer, one new for two old",
+   "inputs": {
+    "buyer": {
+     "shares": 100,
+     "share_price": 50,
+     "profit": 500
+    },
+    "target": {
+     "shares": 50,
+     "share_price": 20,
+     "profit": 200
+    },
+    "synergy_value": 500,
+    "new_shares": 25
+   },
+   "expected": {
+    "share_price_after": 52,
+    "gain.buyer": 200,
+    "gain.target": 300,
+    "lowest_ratio_for_target": 0.363636,
+    "highest_ratio_for_buyer": 0.6,
+    "eps_after": 5.6,
+    "eps_change_percent": 12
+   }
+  },
+  {
+   "id": "CFAP-4-014",
+   "outcome": "CFAP-4.A2",
+   "rule": "mergers.deal",
+   "problem": "Cash offer of 1,200",
+   "inputs": {
+    "buyer": {
+     "shares": 100,
+     "share_price": 50,
+     "profit": 500
+    },
+    "target": {
+     "shares": 50,
+     "share_price": 20,
+     "profit": 200
+    },
+    "synergy_value": 500,
+    "cash_paid": 1200
+   },
+   "expected": {
+    "share_price_after": 53,
+    "gain.buyer": 300,
+    "gain.target": 200,
+    "premium_percent": 20
+   }
+  },
+  {
+   "id": "CFAP-4-015",
+   "outcome": "CFAP-4.A2",
+   "rule": "mergers.deal",
+   "tag": "edge",
+   "problem": "No payment stated",
+   "inputs": {
+    "buyer": {
+     "shares": 100,
+     "share_price": 50,
+     "profit": 500
+    },
+    "target": {
+     "shares": 50,
+     "share_price": 20,
+     "profit": 200
+    },
+    "synergy_value": 500
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-4-016",
+   "outcome": "CFAP-4.A2",
+   "rule": "mergers.leveraged_buyout",
+   "problem": "60% debt, three years",
+   "inputs": {
+    "price": 1000,
+    "debt": 600,
+    "yearly_cash_before_interest": [
+     120,
+     120,
+     120
+    ],
+    "interest_rate_percent": 10,
+    "tax_rate_percent": 25,
+    "exit_value": 1300
+   },
+   "expected": {
+    "equity_at_exit": 942.296875,
+    "money_multiple": 2.355742,
+    "yearly_return_percent": 33.058489
+   }
+  },
+  {
+   "id": "CFAP-4-017",
+   "outcome": "CFAP-4.A5",
+   "rule": "bonds.value",
+   "problem": "10% bond at a yield of 8%",
+   "inputs": {
+    "coupon_percent": 10,
+    "years": 3,
+    "yield_percent": 8,
+    "yield_change_percent": 1
+   },
+   "expected": {
+    "price": 105.154194,
+    "duration_years": 2.74236,
+    "modified_duration": 2.539222,
+    "convexity": 9.113743,
+    "exact_new_price": 102.531295,
+    "estimated_new_price": 102.532013
+   }
+  },
+  {
+   "id": "CFAP-4-018",
+   "outcome": "CFAP-4.A5",
+   "rule": "bonds.value",
+   "problem": "Yield to maturity and to call",
+   "inputs": {
+    "coupon_percent": 6,
+    "years": 5,
+    "price": 95,
+    "call_price": 102,
+    "call_years": 3
+   },
+   "expected": {
+    "yield_to_maturity_percent": 7.22687,
+    "yield_to_call_percent": 8.5729,
+    "yield_to_worst_percent": 7.22687,
+    "trades_at": "a discount"
+   }
+  },
+  {
+   "id": "CFAP-4-019",
+   "outcome": "CFAP-4.C1c",
+   "rule": "bonds.value",
+   "problem": "8% coupon paid twice a year, 10 years, price 110",
+   "inputs": {
+    "coupon_percent": 8,
+    "years": 10,
+    "payments_per_year": 2,
+    "price": 110
+   },
+   "expected": {
+    "yield_to_maturity_percent": 6.617049,
+    "effective_yearly_yield_percent": 6.726512
+   }
+  },
+  {
+   "id": "CFAP-4-020",
+   "outcome": "CFAP-4.A5",
+   "rule": "bonds.value",
+   "tag": "edge",
+   "problem": "Price above everything the bond will ever pay",
+   "inputs": {
+    "coupon_percent": 1,
+    "years": 2,
+    "price": 103
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CFAP-4-021",
+   "outcome": "CFAP-4.A5",
+   "rule": "bonds.yield_curve",
+   "problem": "Bonds of one to three years at par",
+   "inputs": {
+    "bonds": [
+     {
+      "years": 1,
+      "coupon_percent": 5,
+      "price": 100
+     },
+     {
+      "years": 2,
+      "coupon_percent": 6,
+      "price": 100
+     },
+     {
+      "years": 3,
+      "coupon_percent": 7,
+      "price": 100
+     }
+    ],
+    "value_bond": {
+     "years": 3,
+     "coupon_percent": 7
+    }
+   },
+   "expected": {
+    "spot_rates_percent.1": 6.030299,
+    "spot_rates_percent.2": 7.096935,
+    "forward_rates_percent.1": 7.070707,
+    "forward_rates_percent.2": 9.262506,
+    "par_yields_percent.2": 7,
+    "bond_value": 100,
+    "shape": "rising"
+   }
+  },
+  {
+   "id": "CFAP-4-022",
+   "outcome": "CFAP-4.A3",
+   "rule": "appraisal.adjusted_present_value",
+   "problem": "Loan and share issue",
+   "inputs": {
+    "cash_flows": [
+     -1000,
+     400,
+     400,
+     400
+    ],
+    "ungeared_cost_percent": 12,
+    "tax_rate_percent": 25,
+    "loans": [
+     {
+      "name": "Bank",
+      "amount": 500,
+      "rate_percent": 8,
+      "years": 3,
+      "issue_cost_percent": 2
+     }
+    ],
+    "equity_issued": 500,
+    "equity_cost_percent": 4
+   },
+   "expected": {
+    "base_npv": -39.267493,
+    "finance_effects.0.amount": 25.77097,
+    "finance_effects.1.amount": -10,
+    "adjusted_present_value": -43.496523,
+    "accept": false
+   }
+  },
+  {
+   "id": "CFAP-4-023",
+   "outcome": "CFAP-4.B2",
+   "rule": "appraisal.adjusted_present_value",
+   "problem": "Government loan at 4%, market 8%",
+   "inputs": {
+    "cash_flows": [
+     -1000,
+     400,
+     400,
+     400
+    ],
+    "ungeared_cost_percent": 12,
+    "tax_rate_percent": 25,
+    "loans": [
+     {
+      "name": "State",
+      "amount": 500,
+      "rate_percent": 4,
+      "market_rate_percent": 8,
+      "years": 3
+     }
+    ]
+   },
+   "expected": {
+    "finance_effects.0.amount": 12.885485,
+    "finance_effects.1.amount": 51.54194,
+    "accept": true
+   }
+  },
+  {
+   "id": "CFAP-4-024",
+   "outcome": "CFAP-4.A3",
+   "rule": "appraisal.equity_return",
+   "problem": "60% debt repaid in three equal parts",
+   "inputs": {
+    "cash_flows_after_tax": [
+     -1000,
+     500,
+     500,
+     500
+    ],
+    "debt": 600,
+    "interest_rate_percent": 10,
+    "debt_years": 3
+   },
+   "expected": {
+    "equity_cash_flows.0": -400,
+    "equity_cash_flows.3": 280,
+    "equity_irr_percent": 41.169191,
+    "project_irr_percent": 23.375193,
+    "lowest_debt_service_cover": 1.923077
+   }
+  },
+  {
+   "id": "CFAP-4-025",
+   "outcome": "CFAP-4.B2",
+   "rule": "appraisal.measures",
+   "problem": "Two years of 60 for 100",
+   "inputs": {
+    "projects": [
+     {
+      "name": "A",
+      "cash_flows": [
+       -100,
+       60,
+       60
+      ]
+     }
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "projects.0.npv": 4.132231,
+    "projects.0.mirr_percent": 12.249722,
+    "projects.0.profitability_index": 1.041322,
+    "projects.0.payback_years": 1.666667,
+    "projects.0.discounted_payback_years": 1.916667
+   }
+  },
+  {
+   "id": "CFAP-4-026",
+   "outcome": "CFAP-4.A3",
+   "rule": "appraisal.sensitivity",
+   "problem": "Sales, costs and the investment",
+   "inputs": {
+    "discount_rate_percent": 10,
+    "lines": [
+     {
+      "name": "Investment",
+      "amounts": [
+       -1000
+      ],
+      "taxed": false
+     },
+     {
+      "name": "Sales",
+      "amounts": [
+       0,
+       800,
+       800
+      ],
+      "depends_on": [
+       "volume"
+      ]
+     },
+     {
+      "name": "Costs",
+      "amounts": [
+       0,
+       -200,
+       -200
+      ],
+      "depends_on": [
+       "volume"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "npv": 41.322314,
+    "lines.0.change_to_break_even_percent": 4.132231,
+    "lines.1.change_to_break_even_percent": -2.97619,
+    "lines.2.change_to_break_even_percent": 11.904762,
+    "drivers.volume": -3.968254,
+    "most_sensitive": "Sales"
+   }
+  },
+  {
+   "id": "CFAP-4-027",
+   "outcome": "CFAP-4.A3",
+   "rule": "appraisal.risk",
+   "problem": "Three scenarios",
+   "inputs": {
+    "discount_rate_percent": 10,
+    "scenarios": [
+     {
+      "name": "Good",
+      "probability_percent": 30,
+      "npv": 100
+     },
+     {
+      "name": "Normal",
+      "probability_percent": 50,
+      "npv": 40
+     },
+     {
+      "name": "Bad",
+      "probability_percent": 20,
+      "npv": -60
+     }
+    ]
+   },
+   "expected": {
+    "expected_npv": 38,
+    "standard_deviation": 55.461698,
+    "chance_of_loss_percent": 20
+   }
+  },
+  {
+   "id": "CFAP-4-028",
+   "outcome": "CFAP-4.C2",
+   "rule": "appraisal.risk",
+   "problem": "Two independent years",
+   "inputs": {
+    "discount_rate_percent": 10,
+    "initial_cost": 1000,
+    "years": [
+     {
+      "outcomes": [
+       {
+        "cash": 500,
+        "probability_percent": 50
+       },
+       {
+        "cash": 700,
+        "probability_percent": 50
+       }
+      ]
+     },
+     {
+      "outcomes": [
+       {
+        "cash": 500,
+        "probability_percent": 50
+       },
+       {
+        "cash": 700,
+        "probability_percent": 50
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "expected_npv": 41.322314,
+    "standard_deviation": 122.860072,
+    "chance_of_loss_percent": 36.83086
+   }
+  },
+  {
+   "id": "CFAP-4-029",
+   "outcome": "CFAP-4.B2",
+   "rule": "appraisal.risk",
+   "problem": "Linked years and certainty equivalents",
+   "inputs": {
+    "discount_rate_percent": 10,
+    "initial_cost": 1000,
+    "years": [
+     {
+      "outcomes": [
+       {
+        "cash": 500,
+        "probability_percent": 50
+       },
+       {
+        "cash": 700,
+        "probability_percent": 50
+       }
+      ]
+     },
+     {
+      "outcomes": [
+       {
+        "cash": 500,
+        "probability_percent": 50
+       },
+       {
+        "cash": 700,
+        "probability_percent": 50
+       }
+      ]
+     }
+    ],
+    "years_linked": true,
+    "certainty_equivalents": [
+     0.9,
+     0.8
+    ],
+    "risk_free_percent": 5
+   },
+   "expected": {
+    "standard_deviation": 173.553719,
+    "certainty_equivalent_npv": -50.340136
+   }
+  },
+  {
+   "id": "CFAP-4-030",
+   "outcome": "CFAP-4.A3",
+   "rule": "appraisal.international",
+   "problem": "Given rates and 10% withholding tax",
+   "inputs": {
+    "foreign_cash_flows": [
+     -100,
+     60,
+     70
+    ],
+    "spot_rate": 1.5,
+    "yearly_rates": [
+     1.6,
+     1.7
+    ],
+    "discount_rate_percent": 12,
+    "withholding_tax_percent": 10
+   },
+   "expected": {
+    "home_cash_flows.1": 86.4,
+    "home_cash_flows.2": 107.1,
+    "npv_home": 12.522321
+   }
+  },
+  {
+   "id": "CFAP-4-031",
+   "outcome": "CFAP-4.C1b",
+   "rule": "appraisal.international",
+   "problem": "Rates from inflation, half of the cash blocked to the end",
+   "inputs": {
+    "foreign_cash_flows": [
+     -100,
+     60,
+     70
+    ],
+    "spot_rate": 2,
+    "home_inflation_percent": 5,
+    "foreign_inflation_percent": 0,
+    "discount_rate_percent": 0,
+    "blocked_percent": 50
+   },
+   "expected": {
+    "exchange_rates.2": 2.205,
+    "home_cash_flows.1": 63,
+    "home_cash_flows.2": 220.5,
+    "npv_home": 83.5
+   }
+  },
+  {
+   "id": "CFAP-4-032",
+   "outcome": "CFAP-4.B2",
+   "rule": "appraisal.capital_plan",
+   "problem": "Two budgets, parts allowed",
+   "inputs": {
+    "projects": [
+     {
+      "name": "A",
+      "npv": 60,
+      "outlays": [
+       100,
+       50
+      ]
+     },
+     {
+      "name": "B",
+      "npv": 50,
+      "outlays": [
+       50,
+       100
+      ]
+     },
+     {
+      "name": "C",
+      "npv": 30,
+      "outlays": [
+       80,
+       20
+      ]
+     }
+    ],
+    "budgets": [
+     150,
+     120
+    ]
+   },
+   "expected": {
+    "plan.A": 100,
+    "plan.B": 65.714286,
+    "plan.C": 21.428571,
+    "total_npv": 99.285714,
+    "value_of_one_more_in_budget.0": 0.285714,
+    "value_of_one_more_in_budget.1": 0.357143
+   }
+  },
+  {
+   "id": "CFAP-4-033",
+   "outcome": "CFAP-4.B2",
+   "rule": "appraisal.capital_plan",
+   "problem": "All or nothing",
+   "inputs": {
+    "projects": [
+     {
+      "name": "A",
+      "npv": 60,
+      "outlays": [
+       100,
+       50
+      ]
+     },
+     {
+      "name": "B",
+      "npv": 50,
+      "outlays": [
+       50,
+       100
+      ]
+     },
+     {
+      "name": "C",
+      "npv": 30,
+      "outlays": [
+       80,
+       20
+      ]
+     }
+    ],
+    "budgets": [
+     150,
+     120
+    ],
+    "divisible": false
+   },
+   "expected": {
+    "plan.A": 0,
+    "plan.B": 100,
+    "plan.C": 100,
+    "total_npv": 80
+   }
+  },
+  {
+   "id": "CFAP-4-034",
+   "outcome": "CFAP-4.B1",
+   "rule": "capital_structure.modigliani_miller",
+   "problem": "Value and costs with debt",
+   "inputs": {
+    "tax_rate_percent": 25,
+    "operating_profit": 100,
+    "ungeared_cost_percent": 10,
+    "debt": 200,
+    "debt_cost_percent": 6
+   },
+   "expected": {
+    "ungeared_value": 750,
+    "geared_value": 800,
+    "cost_of_equity_percent": 11,
+    "average_cost_percent": 9.375
+   }
+  },
+  {
+   "id": "CFAP-4-035",
+   "outcome": "CFAP-4.B1",
+   "rule": "capital_structure.modigliani_miller",
+   "problem": "Geared shares trade 80 too high, holder of 10%",
+   "inputs": {
+    "tax_rate_percent": 25,
+    "operating_profit": 100,
+    "ungeared_cost_percent": 10,
+    "debt": 200,
+    "debt_cost_percent": 6,
+    "geared_market_equity": 680,
+    "holding_percent": 10
+   },
+   "expected": {
+    "mispricing": 80,
+    "sell": "geared company",
+    "arbitrage_gain": 8,
+    "trade.borrow": 15,
+    "trade.buy_ungeared_shares": 75
+   }
+  },
+  {
+   "id": "CFAP-4-036",
+   "outcome": "CFAP-4.B1",
+   "rule": "capital_structure.best_level",
+   "problem": "Three levels of debt",
+   "inputs": {
+    "levels": [
+     {
+      "debt_percent": 0,
+      "equity_cost_percent": 12
+     },
+     {
+      "debt_percent": 30,
+      "equity_cost_percent": 13.5,
+      "debt_cost_percent": 6
+     },
+     {
+      "debt_percent": 60,
+      "equity_cost_percent": 19,
+      "debt_cost_percent": 10
+     }
+    ],
+    "tax_rate_percent": 30
+   },
+   "expected": {
+    "levels.1.average_cost_percent": 10.71,
+    "best_debt_percent": 30
+   }
+  },
+  {
+   "id": "CFAP-4-037",
+   "outcome": "CFAP-4.B1",
+   "rule": "capital_structure.best_level",
+   "problem": "Equity cost from the asset beta",
+   "inputs": {
+    "levels": [
+     {
+      "debt_percent": 50,
+      "debt_cost_percent": 6
+     }
+    ],
+    "tax_rate_percent": 25,
+    "risk_free_percent": 4,
+    "market_premium_percent": 5,
+    "asset_beta": 0.8,
+    "operating_profit": 100
+   },
+   "expected": {
+    "levels.0.equity_cost_percent": 11,
+    "levels.0.average_cost_percent": 7.75,
+    "levels.0.company_value": 967.741935
+   }
+  },
+  {
+   "id": "CFAP-4-038",
+   "outcome": "CFAP-4.B1",
+   "rule": "capital_structure.indifference",
+   "problem": "Shares against debt",
+   "inputs": {
+    "plan_a": {
+     "shares": 100
+    },
+    "plan_b": {
+     "shares": 60,
+     "interest": 200
+    },
+    "tax_rate_percent": 25,
+    "expected_operating_profit": 800
+   },
+   "expected": {
+    "operating_profit_where_equal": 500,
+    "earnings_per_share_there": 3.75,
+    "better_above": "plan_b",
+    "earnings_per_share.plan_b": 7.5
+   }
+  },
+  {
+   "id": "CFAP-4-039",
+   "outcome": "CFAP-4.A4",
+   "rule": "capital_structure.indifference",
+   "tag": "edge",
+   "problem": "Same number of shares",
+   "inputs": {
+    "plan_a": {
+     "shares": 100
+    },
+    "plan_b": {
+     "shares": 100,
+     "interest": 200
+    }
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CFAP-4-040",
+   "outcome": "CFAP-4.A4",
+   "rule": "equity.rights_issue",
+   "problem": "1 for 4 at 8, holder of 400 shares",
+   "inputs": {
+    "price_before": 10,
+    "held_for_rights": 4,
+    "new_for_rights": 1,
+    "issue_price": 8,
+    "shares_held": 400,
+    "shares_before": 100000
+   },
+   "expected": {
+    "theoretical_price": 9.6,
+    "value_of_right_per_new_share": 1.6,
+    "value_of_right_per_old_share": 0.4,
+    "change_in_wealth.take_up": 0,
+    "change_in_wealth.sell_rights": 0,
+    "change_in_wealth.do_nothing": -160,
+    "money_raised": 200000
+   }
+  },
+  {
+   "id": "CFAP-4-041",
+   "outcome": "CFAP-4.B1",
+   "rule": "equity.rights_issue",
+   "problem": "New money earns 15% against 10% today",
+   "inputs": {
+    "price_before": 10,
+    "held_for_rights": 4,
+    "new_for_rights": 1,
+    "issue_price": 8,
+    "yield_on_new_money_percent": 15,
+    "yield_now_percent": 10
+   },
+   "expected": {
+    "yield_adjusted_price": 10.4
+   }
+  },
+  {
+   "id": "CFAP-4-042",
+   "outcome": "CFAP-4.A4",
+   "rule": "equity.payout",
+   "problem": "1,000 paid out both ways, holder of 100 shares",
+   "inputs": {
+    "cash": 1000,
+    "shares": 1000,
+    "share_price": 20,
+    "profit_after_tax": 2000,
+    "shares_held": 100,
+    "dividend_tax_percent": 20,
+    "gains_tax_percent": 20,
+    "tax_cost_per_share": 12
+   },
+   "expected": {
+    "ways.dividend.share_price_after": 19,
+    "ways.buyback.shares_after": 950,
+    "ways.buyback.share_price_after": 20,
+    "ways.buyback.earnings_per_share": 2.105263,
+    "holder_after_tax.dividend": 1980,
+    "holder_after_tax.sells_in_buyback_in_proportion": 1992
+   }
+  },
+  {
+   "id": "CFAP-4-043",
+   "outcome": "CFAP-4.A4",
+   "rule": "equity.dividend_theory",
+   "problem": "Walter",
+   "inputs": {
+    "earnings_per_share": 10,
+    "dividend_per_share": 4,
+    "required_return_percent": 10,
+    "return_on_investment_percent": 15
+   },
+   "expected": {
+    "value_per_share": 130,
+    "best_payout": "pay nothing"
+   }
+  },
+  {
+   "id": "CFAP-4-044",
+   "outcome": "CFAP-4.A4",
+   "rule": "equity.dividend_theory",
+   "problem": "Gordon",
+   "inputs": {
+    "model": "gordon",
+    "earnings_per_share": 10,
+    "dividend_per_share": 4,
+    "required_return_percent": 12,
+    "return_on_investment_percent": 15
+   },
+   "expected": {
+    "growth_percent": 9,
+    "value_per_share": 133.333333
+   }
+  },
+  {
+   "id": "CFAP-4-045",
+   "outcome": "CFAP-4.A4",
+   "rule": "equity.dividend_theory",
+   "problem": "Modigliani and Miller with new shares",
+   "inputs": {
+    "model": "modigliani_miller",
+    "earnings_per_share": 12,
+    "dividend_per_share": 5,
+    "required_return_percent": 10,
+    "share_price": 100,
+    "shares": 1000,
+    "new_investment": 20000,
+    "profit": 12000
+   },
+   "expected": {
+    "price_at_year_end": 105,
+    "new_shares": 123.809524,
+    "company_value_today": 100000
+   }
+  },
+  {
+   "id": "CFAP-4-046",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.black_scholes",
+   "problem": "Six-month call and put",
+   "inputs": {
+    "kind": "call",
+    "spot": 42,
+    "strike": 40,
+    "years": 0.5,
+    "risk_free_percent": 10,
+    "volatility_percent": 20,
+    "contract_size": 1000
+   },
+   "expected": {
+    "call": 4.759422,
+    "put": 0.808599,
+    "d1": 0.769263,
+    "d2": 0.627841,
+    "greeks.delta": 0.779131
+   }
+  },
+  {
+   "id": "CFAP-4-047",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.black_scholes",
+   "problem": "Currency call: foreign rate as yield",
+   "inputs": {
+    "kind": "call",
+    "spot": 1.6,
+    "strike": 1.6,
+    "years": 0.25,
+    "risk_free_percent": 8,
+    "yield_percent": 11,
+    "volatility_percent": 20
+   },
+   "expected": {
+    "price": 0.056623
+   }
+  },
+  {
+   "id": "CFAP-4-048",
+   "outcome": "CFAP-4.C1a",
+   "rule": "options.black_scholes",
+   "problem": "Implied volatility",
+   "inputs": {
+    "kind": "call",
+    "spot": 21,
+    "strike": 20,
+    "years": 0.25,
+    "risk_free_percent": 10,
+    "market_price": 1.875
+   },
+   "expected": {
+    "volatility_percent": 23.451291
+   }
+  },
+  {
+   "id": "CFAP-4-049",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.black_scholes",
+   "tag": "edge",
+   "problem": "Price above the share",
+   "inputs": {
+    "kind": "call",
+    "spot": 21,
+    "strike": 20,
+    "years": 0.25,
+    "risk_free_percent": 10,
+    "market_price": 22
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CFAP-4-050",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.binomial",
+   "problem": "European put, two steps",
+   "inputs": {
+    "kind": "put",
+    "spot": 50,
+    "strike": 52,
+    "years": 2,
+    "risk_free_percent": 5,
+    "steps_count": 2,
+    "up_factor": 1.2,
+    "down_factor": 0.8
+   },
+   "expected": {
+    "risk_neutral_chance_up": 0.628178,
+    "price": 4.192654
+   }
+  },
+  {
+   "id": "CFAP-4-051",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.binomial",
+   "problem": "American put, two steps",
+   "inputs": {
+    "kind": "put",
+    "spot": 50,
+    "strike": 52,
+    "years": 2,
+    "risk_free_percent": 5,
+    "steps_count": 2,
+    "up_factor": 1.2,
+    "down_factor": 0.8,
+    "american": true
+   },
+   "expected": {
+    "price": 5.089632,
+    "early_use_can_pay": true
+   }
+  },
+  {
+   "id": "CFAP-4-052",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.strategy",
+   "problem": "Long straddle",
+   "inputs": {
+    "legs": [
+     {
+      "side": "buy",
+      "type": "call",
+      "strike": 50,
+      "price": 3
+     },
+     {
+      "side": "buy",
+      "type": "put",
+      "strike": 50,
+      "price": 2
+     }
+    ],
+    "prices": [
+     60
+    ]
+   },
+   "expected": {
+    "net_cost": 5,
+    "break_even_prices.0": 45,
+    "break_even_prices.1": 55,
+    "largest_loss": 5,
+    "profit_unlimited": true,
+    "at_prices.0.profit": 5
+   }
+  },
+  {
+   "id": "CFAP-4-053",
+   "outcome": "CFAP-4.C1a",
+   "rule": "options.strategy",
+   "problem": "Bull call spread",
+   "inputs": {
+    "legs": [
+     {
+      "side": "buy",
+      "type": "call",
+      "strike": 50,
+      "price": 5
+     },
+     {
+      "side": "sell",
+      "type": "call",
+      "strike": 60,
+      "price": 2
+     }
+    ]
+   },
+   "expected": {
+    "net_cost": 3,
+    "break_even_prices.0": 53,
+    "highest_profit": 7,
+    "largest_loss": 3
+   }
+  },
+  {
+   "id": "CFAP-4-054",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.strategy",
+   "problem": "Covered call: loss if the share falls to nothing",
+   "inputs": {
+    "legs": [
+     {
+      "side": "buy",
+      "type": "share",
+      "price": 40
+     },
+     {
+      "side": "sell",
+      "type": "call",
+      "strike": 45,
+      "price": 2
+     }
+    ]
+   },
+   "expected": {
+    "break_even_prices.0": 38,
+    "highest_profit": 7,
+    "largest_loss": 38,
+    "loss_unlimited": false
+   }
+  },
+  {
+   "id": "CFAP-4-055",
+   "outcome": "CFAP-4.A3",
+   "rule": "options.real",
+   "problem": "Wait two years with a project that loses money today",
+   "inputs": {
+    "kind": "delay",
+    "project_value": 90,
+    "investment": 100,
+    "years": 2,
+    "risk_free_percent": 5,
+    "volatility_percent": 40
+   },
+   "expected": {
+    "npv_without_option": -10,
+    "option_value": 19.856106,
+    "advice": "wait"
+   }
+  },
+  {
+   "id": "CFAP-4-056",
+   "outcome": "CFAP-4.C1e",
+   "rule": "options.real",
+   "problem": "Partner buys the project for 50 on demand",
+   "inputs": {
+    "kind": "abandon",
+    "project_value": 60,
+    "investment": 50,
+    "years": 2,
+    "risk_free_percent": 5,
+    "volatility_percent": 40,
+    "npv_now": -3
+   },
+   "expected": {
+    "option_value": 5.720495,
+    "npv_with_option": 2.720495
+   }
+  },
+  {
+   "id": "CFAP-4-057",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.risk_return",
+   "problem": "60/40 with correlation 0.2",
+   "inputs": {
+    "assets": [
+     {
+      "name": "A",
+      "return_percent": 10,
+      "deviation_percent": 20,
+      "weight": 60
+     },
+     {
+      "name": "B",
+      "return_percent": 15,
+      "deviation_percent": 30,
+      "weight": 40
+     }
+    ],
+    "correlations": [
+     {
+      "first": "A",
+      "second": "B",
+      "correlation": 0.2
+     }
+    ]
+   },
+   "expected": {
+    "expected_return_percent": 12,
+    "variance": 345.6,
+    "deviation_percent": 18.59032
+   }
+  },
+  {
+   "id": "CFAP-4-058",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.risk_return",
+   "problem": "Three assets with covariances",
+   "inputs": {
+    "assets": [
+     {
+      "name": "A",
+      "return_percent": 8,
+      "deviation_percent": 10,
+      "weight": 50
+     },
+     {
+      "name": "B",
+      "return_percent": 12,
+      "deviation_percent": 15,
+      "weight": 30
+     },
+     {
+      "name": "C",
+      "return_percent": 16,
+      "deviation_percent": 20,
+      "weight": 20
+     }
+    ],
+    "correlations": [
+     {
+      "first": "A",
+      "second": "B",
+      "covariance": 30
+     },
+     {
+      "first": "A",
+      "second": "C",
+      "covariance": 0
+     },
+     {
+      "first": "B",
+      "second": "C",
+      "covariance": 60
+     }
+    ]
+   },
+   "expected": {
+    "expected_return_percent": 10.8,
+    "deviation_percent": 8.800568
+   }
+  },
+  {
+   "id": "CFAP-4-059",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.risk_return",
+   "tag": "edge",
+   "problem": "From scenarios: full opposite movement",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Sun",
+      "weight": 50
+     },
+     {
+      "name": "Rain",
+      "weight": 50
+     }
+    ],
+    "scenarios": [
+     {
+      "probability_percent": 50,
+      "returns_percent": [
+       20,
+       0
+      ]
+     },
+     {
+      "probability_percent": 50,
+      "returns_percent": [
+       0,
+       20
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "expected_return_percent": 10,
+    "deviation_percent": 0,
+    "pairs.Sun and Rain.correlation": -1
+   }
+  },
+  {
+   "id": "CFAP-4-060",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.risk_return",
+   "problem": "Correlation missing",
+   "inputs": {
+    "assets": [
+     {
+      "name": "A",
+      "return_percent": 10,
+      "deviation_percent": 20,
+      "weight": 60
+     },
+     {
+      "name": "B",
+      "return_percent": 15,
+      "deviation_percent": 30,
+      "weight": 40
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-4-061",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.best_mix",
+   "problem": "Two assets and a 5% safe rate",
+   "inputs": {
+    "assets": [
+     {
+      "name": "A",
+      "return_percent": 10,
+      "deviation_percent": 20
+     },
+     {
+      "name": "B",
+      "return_percent": 15,
+      "deviation_percent": 30
+     }
+    ],
+    "correlations": [
+     {
+      "first": "A",
+      "second": "B",
+      "correlation": 0.2
+     }
+    ],
+    "risk_free_percent": 5,
+    "risk_aversion": 4
+   },
+   "expected": {
+    "lowest_risk.weights_percent.A": 73.584906,
+    "lowest_risk.deviation_percent": 18.056515,
+    "best_mix.weights_percent.A": 49.253731,
+    "best_mix.reward_for_risk": 0.38226,
+    "for_this_investor.in_best_mix_percent": 48.466435
+   }
+  },
+  {
+   "id": "CFAP-4-062",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.performance",
+   "problem": "Fund against the market",
+   "inputs": {
+    "return_percent": 14,
+    "risk_free_percent": 4,
+    "deviation_percent": 20,
+    "beta": 1.1,
+    "market_return_percent": 11,
+    "market_deviation_percent": 16
+   },
+   "expected": {
+    "sharpe_ratio": 0.5,
+    "treynor_ratio": 9.090909,
+    "jensen_alpha_percent": 2.3,
+    "m2_percent": 1
+   }
+  },
+  {
+   "id": "CFAP-4-063",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.performance",
+   "problem": "Time-weighted return with new money",
+   "inputs": {
+    "return_percent": 5,
+    "risk_free_percent": 4,
+    "beta": 1,
+    "periods": [
+     {
+      "opening_value": 100,
+      "closing_value": 110
+     },
+     {
+      "opening_value": 110,
+      "added_at_start": 50,
+      "closing_value": 152
+     }
+    ]
+   },
+   "expected": {
+    "time_weighted_return_percent": 4.5
+   }
+  },
+  {
+   "id": "CFAP-4-064",
+   "outcome": "CFAP-4.B3",
+   "rule": "portfolio.arbitrage_pricing",
+   "problem": "Two factors",
+   "inputs": {
+    "risk_free_percent": 4,
+    "factors": [
+     {
+      "name": "growth",
+      "premium_percent": 5
+     },
+     {
+      "name": "oil",
+      "return_percent": 7
+     }
+    ],
+    "sensitivities": {
+     "growth": 1.2,
+     "oil": 0.5
+    },
+    "forecast_return_percent": 13
+   },
+   "expected": {
+    "required_return_percent": 11.5,
+    "alpha_percent": 1.5,
+    "verdict": "undervalued: buy"
+   }
+  },
+  {
+   "id": "CFAP-4-065",
+   "outcome": "CFAP-4.A1",
+   "rule": "portfolio.arbitrage_pricing",
+   "problem": "Rewards from three portfolios",
+   "inputs": {
+    "portfolios": [
+     {
+      "return_percent": 9,
+      "sensitivities": {
+       "g": 1,
+       "o": 0
+      }
+     },
+     {
+      "return_percent": 7,
+      "sensitivities": {
+       "g": 0,
+       "o": 1
+      }
+     },
+     {
+      "return_percent": 12,
+      "sensitivities": {
+       "g": 1,
+       "o": 1
+      }
+     }
+    ]
+   },
+   "expected": {
+    "risk_free_percent": 4,
+    "factor_premiums_percent.g": 5,
+    "factor_premiums_percent.o": 3
+   }
+  },
+  {
+   "id": "CFAP-4-066",
+   "outcome": "CFAP-4.C1c",
+   "rule": "swaps.gain",
+   "problem": "A wants floating, B wants fixed, bank takes 0.2",
+   "inputs": {
+    "first": {
+     "name": "A",
+     "wants": "floating",
+     "fixed_percent": 5,
+     "floating_margin_percent": 0.3
+    },
+    "second": {
+     "name": "B",
+     "wants": "fixed",
+     "fixed_percent": 6.5,
+     "floating_margin_percent": 1
+    },
+    "bank_fee_percent": 0.2,
+    "amount": 10000000
+   },
+   "expected": {
+    "gain_percent": 0.6,
+    "cost_after_swap.B.fixed_percent": 6.2,
+    "cost_after_swap.A.floating_margin_percent": 0,
+    "swap_terms.fixed_rate_paid_percent": 5.2,
+    "swap_terms.fixed_rate_received_percent": 5,
+    "yearly_saving.A": 30000
+   }
+  },
+  {
+   "id": "CFAP-4-067",
+   "outcome": "CFAP-4.C1c",
+   "rule": "swaps.gain",
+   "tag": "edge",
+   "problem": "No advantage",
+   "inputs": {
+    "first": {
+     "name": "A",
+     "wants": "floating",
+     "fixed_percent": 5,
+     "floating_margin_percent": 0.3
+    },
+    "second": {
+     "name": "B",
+     "wants": "fixed",
+     "fixed_percent": 6,
+     "floating_margin_percent": 1.3
+    }
+   },
+   "expected": {
+    "worth_doing": false,
+    "gain_percent": 0
+   }
+  },
+  {
+   "id": "CFAP-4-068",
+   "outcome": "CFAP-4.C1c",
+   "rule": "swaps.value",
+   "problem": "Two years left at 5.5% fixed",
+   "inputs": {
+    "notional": 1000000,
+    "zero_rates_percent": [
+     4,
+     5
+    ],
+    "fixed_rate_percent": 5.5
+   },
+   "expected": {
+    "fair_fixed_rate_percent": 4.975496,
+    "value": -9800.715158
+   }
+  },
+  {
+   "id": "CFAP-4-069",
+   "outcome": "CFAP-4.C1b",
+   "rule": "swaps.value",
+   "problem": "Currency swap",
+   "inputs": {
+    "notional": 1200000,
+    "zero_rates_percent": [
+     4,
+     5
+    ],
+    "fixed_rate_percent": 5,
+    "foreign": {
+     "notional": 1000000,
+     "fixed_rate_percent": 3,
+     "zero_rates_percent": [
+      2,
+      2.5
+     ]
+    },
+    "spot_rate": 1.25
+   },
+   "expected": {
+    "home_leg": 1200549.450549,
+    "foreign_leg": 1009780.592784,
+    "value": 61676.290431
+   }
+  },
+  {
+   "id": "CFAP-4-070",
+   "outcome": "CFAP-4.C1c",
+   "rule": "hedging.rate_options",
+   "problem": "Collar 4.5% to 6%",
+   "inputs": {
+    "notional": 1000000,
+    "market_rates_percent": [
+     7,
+     4,
+     5.5
+    ],
+    "strike_percent": 6,
+    "margin_percent": 1,
+    "kind": "collar",
+    "floor_percent": 4.5
+   },
+   "expected": {
+    "periods.0.net_rate_percent": 7,
+    "periods.1.net_rate_percent": 5.5,
+    "total_interest": 190000
+   }
+  },
+  {
+   "id": "CFAP-4-071",
+   "outcome": "CFAP-4.C1c",
+   "rule": "hedging.rate_options",
+   "problem": "Cap with premium",
+   "inputs": {
+    "notional": 1000000,
+    "market_rates_percent": [
+     7,
+     4,
+     5.5
+    ],
+    "strike_percent": 6,
+    "margin_percent": 1,
+    "kind": "cap",
+    "premium": 8000
+   },
+   "expected": {
+    "total_interest": 185000,
+    "with_premium": 193000
+   }
+  },
+  {
+   "id": "CFAP-4-072",
+   "outcome": "CFAP-4.C1e",
+   "rule": "hedging.rate_options",
+   "problem": "Swaption at 5% is used when the rate is 6%",
+   "inputs": {
+    "kind": "payer_swaption",
+    "notional": 1000000,
+    "market_rates_percent": [
+     6,
+     6
+    ],
+    "strike_percent": 5,
+    "premium": 5000
+   },
+   "expected": {
+    "swaption_used": true,
+    "total_interest": 100000,
+    "with_premium": 105000
+   }
+  },
+  {
+   "id": "CFAP-4-073",
+   "outcome": "CFAP-4.C1b",
+   "rule": "futures.fair_price",
+   "problem": "One-year currency forward against a wrong market price",
+   "inputs": {
+    "kind": "currency",
+    "spot": 1.25,
+    "years": 1,
+    "home_rate_percent": 5,
+    "foreign_rate_percent": 3,
+    "market_forward": 1.3,
+    "amount": 1000000
+   },
+   "expected": {
+    "fair_forward": 1.274272,
+    "free_profit": 25728.15534,
+    "action": "borrow, buy now and sell forward"
+   }
+  },
+  {
+   "id": "CFAP-4-074",
+   "outcome": "CFAP-4.C1a",
+   "rule": "futures.fair_price",
+   "problem": "Metal for six months",
+   "inputs": {
+    "kind": "commodity",
+    "spot": 1000,
+    "years": 0.5,
+    "home_rate_percent": 6,
+    "storage_percent": 2,
+    "convenience_percent": 1
+   },
+   "expected": {
+    "fair_forward": 1034.647307
+   }
+  },
+  {
+   "id": "CFAP-4-075",
+   "outcome": "CFAP-4.C1a",
+   "rule": "futures.fair_price",
+   "problem": "Share with a dividend in six months",
+   "inputs": {
+    "kind": "security",
+    "spot": 100,
+    "years": 1,
+    "home_rate_percent": 6,
+    "income": [
+     {
+      "amount": 2,
+      "years": 0.5
+     }
+    ]
+   },
+   "expected": {
+    "fair_forward": 103.940874
+   }
+  },
+  {
+   "id": "CFAP-4-076",
+   "outcome": "CFAP-4.C1b",
+   "rule": "fx.forecast",
+   "problem": "Inflation 4% at home, 2% abroad",
+   "inputs": {
+    "spot_rate": 1.25,
+    "years": 2,
+    "home_inflation_percent": 4,
+    "foreign_inflation_percent": 2,
+    "home_interest_percent": 7.12,
+    "actual_rate": 1.4294502115
+   },
+   "expected": {
+    "by_inflation.0": 1.27451,
+    "by_inflation.1": 1.2995,
+    "real_home_interest_percent": 3,
+    "real_exchange_rate_change_percent": 10
+   }
+  },
+  {
+   "id": "CFAP-4-077",
+   "outcome": "CFAP-4.C1a",
+   "rule": "futures.hedge",
+   "problem": "Share portfolio with beta 1.2",
+   "inputs": {
+    "position_value": 10000000,
+    "futures_price": 4000,
+    "contract_size": 50,
+    "beta": 1.2,
+    "spot_at_end_value": 9400000,
+    "futures_price_at_end": 3800
+   },
+   "expected": {
+    "contracts": 60,
+    "action": "sell futures",
+    "futures_gain": 600000,
+    "net_gain": 0
+   }
+  },
+  {
+   "id": "CFAP-4-078",
+   "outcome": "CFAP-4.C1a",
+   "rule": "futures.hedge",
+   "problem": "Airline buys fuel later",
+   "inputs": {
+    "position": "need",
+    "position_value": 8000000,
+    "futures_price": 2,
+    "contract_size": 42000,
+    "correlation": 0.9,
+    "spot_deviation": 2,
+    "futures_deviation": 2.5
+   },
+   "expected": {
+    "hedge_ratio": 0.72,
+    "contracts": 69,
+    "action": "buy futures",
+    "risk_removed_percent": 81
+   }
+  },
+  {
+   "id": "CFAP-4-079",
+   "outcome": "CFAP-4.C1c",
+   "rule": "futures.hedge",
+   "problem": "Bond portfolio with a duration of 6.8",
+   "inputs": {
+    "position_value": 10000000,
+    "futures_price": 93.0625,
+    "contract_size": 1000,
+    "duration": 6.8,
+    "futures_duration": 9.2
+   },
+   "expected": {
+    "contracts_exact": 79.423015,
+    "contracts": 79,
+    "action": "sell futures"
+   }
+  },
+  {
+   "id": "CFAP-4-080",
+   "outcome": "CFAP-4.C1a",
+   "rule": "futures.margin_account",
+   "problem": "Two contracts with one margin call",
+   "inputs": {
+    "side": "buy",
+    "contracts": 2,
+    "contract_size": 100,
+    "price_at_start": 400,
+    "settlement_prices": [
+     397,
+     394,
+     398
+    ],
+    "initial_margin": 2000,
+    "maintenance_margin": 1500
+   },
+   "expected": {
+    "days.1.margin_call": 1200,
+    "margin_calls": 1200,
+    "closing_balance": 4800,
+    "total_gain": -400,
+    "price_at_first_call": 395
+   }
+  },
+  {
+   "id": "CFAP-4-081",
+   "outcome": "CFAP-4.C1b",
+   "rule": "fx.netting",
+   "problem": "Three companies",
+   "inputs": {
+    "home_currency": "USD",
+    "rates": {
+     "EUR": 1.5
+    },
+    "payments": [
+     {
+      "payer": "A",
+      "receiver": "B",
+      "amount": 100,
+      "currency": "USD"
+     },
+     {
+      "payer": "B",
+      "receiver": "A",
+      "amount": 40,
+      "currency": "EUR"
+     },
+     {
+      "payer": "B",
+      "receiver": "C",
+      "amount": 50,
+      "currency": "USD"
+     },
+     {
+      "payer": "C",
+      "receiver": "A",
+      "amount": 20,
+      "currency": "USD"
+     }
+    ]
+   },
+   "expected": {
+    "net_positions.A": -20,
+    "net_positions.B": -10,
+    "net_positions.C": 30,
+    "gross": 230,
+    "after_netting": 30
+   }
+  },
+  {
+   "id": "CFAP-4-082",
+   "outcome": "CFAP-4.C1a",
+   "rule": "risk.value_at_risk",
+   "problem": "Ten days at 99%",
+   "inputs": {
+    "confidence_percent": 99,
+    "value": 1000000,
+    "deviation_percent": 2,
+    "days": 10
+   },
+   "expected": {
+    "value_at_risk": 147131.158237,
+    "expected_shortfall": 168562.947771
+   }
+  },
+  {
+   "id": "CFAP-4-083",
+   "outcome": "CFAP-4.C2",
+   "rule": "risk.value_at_risk",
+   "problem": "Two positions",
+   "inputs": {
+    "confidence_percent": 95,
+    "positions": [
+     {
+      "name": "Shares",
+      "value": 600000,
+      "deviation_percent": 2
+     },
+     {
+      "name": "Oil",
+      "value": 400000,
+      "deviation_percent": 3
+     }
+    ],
+    "correlations": [
+     {
+      "first": "Shares",
+      "second": "Oil",
+      "correlation": 0.3
+     }
+    ]
+   },
+   "expected": {
+    "value_at_risk": 31826.961357,
+    "sum_of_single_risks": 39476.487047,
+    "saved_by_mixing": 7649.52569
+   }
+  },
+  {
+   "id": "CFAP-4-084",
+   "outcome": "CFAP-4.C2",
+   "rule": "risk.value_at_risk",
+   "problem": "Past returns",
+   "inputs": {
+    "confidence_percent": 80,
+    "value": 1000,
+    "returns_percent": [
+     1,
+     -4,
+     2,
+     -1,
+     3,
+     0,
+     -2,
+     1,
+     2,
+     1
+    ]
+   },
+   "expected": {
+    "used_observation": 2,
+    "value_at_risk": 20,
+    "expected_shortfall": 30
+   }
+  },
+  {
+   "id": "CFAP-4-085",
+   "outcome": "CFAP-4.C1d",
+   "rule": "credit.risk",
+   "problem": "Loan and Altman score",
+   "inputs": {
+    "exposures": [
+     {
+      "name": "Loan",
+      "amount": 1000000,
+      "default_percent": 2,
+      "recovery_percent": 40
+     }
+    ],
+    "altman": {
+     "working_capital": 200,
+     "retained_earnings": 300,
+     "operating_profit": 150,
+     "equity": 800,
+     "total_assets": 1000,
+     "total_liabilities": 500,
+     "sales": 1200
+    }
+   },
+   "expected": {
+    "expected_loss": 12000,
+    "exposures.0.unexpected_loss": 84000,
+    "z_score": 3.315,
+    "zone": "safe"
+   }
+  },
+  {
+   "id": "CFAP-4-086",
+   "outcome": "CFAP-4.C2",
+   "rule": "credit.risk",
+   "problem": "Service company in the danger zone",
+   "inputs": {
+    "altman": {
+     "model": "other_company",
+     "working_capital": -50,
+     "retained_earnings": -100,
+     "operating_profit": 20,
+     "equity": 100,
+     "total_assets": 1000,
+     "total_liabilities": 900
+    }
+   },
+   "expected": {
+    "z_score": -0.402933,
+    "zone": "distress"
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "dcf value of a business with terminal growth",
+   "expect": "valuation.free_cash_flow"
+  },
+  {
+   "query": "share price with two-stage dividend growth",
+   "expect": "valuation.dividends"
+  },
+  {
+   "query": "value an unlisted company with p/e of similar companies",
+   "expect": "valuation.multiples"
+  },
+  {
+   "query": "super profit method of goodwill",
+   "expect": "valuation.assets"
+  },
+  {
+   "query": "economic value added",
+   "expect": "valuation.economic_profit"
+  },
+  {
+   "query": "demerger sum of the parts",
+   "expect": "valuation.sum_of_parts"
+  },
+  {
+   "query": "share exchange ratio in a takeover with synergy",
+   "expect": "mergers.deal"
+  },
+  {
+   "query": "return of a leveraged buyout",
+   "expect": "mergers.leveraged_buyout"
+  },
+  {
+   "query": "yield to maturity of a bond",
+   "expect": "bonds.value"
+  },
+  {
+   "query": "modified duration",
+   "expect": "bonds.value"
+  },
+  {
+   "query": "bootstrapping spot rates and forward rates",
+   "expect": "bonds.yield_curve"
+  },
+  {
+   "query": "apv with subsidised loan",
+   "expect": "appraisal.adjusted_present_value"
+  },
+  {
+   "query": "equity irr and debt service coverage ratio",
+   "expect": "appraisal.equity_return"
+  },
+  {
+   "query": "modified internal rate of return",
+   "expect": "appraisal.measures"
+  },
+  {
+   "query": "sensitivity analysis of npv",
+   "expect": "appraisal.sensitivity"
+  },
+  {
+   "query": "probability that npv is negative",
+   "expect": "appraisal.risk"
+  },
+  {
+   "query": "npv of an overseas project",
+   "expect": "appraisal.international"
+  },
+  {
+   "query": "capital rationing over several years with linear programming",
+   "expect": "appraisal.capital_plan"
+  },
+  {
+   "query": "modigliani and miller arbitrage gain",
+   "expect": "capital_structure.modigliani_miller"
+  },
+  {
+   "query": "optimal gearing level",
+   "expect": "capital_structure.best_level"
+  },
+  {
+   "query": "ebit eps indifference point",
+   "expect": "capital_structure.indifference"
+  },
+  {
+   "query": "yield-adjusted theoretical ex-rights price",
+   "expect": "equity.rights_issue"
+  },
+  {
+   "query": "share buyback effect on eps",
+   "expect": "equity.payout"
+  },
+  {
+   "query": "walter dividend model",
+   "expect": "equity.dividend_theory"
+  },
+  {
+   "query": "black-scholes price of a call",
+   "expect": "options.black_scholes"
+  },
+  {
+   "query": "binomial tree for an american put",
+   "expect": "options.binomial"
+  },
+  {
+   "query": "straddle break-even",
+   "expect": "options.strategy"
+  },
+  {
+   "query": "option to delay a project",
+   "expect": "options.real"
+  },
+  {
+   "query": "standard deviation of a two asset portfolio",
+   "expect": "portfolio.risk_return"
+  },
+  {
+   "query": "minimum variance portfolio weights",
+   "expect": "portfolio.best_mix"
+  },
+  {
+   "query": "sharpe and treynor ratio",
+   "expect": "portfolio.performance"
+  },
+  {
+   "query": "arbitrage pricing theory required return",
+   "expect": "portfolio.arbitrage_pricing"
+  },
+  {
+   "query": "interest rate swap comparative advantage",
+   "expect": "swaps.gain"
+  },
+  {
+   "query": "value a currency swap",
+   "expect": "swaps.value"
+  },
+  {
+   "query": "interest rate collar",
+   "expect": "hedging.rate_options"
+  },
+  {
+   "query": "forward rate from interest rate parity",
+   "expect": "futures.fair_price"
+  },
+  {
+   "query": "purchasing power parity forecast",
+   "expect": "fx.forecast"
+  },
+  {
+   "query": "number of index futures to hedge a share portfolio",
+   "expect": "futures.hedge"
+  },
+  {
+   "query": "margin calls on futures",
+   "expect": "futures.margin_account"
+  },
+  {
+   "query": "multilateral netting of intercompany payments",
+   "expect": "fx.netting"
+  },
+  {
+   "query": "10-day value at risk at 99%",
+   "expect": "risk.value_at_risk"
+  },
+  {
+   "query": "altman z-score",
+   "expect": "credit.risk"
+  },
+  {
+   "query": "which valuation method should we use",
+   "expect": "valuation.choice"
+  },
+  {
+   "query": "why do acquisitions fail",
+   "expect": "mergers.strategy"
+  },
+  {
+   "query": "signalling and clientele effect of dividends",
+   "expect": "equity.dividend_policy"
+  },
+  {
+   "query": "investment grade ratings and covenants",
+   "expect": "bonds.debt_types"
+  },
+  {
+   "query": "venture capital or bank loan",
+   "expect": "finance.raising_capital"
+  },
+  {
+   "query": "pecking order theory",
+   "expect": "capital_structure.theories"
+  },
+  {
+   "query": "post-completion audit of projects",
+   "expect": "appraisal.strategic"
+  },
+  {
+   "query": "efficient market hypothesis",
+   "expect": "portfolio.theory"
+  },
+  {
+   "query": "intrinsic value and time value of an option",
+   "expect": "options.basics"
+  },
+  {
+   "query": "transaction translation and economic risk",
+   "expect": "risk.currency_policy"
+  },
+  {
+   "query": "fixed or floating rate debt gap exposure",
+   "expect": "risk.interest_policy"
+  },
+  {
+   "query": "liquidity risk management",
+   "expect": "risk.liquidity_credit"
+  },
+  {
+   "query": "hedge raw material prices",
+   "expect": "risk.commodity"
+  }
+ ],
+ "out_of_scope": []
+}

@@ -1,0 +1,3160 @@
+[
+ {
+  "id": "T1",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "closing_allowance": 10200.0,
+   "expense": 4900.0
+  },
+  "want": {
+   "closing_allowance": 10200,
+   "expense": 4900
+  },
+  "calls": [],
+  "seconds": 3.4,
+  "cost_usd": 0.00046,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Working**\n\n1. Write off Kay: receivables after write-off = 248,600 − 3,600 = 245,000.\n2. Specific allowance for Mota: 60% × 5,000 = 3,000.\n3. Other customers' balances: 245,000 − 5,000 (Mota) = 240,000. General allowance: 3% × 240,000 = 7,200.\n4. Closing allowance = 3,000 + 7,200 = 10,200.\n5. Expense = bad debts written off + increase in allowance = 3,600 + (10,200 − 8,900) = 3,600 + 1,300 = 4,900.\n\nANSWER: {\"closing_allowance\": 10200.00, \"expense\": 4900.00}"
+ },
+ {
+  "id": "T1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "closing_allowance": 10200.0,
+   "expense": 4900.0
+  },
+  "want": {
+   "closing_allowance": 10200,
+   "expense": 4900
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "receivables allowance for doubtful debts specific provision write-off bankrupt customer percentage of remaining balances"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 248600,
+      "opening_allowance": 8900,
+      "write_offs": 3600,
+      "specific_allowances": [
+       {
+        "customer": "Mota",
+        "amount": 3000,
+        "balance": 5000
+       }
+      ],
+      "general_rate_percent": 3
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.7,
+  "cost_usd": 0.0018156700000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The closing allowance at 31 December 2025 is **10,200** and the total receivables expense for 2025 is **4,900**.\n\n**Steps**\n\n1. **Write-off of Kay:** 3,600 is written off, which leaves receivables of 248,600 − 3,600 = 245,000.\n2. **Mota (specific):** 60% × 5,000 = 3,000. Mota's 5,000 is excluded from the general pool.\n3. **General allowance:** the other customers are 245,000 − 5,000 = 240,000. At 3% that is 7,200.\n4. **Closing allowance:** 3,000 + 7,200 = 10,200.\n5. **Expense:** the change in the allowance is 10,200 − 8,900 = 1,300. Add the write-off of 3,600 for a total of 4,900.\n\n**Journal entries (per the engine)**\n- Dr Bad debts expense 3,600 / Cr Trade receivables 3,600 (Kay)\n- Dr Bad debts expense 1,300 / Cr Allowance for receivables 1,300\n\n**Assumptions**\n- The 248,600 is the balance before the Kay write-off.\n- The 60% and 3% are the entity's expected loss rates, and there are no recoveries.\n- The engine's `reviewed_by_accountant` flag is false, so an accountant should check the rule before relying on it.\n\n**Source:** `receivables.allowance`, IFRS 9.5.5.15 and B5.5.35.\n\nANSWER: {\"closing_allowance\": 10200.00, \"expense\": 4900.00}"
+ },
+ {
+  "id": "T2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "rent_expense": 19000.0,
+   "prepaid": 1700.0
+  },
+  "want": {
+   "rent_expense": 19000,
+   "prepaid": 1700
+  },
+  "calls": [],
+  "seconds": 5.7,
+  "cost_usd": 0.0007255,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Rent expense for 2025**\n\nEach payment covers the three months after it is made:\n\n- 1 Nov 2024 payment (4,500) covers Nov 2024 to Jan 2025. January's share is 4,500 ÷ 3 = 1,500.\n- 1 Feb 2025 payment (4,500) covers Feb to Apr: 4,500.\n- 1 May 2025 payment (4,500) covers May to Jul: 4,500.\n- 1 Aug 2025 payment (5,100) covers Aug to Oct: 5,100.\n- 1 Nov 2025 payment (5,100) covers Nov 2025 to Jan 2026. Nov and Dec 2025 are 2 of its 3 months: 5,100 × 2/3 = 3,400.\n\nRent expense for 2025 = 1,500 + 4,500 + 4,500 + 5,100 + 3,400 = 19,000.\n\n**Check:** Opening prepaid 1,500 + payments in 2025 (4,500 + 4,500 + 5,100 + 5,100 = 19,200) − closing prepaid 1,700 = 19,000.\n\n**Rent prepaid at 31 December 2025**\n\nJanuary 2026 is the only unexpired month of the 1 Nov 2025 payment: 5,100 ÷ 3 = 1,700.\n\nANSWER: {\"rent_expense\": 19000.00, \"prepaid\": 1700.00}"
+ },
+ {
+  "id": "T2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "rent_expense": 19000.0,
+   "prepaid": 1700.0
+  },
+  "want": {
+   "rent_expense": 19000,
+   "prepaid": 1700
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "prepaid rent expense quarterly in advance payments change in amount, year-end prepayment split"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.time_apportion",
+     "inputs": {
+      "amount": 4500,
+      "period_start": "2024-11-01",
+      "period_end": "2025-01-31",
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31"
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.time_apportion",
+     "inputs": {
+      "amount": 5100,
+      "period_start": "2025-11-01",
+      "period_end": "2026-01-31",
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31"
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.time_apportion",
+     "inputs": {
+      "amount": 5100,
+      "period_start": "2025-11-01",
+      "period_end": "2026-01-31",
+      "year_start": "2026-01-01",
+      "year_end": "2026-12-31"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.7,
+  "cost_usd": 0.0026534,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The 2025 rent expense is **19,000.00** and the rent prepaid at 31 December 2025 is **1,700.00**.\n\n**Method:** Each payment covers the three months after it. I split each payment by months using `adjustments.time_apportion`.\n\n| Payment date | Amount | Period covered | 2025 expense | Prepaid at 31 Dec 2025 |\n|---|---|---|---|---|\n| 1 Nov 2024 | 4,500 | Nov 2024 – Jan 2025 | 1,500 (Jan 2025) | 0 |\n| 1 Feb 2025 | 4,500 | Feb – Apr 2025 | 4,500 | 0 |\n| 1 May 2025 | 4,500 | May – Jul 2025 | 4,500 | 0 |\n| 1 Aug 2025 | 5,100 | Aug – Oct 2025 | 5,100 | 0 |\n| 1 Nov 2025 | 5,100 | Nov 2025 – Jan 2026 | 3,400 (Nov–Dec) | 1,700 (Jan 2026) |\n\n- **Rent expense 2025:** 1,500 + 4,500 + 4,500 + 5,100 + 3,400 = 19,000.00\n- **Prepaid at year end:** 1,700.00 (one month of the 1 November 2025 payment, for January 2026)\n\n**Cross-check:** Cash paid in 2025 is 4,500 + 4,500 + 5,100 + 5,100 = 19,200. Opening prepaid of 1,500, plus 19,200 paid, less 1,700 closing prepaid, gives 19,000, which matches.\n\n**Assumptions:**\n- The rent for each quarter accrues evenly across its three months.\n- The rent before the increase applied to the 1 November 2024 payment, which covered January 2025.\n\n**Sources:** `adjustments.time_apportion` (universal, accrual basis). The rule is not reviewed by an accountant (`reviewed_by_accountant: false`).\n\nANSWER: {\"rent_expense\": 19000.00, \"prepaid\": 1700.00}"
+ },
+ {
+  "id": "T3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000.0
+  },
+  "want": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000
+  },
+  "calls": [],
+  "seconds": 6.0,
+  "cost_usd": 0.00076083,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Electricity expense (accrual basis, 2025)**\n\nEach bill is spread evenly over the months it covers, and only the portion falling in 2025 is expensed.\n\n| Bill | Period covered | Amount | Monthly | 2025 months | 2025 expense |\n|---|---|---|---|---|---|\n| Paid Feb 2025 | Nov 2024 – Jan 2025 | 1,240 | 413.33 | Jan 2025 only | 413.33 |\n| Paid May 2025 | Feb – Apr 2025 | 1,500 | 500.00 | 3 | 1,500.00 |\n| Paid Aug 2025 | May – Jul 2025 | 980 | 326.67 | 3 | 980.00 |\n| Paid Nov 2025 | Aug – Oct 2025 | 1,110 | 370.00 | 3 | 1,110.00 |\n| Unpaid (year-end) | Nov 2025 – Jan 2026 | 1,380 | 460.00 | Nov and Dec 2025 | 920.00 |\n\nTotal 2025 electricity expense = 413.33 + 1,500.00 + 980.00 + 1,110.00 + 920.00 = **4,923.33**\n\n**Interest accrued on the loan**\n\nThe loan runs from 1 September to 31 December 2025, which is 4 months.\n\nInterest = 240,000 × 7.5% × 4/12 = **6,000.00**\n\nANSWER: {\"electricity_expense\": 4923.33, \"interest_accrued\": 6000.00}"
+ },
+ {
+  "id": "T3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000.0
+  },
+  "want": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "accrue utility expense from quarterly bills in arrears, spread evenly by month"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "accrued interest on loan not yet paid, prorated for months outstanding in year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.accrual_prepayment",
+     "inputs": {
+      "kind": "expense",
+      "cash": 4830,
+      "opening_accrued": 826.67,
+      "closing_accrued": 920
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "adjustments.time_apportion"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.time_apportion",
+     "inputs": {
+      "amount": 18000,
+      "period_start": "2025-09-01",
+      "period_end": "2026-08-31",
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31"
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 15.3,
+  "cost_usd": 0.0027765000000000003,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**2025 electricity expense: 4,923.33. Interest accrued at 31 December 2025: 6,000.00.**\n\n**Electricity**\n\nEach bill is spread evenly over the months it covers. For 2025, the expense is the cash paid in 2025 adjusted for the accrual at each year end.\n\n- Cash paid in 2025: 1,240 + 1,500 + 980 + 1,110 = 4,830\n- Opening accrual at 31 Dec 2024: the Feb 2025 bill covers Nov, Dec and Jan. Nov and Dec 2024 are 2/3 of 1,240 = 826.67. This is my derivation, not a stated figure.\n- Closing accrual at 31 Dec 2025: the bill for Nov 2025 to Jan 2026 is 1,380 over 3 months = 460 a month. Nov and Dec 2025 are 920.\n- Expense = 4,830 − 826.67 + 920 = **4,923.33**\n\nMonthly check: Jan 413.33, Feb to Apr 500 each, May to Jul 326.67 each, Aug to Oct 370 each, Nov and Dec 460 each. These total 4,923.33.\n\n**Interest**\n\n- Annual interest: 240,000 × 7.5% = 18,000\n- The loan runs from 1 Sep 2025, so 4 of the 12 months fall in 2025 (Sep to Dec).\n- Interest accrued = 18,000 × 4/12 = **6,000.00**. The remaining 12,000 falls in 2026.\n\n**Sources and caveats**\n\n- Electricity: rule `adjustments.accrual_prepayment` (accruals and prepayments). I ran it with the US GAAP framework setting. The rule is marked universal and not framework-sensitive.\n- Interest: rule `adjustments.time_apportion`, using monthly apportionment.\n- Neither rule has been reviewed by an accountant.\n\nANSWER: {\"electricity_expense\": 4923.33, \"interest_accrued\": 6000.00}"
+ },
+ {
+  "id": "T4",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_profit": 48075.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 48075,
+   "suspense_left": 0
+  },
+  "calls": [],
+  "seconds": 13.8,
+  "cost_usd": 0.0015060499999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Suspense account (before corrections):** Debits (412,300) exceed credits (409,750) by 2,550, so a credit balance of 2,550 was placed in suspense.\n\n**Profit adjustments:**\n\n| Item | Error | Correction | Effect on profit |\n|---|---|---|---|\n| (a) Sales under-credited | Sales credit short by 1,200 | Credit sales +1,200 | +1,200 |\n| (b) Repairs capitalised | Repairs of 675 debited to Motor vehicles | Expense the 675 (Dr Repairs, Cr Motor vehicles) | -675 |\n| (c) Discount received | Dr 450 instead of Cr 450 (swing of 900) | Credit Discount received 900 | +900 |\n| (d) Rent received not posted | Rent received credit of 450 missing | Credit Rent received 450 | +450 |\n| (e) Credit purchase omitted | Purchases understated by 2,000 | Increase purchases (reduce profit) | -2,000 |\n\nNet profit effect: 1,200 − 675 + 900 + 450 − 2,000 = −125\n\nCorrected profit = 48,200 − 125 = 48,075\n\n**Suspense:** Errors (a), (c) and (d) are the ones that made debits exceed credits, by 1,200 + 900 + 450 = 2,550. Posting those missing credits to the correct accounts clears the imbalance, so the suspense balance is reversed completely. Error (b) affects only debit-side accounts, and error (e) is a complete omission that affects both sides equally, so neither touches the suspense account. Suspense left = 0.00.\n\nANSWER: {\"corrected_profit\": 48075.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "T4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_profit": 48075.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 48075,
+   "suspense_left": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "correction of errors suspense account trial balance difference corrected profit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "draft_profit": 48200,
+      "suspense_balance": -2550,
+      "account_types": {
+       "Sales": "income",
+       "Customers": "asset",
+       "Motor vehicles": "asset",
+       "Bank": "asset",
+       "Repairs": "expense",
+       "Discount received": "income",
+       "Suppliers": "liability",
+       "Rent received": "income",
+       "Cash": "asset",
+       "Purchases": "expense",
+       "Creditors": "liability"
+      },
+      "errors": [
+       {
+        "description": "(a) Sales under-credited by 1,200; customers' accounts right",
+        "recorded": [],
+        "correct": [
+         {
+          "account": "Sales",
+          "credit": 1200
+         }
+        ]
+       },
+       {
+        "description": "(b) Vehicle repairs 675 debited to Motor vehicles",
+        "recorded": [
+         {
+          "account": "Motor vehicles",
+          "debit": 675
+         },
+         {
+          "account": "Bank",
+          "credit": 675
+         }
+        ],
+        "correct": [
+         {
+          "account": "Repairs",
+          "debit": 675
+         },
+         {
+          "account": "Bank",
+          "credit": 675
+         }
+        ]
+       },
+       {
+        "description": "(c) Discount received 450 debited instead of credited; supplier right",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Suppliers",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(d) Rent received 450 in cash book, not posted to ledger (cash side posted, rent credit missing)",
+        "recorded": [
+         {
+          "account": "Cash",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Cash",
+          "debit": 450
+         },
+         {
+          "account": "Rent received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(e) Credit purchase 2,000 omitted completely",
+        "recorded": [],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 2000
+         },
+         {
+          "account": "Creditors",
+          "credit": 2000
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "draft_profit": 48200,
+      "suspense_balance": -2550,
+      "account_types": {
+       "Sales": "income",
+       "Customers": "asset",
+       "Motor vehicles": "asset",
+       "Bank": "asset",
+       "Repairs": "expense",
+       "Discount received": "income",
+       "Suppliers": "liability",
+       "Rent received": "income",
+       "Cash": "asset",
+       "Purchases": "expense",
+       "Creditors": "liability"
+      },
+      "errors": [
+       {
+        "description": "(a) Sales under-credited by 1,200; customers' accounts right",
+        "recorded": [
+         {
+          "account": "Customers",
+          "debit": 1200
+         }
+        ],
+        "correct": [
+         {
+          "account": "Customers",
+          "debit": 1200
+         },
+         {
+          "account": "Sales",
+          "credit": 1200
+         }
+        ]
+       },
+       {
+        "description": "(b) Vehicle repairs 675 debited to Motor vehicles",
+        "recorded": [
+         {
+          "account": "Motor vehicles",
+          "debit": 675
+         },
+         {
+          "account": "Bank",
+          "credit": 675
+         }
+        ],
+        "correct": [
+         {
+          "account": "Repairs",
+          "debit": 675
+         },
+         {
+          "account": "Bank",
+          "credit": 675
+         }
+        ]
+       },
+       {
+        "description": "(c) Discount received 450 debited instead of credited; supplier right",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Suppliers",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(d) Rent received 450 in cash book, not posted to ledger (cash side posted, rent credit missing)",
+        "recorded": [
+         {
+          "account": "Cash",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Cash",
+          "debit": 450
+         },
+         {
+          "account": "Rent received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(e) Credit purchase 2,000 omitted completely",
+        "recorded": [],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 2000
+         },
+         {
+          "account": "Creditors",
+          "credit": 2000
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 40.7,
+  "cost_usd": 0.0069413999999999995,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Corrected profit is **48,075** and the suspense account clears to **0**.\n\n**Suspense before corrections:** Debits of 412,300 exceed credits of 409,750 by 2,550, so the suspense account holds a 2,550 credit.\n\n**Corrections:**\n\n| Error | Profit effect | Suspense effect |\n|---|---|---|\n| (a) Sales under-credited by 1,200 | +1,200 | Dr 1,200 |\n| (b) Repairs of 675 debited to Motor vehicles | −675 | None |\n| (c) Discount received debited instead of credited (450 × 2 = 900 swing) | +900 | Dr 900 |\n| (d) Rent received of 450 not credited to the ledger | +450 | Dr 450 |\n| (e) Credit purchase of 2,000 omitted | −2,000 | None |\n| **Total** | **−125** | **Dr 2,550** |\n\n**Corrected profit:** 48,200 − 125 = 48,075.\n\n**Suspense:** 2,550 credit − 2,550 cleared = 0. The three one-sided errors (a), (c) and (d) account for the whole 2,550 difference, which is a consistency check on the reading below.\n\n**Assumptions:**\n- In (d), I read \"entered in the cash book but not posted to the ledger\" as the cash debit reaching the ledger while the rent received credit did not. That is the only reading under which (d) explains part of the 2,550 imbalance. If neither side was posted, the suspense would be 450 instead of 0, and profit would be unchanged.\n- In (c), the supplier's debit of 450 was posted correctly, so the discount account's wrong-side posting caused the 900 imbalance.\n- The correction only covers errors in the current year. The engine's result was checked: the suspense clears to zero and the correcting entries balance.\n- The engine's `errors.correct` rule has not been reviewed by an accountant.\n\nANSWER: {\"corrected_profit\": 48075.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "T5",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_cash_book": 6011.0,
+   "bank_statement": -1254.0
+  },
+  "want": {
+   "corrected_cash_book": 6011,
+   "bank_statement": -1254
+  },
+  "calls": [],
+  "seconds": 13.7,
+  "cost_usd": 0.00159982,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Corrected cash book balance: 6,011.00**\n\nAdjustments to the cash book:\n\n| Item | Effect |\n|---|---|\n| Opening balance | 6,340 |\n| Bank charges not recorded | −185 |\n| Direct debit not recorded | −640 |\n| Customer paid directly into bank | +2,300 |\n| Dishonoured customer cheque | −1,750 |\n| Supplier cheque recorded as 839 instead of 893 | −54 |\n| **Corrected cash book** | **6,011** |\n\n**Balance per bank statement: −1,254.00 (overdrawn)**\n\nReconciling the corrected cash book to the bank:\n\n| Item | Effect |\n|---|---|\n| Corrected cash book | 6,011 |\n| Unpresented cheques (2,480 + 1,165) | +3,645 |\n| Deposit not yet credited by the bank | −9,870 |\n| Bank's wrong charge (another customer's cheque) | −1,040 |\n| **Bank statement balance** | **−1,254** |\n\nANSWER: {\"corrected_cash_book\": 6011.00, \"bank_statement\": -1254.00}"
+ },
+ {
+  "id": "T5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_cash_book": 6011.0,
+   "bank_statement": -1254.0
+  },
+  "want": {
+   "corrected_cash_book": 6011,
+   "bank_statement": -1254
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "bank reconciliation cash book to bank statement unpresented cheques deposits in transit bank charges dishonoured cheques"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "bank.reconciliation",
+     "inputs": {
+      "cash_book_balance": 6340,
+      "cash_book_adjustments": [
+       {
+        "description": "Bank charges not in cash book",
+        "amount": -185
+       },
+       {
+        "description": "Direct debit not in cash book",
+        "amount": -640
+       },
+       {
+        "description": "Customer receipt paid directly into bank",
+        "amount": 2300
+       },
+       {
+        "description": "Dishonoured customer cheque",
+        "amount": -1750
+       },
+       {
+        "description": "Supplier cheque recorded as 839 instead of 893",
+        "amount": -54
+       }
+      ],
+      "unpresented_cheques": [
+       {
+        "description": "Cheque 1",
+        "amount": 2480
+       },
+       {
+        "description": "Cheque 2",
+        "amount": 1165
+       }
+      ],
+      "outstanding_deposits": [
+       {
+        "description": "Deposit 31 Dec",
+        "amount": 9870
+       }
+      ],
+      "bank_errors": [
+       {
+        "description": "Bank wrongly debited another customer's cheque",
+        "amount": 1040
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.5,
+  "cost_usd": 0.00201035,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** The corrected cash book balance is **6,011**. The bank statement shows an overdraft of **1,254** (−1,254).\n\n**Cash book adjustments (−329 net):**\n- Bank charges not recorded: −185\n- Direct debit not recorded: −640\n- Customer paid directly into the bank, not recorded: +2,300\n- Dishonoured customer cheque: −1,750\n- Supplier cheque recorded as 839 instead of 893: −54 (the difference only)\n\nCorrected cash book: 6,340 − 329 = **6,011**\n\n**Bank side:**\n- Bank statement balance = corrected cash book − outstanding deposits + unpresented cheques − bank error correction\n- Unpresented cheques: 2,480 + 1,165 = 3,645\n- Deposit in transit: +9,870\n- Bank error (another customer's cheque wrongly debited): the bank is understated by 1,040, so the statement balance is 1,040 lower than it should be\n- Bank statement: 6,011 − 9,870 + 3,645 − 1,040 = **−1,254**\n\n**Check:** −1,254 + 9,870 − 3,645 + 1,040 = 6,011, which agrees with the corrected cash book.\n\n**Assumptions:** The bank statement balance was not given, so I derived it from the reconciliation. The 54 adjustment assumes the cheque was actually paid for 893. The engine rule (`bank.reconciliation`) is marked as not yet reviewed by an accountant.\n\nANSWER: {\"corrected_cash_book\": 6011.00, \"bank_statement\": -1254.00}"
+ },
+ {
+  "id": "T6",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "a": 52500.0,
+   "b": 33250.0,
+   "c": 11250.0
+  },
+  "want": {
+   "a": 52500,
+   "b": 33250,
+   "c": 11250
+  },
+  "calls": [],
+  "seconds": 7.3,
+  "cost_usd": 0.00089984,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Profit before the bad debt**\n\nProfit before the bad debt is 97,000 + 6,000 = 103,000. Because profit arose evenly, each half-year earned 51,500. The bad debt reduces the first half to 45,500.\n\n**Step 2: First half (1 Jan to 30 Jun), shared A:B 2:1**\n\n- Interest on capital: A 80,000 × 10% × 6/12 = 4,000; B 50,000 × 10% × 6/12 = 2,500\n- Residual profit: 45,500 − 4,000 − 2,500 = 39,000\n- Residual shares: A 26,000; B 13,000\n\nFirst-half totals: A 30,000; B 15,500; C 0\n\n**Step 3: Second half (1 Jul to 31 Dec), shared A:B:C 2:1:1**\n\n- Interest on capital: A 4,000; B 2,500; C 40,000 × 10% × 6/12 = 2,000\n- B's salary: 12,000 × 6/12 = 6,000\n- Residual profit: 51,500 − 4,000 − 2,500 − 2,000 − 6,000 = 37,000\n- Residual shares: A 18,500; B 9,250; C 9,250\n\nSecond-half totals: A 22,500; B 17,750; C 11,250\n\n**Step 4: Full year**\n\n- A: 30,000 + 22,500 = 52,500\n- B: 15,500 + 17,750 = 33,250\n- C: 0 + 11,250 = 11,250\n- Check: 52,500 + 33,250 + 11,250 = 97,000 ✓\n\nANSWER: {\"a\": 52500.00, \"b\": 33250.00, \"c\": 11250.00}"
+ },
+ {
+  "id": "T6",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "a": 52500.0,
+   "b": 33250.0,
+   "c": 11250.0
+  },
+  "want": {
+   "a": 52500,
+   "b": 33250,
+   "c": 11250
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit appropriation admission of new partner mid-year interest on capital salary profit sharing change"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 45500,
+      "interest_on_capital_percent": 5,
+      "partners": [
+       {
+        "name": "A",
+        "ratio": 2,
+        "capital": 80000
+       },
+       {
+        "name": "B",
+        "ratio": 1,
+        "capital": 50000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 51500,
+      "interest_on_capital_percent": 5,
+      "partners": [
+       {
+        "name": "A",
+        "ratio": 2,
+        "capital": 80000
+       },
+       {
+        "name": "B",
+        "ratio": 1,
+        "capital": 50000,
+        "salary": 6000
+       },
+       {
+        "name": "C",
+        "ratio": 1,
+        "capital": 40000
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.9,
+  "cost_usd": 0.00217721,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The year's profit of 97,000 splits as **A 52,500, B 33,250, C 11,250**.\n\n**Approach:** The profit sharing changes on 1 July, so I split the year into two halves and ran the engine's partnership distribution rule for each.\n\n**Profit by half**\n- Profit before the bad debt is 97,000 + 6,000 = 103,000, so 51,500 per half if profit arose evenly.\n- The bad debt relates wholly to the first half, so H1 profit is 51,500 − 6,000 = 45,500 and H2 profit is 51,500.\n\n**H1 (Jan–Jun): A and B share 2:1**\n- Interest on capital at 5% for the half: A 4,000 (80,000), B 2,500 (50,000).\n- Residual 45,500 − 6,500 = 39,000, shared A 26,000, B 13,000.\n- H1 totals: A 30,000, B 15,500.\n\n**H2 (Jul–Dec): A, B and C share 2:1:1**\n- Interest on capital at 5% for the half: A 4,000, B 2,500, C 2,000 (40,000 from 1 July).\n- B's salary: 12,000 a year × 6/12 = 6,000.\n- Residual 51,500 − 14,500 = 37,000, shared A 18,500, B 9,250, C 9,250.\n- H2 totals: A 22,500, B 17,750, C 11,250.\n\n**Full year**\n- A: 30,000 + 22,500 = 52,500\n- B: 15,500 + 17,750 = 33,250\n- C: 0 + 11,250 = 11,250\n- Total 97,000, which agrees with reported profit.\n\n**Assumptions**\n- Interest on capital is 10% a year, so 5% per half, applied to capital for each half-year.\n- Profit other than the bad debt arose evenly across the two halves.\n- The salary and interest are appropriations of profit, and the profit-sharing ratios are as stated for each half.\n- The engine's rule is marked as not reviewed by an accountant.\n\nANSWER: {\"a\": 52500.00, \"b\": 33250.00, \"c\": 11250.00}"
+ },
+ {
+  "id": "T7",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "x": 12400.0,
+   "y": 9300.0,
+   "z": 18300.0
+  },
+  "want": {
+   "x": 12400,
+   "y": 9300,
+   "z": 18300
+  },
+  "calls": [],
+  "seconds": 4.8,
+  "cost_usd": 0.0006887,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Deduct X's loan interest.**\nInterest = 6% × 50,000 = 3,000\nProfit after interest = 43,000 − 3,000 = 40,000\n\n**Step 2: Allocate Z's salary.**\nRemaining profit = 40,000 − 5,000 = 35,000\n\n**Step 3: Share the remainder in 4:3:3.**\n- X: 4/10 × 35,000 = 14,000\n- Y: 3/10 × 35,000 = 10,500\n- Z: 3/10 × 35,000 = 10,500\n\nZ's total so far = 5,000 + 10,500 = 15,500\n\n**Step 4: Apply Z's guarantee.**\nZ is guaranteed 18,300, so the shortfall is 18,300 − 15,500 = 2,800. X and Y bear it in their ratio 4:3 (a combined 7 parts):\n- X bears 4/7 × 2,800 = 1,600\n- Y bears 3/7 × 2,800 = 1,200\n\n**Step 5: Final shares (excluding X's interest).**\n- X: 14,000 − 1,600 = 12,400\n- Y: 10,500 − 1,200 = 9,300\n- Z: 5,000 + 10,500 + 2,800 = 18,300\n\nCheck: 12,400 + 9,300 + 18,300 = 40,000 ✓\n\nANSWER: {\"x\": 12400.00, \"y\": 9300.00, \"z\": 18300.00}"
+ },
+ {
+  "id": "T7",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "x": 12400.0,
+   "y": 9300.0,
+   "z": 18300.0
+  },
+  "want": {
+   "x": 12400,
+   "y": 9300,
+   "z": 18300
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit sharing salary guaranteed minimum partner shortfall borne by other partners interest on loan"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 40000,
+      "partners": [
+       {
+        "name": "X",
+        "ratio": 4,
+        "salary": 0
+       },
+       {
+        "name": "Y",
+        "ratio": 3,
+        "salary": 0
+       },
+       {
+        "name": "Z",
+        "ratio": 3,
+        "salary": 5000
+       }
+      ],
+      "guarantee": {
+       "partner": "Z",
+       "minimum": 18300,
+       "basis": "total"
+      }
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.2,
+  "cost_usd": 0.00158519,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "X's share is 12,400, Y's is 9,300 and Z's is 18,300, all excluding X's loan interest.\n\n**Steps**\n1. Loan interest is an expense, so it comes off before profit is shared: 6% × 50,000 = 3,000. Profit for sharing is 43,000 − 3,000 = 40,000.\n2. Z's salary of 5,000 is an appropriation, leaving 40,000 − 5,000 = 35,000 to share 4:3:3.\n3. Z's share of the 35,000 is 3/10 × 35,000 = 10,500. With the salary, Z gets 15,500, which is 2,800 short of the 18,300 guarantee.\n4. X and Y bear the 2,800 shortfall in their 4:3 ratio: X 1,600 and Y 1,200.\n5. Final shares: X = 14,000 − 1,600 = 12,400; Y = 10,500 − 1,200 = 9,300; Z = 10,500 + 5,000 + 2,800 = 18,300. The total is 40,000, which agrees with profit after interest.\n\n**Assumptions and sources**\n- The partnership agreement, as read through the `partnership.distribution` rule. The engine's `reviewed_by_accountant` flag is false, so an accountant should check it before anyone relies on it.\n- The 18,300 guarantee covers Z's total income including the salary, as the question states.\n- The 6% interest is charged for the full year on the full 50,000 and is not part of the partners' profit-sharing ratio.\n\nANSWER: {\"x\": 12400.00, \"y\": 9300.00, \"z\": 18300.00}"
+ },
+ {
+  "id": "T8",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "gross_profit": 108950.0,
+   "profit": 22700.0,
+   "total_assets": 91650.0
+  },
+  "want": {
+   "gross_profit": 108950,
+   "profit": 22700,
+   "total_assets": 91650
+  },
+  "calls": [],
+  "seconds": 10.6,
+  "cost_usd": 0.00142398,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Adjusted figures**\n\n1. **Closing inventory:** The 2,000 of goods can only sell for 1,250, so write them down by 750. Inventory = 24,300 − 750 = **23,550**.\n2. **Accrued wages:** Wages = 46,800 + 1,450 = **48,250**.\n3. **Prepaid insurance:** 3 of the 12 months (Jan–Mar 2026) are unexpired: 3,600 × 3/12 = **900 prepaid**. Insurance expense = 2,700.\n4. **Depreciation:** (64,000 − 25,600) × 20% = **7,680**. Accumulated depreciation becomes 33,280.\n5. **Receivables:** Write off 500, leaving 38,000. Allowance at 4% = **1,520**. The existing allowance is 1,100, so add 420. Bad debt expense = 500 + 420 = 920.\n6. **Loan interest:** 30,000 × 8% × 9/12 (Apr–Dec 2025) = **1,800 accrued**.\n7. **Goods taken by owner:** Credit purchases by 800 and debit drawings by 800. Drawings = 18,800.\n\n**Trading account**\n\n- Net sales: 298,000 − 4,200 = 293,800\n- Net purchases: 187,400 − 2,900 − 800 = 183,700\n- Add carriage inwards 3,100: 186,800\n- Cost of goods available: 21,600 + 186,800 = 208,400\n- Less closing inventory: 208,400 − 23,550 = **184,850** cost of sales\n- **Gross profit** = 293,800 − 184,850 = **108,950**\n\n**Profit and loss account**\n\n- Carriage outwards 5,400\n- Wages 48,250\n- Rent 19,500\n- Insurance 2,700\n- Depreciation 7,680\n- Bad debts 920\n- Loan interest 1,800\n- Total expenses: 86,250\n\n**Profit for the year** = 108,950 − 86,250 = **22,700**\n\n**Statement of financial position**\n\n- Equipment at NBV: 64,000 − 33,280 = 30,720\n- Inventory: 23,550\n- Receivables net: 38,000 − 1,520 = 36,480\n- Prepayment: 900\n- **Total assets** = 30,720 + 23,550 + 36,480 + 900 = **91,650**\n\n**Check:** Equity = 25,500 + 22,700 − 18,800 = 29,400. Liabilities = payables 24,700 + overdraft 4,300 + loan 30,000 + accrued wages 1,450 + accrued interest 1,800 = 62,250. Equity plus liabilities = 91,650, which matches total assets.\n\nANSWER: {\"gross_profit\": 108950.00, \"profit\": 22700.00, \"total_assets\": 91650.00}"
+ },
+ {
+  "id": "T8",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "gross_profit": 108950.0,
+   "profit": 22700.0,
+   "total_assets": 91650.0
+  },
+  "want": {
+   "gross_profit": 108950,
+   "profit": 22700,
+   "total_assets": 91650
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "trial balance adjustments gross profit profit for the year total assets"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "trial_balance.adjust",
+     "inputs": {
+      "accounts": [
+       {
+        "account": "Purchases",
+        "type": "expense",
+        "debit": 187400
+       },
+       {
+        "account": "Opening inventory",
+        "type": "expense",
+        "debit": 21600
+       },
+       {
+        "account": "Sales returns",
+        "type": "income",
+        "debit": 4200
+       },
+       {
+        "account": "Carriage inwards",
+        "type": "expense",
+        "debit": 3100
+       },
+       {
+        "account": "Carriage outwards",
+        "type": "expense",
+        "debit": 5400
+       },
+       {
+        "account": "Wages",
+        "type": "expense",
+        "debit": 46800
+       },
+       {
+        "account": "Rent",
+        "type": "expense",
+        "debit": 19500
+       },
+       {
+        "account": "Insurance",
+        "type": "expense",
+        "debit": 3600
+       },
+       {
+        "account": "Equipment at cost",
+        "type": "asset",
+        "debit": 64000
+       },
+       {
+        "account": "Receivables",
+        "type": "asset",
+        "debit": 38500
+       },
+       {
+        "account": "Drawings",
+        "type": "drawings",
+        "debit": 18000
+       },
+       {
+        "account": "Sales",
+        "type": "income",
+        "credit": 298000
+       },
+       {
+        "account": "Purchase returns",
+        "type": "expense",
+        "credit": 2900
+       },
+       {
+        "account": "Accumulated depreciation on equipment",
+        "type": "asset",
+        "credit": 25600
+       },
+       {
+        "account": "Allowance for receivables",
+        "type": "asset",
+        "credit": 1100
+       },
+       {
+        "account": "Payables",
+        "type": "liability",
+        "credit": 24700
+       },
+       {
+        "account": "Bank overdraft",
+        "type": "liability",
+        "credit": 4300
+       },
+       {
+        "account": "8% loan",
+        "type": "liability",
+        "credit": 30000
+       },
+       {
+        "account": "Capital",
+        "type": "equity",
+        "credit": 25500
+       }
+      ],
+      "adjustments": [
+       {
+        "description": "(1) Closing inventory: cost 24,300 less write-down to NRV 750 (cost 2,000, net realisable value 1,250) = 23,550",
+        "lines": [
+         {
+          "account": "Inventory",
+          "type": "asset",
+          "debit": 23550
+         },
+         {
+          "account": "Cost of sales",
+          "type": "expense",
+          "credit": 23550
+         }
+        ]
+       },
+       {
+        "description": "(2) Accrued wages",
+        "lines": [
+         {
+          "account": "Wages",
+          "type": "expense",
+          "debit": 1450
+         },
+         {
+          "account": "Accrued wages",
+          "type": "liability",
+          "credit": 1450
+         }
+        ]
+       },
+       {
+        "description": "(3) Prepaid insurance: 3 of 12 months unexpired 3,600 x 3/12",
+        "lines": [
+         {
+          "account": "Prepaid insurance",
+          "type": "asset",
+          "debit": 900
+         },
+         {
+          "account": "Insurance",
+          "type": "expense",
+          "credit": 900
+         }
+        ]
+       },
+       {
+        "description": "(4) Depreciation 20% reducing balance: (64,000 - 25,600) x 20% = 7,680",
+        "lines": [
+         {
+          "account": "Depreciation expense",
+          "type": "expense",
+          "debit": 7680
+         },
+         {
+          "account": "Accumulated depreciation on equipment",
+          "type": "asset",
+          "credit": 7680
+         }
+        ]
+       },
+       {
+        "description": "(5) Bad debt 500 written off; allowance 4% x (38,000) = 1,520, increase 420",
+        "lines": [
+         {
+          "account": "Bad debt expense",
+          "type": "expense",
+          "debit": 920
+         },
+         {
+          "account": "Receivables",
+          "type": "asset",
+          "credit": 500
+         },
+         {
+          "account": "Allowance for receivables",
+          "type": "asset",
+          "credit": 420
+         }
+        ]
+       },
+       {
+        "description": "(6) Loan interest accrued 30,000 x 8% x 9/12 (1 Apr to 31 Dec 2025) = 1,800",
+        "lines": [
+         {
+          "account": "Interest expense",
+          "type": "expense",
+          "debit": 1800
+         },
+         {
+          "account": "Accrued interest",
+          "type": "liability",
+          "credit": 1800
+         }
+        ]
+       },
+       {
+        "description": "(7) Owner took goods at cost 800 for personal use",
+        "lines": [
+         {
+          "account": "Drawings",
+          "type": "drawings",
+          "debit": 800
+         },
+         {
+          "account": "Purchases",
+          "type": "expense",
+          "credit": 800
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 22.6,
+  "cost_usd": 0.0041686299999999996,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Gross profit is **108,950.00**, profit for the year is **22,700.00**, and total assets at 31 December 2025 are **91,650.00**. The engine's adjusted trial balance balances (447,000 each side) and its assets equal equity plus liabilities (91,650).\n\n**Adjustments used**\n\n1. **Closing inventory:** cost 24,300 less a write-down of 750 (goods costing 2,000 that sell for 1,250) gives 23,550.\n2. **Accrued wages:** 1,450 added to wages and to accrued liabilities.\n3. **Prepaid insurance:** 3 of the 12 months (to 31 March 2026) are unexpired, so 3,600 × 3/12 = 900 is prepaid and insurance falls to 2,700.\n4. **Depreciation:** (64,000 − 25,600) × 20% = 7,680.\n5. **Bad debts:** 500 written off, leaving receivables of 38,000. The allowance at 4% is 1,520, so the allowance rises by 420 to 1,520. The total charge to bad debt expense is 920.\n6. **Loan interest:** 30,000 × 8% × 9/12 (1 April to 31 December 2025) = 1,800, accrued.\n7. **Drawings:** goods at cost 800 move from purchases to drawings, which become 18,800.\n\n**Gross profit**\n\n- Net sales: 298,000 − 4,200 returns = 293,800\n- Cost of sales: opening inventory 21,600 + purchases 186,600 + carriage inwards 3,100 − purchase returns 2,900 − closing inventory 23,550 = 184,850\n- Gross profit: 293,800 − 184,850 = 108,950\n\nCarriage outwards is treated as a distribution cost, so it sits below gross profit.\n\n**Profit for the year**\n\nGross profit 108,950 less carriage outwards 5,400, rent 19,500, wages 48,250, insurance 2,700, depreciation 7,680, bad debts 920 and interest 1,800 gives 22,700.\n\n**Total assets**\n\n- Equipment at net book value: 64,000 − 33,280 = 30,720\n- Inventory: 23,550\n- Receivables net of allowance: 38,000 − 1,520 = 36,480\n- Prepaid insurance: 900\n- Total: 91,650\n\n**Assumptions and sources**\n\n- No framework was stated. The engine reports the same result under IFRS and US GAAP for these adjustments.\n- The engine's rule `trial_balance.adjust` is marked as not reviewed by an accountant.\n- Interest is treated as a finance cost, and the bank overdraft is treated as a current liability.\n\nANSWER: {\"gross_profit\": 108950.00, \"profit\": 22700.00, \"total_assets\": 91650.00}"
+ },
+ {
+  "id": "T9",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "want": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "calls": [],
+  "seconds": 4.7,
+  "cost_usd": 0.0006797,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual weighted average working**\n\n| Date | Transaction | Units | Unit cost | Total value | Balance units | Balance value | Average cost |\n|---|---|---|---|---|---|---|---|\n| Opening | | 120 | 15.00 | 1,800.00 | 120 | 1,800.00 | 15.00 |\n| 5 Mar | Buy | 180 | 17.50 | 3,150.00 | 300 | 4,950.00 | 16.50 |\n| 9 Mar | Sell | (200) | 16.50 | (3,300.00) | 100 | 1,650.00 | 16.50 |\n| 14 Mar | Buy | 250 | 18.20 | 4,550.00 | 350 | 6,200.00 | 17.714286 |\n| 20 Mar | Sell | (230) | 17.714286 | (4,074.29) | 120 | 2,125.71 | 17.714286 |\n| 28 Mar | Buy | 100 | 19.00 | 1,900.00 | 220 | 4,025.71 | |\n\n- Cost of sales = 3,300.00 + 4,074.29 = **7,374.29**\n- Closing inventory = **4,025.71** (220 units)\n- Check: total cost available 11,400.00 − cost of sales 7,374.29 = 4,025.71\n\nANSWER: {\"cost_of_sales\": 7374.29, \"closing_inventory\": 4025.71}"
+ },
+ {
+  "id": "T9",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "want": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "perpetual weighted average cost inventory IFRS cost of sales closing inventory"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "framework": "ifrs",
+     "as_of": "2026-03-31",
+     "inputs": {
+      "method": "average",
+      "system": "perpetual",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.3,
+  "cost_usd": 0.00129569,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Under IFRS (IAS 2.23-27), with a perpetual weighted average recalculated after each purchase, cost of sales for March is **7,374.29** and closing inventory is **4,025.71**. The engine's result reconciles: the two figures sum to the 11,400.00 cost available, and the 220 closing units match the unit count.\n\n**Steps**\n\n| Date | Movement | Units | Unit cost | Running average | Cost |\n|---|---|---|---|---|---|\n| 1 Mar | Opening balance | 120 | 15.00 | 15.00 | 1,800.00 |\n| 5 Mar | Purchase | 180 | 17.50 | 16.50 | 3,150.00 |\n| 9 Mar | Sale | (200) | | 16.50 | (3,300.00) |\n| 14 Mar | Purchase | 250 | 18.20 | 17.71 | 4,550.00 |\n| 20 Mar | Sale | (230) | | 17.71 | (4,074.29) |\n| 28 Mar | Purchase | 100 | 19.00 | 18.30 | 1,900.00 |\n\n- Cost available: 1,800 + 3,150 + 4,550 + 1,900 = 11,400.00\n- Units: 120 + 180 − 200 + 250 − 230 + 100 = 220 closing units\n- Cost of sales: 3,300.00 + 4,074.29 = 7,374.29\n- Closing inventory: 11,400.00 − 7,374.29 = 4,025.71 (220 units at 18.30 average, unrounded)\n\n**Assumptions:** all movements are in date order, the 9 March and 20 March issues are sales, and there are no returns, losses or write-downs. The engine's rule is marked as not yet reviewed by an accountant.\n\nANSWER: {\"cost_of_sales\": 7374.29, \"closing_inventory\": 4025.71}"
+ },
+ {
+  "id": "T10",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [],
+  "seconds": 5.8,
+  "cost_usd": 0.0007838999999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under US GAAP, LIFO is permitted, so the problem can be solved.\n\n**Totals:** Units available = 120 + 180 + 250 + 100 = 650. Units sold = 200 + 230 = 430. Ending units = 220.\n\n**(i) Perpetual LIFO** (cost layers updated at each sale):\n\n- **9 March, sell 200:** Take the newest layer first. 180 × 17.50 = 3,150, then 20 × 15.00 = 300. Cost of sale = 3,450. Remaining: 100 units at 15.00.\n- **14 March, buy 250 at 18.20:** Layers are now 100 at 15.00 and 250 at 18.20.\n- **20 March, sell 230:** All from the newest layer. 230 × 18.20 = 4,186. Remaining: 100 at 15.00 and 20 at 18.20.\n\nPerpetual COGS = 3,450 + 4,186 = **7,636.00**\n\n**(ii) Periodic LIFO** (cost determined at period end):\n\n- Cost of goods available: 1,800 + 3,150 + 4,550 + 1,900 = 11,400.\n- Ending inventory of 220 units comes from the oldest layers: 120 × 15.00 = 1,800, plus 100 × 17.50 = 1,750, total 3,550.\n- Periodic COGS = 11,400 − 3,550 = **7,850.00**\n\nThe two methods differ because LIFO under the perpetual system applies the newest costs at each sale date, before the later 28 March purchase is available.\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}"
+ },
+ {
+  "id": "T10",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual and periodic inventory US GAAP"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "framework": "us_gaap",
+     "as_of": "2026-12-24",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "framework": "us_gaap",
+     "as_of": "2026-12-24",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.7,
+  "cost_usd": 0.00185146,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Answer: perpetual COGS = 7,636.00; periodic COGS = 7,850.00**\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}\n\n**Facts**\n- Opening: 120 units at 15.00 (1,800.00)\n- 5 Mar: buy 180 at 17.50 (3,150.00)\n- 9 Mar: sell 200\n- 14 Mar: buy 250 at 18.20 (4,550.00)\n- 20 Mar: sell 230\n- 28 Mar: buy 100 at 19.00 (1,900.00)\n- Goods available: 650 units, 11,400.00. Units sold: 430. Units on hand: 220.\n\n**Perpetual LIFO (cost is assigned at each sale)**\n- 9 Mar sale of 200: the latest layers are 180 at 17.50 (3,150.00) and 20 from opening at 15.00 (300.00). Cost = 3,450.00.\n- Remaining after that sale: 100 at 15.00.\n- 20 Mar sale of 230: all from the 14 Mar purchase, 230 at 18.20. Cost = 4,186.00.\n- Perpetual COGS = 3,450.00 + 4,186.00 = **7,636.00**. Closing inventory = 3,764.00.\n\n**Periodic LIFO (cost is assigned at month end)**\n- The 220 units on hand are costed from the oldest layers: 120 at 15.00 (1,800.00) and 100 at 17.50 (1,750.00). Closing inventory = 3,550.00.\n- Periodic COGS = 11,400.00 − 3,550.00 = **7,850.00**.\n\nThe two methods differ because the perpetual method matches each sale against the stock on hand at that date. The periodic method matches all sales against the latest purchases for the whole month, including the 28 Mar purchase at 19.00, which was not yet available for the 9 Mar and 20 Mar sales.\n\n**Assumptions and sources**\n- Movements are in date order. All issues are sales, with no returns, losses or discounts.\n- Calculated with the `inventory.cost_flow` rule (US GAAP, ASC 330-10-30-9 to 30-11). The engine's checks passed: closing units agree in both methods. The rule has not been reviewed by an accountant."
+ },
+ {
+  "id": "T1",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "closing_allowance": 10200.0,
+   "expense": 4900.0
+  },
+  "want": {
+   "closing_allowance": 10200,
+   "expense": 4900
+  },
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.0005152000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Adjust gross receivables for the bad debt**\nKay's balance is written off: 248,600 − 3,600 = 245,000\n\n**Step 2: Split the remaining receivables**\n- Mota: 5,000\n- All other customers: 245,000 − 5,000 = 240,000\n\n**Step 3: Calculate the closing allowance**\n- Mota (specific allowance, 60% × 5,000): 3,000\n- Others (3% × 240,000): 7,200\n- Closing allowance: 3,000 + 7,200 = 10,200\n\n**Step 4: Calculate the total receivables expense**\nThe expense has two parts:\n- Bad debt written off (Kay): 3,600\n- Increase in allowance: 10,200 − 8,900 = 1,300\n- Total receivables expense: 3,600 + 1,300 = 4,900\n\nANSWER: {\"closing_allowance\": 10200.00, \"expense\": 4900.00}"
+ },
+ {
+  "id": "T1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "closing_allowance": 10200.0,
+   "expense": 4900.0
+  },
+  "want": {
+   "closing_allowance": 10200,
+   "expense": 4900
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "expected credit loss allowance for doubtful receivables with specific write-off and percentage of remaining balances"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 248600,
+      "opening_allowance": 8900,
+      "write_offs": 3600,
+      "specific_allowances": [
+       {
+        "customer": "Mota",
+        "amount": 3000,
+        "balance": 5000
+       }
+      ],
+      "general_rate_percent": 3
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.0,
+  "cost_usd": 0.00142143,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Closing allowance at 31 December 2025 is **10,200**, and the total receivables expense for 2025 is **4,900**.\n\n**Steps**\n\n1. Write off Kay: 248,600 − 3,600 = 245,000 receivables remain.\n2. Mota (specific): 60% × 5,000 = 3,000 allowance.\n3. General: 3% of the other customers' balances, 245,000 − 5,000 (Mota) = 240,000 × 3% = 7,200.\n4. Closing allowance = 3,000 + 7,200 = 10,200.\n5. Movement in allowance = 10,200 − 8,900 opening = 1,300 charged to expense.\n6. Total expense = write-off 3,600 + allowance increase 1,300 = 4,900.\n\n**Entries**\n- Dr Bad debts expense 3,600 / Cr Trade receivables 3,600 (Kay)\n- Dr Bad debts expense 1,300 / Cr Allowance for receivables 1,300\n\n**Assumptions**\n- The 60% and 3% rates are the entity's expected credit loss rates.\n- Framework: I ran the calculation under IFRS (IFRS 9.5.5.15 and B5.5.35). US GAAP (ASC 326-20) would give the same figures for this simple case, but I didn't run it separately.\n- The rule is not reviewed by an accountant, so check it before relying on it.\n\nANSWER: {\"closing_allowance\": 10200.00, \"expense\": 4900.00}"
+ },
+ {
+  "id": "T2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "rent_expense": 19000.0,
+   "prepaid": 1700.0
+  },
+  "want": {
+   "rent_expense": 19000,
+   "prepaid": 1700
+  },
+  "calls": [],
+  "seconds": 6.1,
+  "cost_usd": 0.0008428,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Rent expense for 2025**\n\nEach quarterly payment covers three months, so the monthly rent is 1,500 before August 2025 and 1,700 from August 2025.\n\n- **January 2025:** the 1 November 2024 payment (4,500) covers Nov 2024 to Jan 2025, so January is 1,500.\n- **February to July 2025:** the 1 February and 1 May payments (4,500 each) cover six months at 1,500 per month, which is 9,000.\n- **August to October 2025:** the 1 August payment (5,100) covers three months at 1,700 per month, which is 5,100.\n- **November and December 2025:** two months of the 1 November payment (5,100) at 1,700 per month, which is 3,400.\n\nRent expense = 1,500 + 9,000 + 5,100 + 3,400 = **19,000.00**\n\n**Prepaid rent at 31 December 2025**\n\nThe 1 November 2025 payment covers November 2025 to January 2026. January 2026 is still prepaid, which is one month at 1,700.\n\nCheck: cash paid in 2025 is 4,500 + 4,500 + 5,100 + 5,100 = 19,200. Adding the opening prepayment of 1,500 and deducting the closing prepayment of 1,700 gives 19,200 + 1,500 − 1,700 = 19,000, which agrees.\n\nANSWER: {\"rent_expense\": 19000.00, \"prepaid\": 1700.00}"
+ },
+ {
+  "id": "T2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "rent_expense": 19000.0,
+   "prepaid": 1700.0
+  },
+  "want": {
+   "rent_expense": 19000,
+   "prepaid": 1700
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "prepaid rent expense quarterly in advance with mid-year rent increase, year-end prepayment split"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "adjustments.accrual_prepayment"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.accrual_prepayment",
+     "inputs": {
+      "kind": "expense",
+      "cash": 19200,
+      "opening_prepaid": 1500,
+      "closing_prepaid": 1700
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.3,
+  "cost_usd": 0.00183545,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Rent expense for 2025 is **19,000.00** and prepaid rent at 31 December 2025 is **1,700.00**.\n\n**Steps**\n\n1. **Opening prepayment:** The 1 November 2024 payment of 4,500 covers November 2024 to January 2025. One month (January 2025) falls in 2025, so 1,500 is prepaid at 1 January 2025.\n2. **Cash paid in 2025:** 4,500 (1 Feb) + 4,500 (1 May) + 5,100 (1 Aug) + 5,100 (1 Nov) = 19,200.\n3. **Closing prepayment:** The 1 November 2025 payment of 5,100 covers three months. Two months (November and December) are used in 2025, leaving January 2026 at 5,100 ÷ 3 = 1,700.\n4. **Expense:** The engine's `adjustments.accrual_prepayment` rule gives 19,200 − 0 + 1,500 + 0 − 1,700 = 19,000.\n\n**Cross-check by month:** Jan 1,500 + Feb–Apr 4,500 + May–Jul 4,500 + Aug–Oct 5,100 + Nov–Dec 3,400 = 19,000.\n\n**Assumptions and sources**\n- The 1 November 2024 payment was 4,500, as the problem's \"each payment was 4,500\" implies.\n- Rent is expensed evenly across the three months each payment covers.\n- Rule: `adjustments.accrual_prepayment` (IAS 1.27 / FASB CON 8). It has not been reviewed by an accountant.\n\nANSWER: {\"rent_expense\": 19000.00, \"prepaid\": 1700.00}"
+ },
+ {
+  "id": "T3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000.0
+  },
+  "want": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000
+  },
+  "calls": [],
+  "seconds": 5.4,
+  "cost_usd": 0.0006564300000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Electricity expense for 2025 (accrual basis, spread evenly by month)**\n\n| Bill period | Bill | Monthly amount | Months in 2025 | 2025 expense |\n|---|---|---|---|---|\n| Nov 2024 to Jan 2025 | 1,240 | 413.33 | 1 (Jan) | 413.33 |\n| Feb to Apr 2025 | 1,500 | 500.00 | 3 | 1,500.00 |\n| May to Jul 2025 | 980 | 326.67 | 3 | 980.00 |\n| Aug to Oct 2025 | 1,110 | 370.00 | 3 | 1,110.00 |\n| Nov 2025 to Jan 2026 | 1,380 | 460.00 | 2 (Nov, Dec) | 920.00 |\n| **Total** | | | | **4,923.33** |\n\n**Interest accrued on the loan**\n\nLoan period in 2025: 1 September to 31 December = 4 months.\nInterest = 240,000 × 7.5% × 4/12 = 6,000.00\n\nANSWER: {\"electricity_expense\": 4923.33, \"interest_accrued\": 6000.00}"
+ },
+ {
+  "id": "T3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000.0
+  },
+  "want": {
+   "electricity_expense": 4923.33,
+   "interest_accrued": 6000
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "accrued utility expense quarterly bill in arrears spread evenly by month"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "accrued interest on loan not yet paid at year end"
+    },
+    "status": "weak_match"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.accrual_prepayment",
+     "inputs": {
+      "kind": "expense",
+      "cash": 4830,
+      "opening_accrued": 826.67,
+      "closing_accrued": 920
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "adjustments.time_apportion"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "adjustments.time_apportion",
+     "inputs": {
+      "amount": 18000,
+      "period_start": "2025-09-01",
+      "period_end": "2026-08-31",
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 15.5,
+  "cost_usd": 0.0027281,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**2025 electricity expense: 4,923.33. Interest accrued at 31 December 2025: 6,000.00.**\n\n**Electricity**\n\nEach bill is spread evenly over the months it covers, and only the 2025 months count:\n\n| Bill | Months covered | 2025 share |\n|---|---|---|\n| Paid Feb 2025 (1,240) | Nov 2024–Jan 2025 | Jan 2025 only: 413.33 (the other 826.67 is 2024 expense) |\n| Paid May 2025 (1,500) | Feb–Apr 2025 | 1,500.00 |\n| Paid Aug 2025 (980) | May–Jul 2025 | 980.00 |\n| Paid Nov 2025 (1,110) | Aug–Oct 2025 | 1,110.00 |\n| Bill of 1,380 (not yet paid) | Nov 2025–Jan 2026 | Nov and Dec 2025: 920.00 |\n\nCheck using the accrual method: cash paid in 2025 is 4,830 (1,240 + 1,500 + 980 + 1,110). Subtract the opening accrual of 826.67 and add the closing accrual of 920. That gives 4,923.33, which matches the month-by-month build-up.\n\n**Interest**\n\nAnnual interest is 240,000 × 7.5% = 18,000. The loan runs from 1 September 2025, so 4 of the 12 months fall in 2025 (September–December). Interest accrued is 18,000 × 4/12 = 6,000.00. The 12,000 for 2026 is not part of the 2025 figure.\n\n**Sources and caveats**\n- Calculated with the `adjustments.accrual_prepayment` rule (expense for the year from cash paid and accruals) and the `adjustments.time_apportion` rule (time split of interest).\n- Both rules are marked `reviewed_by_accountant: false`. The results are arithmetically verified but have not been reviewed by an accountant.\n- I assumed the 1,240 bill was split evenly across Nov 2024–Jan 2025, and that the opening accrual is 826.67 (two-thirds of that bill). The 1,380 bill is also assumed to be split evenly, as you specified.\n- Both frameworks give the same result, so the answer does not depend on IFRS or US GAAP.\n\nANSWER: {\"electricity_expense\": 4923.33, \"interest_accrued\": 6000.00}"
+ },
+ {
+  "id": "T4",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_profit": 48075.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 48075,
+   "suspense_left": 0
+  },
+  "calls": [],
+  "seconds": 15.7,
+  "cost_usd": 0.0017122499999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Suspense account:** Debits (412,300) exceeded credits (409,750) by 2,550, so the suspense account was credited 2,550.\n\n**Corrections and their effect on profit:**\n\n| Error | Effect on profit |\n|---|---|\n| (a) Sales under-credited by 1,200 | +1,200 |\n| (b) Repairs of 675 debited to Motor vehicles | −675 |\n| (c) Discount received of 450 debited instead of credited (change of 900) | +900 |\n| (d) Rent received of 450 not posted to ledger | +450 |\n| (e) Credit purchase of 2,000 omitted | −2,000 |\n\nNet effect: 1,200 − 675 + 900 + 450 − 2,000 = −125\n\nCorrected profit = 48,200 − 125 = 48,075\n\n**Suspense account:** The one-sided errors explain the imbalance exactly. Errors (a) (1,200), (c) (900), and (d) (450) together total 2,550, so correcting them clears the suspense account completely. Errors (b) and (e) were two-sided or fully omitted and did not affect the imbalance. The suspense balance left is 0.\n\nANSWER: {\"corrected_profit\": 48075.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "T4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_profit": 48075.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 48075,
+   "suspense_left": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "suspense account trial balance error correction profit adjustment"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "draft_profit": 48200,
+      "suspense_balance": -2550,
+      "errors": [
+       {
+        "description": "(a) Sales under-credited by 1,200; customers' accounts right",
+        "correct": [
+         {
+          "account": "Sales",
+          "credit": 1200
+         }
+        ]
+       },
+       {
+        "description": "(b) Vehicle repairs 675 debited to Motor vehicles",
+        "recorded": [
+         {
+          "account": "Motor vehicles",
+          "debit": 675
+         }
+        ],
+        "correct": [
+         {
+          "account": "Vehicle repairs",
+          "debit": 675
+         }
+        ]
+       },
+       {
+        "description": "(c) Discount received 450 debited instead of credited; supplier right",
+        "recorded": [
+         {
+          "account": "Discount received",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Discount received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(d) Rent received 450 in cash book, not posted to ledger",
+        "recorded": [
+         {
+          "account": "Cash",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Cash",
+          "debit": 450
+         },
+         {
+          "account": "Rent received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(e) Credit purchase 2,000 omitted completely",
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 2000
+         },
+         {
+          "account": "Payables",
+          "credit": 2000
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Sales": "income",
+       "Sales returns": "income",
+       "Motor vehicles": "asset",
+       "Vehicle repairs": "expense",
+       "Discount received": "income",
+       "Cash": "asset",
+       "Rent received": "income",
+       "Purchases": "expense",
+       "Payables": "liability"
+      }
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "draft_profit": 48200,
+      "suspense_balance": -2550,
+      "errors": [
+       {
+        "description": "(a) Sales under-credited by 1,200; customers' accounts right",
+        "recorded": [
+         {
+          "account": "Receivables",
+          "debit": 1200
+         }
+        ],
+        "correct": [
+         {
+          "account": "Receivables",
+          "debit": 1200
+         },
+         {
+          "account": "Sales",
+          "credit": 1200
+         }
+        ]
+       },
+       {
+        "description": "(b) Vehicle repairs 675 debited to Motor vehicles",
+        "recorded": [
+         {
+          "account": "Motor vehicles",
+          "debit": 675
+         }
+        ],
+        "correct": [
+         {
+          "account": "Vehicle repairs",
+          "debit": 675
+         }
+        ]
+       },
+       {
+        "description": "(c) Discount received 450 debited instead of credited; supplier right",
+        "recorded": [
+         {
+          "account": "Discount received",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Discount received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(d) Rent received 450 in cash book, not posted to ledger",
+        "recorded": [
+         {
+          "account": "Cash",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Cash",
+          "debit": 450
+         },
+         {
+          "account": "Rent received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(e) Credit purchase 2,000 omitted completely",
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 2000
+         },
+         {
+          "account": "Payables",
+          "credit": 2000
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Sales": "income",
+       "Motor vehicles": "asset",
+       "Vehicle repairs": "expense",
+       "Discount received": "income",
+       "Cash": "asset",
+       "Rent received": "income",
+       "Purchases": "expense",
+       "Payables": "liability",
+       "Receivables": "asset"
+      }
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "draft_profit": 48200,
+      "suspense_balance": -2550,
+      "errors": [
+       {
+        "description": "(a) Sales under-credited by 1,200; customers' accounts right",
+        "recorded": [
+         {
+          "account": "Receivables",
+          "debit": 1200
+         }
+        ],
+        "correct": [
+         {
+          "account": "Receivables",
+          "debit": 1200
+         },
+         {
+          "account": "Sales",
+          "credit": 1200
+         }
+        ]
+       },
+       {
+        "description": "(b) Vehicle repairs 675 debited to Motor vehicles",
+        "recorded": [
+         {
+          "account": "Motor vehicles",
+          "debit": 675
+         },
+         {
+          "account": "Payables",
+          "credit": 675
+         }
+        ],
+        "correct": [
+         {
+          "account": "Vehicle repairs",
+          "debit": 675
+         },
+         {
+          "account": "Payables",
+          "credit": 675
+         }
+        ]
+       },
+       {
+        "description": "(c) Discount received 450 debited instead of credited; supplier right",
+        "recorded": [
+         {
+          "account": "Payables",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Payables",
+          "debit": 450
+         },
+         {
+          "account": "Discount received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(d) Rent received 450 in cash book, not posted to ledger",
+        "recorded": [
+         {
+          "account": "Cash",
+          "debit": 450
+         }
+        ],
+        "correct": [
+         {
+          "account": "Cash",
+          "debit": 450
+         },
+         {
+          "account": "Rent received",
+          "credit": 450
+         }
+        ]
+       },
+       {
+        "description": "(e) Credit purchase 2,000 omitted completely",
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 2000
+         },
+         {
+          "account": "Payables",
+          "credit": 2000
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Sales": "income",
+       "Motor vehicles": "asset",
+       "Vehicle repairs": "expense",
+       "Discount received": "income",
+       "Cash": "asset",
+       "Rent received": "income",
+       "Purchases": "expense",
+       "Payables": "liability",
+       "Receivables": "asset"
+      }
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 51.1,
+  "cost_usd": 0.00876075,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Corrected profit is **48,075.00** and the suspense account is fully cleared, leaving **0.00**.\n\n**Suspense before corrections:** Debits (412,300) exceeded credits (409,750) by 2,550, so the suspense account held a credit of 2,550.\n\n**Effect of each correction on profit:**\n\n| Item | Correction | Profit effect |\n|---|---|---|\n| (a) Sales under-credited | Cr Sales 1,200, Dr Suspense 1,200 | +1,200 |\n| (b) Repairs debited to Motor vehicles | Dr Vehicle repairs 675, Cr Motor vehicles 675 | −675 |\n| (c) Discount received debited, not credited | Cr Discount received 900, Dr Suspense 900 | +900 |\n| (d) Rent received not posted to ledger | Cr Rent received 450, Dr Suspense 450 | +450 |\n| (e) Credit purchase omitted | Dr Purchases 2,000, Cr Payables 2,000 | −2,000 |\n\nTotal effect is −125, so corrected profit is 48,200 − 125 = 48,075.\n\n**Suspense:** Items (a), (c) and (d) account for the 2,550 difference (1,200 + 900 + 450), so the suspense balance goes to zero. Items (b) and (e) were both-sided errors and did not affect the trial balance totals.\n\n**Assumptions:**\n- In (a), I treated the customers' debit as correctly posted and only the sales credit as short by 1,200.\n- In (d), I treated the cash book entry as posted to the cash account, with only the rent received credit missing from the ledger. This is the reading that makes the 2,550 difference reconcile.\n- In (e), the purchase is not in closing inventory, which is consistent with closing inventory being counted correctly.\n\nThe result comes from the `errors.correct` rule, which is not yet reviewed by an accountant. The engine's checks passed: suspense clears to zero and corrective debits equal credits (5,225 each side).\n\nANSWER: {\"corrected_profit\": 48075.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "T5",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "corrected_cash_book": 6011.0,
+   "bank_statement": 826.0
+  },
+  "want": {
+   "corrected_cash_book": 6011,
+   "bank_statement": -1254
+  },
+  "calls": [],
+  "seconds": 7.8,
+  "cost_usd": 0.00089572,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The corrected cash book balance is **6,011.00** (debit), and the bank statement balance is **826.00** (credit, not an overdraft).\n\n**Step 1: Correct the cash book**\n\n| Item | Effect | Balance |\n|---|---|---|\n| Balance per cash book | | 6,340 |\n| Bank charges not recorded | −185 | 6,155 |\n| Direct debit not recorded | −640 | 5,515 |\n| Customer's direct payment to bank not recorded | +2,300 | 7,815 |\n| Dishonoured customer cheque | −1,750 | 6,065 |\n| Supplier cheque recorded as 839 instead of 893 | −54 | 6,011 |\n\nThe bank wrongly charged another customer's cheque (1,040). That is the bank's error, so it does not change the cash book.\n\n**Step 2: Reconcile to the bank statement**\n\nStarting from the corrected cash book balance:\n\n- Add unpresented cheques: 2,480 + 1,165 = 3,645\n- Deduct the deposit not yet credited: −9,870\n- Add back the bank's wrong charge: +1,040\n\n6,011 + 3,645 − 9,870 + 1,040 = **826**\n\nAs a check, starting from the original cash book balance and applying every item gives the same 826.\n\nANSWER: {\"corrected_cash_book\": 6011.00, \"bank_statement\": 826.00}"
+ },
+ {
+  "id": "T5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_cash_book": 6011.0,
+   "bank_statement": -1254.0
+  },
+  "want": {
+   "corrected_cash_book": 6011,
+   "bank_statement": -1254
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "bank reconciliation cash book to bank statement corrected cash book balance unpresented cheques deposits in transit bank charges dishonoured cheque"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "bank.reconciliation",
+     "inputs": {
+      "cash_book_balance": 6340,
+      "cash_book_adjustments": [
+       {
+        "description": "Bank charges not in cash book",
+        "amount": -185
+       },
+       {
+        "description": "Direct debit not in cash book",
+        "amount": -640
+       },
+       {
+        "description": "Customer paid directly into bank, not in cash book",
+        "amount": 2300
+       },
+       {
+        "description": "Customer cheque dishonoured",
+        "amount": -1750
+       },
+       {
+        "description": "Supplier cheque transposed 893 recorded as 839",
+        "amount": -54
+       }
+      ],
+      "unpresented_cheques": [
+       {
+        "description": "Cheque 1",
+        "amount": 2480
+       },
+       {
+        "description": "Cheque 2",
+        "amount": 1165
+       }
+      ],
+      "outstanding_deposits": [
+       {
+        "description": "Deposit 31 December",
+        "amount": 9870
+       }
+      ],
+      "bank_errors": [
+       {
+        "description": "Another customer's cheque wrongly charged by bank",
+        "amount": 1040
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.9,
+  "cost_usd": 0.00157947,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The corrected cash book balance is 6,011. The bank statement shows an overdraft of 1,254.\n\n**Cash book adjustments**\n- Bank charges not recorded: −185\n- Direct debit not recorded: −640\n- Customer paid directly into the bank: +2,300\n- Dishonoured customer cheque: −1,750\n- Supplier cheque recorded as 839 instead of 893: −54 (the difference, not the full amount)\n\nCorrected cash book: 6,340 − 185 − 640 + 2,300 − 1,750 − 54 = **6,011**\n\n**Bank statement reconciliation**\n- Unpresented cheques: 2,480 + 1,165 = 3,645 (deducted)\n- Deposit not yet credited: +9,870 (added)\n- Bank error, another customer's cheque wrongly charged: +1,040 (added back)\n\nBank statement balance: 6,011 − 9,870 + 3,645 − 1,040 = **−1,254**\n\nThe engine's check confirms both sides agree at 6,011 with no difference. The rule is not reviewed by an accountant, so treat this as unverified until someone checks it.\n\nANSWER: {\"corrected_cash_book\": 6011.00, \"bank_statement\": -1254.00}"
+ },
+ {
+  "id": "T6",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "a": 52500.0,
+   "b": 33250.0,
+   "c": 11250.0
+  },
+  "want": {
+   "a": 52500,
+   "b": 33250,
+   "c": 11250
+  },
+  "calls": [],
+  "seconds": 6.7,
+  "cost_usd": 0.0008613399999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Split the profit between the two halves**\n\nProfit before the bad debt is 97,000 + 6,000 = 103,000. Since profit arose evenly, each half earned 51,500. The bad debt falls in the first half, so:\n- First half (Jan–Jun): 51,500 − 6,000 = 45,500\n- Second half (Jul–Dec): 51,500\n\n**Step 2: First half (A and B only, sharing 2:1)**\n\n- Interest on capital (10% of half-year amounts): A 4,000, B 2,500\n- Residual: 45,500 − 6,500 = 39,000\n- Residual shared 2:1: A 26,000, B 13,000\n\nFirst-half totals: A 30,000, B 15,500\n\n**Step 3: Second half (A, B and C)**\n\n- Interest on capital: A 4,000, B 2,500, C 2,000 (C's 40,000 from 1 July)\n- B's salary: 12,000 × 6/12 = 6,000\n- Residual: 51,500 − 14,500 = 37,000\n- Residual shared 2:1:1: A 18,500, B 9,250, C 9,250\n\nSecond-half totals: A 22,500, B 17,750, C 11,250\n\n**Step 4: Full year**\n\n- A: 30,000 + 22,500 = 52,500\n- B: 15,500 + 17,750 = 33,250\n- C: 11,250\n\nCheck: 52,500 + 33,250 + 11,250 = 97,000 ✓\n\nANSWER: {\"a\": 52500.00, \"b\": 33250.00, \"c\": 11250.00}"
+ },
+ {
+  "id": "T6",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "a": 52500.0,
+   "b": 33250.0,
+   "c": 11250.0
+  },
+  "want": {
+   "a": 52500,
+   "b": 33250,
+   "c": 11250
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit appropriation interest on capital salary profit sharing ratio change mid-year new partner"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 45500,
+      "interest_on_capital_percent": 5,
+      "partners": [
+       {
+        "name": "A",
+        "ratio": 2,
+        "capital": 80000
+       },
+       {
+        "name": "B",
+        "ratio": 1,
+        "capital": 50000
+       }
+      ]
+     },
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 51500,
+      "interest_on_capital_percent": 5,
+      "partners": [
+       {
+        "name": "A",
+        "ratio": 2,
+        "capital": 80000
+       },
+       {
+        "name": "B",
+        "ratio": 1,
+        "capital": 50000,
+        "salary": 6000
+       },
+       {
+        "name": "C",
+        "ratio": 1,
+        "capital": 40000
+       }
+      ]
+     },
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 13.3,
+  "cost_usd": 0.0021622,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "A's total share is 52,500, B's is 33,250 and C's is 11,250. These add back to the 97,000 profit.\n\n**Approach.** The profit-sharing ratio changed on 1 July, so I split the year into two six-month periods and ran the distribution rule once for each. The engine's pitfalls say to do this.\n\n**Splitting the profit.** The 97,000 is after the 6,000 bad debt, which falls wholly in the first half. Before that charge the profit was 103,000. It arose evenly, so 51,500 falls in each half.\n- First half (Jan–Jun): 51,500 − 6,000 = **45,500**\n- Second half (Jul–Dec): **51,500**\n\n**First half (A and B only, 2:1).**\n- Interest on capital at 5% for six months: A 80,000 → 4,000; B 50,000 → 2,500\n- Residual: 45,500 − 6,500 = 39,000, shared A 26,000, B 13,000\n- Totals: A 30,000; B 15,500\n\n**Second half (A, B and C, 2:1:1).**\n- Interest on capital at 5%: A 80,000 → 4,000; B 50,000 → 2,500; C 40,000 → 2,000\n- B's salary for six months: 6,000\n- Residual: 51,500 − 14,500 = 37,000, shared A 18,500, B 9,250, C 9,250\n- Totals: A 22,500; B 17,750; C 11,250\n\n**Full year.**\n- A: 30,000 + 22,500 = 52,500\n- B: 15,500 + 17,750 = 33,250\n- C: 11,250 (second half only)\n- Check: 52,500 + 33,250 + 11,250 = 97,000 ✓\n\n**Assumptions.**\n- Interest on capital is simple, pro-rated by months: 5% per six months, which is 10% a year.\n- The 6,000 bad debt reduces only the first-half profit.\n- The agreement is the source. The rule is not reviewed by an accountant.\n\nANSWER: {\"a\": 52500.00, \"b\": 33250.00, \"c\": 11250.00}"
+ },
+ {
+  "id": "T7",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "x": 12400.0,
+   "y": 9300.0,
+   "z": 18300.0
+  },
+  "want": {
+   "x": 12400,
+   "y": 9300,
+   "z": 18300
+  },
+  "calls": [],
+  "seconds": 6.7,
+  "cost_usd": 0.00087003,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Divisible profit.** X's loan interest is an appropriation of profit, so it is deducted first:\nInterest = 6% × 50,000 = 3,000\nDivisible profit = 43,000 − 3,000 = 40,000\n\n**Step 2: Z's salary.** Z's salary of 5,000 is paid first:\nRemaining profit = 40,000 − 5,000 = 35,000\n\n**Step 3: Profit sharing at 4:3:3.**\n- X: 4/10 × 35,000 = 14,000\n- Y: 3/10 × 35,000 = 10,500\n- Z: 3/10 × 35,000 = 10,500\n\n**Step 4: Z's guarantee.** Z's total is 5,000 + 10,500 = 15,500, which is below the guaranteed 18,300. The shortfall is 2,800, borne by X and Y in their 4:3 ratio:\n- X bears 4/7 × 2,800 = 1,600\n- Y bears 3/7 × 2,800 = 1,200\n\n**Step 5: Adjusted shares.**\n- X: 14,000 − 1,600 = 12,400\n- Y: 10,500 − 1,200 = 9,300\n- Z: 10,500 + 2,800 + 5,000 (salary) = 18,300\n\n**Check:** 12,400 + 9,300 + 18,300 = 40,000, which equals the divisible profit.\n\nANSWER: {\"x\": 12400.00, \"y\": 9300.00, \"z\": 18300.00}"
+ },
+ {
+  "id": "T7",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "x": 12400.0,
+   "y": 9300.0,
+   "z": 18300.0
+  },
+  "want": {
+   "x": 12400,
+   "y": 9300,
+   "z": 18300
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit sharing salary guaranteed minimum partner shortfall borne by other partners interest on partner loan"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "partnership.distribution",
+     "inputs": {
+      "profit": 40000,
+      "partners": [
+       {
+        "name": "X",
+        "ratio": 4
+       },
+       {
+        "name": "Y",
+        "ratio": 3
+       },
+       {
+        "name": "Z",
+        "ratio": 3,
+        "salary": 5000
+       }
+      ],
+      "guarantee": {
+       "partner": "Z",
+       "minimum": 18300,
+       "basis": "total"
+      }
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.2,
+  "cost_usd": 0.00167156,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "X's share is 12,400, Y's is 9,300 and Z's is 18,300, including his 5,000 salary. These figures exclude X's loan interest, which would add 3,000 to X's total.\n\n**Steps**\n\n1. **Interest on X's loan is an expense, so deduct it first.** 6% × 50,000 = 3,000. Profit for sharing = 43,000 − 3,000 = **40,000**.\n2. **Deduct Z's salary.** 40,000 − 5,000 = **35,000** residual profit, shared 4:3:3.\n3. **Check Z's guarantee.** Z's ratio share is 3/10 × 35,000 = 10,500. Adding the salary gives 15,500, which is below the guaranteed 18,300. The shortfall is 2,800.\n4. **Charge the shortfall to X and Y in their ratio (4:3).** X bears 4/7 × 2,800 = 1,600 and Y bears 3/7 × 2,800 = 1,200.\n\n| Partner | Salary | Residual share | Total |\n|---|---|---|---|\n| X | – | 14,000 − 1,600 = 12,400 | 12,400 |\n| Y | – | 10,500 − 1,200 = 9,300 | 9,300 |\n| Z | 5,000 | 10,500 + 2,800 = 13,300 | 18,300 |\n\nThe total is 40,000, which agrees with the profit available for sharing.\n\n**Sources and caveats:** I used the `partnership.distribution` rule from the engine, and it reproduced the same figures. The rule is based on the partnership agreement and has not been reviewed by an accountant. The answer assumes the agreement's 4:3:3 ratio and the guarantee apply to Z's total income, and that X and Y bear the shortfall as stated in the problem.\n\nANSWER: {\"x\": 12400.00, \"y\": 9300.00, \"z\": 18300.00}"
+ },
+ {
+  "id": "T8",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "gross_profit": 108950.0,
+   "profit": 22700.0,
+   "total_assets": 91650.0
+  },
+  "want": {
+   "gross_profit": 108950,
+   "profit": 22700,
+   "total_assets": 91650
+  },
+  "calls": [],
+  "seconds": 9.8,
+  "cost_usd": 0.00130068,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Adjustments**\n\n1. **Closing inventory:** Write the 2,000 cost of damaged goods down to net realisable value of 1,250 (a loss of 750). Closing inventory = 24,300 − 750 = **23,550**.\n2. **Wages accrued:** Wages expense = 46,800 + 1,450 = **48,250**. Accrued wages liability of 1,450.\n3. **Insurance prepaid:** 3 months (Jan–Mar 2026) of 3,600 × 3/12 = **900** prepayment. Insurance expense = 3,600 − 900 = **2,700**.\n4. **Depreciation:** 20% × (64,000 − 25,600) = 20% × 38,400 = **7,680**. Accumulated depreciation becomes 33,280.\n5. **Bad debts:** Write off 500, leaving receivables of 38,000. Allowance at 4% = **1,520**. Existing allowance is 1,100, so the increase is 420. Total bad debt charge = 500 + 420 = **920**.\n6. **Loan interest:** 8% × 30,000 × 9/12 (1 Apr to 31 Dec 2025) = **1,800** accrued.\n7. **Owner's goods:** Purchases reduce by 800 and drawings increase by 800. Adjusted purchases = 186,600; drawings = 18,800.\n\n**Gross profit**\n\n- Net sales = 298,000 − 4,200 = 293,800\n- Net purchases = 186,600 − 2,900 = 183,700\n- Cost of sales = 21,600 + 183,700 + 3,100 − 23,550 = 184,850\n- Gross profit = 293,800 − 184,850 = **108,950**\n\n**Profit for the year**\n\n- Carriage outwards 5,400\n- Wages 48,250\n- Rent 19,500\n- Insurance 2,700\n- Depreciation 7,680\n- Bad debts 920\n- Loan interest 1,800\n- Total expenses = 86,250\n- Profit = 108,950 − 86,250 = **22,700**\n\n**Total assets**\n\n- Equipment NBV = 64,000 − 33,280 = 30,720\n- Inventory 23,550\n- Receivables net = 38,000 − 1,520 = 36,480\n- Prepayment 900\n- Total assets = 30,720 + 23,550 + 36,480 + 900 = **91,650**\n\n**Check:** Liabilities are payables 24,700, accrued wages 1,450, accrued interest 1,800, overdraft 4,300 and loan 30,000, totalling 62,250. Net assets = 91,650 − 62,250 = 29,400. Capital = 25,500 + 22,700 − 18,800 = 29,400. The balance sheet agrees.\n\nANSWER: {\"gross_profit\": 108950.00, \"profit\": 22700.00, \"total_assets\": 91650.00}"
+ },
+ {
+  "id": "T8",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "gross_profit": 108950.0,
+   "profit": 22700.0,
+   "total_assets": 91650.0
+  },
+  "want": {
+   "gross_profit": 108950,
+   "profit": 22700,
+   "total_assets": 91650
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "trial balance adjustments to financial statements gross profit profit for the year total assets"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "trial_balance.adjust"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "receivables.allowance"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 38500,
+      "opening_allowance": 1100,
+      "write_offs": 500,
+      "general_rate_percent": 4
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 38400,
+      "method": "reducing_balance",
+      "rate_percent": 20,
+      "years": 1
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "trial_balance.adjust",
+     "framework": "ifrs",
+     "as_of": "2025-12-31",
+     "inputs": {
+      "accounts": [
+       {
+        "account": "Purchases",
+        "type": "expense",
+        "debit": 187400
+       },
+       {
+        "account": "Opening inventory",
+        "type": "expense",
+        "debit": 21600
+       },
+       {
+        "account": "Sales returns",
+        "type": "income",
+        "debit": 4200
+       },
+       {
+        "account": "Carriage inwards",
+        "type": "expense",
+        "debit": 3100
+       },
+       {
+        "account": "Carriage outwards",
+        "type": "expense",
+        "debit": 5400
+       },
+       {
+        "account": "Wages",
+        "type": "expense",
+        "debit": 46800
+       },
+       {
+        "account": "Rent",
+        "type": "expense",
+        "debit": 19500
+       },
+       {
+        "account": "Insurance",
+        "type": "expense",
+        "debit": 3600
+       },
+       {
+        "account": "Equipment at cost",
+        "type": "asset",
+        "debit": 64000
+       },
+       {
+        "account": "Trade receivables",
+        "type": "asset",
+        "debit": 38500
+       },
+       {
+        "account": "Drawings",
+        "type": "drawings",
+        "debit": 18000
+       },
+       {
+        "account": "Sales",
+        "type": "income",
+        "credit": 298000
+       },
+       {
+        "account": "Purchase returns",
+        "type": "expense",
+        "credit": 2900
+       },
+       {
+        "account": "Accumulated depreciation",
+        "type": "asset",
+        "credit": 25600
+       },
+       {
+        "account": "Allowance for receivables",
+        "type": "asset",
+        "credit": 1100
+       },
+       {
+        "account": "Trade payables",
+        "type": "liability",
+        "credit": 24700
+       },
+       {
+        "account": "Bank overdraft",
+        "type": "liability",
+        "credit": 4300
+       },
+       {
+        "account": "8% loan",
+        "type": "liability",
+        "credit": 30000
+       },
+       {
+        "account": "Capital",
+        "type": "equity",
+        "credit": 25500
+       }
+      ],
+      "adjustments": [
+       {
+        "description": "(1a) Closing inventory at cost",
+        "lines": [
+         {
+          "account": "Inventory",
+          "type": "asset",
+          "debit": 24300
+         },
+         {
+          "account": "Cost of sales",
+          "type": "expense",
+          "credit": 24300
+         }
+        ]
+       },
+       {
+        "description": "(1b) Write inventory down to net realisable value: 2000 - 1250",
+        "lines": [
+         {
+          "account": "Cost of sales",
+          "type": "expense",
+          "debit": 750
+         },
+         {
+          "account": "Inventory",
+          "type": "asset",
+          "credit": 750
+         }
+        ]
+       },
+       {
+        "description": "(2) Wages owed",
+        "lines": [
+         {
+          "account": "Wages",
+          "type": "expense",
+          "debit": 1450
+         },
+         {
+          "account": "Accrued wages",
+          "type": "liability",
+          "credit": 1450
+         }
+        ]
+       },
+       {
+        "description": "(3) Insurance prepaid: 3 of 12 months to 31 Mar 2026 = 3600 x 3/12",
+        "lines": [
+         {
+          "account": "Prepaid insurance",
+          "type": "asset",
+          "debit": 900
+         },
+         {
+          "account": "Insurance",
+          "type": "expense",
+          "credit": 900
+         }
+        ]
+       },
+       {
+        "description": "(4) Depreciation 20% reducing balance: (64000 - 25600) x 20%",
+        "lines": [
+         {
+          "account": "Depreciation expense",
+          "type": "expense",
+          "debit": 7680
+         },
+         {
+          "account": "Accumulated depreciation",
+          "type": "asset",
+          "credit": 7680
+         }
+        ]
+       },
+       {
+        "description": "(5a) Bad debt written off",
+        "lines": [
+         {
+          "account": "Bad debts expense",
+          "type": "expense",
+          "debit": 500
+         },
+         {
+          "account": "Trade receivables",
+          "type": "asset",
+          "credit": 500
+         }
+        ]
+       },
+       {
+        "description": "(5b) Allowance to 4% of 38000 = 1520, increase 420",
+        "lines": [
+         {
+          "account": "Bad debts expense",
+          "type": "expense",
+          "debit": 420
+         },
+         {
+          "account": "Allowance for receivables",
+          "type": "asset",
+          "credit": 420
+         }
+        ]
+       },
+       {
+        "description": "(6) Loan interest accrued: 30000 x 8% x 9/12 (1 Apr to 31 Dec 2025)",
+        "lines": [
+         {
+          "account": "Interest expense",
+          "type": "expense",
+          "debit": 1800
+         },
+         {
+          "account": "Accrued interest",
+          "type": "liability",
+          "credit": 1800
+         }
+        ]
+       },
+       {
+        "description": "(7) Goods taken by owner at cost",
+        "lines": [
+         {
+          "account": "Drawings",
+          "type": "drawings",
+          "debit": 800
+         },
+         {
+          "account": "Purchases",
+          "type": "expense",
+          "credit": 800
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 37.2,
+  "cost_usd": 0.0070661299999999995,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Gross profit is **108,950.00**, profit for the year is **22,700.00**, and total assets are **91,650.00** at 31 December 2025.\n\n**Adjusted figures**\n\n| Item | Amount | Basis |\n|---|---|---|\n| Net sales | 293,800 | Sales 298,000 less sales returns 4,200 |\n| Cost of sales | 184,850 | Opening inventory 21,600 + net purchases 183,700 + carriage inwards 3,100 − closing inventory 23,550 |\n| Gross profit | 108,950 | 293,800 − 184,850 |\n| Expenses | 86,250 | Carriage outwards 5,400, wages 48,250, rent 19,500, insurance 2,700, depreciation 7,680, bad debts 920, interest 1,800 |\n| Profit for the year | 22,700 | 108,950 − 86,250 |\n| Total assets | 91,650 | Equipment NBV 30,720, inventory 23,550, receivables net 36,480, prepaid insurance 900 |\n\n**Adjustments**\n\n1. **Inventory:** Closing inventory is 24,300 at cost. The 2,000 of goods that can only sell for 1,250 are written down by 750, so inventory is 23,550.\n2. **Wages:** 1,450 accrued, so wages become 48,250.\n3. **Insurance:** 3 of the 12 months to 31 March 2026 remain (January to March 2026), so 3,600 × 3/12 = 900 is prepaid and insurance expense becomes 2,700.\n4. **Depreciation:** 20% of the carrying amount of 38,400 (cost 64,000 less accumulated depreciation 25,600) is 7,680. The `ppe.depreciation` rule gave the same figure.\n5. **Receivables:** The 500 bad debt is written off, leaving 38,000. The allowance at 4% is 1,520, an increase of 420 on the opening 1,100. Bad debt expense is 920 in total.\n6. **Loan interest:** 8% on 30,000 for 9 months (1 April to 31 December 2025) is 1,800, accrued and unpaid.\n7. **Drawings:** Goods at cost of 800 taken by the owner are credited to purchases and debited to drawings, which become 18,800.\n\n**Checks and assumptions**\n\n- The adjusted trial balance balances at 447,000 on each side. Assets of 91,650 equal liabilities of 62,250 plus closing equity of 29,400 (capital 25,500 − drawings 18,800 + profit 22,700).\n- The framework is IFRS, but the answer is the same under US GAAP. Both require inventory at the lower of cost and net realisable value.\n- Trade payables, the bank overdraft, accrued wages and accrued interest are all current liabilities. The 8% loan is not split between current and non-current, which does not affect the totals asked for.\n- The `trial_balance.adjust`, `ppe.depreciation` and `receivables.allowance` rules are not reviewed by an accountant.\n\nANSWER: {\"gross_profit\": 108950.00, \"profit\": 22700.00, \"total_assets\": 91650.00}"
+ },
+ {
+  "id": "T9",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "want": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "calls": [],
+  "seconds": 5.8,
+  "cost_usd": 0.0008179999999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual weighted average (recalculated after each purchase)**\n\n| Date | Transaction | Units | Unit cost | Total value | Balance units | Balance value | Average cost |\n|---|---|---|---|---|---|---|---|\n| Opening | | 120 | 15.00 | 1,800.00 | 120 | 1,800.00 | 15.00 |\n| 5 Mar | Buy | 180 | 17.50 | 3,150.00 | 300 | 4,950.00 | 16.50 |\n| 9 Mar | Sell | (200) | 16.50 | (3,300.00) | 100 | 1,650.00 | 16.50 |\n| 14 Mar | Buy | 250 | 18.20 | 4,550.00 | 350 | 6,200.00 | 17.742857 |\n| 20 Mar | Sell | (230) | 17.742857 | (4,081.43)* | 120 | 2,118.57* | 17.742857 |\n| 28 Mar | Buy | 100 | 19.00 | 1,900.00 | 220 | 4,018.57 | 18.266234 |\n\n*Using the unrounded average: 230 × 17.742857 = 4,080.00 (exact: 1,426,000 / 350 = 4,074.29). The table above shows the rounding error from truncating the average; the exact figures are below.\n\n**Exact calculation (no rounding of the average):**\n- Cost of sales = 3,300.00 (9 Mar) + 230 × 6,200 / 350 (20 Mar) = 3,300.00 + 4,074.29 = **7,374.29**\n- Closing inventory = 120 × 6,200 / 350 (balance after 20 Mar) + 1,900.00 (28 Mar purchase) = 2,125.71 + 1,900.00 = **4,025.71**\n\n**Check:** Total cost available = 1,800 + 3,150 + 4,550 + 1,900 = 11,400.00. Cost of sales + closing inventory = 7,374.29 + 4,025.71 = 11,400.00. ✓\n\nANSWER: {\"cost_of_sales\": 7374.29, \"closing_inventory\": 4025.71}"
+ },
+ {
+  "id": "T9",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "want": {
+   "cost_of_sales": 7374.29,
+   "closing_inventory": 4025.71
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "perpetual weighted average inventory cost of sales closing inventory IFRS"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "average",
+      "system": "perpetual",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     },
+     "as_of": "2026-12-24",
+     "framework": "ifrs"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.0,
+  "cost_usd": 0.0011912300000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Under IFRS (IAS 2.23-27), the perpetual weighted average method gives **cost of sales of 7,374.29** and **closing inventory of 4,025.71** for March.\n\n**Steps (perpetual average, unrounded):**\n1. Opening: 120 units at 15.00 = 1,800. After the 5 March purchase (180 at 17.50 = 3,150), the total is 4,950 for 300 units. New average: 16.50.\n2. 9 March sale of 200 units at 16.50 = **3,300** cost of sales. Left: 100 units, 1,650.\n3. After the 14 March purchase (250 at 18.20 = 4,550), the total is 6,200 for 350 units. New average: 17.7143 (unrounded).\n4. 20 March sale of 230 units at 17.7143 = **4,074.29** cost of sales. Left: 120 units, 2,125.71.\n5. After the 28 March purchase (100 at 19.00 = 1,900), the total is 4,025.71 for 220 units.\n\n**Totals:**\n- Cost of sales = 3,300.00 + 4,074.29 = 7,374.29\n- Closing inventory = 4,025.71 (220 units), which agrees with the total cost available of 11,400 less cost of sales.\n\n**Assumptions:** Movements are in date order, all issues are sales, and there are no returns or losses. The engine rule is not yet reviewed by an accountant.\n\nANSWER: {\"cost_of_sales\": 7374.29, \"closing_inventory\": 4025.71}"
+ },
+ {
+  "id": "T10",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [],
+  "seconds": 6.0,
+  "cost_usd": 0.0008219,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual LIFO** (cost relieved at each sale from the latest layers on hand):\n\n- **9 March, sell 200:** Available are 120 @ 15.00 and 180 @ 17.50. Take all 180 @ 17.50 (3,150) plus 20 @ 15.00 (300). COGS = 3,450. Remaining: 100 @ 15.00.\n- **14 March:** Buy 250 @ 18.20.\n- **20 March, sell 230:** Take 230 from the 250 @ 18.20 layer. COGS = 4,186. Remaining: 20 @ 18.20 and 100 @ 15.00.\n- **28 March:** Buy 100 @ 19.00 (no sale after this).\n\nPerpetual COGS = 3,450 + 4,186 = **7,636.00**\n\n**Periodic LIFO** (cost of goods sold = goods available minus ending inventory, where ending inventory is costed from the oldest layers):\n\n- Goods available: 120 @ 15.00 (1,800) + 180 @ 17.50 (3,150) + 250 @ 18.20 (4,550) + 100 @ 19.00 (1,900) = 11,400 for 650 units.\n- Units sold: 200 + 230 = 430. Ending units: 220.\n- Ending inventory under periodic LIFO: 120 @ 15.00 (1,800) + 100 @ 17.50 (1,750) = 3,550.\n- Periodic COGS = 11,400 − 3,550 = **7,850.00**\n\nThe two methods differ because the perpetual system applies LIFO at each sale date, so the 28 March purchase cannot affect earlier sales. The periodic system applies LIFO to the whole month's purchases at once.\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}"
+ },
+ {
+  "id": "T10",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual and periodic inventory"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     },
+     "as_of": "2026-12-24",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     },
+     "as_of": "2026-12-24",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.6,
+  "cost_usd": 0.00234795,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Cost of goods sold for March under US GAAP LIFO: perpetual 7,636.00; periodic 7,850.00.**\n\n**Facts**\n- Opening: 120 units at 15.00 (1,800.00)\n- 5 Mar: buy 180 at 17.50\n- 9 Mar: sell 200\n- 14 Mar: buy 250 at 18.20\n- 20 Mar: sell 230\n- 28 Mar: buy 100 at 19.00\n\nGoods available: 650 units, cost 11,400.00. Units sold: 430.\n\n**(i) Perpetual LIFO.** Each sale takes the most recent layers on hand at that date.\n- 9 Mar: 180 at 17.50 (3,150.00) + 20 at 15.00 (300.00) = 3,450.00. Left: 100 at 15.00.\n- 20 Mar: 230 at 18.20 = 4,186.00. Left: 100 at 15.00 and 20 at 18.20.\n- Cost of goods sold = 3,450.00 + 4,186.00 = **7,636.00**\n- Closing inventory = 3,764.00 (100 at 15.00, 20 at 18.20, 100 at 19.00). This agrees with 220 units on hand.\n\n**(ii) Periodic LIFO.** The period's latest purchases are assumed sold first, regardless of the sale dates. Ending inventory is therefore the oldest layers.\n- Ending inventory = 120 at 15.00 (1,800.00) + 100 at 17.50 (1,750.00) = 3,550.00\n- Cost of goods sold = 11,400.00 − 3,550.00 = **7,850.00**\n- Check: 100 at 19.00 + 250 at 18.20 + 80 at 17.50 = 1,900 + 4,550 + 1,400 = 7,850.00\n\nThe two systems differ because LIFO under perpetual depends on the timing of each sale, while periodic does not.\n\n**Sources and caveats:** The engine rule is `inventory.cost_flow` (ASC 330-10-30-9 to 30-11). The engine's output agrees with my hand check on both figures. The rule is not yet reviewed by an accountant. The calculation assumes no returns, losses or other issues.\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}"
+ }
+]

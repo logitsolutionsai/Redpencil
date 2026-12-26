@@ -1,0 +1,25 @@
+{
+  "about": "In-scope questions from MMLU professional_accounting (MIT licence), matched to engine calls. Answers are the published ones. Each call adds result[path] x factor. Run datasets/fetch_external.py first.",
+  "file": "mmlu_professional_accounting.json",
+  "cases": [
+    {"index": 23, "starts": "Ultra Co. uses a periodic", "answer": 830000, "calls": [
+      {"rule": "inventory.cost_flow", "framework": "us_gaap", "path": "cost_of_sales", "inputs": {"method": "lifo", "system": "periodic", "opening_units": 20000, "opening_unit_cost": 13, "movements": [{"type": "purchase", "units": 30000, "unit_cost": 15}, {"type": "purchase", "units": 40000, "unit_cost": 17}, {"type": "sale", "units": 50000}]}}]},
+    {"index": 57, "starts": "On January 1, year 1, a company purchased equipment", "answer": 8500000, "calls": [
+      {"rule": "ppe.depreciation", "framework": "ifrs", "path": "total_depreciation", "inputs": {"cost": 80000000, "useful_life_years": 20, "method": "straight_line", "years": 1}},
+      {"rule": "ppe.depreciation", "framework": "ifrs", "path": "total_depreciation", "inputs": {"cost": 10000000, "useful_life_years": 4, "method": "straight_line", "years": 1}},
+      {"rule": "ppe.depreciation", "framework": "ifrs", "path": "total_depreciation", "inputs": {"cost": 10000000, "useful_life_years": 5, "method": "straight_line", "years": 1}}]},
+    {"index": 84, "starts": "Smile Inc. purchased a computer", "answer": 5333, "calls": [
+      {"rule": "ppe.depreciation", "framework": "us_gaap", "path": "total_depreciation", "inputs": {"cost": 12000, "residual_value": 1500, "useful_life_years": 3, "method": "double_declining", "years": 1, "start_date": "2025-05-01", "first_year_end": "2025-12-31"}}]},
+    {"index": 86, "starts": "Cobb Inc.'s inventory at May 1", "answer": 60.2, "calls": [
+      {"rule": "inventory.cost_flow", "framework": "us_gaap", "path": "cost_of_sales", "inputs": {"method": "average", "system": "periodic", "opening_units": 200, "opening_unit_cost": 6.25, "movements": [{"type": "purchase", "units": 20, "unit_cost": 5.8}, {"type": "sale", "units": 10}, {"type": "purchase", "units": 80, "unit_cost": 5.5}]}}]},
+    {"index": 87, "starts": "The following information pertains to Dash Co.'s utility bills", "answer": 10000, "calls": [
+      {"rule": "adjustments.time_apportion", "path": "in_year", "inputs": {"amount": 6000, "period_start": "2025-05-16", "period_end": "2025-06-15", "year_start": "2025-01-01", "year_end": "2025-06-30"}},
+      {"rule": "adjustments.time_apportion", "path": "in_year", "inputs": {"amount": 8000, "period_start": "2025-06-16", "period_end": "2025-07-15", "year_start": "2025-01-01", "year_end": "2025-06-30"}}]},
+    {"index": 132, "starts": "Hall Co. purchased a machine", "answer": 78750, "calls": [
+      {"rule": "ppe.depreciation", "framework": "us_gaap", "path": "carrying_amount", "inputs": {"cost": 140000, "residual_value": 60000, "useful_life_years": 8, "method": "double_declining", "years": 2}}]},
+    {"index": 214, "starts": "Pine Co. purchased land", "answer": 1945000, "calls": [
+      {"rule": "ppe.cost", "framework": "us_gaap", "path": "cost", "inputs": {"items": [{"description": "Architect", "amount": 95000, "category": "professional_fees"}, {"description": "Construction", "amount": 1850000, "category": "purchase_price"}]}}]},
+    {"index": 241, "starts": "Rune Co.'s checkbook balance", "answer": 9000, "calls": [
+      {"rule": "bank.reconciliation", "path": "adjusted_cash_book", "inputs": {"cash_book_balance": 10000, "cash_book_adjustments": [{"description": "NSF check", "amount": -1000}]}}]}
+  ]
+}

@@ -1,0 +1,1193 @@
+{
+ "outcomes": {
+  "CAF-3.A1": {
+   "text": "Data types and sources",
+   "kind": "concept"
+  },
+  "CAF-3.A2": {
+   "text": "Data governance, security and ethics",
+   "kind": "concept"
+  },
+  "CAF-3.A3": {
+   "text": "Stages of data analytics",
+   "kind": "concept"
+  },
+  "CAF-3.A4": {
+   "text": "Big Data",
+   "kind": "concept"
+  },
+  "CAF-3.A5": {
+   "text": "Databases, normalisation, warehousing and ETL",
+   "kind": "calculation"
+  },
+  "CAF-3.A6": {
+   "text": "Database management systems",
+   "kind": "concept"
+  },
+  "CAF-3.B1": {
+   "text": "IT architecture",
+   "kind": "concept"
+  },
+  "CAF-3.B2": {
+   "text": "Components of information systems",
+   "kind": "calculation"
+  },
+  "CAF-3.B3": {
+   "text": "Applying ICT",
+   "kind": "concept"
+  },
+  "CAF-3.B4": {
+   "text": "Adequacy of controls",
+   "kind": "concept"
+  },
+  "CAF-3.B5": {
+   "text": "ERP systems",
+   "kind": "concept"
+  },
+  "CAF-3.B6": {
+   "text": "Cloud computing",
+   "kind": "concept"
+  },
+  "CAF-3.B7": {
+   "text": "IT governance and return on IT",
+   "kind": "calculation"
+  },
+  "CAF-3.B8": {
+   "text": "Emerging technology",
+   "kind": "concept"
+  },
+  "CAF-3.B9": {
+   "text": "AI, machine learning and deep learning",
+   "kind": "calculation"
+  },
+  "CAF-3.B10": {
+   "text": "Digital disruption",
+   "kind": "concept"
+  },
+  "CAF-3.C1": {
+   "text": "IT risks",
+   "kind": "calculation"
+  },
+  "CAF-3.C2": {
+   "text": "Information and cyber security",
+   "kind": "calculation"
+  },
+  "CAF-3.C3": {
+   "text": "General IT controls",
+   "kind": "concept"
+  },
+  "CAF-3.C4": {
+   "text": "ICT in risk management",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "data.normal_form",
+   "title": "Normal form of a table",
+   "kind": "calculation",
+   "description": "Finds the keys, the normal form and a set of 3NF tables from the dependencies.",
+   "keywords": [
+    "normalisation",
+    "normalization",
+    "1nf",
+    "2nf",
+    "3nf",
+    "bcnf",
+    "functional dependency",
+    "candidate key",
+    "primary key",
+    "partial dependency",
+    "transitive dependency",
+    "normalise a table"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Codd's normal forms; Bernstein synthesis"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A5"
+   ],
+   "function": "systems:normal_form",
+   "framework_sensitive": false,
+   "related": [
+    "data.databases"
+   ],
+   "pitfalls": [
+    "Take dependencies from the business rules, not from a few sample rows.",
+    "Repeating groups must be split into rows first (1NF)."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "fields",
+     "dependencies"
+    ],
+    "properties": {
+     "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "dependencies": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from",
+        "to"
+       ],
+       "properties": {
+        "from": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "to": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 40,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      },
+      "description": "'from' decides 'to': one student number has one name"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "data.model_quality",
+   "title": "Quality of a yes/no model",
+   "kind": "calculation",
+   "description": "Accuracy, precision, recall and F1 from a confusion matrix.",
+   "keywords": [
+    "confusion matrix",
+    "precision and recall",
+    "f1 score",
+    "model accuracy",
+    "false positives",
+    "false negatives",
+    "classifier"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B9"
+   ],
+   "function": "systems:model_quality",
+   "framework_sensitive": false,
+   "related": [
+    "systems.ai"
+   ],
+   "pitfalls": [
+    "With rare events such as fraud, high accuracy can hide a useless model."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "true_positive",
+     "false_positive",
+     "false_negative",
+     "true_negative"
+    ],
+    "properties": {
+     "true_positive": {
+      "type": "number",
+      "minimum": 0
+     },
+     "false_positive": {
+      "type": "number",
+      "minimum": 0
+     },
+     "false_negative": {
+      "type": "number",
+      "minimum": 0
+     },
+     "true_negative": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "systems.investment_return",
+   "title": "Return on an IT investment",
+   "kind": "calculation",
+   "description": "Total cost of ownership, ROI, payback and NPV.",
+   "keywords": [
+    "it roi",
+    "return on it investment",
+    "total cost of ownership",
+    "tco",
+    "value of it",
+    "software investment payback"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B7"
+   ],
+   "function": "systems:investment_return",
+   "framework_sensitive": false,
+   "related": [
+    "systems.governance",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "Count training, support, migration and exit costs, not only the licence."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "costs",
+     "benefits"
+    ],
+    "properties": {
+     "costs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Time 0 first, then each year"
+     },
+     "benefits": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Same periods as costs"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "systems.availability",
+   "title": "System availability and downtime",
+   "kind": "calculation",
+   "description": "Uptime of parts in a chain, with spare copies.",
+   "keywords": [
+    "uptime",
+    "downtime",
+    "service level",
+    "sla 99.9",
+    "mean time between failures",
+    "mtbf",
+    "mttr",
+    "redundancy",
+    "failover"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B2",
+    "CAF-3.C1"
+   ],
+   "function": "systems:availability",
+   "framework_sensitive": false,
+   "related": [
+    "systems.it_risk"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "parts"
+    ],
+    "properties": {
+     "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "availability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "hours_between_failures": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Average running time"
+        },
+        "hours_to_repair": {
+         "type": "number",
+         "minimum": 0
+        },
+        "copies": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 20
+        }
+       }
+      }
+     },
+     "hours_in_period": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default 8,760, one year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "security.loss_expectancy",
+   "title": "Yearly loss from a risk and value of a control",
+   "kind": "calculation",
+   "description": "Single loss, annual loss expectancy and whether a control pays.",
+   "keywords": [
+    "annualized loss expectancy",
+    "annual loss expectancy",
+    "ale",
+    "single loss expectancy",
+    "exposure factor",
+    "cost benefit of security control",
+    "quantify cyber risk"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.C2",
+    "CAF-3.C4"
+   ],
+   "function": "systems:loss_expectancy",
+   "framework_sensitive": false,
+   "related": [
+    "security.management",
+    "risk.management"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "asset_value",
+     "exposure_percent",
+     "times_a_year"
+    ],
+    "properties": {
+     "asset_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "exposure_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Share of value lost in one event"
+     },
+     "times_a_year": {
+      "type": "number",
+      "minimum": 0,
+      "description": "0.1 for once in ten years"
+     },
+     "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "yearly_cost"
+      ],
+      "properties": {
+       "yearly_cost": {
+        "type": "number",
+        "minimum": 0
+       },
+       "exposure_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "With the control"
+       },
+       "times_a_year": {
+        "type": "number",
+        "minimum": 0,
+        "description": "With the control"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "data.types_sources",
+   "title": "Types and sources of data",
+   "kind": "concept",
+   "description": "Structured, unstructured, internal, external and quality.",
+   "keywords": [
+    "structured data",
+    "unstructured data",
+    "semi-structured",
+    "qualitative and quantitative",
+    "primary data source",
+    "internal and external data",
+    "data quality",
+    "metadata",
+    "nominal ordinal interval ratio"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A1"
+   ],
+   "related": [
+    "data.governance",
+    "stats.sampling"
+   ],
+   "content": [
+    "Structured: fixed fields, such as a ledger. Semi-structured: tags, such as XML or JSON. Unstructured: text, images, sound.",
+    "Quantitative data is numbers, discrete or continuous. Qualitative is categories, nominal or ordered.",
+    "Internal: accounting, sales, staff and machine records. External: market, government, social media and bought data.",
+    "Primary data is collected for this purpose. Secondary data already exists, so check why and how it was made.",
+    "Good data is accurate, complete, timely, consistent, valid and unique."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "data.governance",
+   "title": "Data governance, protection and ethics",
+   "kind": "concept",
+   "description": "Who owns data, how it is classified, stored, kept safe and used fairly.",
+   "keywords": [
+    "data governance",
+    "data classification",
+    "data owner",
+    "data steward",
+    "data retention",
+    "privacy",
+    "personal data",
+    "data ethics",
+    "consent",
+    "gdpr",
+    "ccpa",
+    "data storage",
+    "encryption"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A2"
+   ],
+   "related": [
+    "security.management",
+    "data.types_sources"
+   ],
+   "content": [
+    "Governance sets owners, stewards, standards and rules for data through its life: create, store, use, share, archive, destroy.",
+    "Classify by harm if lost: public, internal, confidential, restricted. The class decides access, encryption and storage.",
+    "Protect data at rest, in transit and in use: least access, encryption, backups kept apart, logs, safe disposal.",
+    "Ethics: a fair purpose, consent, only the data needed, openness, no unfair bias, and care when joining data sets.",
+    "Privacy law differs by place: GDPR in the EU; in the US there is no single general federal law, but state laws such as California's CCPA and rules by sector such as HIPAA and GLBA."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "data.analytics",
+   "title": "Stages and types of data analytics",
+   "kind": "concept",
+   "description": "From question to decision.",
+   "keywords": [
+    "data analytics stages",
+    "descriptive analytics",
+    "diagnostic analytics",
+    "predictive analytics",
+    "prescriptive analytics",
+    "data cleaning",
+    "data visualisation",
+    "analytics process",
+    "dashboard"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A3"
+   ],
+   "related": [
+    "data.big_data",
+    "stats.relationships",
+    "audit.data_tests"
+   ],
+   "content": [
+    "Stages: define the question, collect, clean and prepare, explore, model or analyse, check, explain and act.",
+    "Descriptive: what happened. Diagnostic: why. Predictive: what is likely. Prescriptive: what to do.",
+    "Cleaning finds missing, duplicate, wrong and odd values. Record each change, and do not remove outliers without a reason.",
+    "Choose charts by purpose: lines for time, bars to compare, scatter for relationships. Start value axes of bars at zero.",
+    "Correlation is not cause. Test a model on data it has not seen."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "data.big_data",
+   "title": "Big Data",
+   "kind": "concept",
+   "description": "The Vs, uses, tools and problems of very large data.",
+   "keywords": [
+    "big data",
+    "volume velocity variety",
+    "veracity",
+    "hadoop",
+    "data lake",
+    "streaming data",
+    "internet of things data"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A4"
+   ],
+   "related": [
+    "data.analytics",
+    "data.databases"
+   ],
+   "content": [
+    "Volume, velocity and variety, often with veracity (trust) and value.",
+    "It is stored and worked on across many machines, often in a data lake that keeps raw data until needed.",
+    "Uses: fraud detection, prices, forecasts, customer offers, testing all transactions in an audit.",
+    "Problems: quality, privacy, cost, skills, security, and patterns that are only chance."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "data.databases",
+   "title": "Databases, warehouses and ETL",
+   "kind": "concept",
+   "description": "Keys, relationships, normal forms and moving data for analysis.",
+   "keywords": [
+    "relational database",
+    "data warehouse",
+    "etl",
+    "extract transform load",
+    "foreign key",
+    "referential integrity",
+    "entity relationship diagram",
+    "data mart",
+    "star schema",
+    "sql",
+    "oltp olap",
+    "denormalisation"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A5"
+   ],
+   "related": [
+    "data.normal_form",
+    "data.dbms"
+   ],
+   "content": [
+    "Relational tables join through keys. A primary key identifies a row, a foreign key points to another table. Referential integrity means that the row pointed to exists.",
+    "Normal forms remove repeated data: 1NF single values, 2NF no field depends on part of a key, 3NF no field depends on another non-key field. This avoids errors when adding, changing or deleting.",
+    "SQL reads and changes tables: SELECT ... FROM ... JOIN ... WHERE ... GROUP BY.",
+    "A warehouse keeps cleaned history from many systems for reports. A data mart serves one department.",
+    "ETL: extract from sources, transform (clean, match, convert), load. In ELT the data is loaded first. Check record counts and control totals at each step.",
+    "Daily systems (OLTP) are normalised for safe changes. Reporting (OLAP) often uses a star schema for speed."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "data.dbms",
+   "title": "Types of database management systems",
+   "kind": "concept",
+   "description": "What a DBMS does, and relational, NoSQL and other types.",
+   "keywords": [
+    "dbms",
+    "database management system",
+    "nosql",
+    "hierarchical database",
+    "network database",
+    "object-oriented database",
+    "acid",
+    "document database",
+    "graph database",
+    "database administrator"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.A6"
+   ],
+   "related": [
+    "data.databases"
+   ],
+   "content": [
+    "A DBMS stores data once, controls access, handles many users, keeps integrity, and backs up and recovers.",
+    "Types: hierarchical (tree), network, relational (tables and SQL), object-oriented, and NoSQL (key-value, document, column, graph).",
+    "Relational fits accounting: transactions are atomic, consistent, isolated and durable (ACID).",
+    "NoSQL fits large or changing data and may accept short delays before all copies agree.",
+    "Risks: too many rights for administrators, direct changes to data, weak logs, one point of failure."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.architecture",
+   "title": "IT architecture and system components",
+   "kind": "concept",
+   "description": "Hardware, software, networks, people, and how they fit together.",
+   "keywords": [
+    "it architecture",
+    "enterprise architecture",
+    "client server",
+    "three-tier",
+    "network topology",
+    "operating system",
+    "components of information system",
+    "middleware",
+    "api",
+    "lan wan"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B1",
+    "CAF-3.B2"
+   ],
+   "related": [
+    "systems.cloud",
+    "systems.availability",
+    "business.information_systems"
+   ],
+   "content": [
+    "Components: hardware, software (system and application), data, networks, procedures and people.",
+    "Layers: business, data, application and technology. Architecture makes them fit the strategy and each other.",
+    "Patterns: one large system, client-server, three tiers (screen, logic, data), services joined by APIs.",
+    "Networks: local or wide area, wired or wireless, protected by firewalls and split into zones.",
+    "Judge a design by fit, cost, speed, room to grow, availability, security and ease of change."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.applying_ict",
+   "title": "Choosing and introducing systems",
+   "kind": "concept",
+   "description": "Matching ICT to business needs, and the project stages.",
+   "keywords": [
+    "system development life cycle",
+    "sdlc",
+    "agile",
+    "waterfall",
+    "feasibility study",
+    "system implementation",
+    "parallel running",
+    "pilot changeover",
+    "user acceptance testing",
+    "selecting software",
+    "automation",
+    "rpa"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B3"
+   ],
+   "related": [
+    "systems.erp",
+    "systems.investment_return"
+   ],
+   "content": [
+    "Start from the problem and the process. Fix a poor process before automating it.",
+    "Choose between ready-made, tailored and cloud software by fit, total cost, time, support and control.",
+    "Life cycle: plan and feasibility, requirements, design, build, test, change over, maintain. Waterfall does it once, agile in short rounds.",
+    "Changeover: direct (cheap, risky), parallel (safe, costly), phased, or pilot.",
+    "Main reasons for failure: unclear needs, weak sponsorship, bad data migration, little training, scope growth. Review benefits afterwards."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.controls",
+   "title": "General and application IT controls",
+   "kind": "concept",
+   "description": "The two levels of IT control and judging whether they are enough.",
+   "keywords": [
+    "general it controls",
+    "itgc",
+    "application controls",
+    "access controls",
+    "change management controls",
+    "input controls",
+    "segregation of duties in it",
+    "cia triad",
+    "confidentiality integrity availability",
+    "control deficiency",
+    "adequacy of controls",
+    "validation checks"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B4",
+    "CAF-3.C3",
+    "CAF-8.Cg2"
+   ],
+   "related": [
+    "audit.internal_control",
+    "systems.governance",
+    "security.management"
+   ],
+   "content": [
+    "General controls support all systems: access, change management, development, operations, backup and recovery.",
+    "Application controls sit in one process: input checks (format, range, sequence, check digit, duplicate), processing checks (control totals, matching), output checks (review, distribution).",
+    "If general controls fail, automatic application controls cannot be trusted for the whole period.",
+    "All serve confidentiality, integrity and availability (CIA).",
+    "Judge a control in two steps. Design: would it prevent or detect the error if it worked? Operation: did it work all period, by the right person, with evidence?",
+    "Common gaps: shared or leaver accounts, developers with access to live systems, untested backups, changes without approval. Look for a second control that makes up for the gap, then report."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.erp",
+   "title": "ERP systems",
+   "kind": "concept",
+   "description": "One system and database for all functions.",
+   "keywords": [
+    "erp",
+    "enterprise resource planning",
+    "sap",
+    "oracle",
+    "erp modules",
+    "integrated system",
+    "erp implementation",
+    "erp benefits"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B5"
+   ],
+   "related": [
+    "systems.controls",
+    "systems.applying_ict"
+   ],
+   "content": [
+    "Modules for finance, purchasing, stock, production, sales, staff and customers share one database.",
+    "Core features: data entered once, automatic postings, workflow approvals, reports at once, roles for access.",
+    "Benefits: consistent data, faster close, better control. Costs: price, long projects, changes to working habits, reliance on one supplier.",
+    "Controls to check: role conflicts, settings such as three-way match limits, links to other systems, access of super users.",
+    "Changing standard software makes later updates hard. Prefer to change the process."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.cloud",
+   "title": "Cloud computing",
+   "kind": "concept",
+   "description": "Service and deployment models, benefits, risks and shared responsibility.",
+   "keywords": [
+    "cloud computing",
+    "saas",
+    "paas",
+    "iaas",
+    "public cloud",
+    "private cloud",
+    "hybrid cloud",
+    "shared responsibility",
+    "cloud risks",
+    "soc 2 report",
+    "soc 1 report",
+    "infrastructure as a service",
+    "software as a service",
+    "platform as a service"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "NIST SP 800-145"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B6"
+   ],
+   "related": [
+    "systems.architecture",
+    "systems.controls"
+   ],
+   "content": [
+    "Five features: self-service, access over a network, pooled resources, quick growth and measured use.",
+    "Services: IaaS (machines), PaaS (platform to build on), SaaS (ready software). The provider runs more as you move from IaaS to SaaS.",
+    "Deployment: public, private, community, hybrid.",
+    "The customer always stays responsible for its data, users and access, whatever the provider runs.",
+    "Risks: lock-in, outages, place of data, shared systems, wrong settings, rising cost. Agree service levels, audit rights, data return and exit.",
+    "Assurance on the provider: a SOC 1 report covers controls that matter for financial reporting, SOC 2 security and related criteria. Type 2 also tests operation over a period."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.governance",
+   "title": "IT governance and COBIT",
+   "kind": "concept",
+   "description": "Directing IT so that it gives value and keeps risk in check.",
+   "keywords": [
+    "it governance",
+    "cobit",
+    "itil",
+    "iso 38500",
+    "it strategy alignment",
+    "it steering committee",
+    "governance framework",
+    "governance versus management"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "COBIT 2019 (ISACA)"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B7"
+   ],
+   "related": [
+    "systems.investment_return",
+    "systems.controls"
+   ],
+   "content": [
+    "Governance belongs to the board: evaluate, direct, monitor. Management plans, builds, runs and checks.",
+    "Goals: fit with strategy, value, managed risk and resources, measured results.",
+    "COBIT 2019 has 40 objectives in five groups: Evaluate, Direct and Monitor (EDM); Align, Plan and Organise (APO); Build, Acquire and Implement (BAI); Deliver, Service and Support (DSS); Monitor, Evaluate and Assess (MEA).",
+    "It also covers the parts of a governance system (processes, structures, policies, information, culture, skills, services) and design factors to fit it to the organisation.",
+    "ITIL gives practices for IT services, ISO/IEC 38500 principles for boards.",
+    "Measure value with total cost of ownership, ROI, NPV, service levels and benefits reviews."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.emerging_technology",
+   "title": "Emerging technology and digital disruption",
+   "kind": "concept",
+   "description": "Blockchain, IoT, robots, 3D printing, 5G and their effects.",
+   "keywords": [
+    "emerging technologies",
+    "blockchain",
+    "distributed ledger",
+    "smart contract",
+    "internet of things",
+    "robotic process automation",
+    "virtual reality",
+    "5g",
+    "quantum computing",
+    "digital disruption",
+    "cryptocurrency technology",
+    "fintech"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B8",
+    "CAF-3.B10"
+   ],
+   "related": [
+    "strategy.disruption",
+    "systems.ai"
+   ],
+   "content": [
+    "Blockchain: a shared record in linked blocks that is hard to change. Good when many parties do not trust one keeper. It does not prove that what was entered is true.",
+    "Internet of Things: sensors that send data. Uses: stock, maintenance, energy. Risk: weak security.",
+    "Software robots do steps with fixed rules. They repeat errors fast, so control their access and changes.",
+    "Others: 3D printing, augmented reality, drones, 5G, edge and quantum computing (a threat to today's encryption).",
+    "Effects: new rivals and models such as platforms and subscriptions, fewer routine jobs, demand for data skills.",
+    "For accountants: less recording, more analysis, advice and assurance over systems. Test an idea small, measure, then grow or stop."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.ai",
+   "title": "AI, machine learning and deep learning",
+   "kind": "concept",
+   "description": "What they are, how they learn, uses and risks.",
+   "keywords": [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "neural network",
+    "supervised learning",
+    "unsupervised learning",
+    "reinforcement learning",
+    "generative ai",
+    "large language model",
+    "ai bias",
+    "hallucination",
+    "ai governance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard information systems practice"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.B9"
+   ],
+   "related": [
+    "data.model_quality",
+    "data.analytics"
+   ],
+   "content": [
+    "AI is the wide field. Machine learning finds patterns from data. Deep learning uses many-layered neural networks and is one kind of machine learning.",
+    "Supervised: learns from labelled examples (credit risk). Unsupervised: finds groups or odd items (unusual entries). Reinforcement: learns from rewards.",
+    "Generative AI makes text, images or code. It can state false things with confidence, so check its work.",
+    "Risks: bias in data, no clear reasons, overfitting, privacy, changes over time, over-reliance.",
+    "Controls: an owner for each model, good data, testing on new data, human review of important decisions, monitoring, records. The NIST AI risk framework uses govern, map, measure, manage; ISO/IEC 42001 is a management standard."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "systems.it_risk",
+   "title": "IT risks and using ICT to manage risk",
+   "kind": "concept",
+   "description": "Kinds of IT risk, continuity, and tools that monitor risk.",
+   "keywords": [
+    "it risk",
+    "technology risk",
+    "disaster recovery",
+    "business continuity",
+    "recovery time objective",
+    "rpo",
+    "rto",
+    "third-party risk",
+    "iso 27005",
+    "key risk indicators",
+    "continuous monitoring",
+    "grc software",
+    "backup strategy"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISO/IEC 27005; ISO 22301"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.C1",
+    "CAF-3.C4"
+   ],
+   "related": [
+    "risk.management",
+    "security.loss_expectancy",
+    "security.management"
+   ],
+   "content": [
+    "Kinds: security, availability, wrong data, failed projects, old systems, suppliers, breaking laws, loss of key staff.",
+    "ISO/IEC 27005 cycle: set context, identify, analyse, evaluate, treat, then accept, communicate and review.",
+    "Continuity: a business impact analysis sets the recovery time (how long you can be down, RTO) and recovery point (how much data you can lose, RPO). Backups must be at least as frequent as the recovery point, and tested.",
+    "Sites: hot (ready at once, costly), warm, cold.",
+    "ICT helps manage risk: central risk registers, dashboards of key indicators, continuous checks on all transactions, scenario models, alerts, audit trails."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "security.management",
+   "title": "Information and cyber security",
+   "kind": "concept",
+   "description": "ISO 27001, threats, layers of defence and response.",
+   "keywords": [
+    "cyber security",
+    "information security",
+    "iso 27001",
+    "iso 27002",
+    "isms",
+    "phishing",
+    "ransomware",
+    "malware",
+    "multi-factor authentication",
+    "firewall",
+    "zero trust",
+    "incident response",
+    "nist cybersecurity framework",
+    "penetration test",
+    "social engineering",
+    "hackers",
+    "fake emails"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISO/IEC 27001:2022; ISO/IEC 27002:2022; NIST CSF 2.0"
+    }
+   ],
+   "syllabus": [
+    "CAF-3.C2"
+   ],
+   "related": [
+    "systems.it_risk",
+    "security.loss_expectancy",
+    "systems.controls"
+   ],
+   "content": [
+    "ISO/IEC 27001 sets requirements for an information security management system: context, leadership, risk assessment, treatment, operation, review, improvement. Organisations can be certified.",
+    "The 2022 edition lists 93 controls in four themes: organisational, people, physical, technological. ISO/IEC 27002 explains how to apply them.",
+    "NIST Cybersecurity Framework 2.0: govern, identify, protect, detect, respond, recover.",
+    "Threats: phishing, ransomware, stolen passwords, insiders, suppliers, denial of service, unpatched systems.",
+    "Defence in layers: training, multi-factor login, least access, patches, network zones, encryption, monitoring, offline backups, testing.",
+    "Response: prepare, detect, contain, remove, recover, learn. Know the legal deadlines for reporting a breach before one happens."
+   ],
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,2657 @@
+{
+ "about": "Hand-worked problems for CAF-2 (taxation). US federal law for 2024 to 2026, plus general VAT method.",
+ "cases": [
+  {
+   "id": "CAF-2-001",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Single, 2024, taxable income $90,000. Find the tax from the IRS table.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 90000
+   },
+   "expected": {
+    "tax": 14859,
+    "marginal_rate_percent": 22
+   }
+  },
+  {
+   "id": "CAF-2-002",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Same facts, exact bracket formula.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 90000,
+    "exact": true
+   },
+   "expected": {
+    "tax": 14853
+   }
+  },
+  {
+   "id": "CAF-2-003",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Married filing jointly, 2025, taxable income $250,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "married_joint",
+    "taxable_income": 250000
+   },
+   "expected": {
+    "tax": 45694,
+    "marginal_rate_percent": 24
+   }
+  },
+  {
+   "id": "CAF-2-004",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Head of household, 2026, taxable income $300,000.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "head_of_household",
+    "taxable_income": 300000
+   },
+   "expected": {
+    "tax": 71961
+   }
+  },
+  {
+   "id": "CAF-2-005",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Single, 2024, taxable income $60,000 including $10,000 long-term gain and $2,000 qualified dividends.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 60000,
+    "long_term_gain": 10000,
+    "qualified_dividends": 2000
+   },
+   "expected": {
+    "tax": 7419,
+    "at_15": 12000,
+    "at_0": 0
+   }
+  },
+  {
+   "id": "CAF-2-006",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Single, 2024, taxable income $200,000 with a $50,000 gain, $20,000 of it from building depreciation. The 24% ordinary rate beats 25%.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 200000,
+    "long_term_gain": 50000,
+    "unrecaptured_section_1250_gain": 20000
+   },
+   "expected": {
+    "tax": 38343,
+    "at_25": 0
+   }
+  },
+  {
+   "id": "CAF-2-007",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "problem": "Single, 2024, taxable income $400,000 with a $100,000 gain, $40,000 of it from building depreciation.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 400000,
+    "long_term_gain": 100000,
+    "unrecaptured_section_1250_gain": 40000
+   },
+   "expected": {
+    "tax": 94375,
+    "at_25": 40000,
+    "at_15": 60000
+   }
+  },
+  {
+   "id": "CAF-2-008",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "tag": "edge",
+   "problem": "Single, 2024, no taxable income.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 0
+   },
+   "expected": {
+    "tax": 0,
+    "effective_rate_percent": 0
+   }
+  },
+  {
+   "id": "CAF-2-009",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "tag": "edge",
+   "problem": "Single, 2024, $30,000 all from qualified dividends: inside the 0% band.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 30000,
+    "qualified_dividends": 30000
+   },
+   "expected": {
+    "tax": 0,
+    "at_0": 30000
+   }
+  },
+  {
+   "id": "CAF-2-010",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "tag": "edge",
+   "problem": "A 2019 return: that year is not stored.",
+   "inputs": {
+    "tax_year": 2019,
+    "filing_status": "single",
+    "taxable_income": 50000
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-2-011",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.income_tax",
+   "tag": "edge",
+   "problem": "Special gains larger than the total gain.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 50000,
+    "long_term_gain": 1000,
+    "collectibles_gain": 2000
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-2-012",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.alternative_minimum_tax",
+   "problem": "Single, 2024, taxable income $150,000 after the $14,600 standard deduction. Stock options with a $200,000 spread were exercised.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxable_income": 150000,
+    "deduction_added_back": 14600,
+    "other_adjustments": 200000
+   },
+   "expected": {
+    "amt": 44397,
+    "amt_base": 278900,
+    "regular_tax": 29043
+   }
+  },
+  {
+   "id": "CAF-2-013",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.alternative_minimum_tax",
+   "problem": "Single, 2026, taxable income $600,000: the exemption is partly lost at the new 50% rate.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "taxable_income": 600000,
+    "deduction_added_back": 16100
+   },
+   "expected": {
+    "amt": 0,
+    "exemption": 32050,
+    "tentative_minimum_tax": 158644
+   }
+  },
+  {
+   "id": "CAF-2-014",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "problem": "Married couple, 2024, both over 65 and one blind.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "aged_or_blind_count": 3
+   },
+   "expected": {
+    "standard_deduction": 33850
+   }
+  },
+  {
+   "id": "CAF-2-015",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "problem": "Dependent student, single, 2025, earned $4,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "claimed_as_dependent": true,
+    "earned_income": 4000
+   },
+   "expected": {
+    "standard_deduction": 4450
+   }
+  },
+  {
+   "id": "CAF-2-016",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "tag": "edge",
+   "problem": "Dependent with no earnings, 2024.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "claimed_as_dependent": true,
+    "earned_income": 0
+   },
+   "expected": {
+    "standard_deduction": 1300
+   }
+  },
+  {
+   "id": "CAF-2-017",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "tag": "edge",
+   "problem": "Married filing separately, spouse itemizes.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_separate",
+    "spouse_itemizes": true
+   },
+   "expected": {
+    "standard_deduction": 0
+   }
+  },
+  {
+   "id": "CAF-2-018",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "tag": "edge",
+   "problem": "Dependent, earnings not given.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "claimed_as_dependent": true
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-019",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.standard_deduction",
+   "problem": "Head of household, 2026.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "head_of_household"
+   },
+   "expected": {
+    "standard_deduction": 24150
+   }
+  },
+  {
+   "id": "CAF-2-020",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.itemized_deductions",
+   "problem": "Joint, 2024, AGI $100,000: medical $12,000, state tax $8,000, property tax $6,000, mortgage interest $9,000, cash gifts $5,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "adjusted_gross_income": 100000,
+    "medical": 12000,
+    "state_income_or_sales_tax": 8000,
+    "property_tax": 6000,
+    "mortgage_interest": 9000,
+    "cash_charity": 5000
+   },
+   "expected": {
+    "itemized_deductions": 28500,
+    "medical": 4500,
+    "taxes": 10000,
+    "better": "standard deduction"
+   }
+  },
+  {
+   "id": "CAF-2-021",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.itemized_deductions",
+   "problem": "Single, 2025, AGI $550,000: state taxes $60,000, mortgage interest $20,000. The higher cap is phased down.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "adjusted_gross_income": 550000,
+    "state_income_or_sales_tax": 60000,
+    "mortgage_interest": 20000
+   },
+   "expected": {
+    "taxes": 25000,
+    "itemized_deductions": 45000,
+    "better": "itemize"
+   }
+  },
+  {
+   "id": "CAF-2-022",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.itemized_deductions",
+   "problem": "Joint, 2026, AGI $200,000: state taxes $30,000, interest $15,000, cash gifts $10,000. Only gifts above 0.5% of AGI count.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "married_joint",
+    "adjusted_gross_income": 200000,
+    "state_income_or_sales_tax": 30000,
+    "mortgage_interest": 15000,
+    "cash_charity": 10000
+   },
+   "expected": {
+    "charity": 9000,
+    "itemized_deductions": 54000
+   }
+  },
+  {
+   "id": "CAF-2-023",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.itemized_deductions",
+   "tag": "edge",
+   "problem": "Single, 2024, AGI $50,000, cash gifts $40,000: limited to 60% of AGI.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "adjusted_gross_income": 50000,
+    "cash_charity": 40000
+   },
+   "expected": {
+    "charity": 30000,
+    "charity_carried_forward": 10000
+   }
+  },
+  {
+   "id": "CAF-2-024",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.social_security_benefits",
+   "problem": "Single, benefits $20,000, other income $30,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "benefits": 20000,
+    "other_income": 30000
+   },
+   "expected": {
+    "taxable_benefits": 9600,
+    "combined_income": 40000
+   }
+  },
+  {
+   "id": "CAF-2-025",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.social_security_benefits",
+   "tag": "edge",
+   "problem": "Joint, benefits $24,000, other income $20,000: exactly at the base amount.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "benefits": 24000,
+    "other_income": 20000
+   },
+   "expected": {
+    "taxable_benefits": 0
+   }
+  },
+  {
+   "id": "CAF-2-026",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.social_security_benefits",
+   "tag": "edge",
+   "problem": "Married filing separately and living together, benefits $10,000, other income $5,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_separate",
+    "benefits": 10000,
+    "other_income": 5000
+   },
+   "expected": {
+    "taxable_benefits": 8500
+   }
+  },
+  {
+   "id": "CAF-2-027",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.social_security_benefits",
+   "problem": "Single, benefits $20,000, other income $100,000: the 85% ceiling applies.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "benefits": 20000,
+    "other_income": 100000
+   },
+   "expected": {
+    "taxable_benefits": 17000
+   }
+  },
+  {
+   "id": "CAF-2-028",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.self_employment_tax",
+   "problem": "Net profit of $80,000 in 2024.",
+   "inputs": {
+    "tax_year": 2024,
+    "net_profit": 80000
+   },
+   "expected": {
+    "self_employment_tax": 11304,
+    "deductible_half": 5652,
+    "net_earnings": 73880
+   }
+  },
+  {
+   "id": "CAF-2-029",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.self_employment_tax",
+   "problem": "Net profit $100,000 in 2025 with $150,000 of wages.",
+   "inputs": {
+    "tax_year": 2025,
+    "net_profit": 100000,
+    "social_security_wages": 150000
+   },
+   "expected": {
+    "self_employment_tax": 5914,
+    "deductible_half": 2957
+   }
+  },
+  {
+   "id": "CAF-2-030",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.self_employment_tax",
+   "tag": "edge",
+   "problem": "Net profit of $400 is under the limit after the 92.35% step.",
+   "inputs": {
+    "tax_year": 2024,
+    "net_profit": 400
+   },
+   "expected": {
+    "self_employment_tax": 0
+   }
+  },
+  {
+   "id": "CAF-2-031",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.sole_trader",
+   "problem": "2026 trader: receipts $50,000, supplies $5,000, meals $2,000, 200 sq ft home office, 5,000 business miles before July and 4,000 after.",
+   "inputs": {
+    "tax_year": 2026,
+    "business": {
+     "gross_receipts": 50000,
+     "expenses": {
+      "supplies": 5000
+     },
+     "meals": 2000,
+     "home_office": {
+      "square_feet": 200
+     },
+     "vehicle": {
+      "business_miles": 5000,
+      "business_miles_second_half": 4000
+     }
+    }
+   },
+   "expected": {
+    "net_profit": 36335,
+    "home_office": 1000,
+    "expenses": 12665
+   }
+  },
+  {
+   "id": "CAF-2-032",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.sole_trader",
+   "tag": "edge",
+   "problem": "Same trader, but the miles are not split by half-year.",
+   "inputs": {
+    "tax_year": 2026,
+    "business": {
+     "gross_receipts": 50000,
+     "expenses": {
+      "supplies": 5000
+     },
+     "meals": 2000,
+     "home_office": {
+      "square_feet": 200
+     },
+     "vehicle": {
+      "business_miles": 9000
+     }
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-033",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.sole_trader",
+   "tag": "edge",
+   "problem": "Home office by actual cost: 150 of 1,500 sq ft, home costs $12,000, receipts $8,000, expenses $7,500. The deduction cannot create a loss.",
+   "inputs": {
+    "tax_year": 2024,
+    "business": {
+     "gross_receipts": 8000,
+     "expenses": {
+      "materials": 7500
+     },
+     "home_office": {
+      "square_feet": 150,
+      "home_square_feet": 1500,
+      "actual_costs": 12000
+     }
+    }
+   },
+   "expected": {
+    "home_office": 500,
+    "home_office_carried_forward": 700,
+    "net_profit": 0
+   }
+  },
+  {
+   "id": "CAF-2-034",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "problem": "Single, 2024, business income $100,000, taxable income before the deduction $120,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 100000
+     }
+    ],
+    "taxable_income_before_deduction": 120000
+   },
+   "expected": {
+    "deduction": 20000
+   }
+  },
+  {
+   "id": "CAF-2-035",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "problem": "Joint, 2024, taxable income $600,000, business income $300,000, wages paid $80,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "businesses": [
+     {
+      "qbi": 300000,
+      "w2_wages": 80000
+     }
+    ],
+    "taxable_income_before_deduction": 600000
+   },
+   "expected": {
+    "deduction": 40000
+   }
+  },
+  {
+   "id": "CAF-2-036",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "problem": "Single, 2024, taxable income $211,950: 40% into the phase-in range. Income $100,000, wages $20,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 100000,
+      "w2_wages": 20000
+     }
+    ],
+    "taxable_income_before_deduction": 211950
+   },
+   "expected": {
+    "deduction": 16000
+   }
+  },
+  {
+   "id": "CAF-2-037",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "problem": "Same figures for a law firm.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 100000,
+      "w2_wages": 20000,
+      "specified_service": true
+     }
+    ],
+    "taxable_income_before_deduction": 211950
+   },
+   "expected": {
+    "deduction": 9600
+   }
+  },
+  {
+   "id": "CAF-2-038",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "tag": "edge",
+   "problem": "A doctor above the range gets nothing.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 100000,
+      "w2_wages": 90000,
+      "specified_service": true
+     }
+    ],
+    "taxable_income_before_deduction": 300000
+   },
+   "expected": {
+    "deduction": 0
+   }
+  },
+  {
+   "id": "CAF-2-039",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "problem": "One business made $50,000 and another lost $20,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 50000
+     },
+     {
+      "qbi": -20000
+     }
+    ],
+    "taxable_income_before_deduction": 100000
+   },
+   "expected": {
+    "deduction": 6000
+   }
+  },
+  {
+   "id": "CAF-2-040",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "tag": "edge",
+   "problem": "Losses are larger than profits.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 5000
+     },
+     {
+      "qbi": -20000
+     }
+    ],
+    "taxable_income_before_deduction": 100000
+   },
+   "expected": {
+    "deduction": 0,
+    "loss_carried_forward": 15000
+   }
+  },
+  {
+   "id": "CAF-2-041",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.qualified_business_income",
+   "tag": "edge",
+   "problem": "2026: business income of $1,500 gets the new $400 minimum.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "businesses": [
+     {
+      "qbi": 1500
+     }
+    ],
+    "taxable_income_before_deduction": 50000
+   },
+   "expected": {
+    "deduction": 400
+   }
+  },
+  {
+   "id": "CAF-2-042",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.capital_gains",
+   "problem": "Single: short-term loss $8,000 and long-term gain $3,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "term": "short",
+      "proceeds": 2000,
+      "cost_basis": 10000
+     },
+     {
+      "term": "long",
+      "proceeds": 13000,
+      "cost_basis": 10000
+     }
+    ]
+   },
+   "expected": {
+    "on_the_return": -3000,
+    "short_term_carried_forward": 2000,
+    "long_term_carried_forward": 0
+   }
+  },
+  {
+   "id": "CAF-2-043",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.capital_gains",
+   "problem": "Long-term gain $10,000 and short-term loss $4,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "term": "long",
+      "proceeds": 30000,
+      "cost_basis": 20000
+     },
+     {
+      "term": "short",
+      "proceeds": 6000,
+      "cost_basis": 10000
+     }
+    ]
+   },
+   "expected": {
+    "on_the_return": 6000,
+    "gain_taxed_at_low_rates": 6000
+   }
+  },
+  {
+   "id": "CAF-2-044",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.capital_gains",
+   "tag": "edge",
+   "problem": "Bought 5 May 2023 and sold 5 May 2024: exactly one year is short term.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "acquired": "2023-05-05",
+      "sold": "2024-05-05",
+      "proceeds": 5000,
+      "cost_basis": 4000
+     }
+    ]
+   },
+   "expected": {
+    "net_short_term": 1000,
+    "net_long_term": 0
+   }
+  },
+  {
+   "id": "CAF-2-045",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.capital_gains",
+   "tag": "edge",
+   "problem": "Sold one day later: long term.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "acquired": "2023-05-05",
+      "sold": "2024-05-06",
+      "proceeds": 5000,
+      "cost_basis": 4000
+     }
+    ]
+   },
+   "expected": {
+    "net_short_term": 0,
+    "net_long_term": 1000
+   }
+  },
+  {
+   "id": "CAF-2-046",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.capital_gains",
+   "problem": "Loss of $1,000, of which $400 is disallowed as a wash sale.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "term": "short",
+      "proceeds": 4000,
+      "cost_basis": 5000,
+      "wash_sale_loss_disallowed": 400
+     }
+    ]
+   },
+   "expected": {
+    "on_the_return": -600
+   }
+  },
+  {
+   "id": "CAF-2-047",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.capital_gains",
+   "tag": "edge",
+   "problem": "A wash sale marked on a sale that made a gain.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "term": "short",
+      "proceeds": 6000,
+      "cost_basis": 5000,
+      "wash_sale_loss_disallowed": 400
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-2-048",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.capital_gains",
+   "tag": "edge",
+   "problem": "Loss of $10,000 (long term) in a year when income less deductions was -$1,000 after the $3,000 loss: only $2,000 was used.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "sales": [
+     {
+      "term": "long",
+      "proceeds": 0,
+      "cost_basis": 10000
+     }
+    ],
+    "taxable_income_before_floor": -1000
+   },
+   "expected": {
+    "long_term_carried_forward": 8000
+   }
+  },
+  {
+   "id": "CAF-2-049",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.child_tax_credit",
+   "problem": "Joint, 2024, two children under 17, AGI $90,000, tax $3,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "qualifying_children": 2,
+    "adjusted_gross_income": 90000,
+    "tax_after_other_credits": 3000,
+    "earned_income": 90000
+   },
+   "expected": {
+    "credit_against_tax": 3000,
+    "refundable_credit": 1000
+   }
+  },
+  {
+   "id": "CAF-2-050",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.child_tax_credit",
+   "tag": "edge",
+   "problem": "Single, 2025, one child, AGI $220,500: part of a thousand counts as a full thousand.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "qualifying_children": 1,
+    "adjusted_gross_income": 220500,
+    "tax_after_other_credits": 40000,
+    "earned_income": 220500
+   },
+   "expected": {
+    "credit_against_tax": 1150,
+    "refundable_credit": 0
+   }
+  },
+  {
+   "id": "CAF-2-051",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.child_tax_credit",
+   "problem": "Single, 2024, three children, earned $10,000, no tax.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "head_of_household",
+    "qualifying_children": 3,
+    "adjusted_gross_income": 10000,
+    "tax_after_other_credits": 0,
+    "earned_income": 10000,
+    "payroll_taxes_paid": 765,
+    "earned_income_credit": 4511
+   },
+   "expected": {
+    "refundable_credit": 1125
+   }
+  },
+  {
+   "id": "CAF-2-052",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.earned_income_credit",
+   "problem": "Single parent, 2024, one child, earned $20,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "head_of_household",
+    "qualifying_children": 1,
+    "earned_income": 20000,
+    "adjusted_gross_income": 20000
+   },
+   "expected": {
+    "credit": 4213
+   }
+  },
+  {
+   "id": "CAF-2-053",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.earned_income_credit",
+   "problem": "Joint, 2024, two children, earned $40,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "qualifying_children": 2,
+    "earned_income": 40000,
+    "adjusted_gross_income": 40000
+   },
+   "expected": {
+    "credit": 4773
+   }
+  },
+  {
+   "id": "CAF-2-054",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.earned_income_credit",
+   "tag": "edge",
+   "problem": "Single, aged 22, no children.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "qualifying_children": 0,
+    "earned_income": 9000,
+    "adjusted_gross_income": 9000,
+    "taxpayer_age": 22
+   },
+   "expected": {
+    "credit": 0
+   }
+  },
+  {
+   "id": "CAF-2-055",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.earned_income_credit",
+   "tag": "edge",
+   "problem": "No children and age not given.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "qualifying_children": 0,
+    "earned_income": 9000,
+    "adjusted_gross_income": 9000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-056",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.earned_income_credit",
+   "tag": "edge",
+   "problem": "Too much investment income.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "head_of_household",
+    "qualifying_children": 1,
+    "earned_income": 15000,
+    "adjusted_gross_income": 27000,
+    "investment_income": 12000
+   },
+   "expected": {
+    "credit": 0
+   }
+  },
+  {
+   "id": "CAF-2-057",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.education_credits",
+   "problem": "Single, income $85,000, first-year college costs $5,000, tax $5,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "students": [
+     {
+      "credit": "american_opportunity",
+      "qualified_expenses": 5000
+     }
+    ],
+    "modified_agi": 85000,
+    "tax_available": 5000
+   },
+   "expected": {
+    "american_opportunity": 1250,
+    "refundable": 500,
+    "against_tax": 750
+   }
+  },
+  {
+   "id": "CAF-2-058",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.education_credits",
+   "problem": "Single, income $50,000, graduate school costs $12,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "students": [
+     {
+      "credit": "lifetime_learning",
+      "qualified_expenses": 12000
+     }
+    ],
+    "modified_agi": 50000,
+    "tax_available": 5000
+   },
+   "expected": {
+    "lifetime_learning": 2000,
+    "refundable": 0,
+    "against_tax": 2000
+   }
+  },
+  {
+   "id": "CAF-2-059",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_care_credit",
+   "problem": "Joint, 2024, two children, $10,000 of daycare, AGI $60,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "qualifying_persons": 2,
+    "expenses": 10000,
+    "adjusted_gross_income": 60000,
+    "earned_income": 40000,
+    "spouse_earned_income": 20000,
+    "tax_available": 5000
+   },
+   "expected": {
+    "credit": 1200,
+    "rate_percent": 20
+   }
+  },
+  {
+   "id": "CAF-2-060",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_care_credit",
+   "problem": "Head of household, 2024, one child, $4,000 of care, AGI $20,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "head_of_household",
+    "qualifying_persons": 1,
+    "expenses": 4000,
+    "adjusted_gross_income": 20000,
+    "earned_income": 20000,
+    "tax_available": 5000
+   },
+   "expected": {
+    "credit": 960,
+    "rate_percent": 32
+   }
+  },
+  {
+   "id": "CAF-2-061",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_care_credit",
+   "problem": "Joint, 2026, two children, $8,000 of care, AGI $160,000: new rates.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "married_joint",
+    "qualifying_persons": 2,
+    "expenses": 8000,
+    "adjusted_gross_income": 160000,
+    "earned_income": 90000,
+    "spouse_earned_income": 70000,
+    "tax_available": 15000
+   },
+   "expected": {
+    "credit": 1920,
+    "rate_percent": 32
+   }
+  },
+  {
+   "id": "CAF-2-062",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_care_credit",
+   "problem": "Joint, 2024, two children, $10,000 of care, $5,000 paid tax-free by the employer.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "qualifying_persons": 2,
+    "expenses": 10000,
+    "adjusted_gross_income": 60000,
+    "earned_income": 40000,
+    "spouse_earned_income": 20000,
+    "tax_available": 5000,
+    "employer_benefits": 5000
+   },
+   "expected": {
+    "credit": 200,
+    "taxable_employer_benefits": 0
+   }
+  },
+  {
+   "id": "CAF-2-063",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.savers_credit",
+   "problem": "Joint, 2024, AGI $45,000, contributions $3,000 and $1,000, tax $900.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "contributions": [
+     3000,
+     1000
+    ],
+    "adjusted_gross_income": 45000,
+    "tax_available": 900
+   },
+   "expected": {
+    "credit": 900,
+    "rate_percent": 50
+   }
+  },
+  {
+   "id": "CAF-2-064",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.savers_credit",
+   "tag": "edge",
+   "problem": "Single, 2024, AGI $39,000: above the limit.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "contributions": [
+     2000
+    ],
+    "adjusted_gross_income": 39000,
+    "tax_available": 900
+   },
+   "expected": {
+    "credit": 0
+   }
+  },
+  {
+   "id": "CAF-2-065",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.premium_tax_credit",
+   "problem": "Single, 2025, income $30,120 (200% of the poverty line), premium $5,500, benchmark $6,000, advance $4,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "family_size": 1,
+    "household_income": 30120,
+    "policy": {
+     "annual_premium": 5500,
+     "annual_benchmark_premium": 6000,
+     "annual_advance_credit": 4000
+    }
+   },
+   "expected": {
+    "credit": 5398,
+    "extra_credit": 1398,
+    "repayment": 0
+   }
+  },
+  {
+   "id": "CAF-2-066",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.premium_tax_credit",
+   "problem": "Single, 2025, income $37,650, benchmark $6,000, advance $6,000: repayment is capped.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "family_size": 1,
+    "household_income": 37650,
+    "policy": {
+     "annual_premium": 6500,
+     "annual_benchmark_premium": 6000,
+     "annual_advance_credit": 6000
+    }
+   },
+   "expected": {
+    "credit": 4494,
+    "repayment": 975
+   }
+  },
+  {
+   "id": "CAF-2-067",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.premium_tax_credit",
+   "tag": "edge",
+   "problem": "Single, 2026, income $65,000 is over 400% of the poverty line: all advance credit is repaid.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "family_size": 1,
+    "household_income": 65000,
+    "policy": {
+     "annual_premium": 6500,
+     "annual_benchmark_premium": 6000,
+     "annual_advance_credit": 3000
+    }
+   },
+   "expected": {
+    "credit": 0,
+    "repayment": 3000
+   }
+  },
+  {
+   "id": "CAF-2-068",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.premium_tax_credit",
+   "problem": "Single, 2026, income $31,300 (200%), premium $7,000, benchmark $6,000.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "family_size": 1,
+    "household_income": 31300,
+    "policy": {
+     "annual_premium": 7000,
+     "annual_benchmark_premium": 6000
+    }
+   },
+   "expected": {
+    "credit": 3934,
+    "contribution": 2066
+   }
+  },
+  {
+   "id": "CAF-2-069",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "problem": "Joint, 2025: wages $80,000 and $40,000, tax withheld $9,000, interest $1,000, children aged 5 and 8.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "married_joint",
+    "taxpayer": {
+     "age": 40
+    },
+    "spouse": {
+     "age": 38
+    },
+    "w2s": [
+     {
+      "person": "taxpayer",
+      "wages": 80000,
+      "federal_tax_withheld": 6000
+     },
+     {
+      "person": "spouse",
+      "wages": 40000,
+      "federal_tax_withheld": 3000
+     }
+    ],
+    "taxable_interest": 1000,
+    "dependents": [
+     {
+      "age": 5,
+      "relationship": "child",
+      "months_with_taxpayer": 12
+     },
+     {
+      "age": 8,
+      "relationship": "child",
+      "months_with_taxpayer": 12
+     }
+    ]
+   },
+   "expected": {
+    "adjusted_gross_income": 121000,
+    "taxable_income": 89500,
+    "tax": 10266,
+    "child_and_dependent_credit": 4400,
+    "total_tax": 5866,
+    "refund": 3134
+   }
+  },
+  {
+   "id": "CAF-2-070",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "problem": "Single, 67, 2026, wages $50,000: extra standard deduction and the senior deduction.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 67
+    },
+    "w2s": [
+     {
+      "person": "taxpayer",
+      "wages": 50000
+     }
+    ]
+   },
+   "expected": {
+    "deduction": 18150,
+    "additional_deductions": 6000,
+    "taxable_income": 25850,
+    "total_tax": 2857,
+    "amount_owed": 2857
+   }
+  },
+  {
+   "id": "CAF-2-071",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "problem": "Waiter, single, 2025: wages $40,000 including $8,000 tips, and $2,000 of overtime premium.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 30
+    },
+    "w2s": [
+     {
+      "person": "taxpayer",
+      "wages": 40000
+     }
+    ],
+    "additional_deductions": {
+     "qualified_tips": 8000,
+     "qualified_overtime": 2000
+    }
+   },
+   "expected": {
+    "additional_deductions": 10000,
+    "taxable_income": 14250,
+    "tax": 1475
+   }
+  },
+  {
+   "id": "CAF-2-072",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.individual_return",
+   "problem": "Single, 2024, two jobs at $100,000 each, Social Security tax $6,200 at each, income tax withheld $36,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 45
+    },
+    "w2s": [
+     {
+      "person": "taxpayer",
+      "employer": "A",
+      "wages": 100000,
+      "federal_tax_withheld": 18000,
+      "social_security_wages": 100000,
+      "social_security_tax": 6200,
+      "medicare_wages": 100000,
+      "medicare_tax": 1450
+     },
+     {
+      "person": "taxpayer",
+      "employer": "B",
+      "wages": 100000,
+      "federal_tax_withheld": 18000,
+      "social_security_wages": 100000,
+      "social_security_tax": 6200,
+      "medicare_wages": 100000,
+      "medicare_tax": 1450
+     }
+    ]
+   },
+   "expected": {
+    "tax": 37539,
+    "excess_social_security": 1947,
+    "refund": 408
+   }
+  },
+  {
+   "id": "CAF-2-073",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.individual_return",
+   "tag": "edge",
+   "problem": "Single, 2024: business loss of $400,000 and wages of $500,000. The loss is limited to $305,000 for the year.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 50
+    },
+    "w2s": [
+     {
+      "person": "taxpayer",
+      "wages": 500000
+     }
+    ],
+    "businesses": [
+     {
+      "person": "taxpayer",
+      "gross_receipts": 0,
+      "expenses": {
+       "rent": 400000
+      }
+     }
+    ]
+   },
+   "expected": {
+    "adjusted_gross_income": 195000,
+    "carried_forward.excess_business_loss": 95000,
+    "carried_forward.qualified_business_loss": 400000
+   }
+  },
+  {
+   "id": "CAF-2-074",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "tag": "edge",
+   "problem": "A 15-year-old dependent with $5,000 of interest: taxed at the parents' rate, which is not built.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 15,
+     "claimed_as_dependent": true
+    },
+    "taxable_interest": 5000
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CAF-2-075",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "tag": "edge",
+   "problem": "Joint return without the spouse's age.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "married_joint",
+    "taxpayer": {
+     "age": 40
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-076",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "tag": "edge",
+   "problem": "Tips deduction claimed for 2024, before it existed.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 30
+    },
+    "additional_deductions": {
+     "qualified_tips": 500
+    }
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-2-077",
+   "outcome": "CAF-2.C4",
+   "rule": "us_tax.individual_return",
+   "tag": "edge",
+   "problem": "No income at all.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "taxpayer": {
+     "age": 30
+    }
+   },
+   "expected": {
+    "total_tax": 0,
+    "refund": 0,
+    "amount_owed": 0
+   }
+  },
+  {
+   "id": "CAF-2-078",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_test",
+   "problem": "Son aged 20, full-time student, lived at home, does not support himself.",
+   "inputs": {
+    "tax_year": 2024,
+    "age": 20,
+    "relationship": "child",
+    "lived_with_taxpayer_months": 12,
+    "us_citizen_or_resident": true,
+    "full_time_student": true
+   },
+   "expected": {
+    "dependent": true,
+    "type": "qualifying_child",
+    "credit": "other_dependent_credit"
+   }
+  },
+  {
+   "id": "CAF-2-079",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_test",
+   "problem": "Mother aged 70, lives alone, income $4,000, supported by the taxpayer.",
+   "inputs": {
+    "tax_year": 2024,
+    "age": 70,
+    "relationship": "parent",
+    "lived_with_taxpayer_months": 0,
+    "us_citizen_or_resident": true,
+    "gross_income": 4000,
+    "taxpayer_provides_over_half_support": true
+   },
+   "expected": {
+    "dependent": true,
+    "type": "qualifying_relative"
+   }
+  },
+  {
+   "id": "CAF-2-080",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_test",
+   "problem": "Daughter aged 25 earning $20,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "age": 25,
+    "relationship": "child",
+    "lived_with_taxpayer_months": 12,
+    "us_citizen_or_resident": true,
+    "gross_income": 20000,
+    "taxpayer_provides_over_half_support": true
+   },
+   "expected": {
+    "dependent": false
+   }
+  },
+  {
+   "id": "CAF-2-081",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.dependent_test",
+   "tag": "edge",
+   "problem": "Friend living in the home, income not given.",
+   "inputs": {
+    "tax_year": 2024,
+    "age": 40,
+    "relationship": "not_related",
+    "lived_with_taxpayer_months": 12,
+    "us_citizen_or_resident": true
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-082",
+   "outcome": "CAF-2.C2",
+   "rule": "us_tax.filing_requirement",
+   "problem": "Single, aged 66, 2025, gross income $17,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "gross_income": 17000,
+    "people_65_or_over": 1
+   },
+   "expected": {
+    "must_file": false,
+    "threshold": 17750
+   }
+  },
+  {
+   "id": "CAF-2-083",
+   "outcome": "CAF-2.C2",
+   "rule": "us_tax.filing_requirement",
+   "tag": "edge",
+   "problem": "Single, 2025, only $500 from freelance work.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "gross_income": 500,
+    "self_employment_net": 500
+   },
+   "expected": {
+    "must_file": true
+   }
+  },
+  {
+   "id": "CAF-2-084",
+   "outcome": "CAF-2.C2",
+   "rule": "us_tax.filing_requirement",
+   "problem": "Dependent with $2,000 of interest and no wages, 2025.",
+   "inputs": {
+    "tax_year": 2025,
+    "filing_status": "single",
+    "gross_income": 2000,
+    "claimed_as_dependent": true,
+    "unearned_income": 2000,
+    "earned_income": 0
+   },
+   "expected": {
+    "must_file": true,
+    "threshold": 1350
+   }
+  },
+  {
+   "id": "CAF-2-085",
+   "outcome": "CAF-2.C3",
+   "rule": "us_tax.late_penalties",
+   "problem": "2025 return due 15 April 2026, filed and paid 10 July 2026, tax due $10,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "unpaid_tax": 10000,
+    "due_date": "2026-04-15",
+    "filed_date": "2026-07-10",
+    "paid_date": "2026-07-10"
+   },
+   "expected": {
+    "late_filing_penalty": 1350,
+    "late_payment_penalty": 150,
+    "total": 1500
+   }
+  },
+  {
+   "id": "CAF-2-086",
+   "outcome": "CAF-2.C3",
+   "rule": "us_tax.late_penalties",
+   "tag": "edge",
+   "problem": "Only $300 due, filed 70 days late: the minimum penalty takes the whole tax.",
+   "inputs": {
+    "tax_year": 2025,
+    "unpaid_tax": 300,
+    "due_date": "2026-04-15",
+    "filed_date": "2026-06-24",
+    "paid_date": "2026-06-24"
+   },
+   "expected": {
+    "late_filing_penalty": 300
+   }
+  },
+  {
+   "id": "CAF-2-087",
+   "outcome": "CAF-2.C3",
+   "rule": "us_tax.late_penalties",
+   "problem": "Extension obtained, filed on 1 October, paid the same day: only the payment penalty applies.",
+   "inputs": {
+    "tax_year": 2025,
+    "unpaid_tax": 10000,
+    "due_date": "2026-04-15",
+    "filed_date": "2026-10-01",
+    "paid_date": "2026-10-01",
+    "extension": true
+   },
+   "expected": {
+    "late_filing_penalty": 0,
+    "late_payment_penalty": 300
+   }
+  },
+  {
+   "id": "CAF-2-088",
+   "outcome": "CAF-2.C1",
+   "rule": "us_tax.estimated_tax",
+   "problem": "Expected tax $20,000, withholding $5,000, last year's tax $15,000 on AGI of $100,000.",
+   "inputs": {
+    "expected_tax": 20000,
+    "expected_withholding": 5000,
+    "prior_year_tax": 15000,
+    "prior_year_agi": 100000
+   },
+   "expected": {
+    "required": true,
+    "still_to_pay": 10000,
+    "each_quarter": 2500
+   }
+  },
+  {
+   "id": "CAF-2-089",
+   "outcome": "CAF-2.C1",
+   "rule": "us_tax.estimated_tax",
+   "problem": "Same, but last year's AGI was $200,000.",
+   "inputs": {
+    "expected_tax": 20000,
+    "expected_withholding": 5000,
+    "prior_year_tax": 15000,
+    "prior_year_agi": 200000
+   },
+   "expected": {
+    "required_annual_payment": 16500,
+    "still_to_pay": 11500
+   }
+  },
+  {
+   "id": "CAF-2-090",
+   "outcome": "CAF-2.C1",
+   "rule": "us_tax.estimated_tax",
+   "tag": "edge",
+   "problem": "Tax after withholding is $900.",
+   "inputs": {
+    "expected_tax": 5900,
+    "expected_withholding": 5000
+   },
+   "expected": {
+    "required": false
+   }
+  },
+  {
+   "id": "CAF-2-091",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "$10,000 of 5-year property placed in service in 2024, no section 179 or bonus.",
+   "inputs": {
+    "cost": 10000,
+    "asset_class": "5_year",
+    "placed_in_service": "2024-03-01"
+   },
+   "expected": {
+    "first_year_deduction": 2000,
+    "schedule.1.macrs": 3200,
+    "schedule.5.macrs": 576,
+    "adjusted_basis_at_end": 0
+   }
+  },
+  {
+   "id": "CAF-2-092",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "$100,000 of 7-year machinery in 2024 with bonus depreciation.",
+   "inputs": {
+    "cost": 100000,
+    "asset_class": "7_year",
+    "placed_in_service": "2024-05-01",
+    "bonus": true
+   },
+   "expected": {
+    "bonus": 60000,
+    "first_year_deduction": 65716
+   }
+  },
+  {
+   "id": "CAF-2-093",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "Machine bought and used from February 2025, with bonus.",
+   "inputs": {
+    "cost": 100000,
+    "asset_class": "7_year",
+    "placed_in_service": "2025-02-10",
+    "acquired": "2025-02-01",
+    "bonus": true
+   },
+   "expected": {
+    "bonus": 100000,
+    "first_year_deduction": 100000
+   }
+  },
+  {
+   "id": "CAF-2-094",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "tag": "edge",
+   "problem": "2025 bonus without the purchase date.",
+   "inputs": {
+    "cost": 100000,
+    "asset_class": "7_year",
+    "placed_in_service": "2025-02-10",
+    "bonus": true
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-2-095",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "Rental house of $275,000 (without land) first rented in July 2024.",
+   "inputs": {
+    "cost": 275000,
+    "asset_class": "residential_rental",
+    "placed_in_service": "2024-07-15"
+   },
+   "expected": {
+    "first_year_deduction": 4583,
+    "schedule.1.macrs": 10000
+   }
+  },
+  {
+   "id": "CAF-2-096",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "Section 179 on $1,100,000 of 5-year property in 2024 when $3,250,000 was placed in service in total.",
+   "inputs": {
+    "cost": 1100000,
+    "asset_class": "5_year",
+    "placed_in_service": "2024-06-01",
+    "section_179": 1100000,
+    "total_section_179_property": 3250000
+   },
+   "expected": {
+    "section_179": 1020000,
+    "first_year_deduction": 1036000
+   }
+  },
+  {
+   "id": "CAF-2-097",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "5-year property placed in service in November under the mid-quarter convention.",
+   "inputs": {
+    "cost": 10000,
+    "asset_class": "5_year",
+    "placed_in_service": "2024-11-20",
+    "convention": "mid_quarter"
+   },
+   "expected": {
+    "first_year_deduction": 500
+   }
+  },
+  {
+   "id": "CAF-2-098",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "problem": "5-year property from 2024 sold in 2026: half of the third year's deduction.",
+   "inputs": {
+    "cost": 10000,
+    "asset_class": "5_year",
+    "placed_in_service": "2024-03-01",
+    "sold": "2026-08-01"
+   },
+   "expected": {
+    "schedule.2.macrs": 960,
+    "adjusted_basis_at_end": 3840
+   }
+  },
+  {
+   "id": "CAF-2-099",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.depreciation",
+   "tag": "edge",
+   "problem": "Section 179 on a rental house is not allowed.",
+   "inputs": {
+    "cost": 200000,
+    "asset_class": "residential_rental",
+    "placed_in_service": "2024-01-10",
+    "section_179": 1000
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-2-100",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.property_sale",
+   "problem": "Machine cost $100,000, depreciation $60,000, sold for $70,000.",
+   "inputs": {
+    "kind": "equipment",
+    "sale_price": 70000,
+    "cost": 100000,
+    "depreciation_taken": 60000,
+    "held_more_than_one_year": true
+   },
+   "expected": {
+    "gain_or_loss": 30000,
+    "ordinary_income": 30000,
+    "section_1231_gain_or_loss": 0
+   }
+  },
+  {
+   "id": "CAF-2-101",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.property_sale",
+   "problem": "Same machine sold for $110,000.",
+   "inputs": {
+    "kind": "equipment",
+    "sale_price": 110000,
+    "cost": 100000,
+    "depreciation_taken": 60000,
+    "held_more_than_one_year": true
+   },
+   "expected": {
+    "ordinary_income": 60000,
+    "section_1231_gain_or_loss": 10000
+   }
+  },
+  {
+   "id": "CAF-2-102",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.property_sale",
+   "problem": "Rental building cost $250,000, depreciation $50,000, sold for $300,000.",
+   "inputs": {
+    "kind": "building",
+    "sale_price": 300000,
+    "cost": 250000,
+    "depreciation_taken": 50000,
+    "held_more_than_one_year": true
+   },
+   "expected": {
+    "gain_or_loss": 100000,
+    "gain_taxed_up_to_25_percent": 50000,
+    "ordinary_income": 0
+   }
+  },
+  {
+   "id": "CAF-2-103",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.property_sale",
+   "problem": "The same building owned by a corporation.",
+   "inputs": {
+    "kind": "building",
+    "sale_price": 300000,
+    "cost": 250000,
+    "depreciation_taken": 50000,
+    "held_more_than_one_year": true,
+    "owner": "corporation"
+   },
+   "expected": {
+    "ordinary_income": 10000,
+    "section_1231_gain_or_loss": 90000
+   }
+  },
+  {
+   "id": "CAF-2-104",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.property_sale",
+   "tag": "edge",
+   "problem": "Family car bought for $20,000 and sold for $12,000.",
+   "inputs": {
+    "kind": "personal_use",
+    "sale_price": 12000,
+    "cost": 20000,
+    "held_more_than_one_year": true
+   },
+   "expected": {
+    "non_deductible_loss": 8000,
+    "capital_gain_or_loss": 0
+   }
+  },
+  {
+   "id": "CAF-2-105",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.received_property_basis",
+   "tag": "edge",
+   "problem": "Gift: donor's basis $10,000, worth $6,000 when given, sold for $7,000.",
+   "inputs": {
+    "how": "gift",
+    "donor_basis": 10000,
+    "value_when_received": 6000,
+    "sale_price": 7000
+   },
+   "expected": {
+    "gain_or_loss": 0
+   }
+  },
+  {
+   "id": "CAF-2-106",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.received_property_basis",
+   "problem": "Same gift sold for $5,000.",
+   "inputs": {
+    "how": "gift",
+    "donor_basis": 10000,
+    "value_when_received": 6000,
+    "sale_price": 5000
+   },
+   "expected": {
+    "basis": 6000,
+    "gain_or_loss": -1000
+   }
+  },
+  {
+   "id": "CAF-2-107",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.received_property_basis",
+   "problem": "Inherited shares worth $50,000 at death, bought for $5,000 by the parent, sold for $53,000.",
+   "inputs": {
+    "how": "inheritance",
+    "donor_basis": 5000,
+    "value_when_received": 50000,
+    "sale_price": 53000
+   },
+   "expected": {
+    "basis": 50000,
+    "gain_or_loss": 3000,
+    "holding_period": "long"
+   }
+  },
+  {
+   "id": "CAF-2-108",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.home_sale",
+   "problem": "Couple sells for $900,000 a home that cost $300,000, selling costs $50,000, lived there ten years.",
+   "inputs": {
+    "filing_status": "married_joint",
+    "sale_price": 900000,
+    "selling_costs": 50000,
+    "cost": 300000,
+    "months_owned": 60,
+    "months_lived_in": 60,
+    "spouse_months_lived_in": 60
+   },
+   "expected": {
+    "gain_or_loss": 550000,
+    "excluded": 500000,
+    "taxable_gain": 50000
+   }
+  },
+  {
+   "id": "CAF-2-109",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.home_sale",
+   "problem": "Single, moved for a new job after 12 months, gain $150,000.",
+   "inputs": {
+    "filing_status": "single",
+    "sale_price": 450000,
+    "cost": 300000,
+    "months_owned": 12,
+    "months_lived_in": 12,
+    "qualifying_reason_for_early_sale": true
+   },
+   "expected": {
+    "exclusion_limit": 125000,
+    "taxable_gain": 25000
+   }
+  },
+  {
+   "id": "CAF-2-110",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.home_sale",
+   "tag": "edge",
+   "problem": "Home sold at a loss.",
+   "inputs": {
+    "filing_status": "single",
+    "sale_price": 200000,
+    "cost": 250000,
+    "months_owned": 60,
+    "months_lived_in": 60
+   },
+   "expected": {
+    "gain_or_loss": -50000,
+    "taxable_gain": 0
+   }
+  },
+  {
+   "id": "CAF-2-111",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.ira_deduction",
+   "problem": "Single, 2024, covered by a plan at work, income $82,000, contributes $7,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "filing_status": "single",
+    "contribution": 7000,
+    "compensation": 82000,
+    "modified_agi": 82000,
+    "age": 40,
+    "covered_by_plan": true
+   },
+   "expected": {
+    "deduction": 3500,
+    "nondeductible_contribution": 3500
+   }
+  },
+  {
+   "id": "CAF-2-112",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.ira_deduction",
+   "tag": "edge",
+   "problem": "Aged 55, 2026, no plan at work, contributes $9,000.",
+   "inputs": {
+    "tax_year": 2026,
+    "filing_status": "single",
+    "contribution": 9000,
+    "compensation": 82000,
+    "modified_agi": 82000,
+    "age": 55,
+    "covered_by_plan": false
+   },
+   "expected": {
+    "deduction": 8600,
+    "excess_contribution": 400
+   }
+  },
+  {
+   "id": "CAF-2-113",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.rental_loss",
+   "problem": "Active landlord with a $20,000 loss and income of $130,000.",
+   "inputs": {
+    "filing_status": "single",
+    "net_rental_income": -20000,
+    "modified_agi": 130000,
+    "active_participation": true
+   },
+   "expected": {
+    "on_the_return": -10000,
+    "suspended": 10000
+   }
+  },
+  {
+   "id": "CAF-2-114",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.rental_loss",
+   "tag": "edge",
+   "problem": "Income of $160,000: nothing is allowed.",
+   "inputs": {
+    "filing_status": "single",
+    "net_rental_income": -20000,
+    "modified_agi": 160000,
+    "active_participation": true
+   },
+   "expected": {
+    "on_the_return": 0,
+    "suspended": 20000
+   }
+  },
+  {
+   "id": "CAF-2-115",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.owner_basis",
+   "problem": "Partner: basis $10,000, income share $5,000, cash paid out $20,000.",
+   "inputs": {
+    "entity": "partnership",
+    "opening_basis": 10000,
+    "share_of_income": 5000,
+    "cash_distributions": 20000
+   },
+   "expected": {
+    "ending_basis": 0,
+    "gain_on_distributions": 5000
+   }
+  },
+  {
+   "id": "CAF-2-116",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.owner_basis",
+   "problem": "Partner: basis $10,000, share of debt up $8,000, loss share $25,000.",
+   "inputs": {
+    "entity": "partnership",
+    "opening_basis": 10000,
+    "change_in_share_of_liabilities": 8000,
+    "share_of_losses": 25000
+   },
+   "expected": {
+    "loss_allowed_by_basis": 18000,
+    "loss_carried_forward": 7000,
+    "ending_basis": 0
+   }
+  },
+  {
+   "id": "CAF-2-117",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.owner_basis",
+   "tag": "edge",
+   "problem": "S corporation debt does not add to stock basis.",
+   "inputs": {
+    "entity": "s_corporation",
+    "opening_basis": 10000,
+    "change_in_share_of_liabilities": 8000
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-2-118",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.corporation",
+   "problem": "2025 income $500,000 including $100,000 of dividends from a 30% owned company.",
+   "inputs": {
+    "tax_year": 2025,
+    "income_before_special_deductions": 500000,
+    "dividends": [
+     {
+      "amount": 100000,
+      "ownership": "20_to_80"
+     }
+    ]
+   },
+   "expected": {
+    "dividends_received_deduction": 65000,
+    "taxable_income": 435000,
+    "tax": 91350
+   }
+  },
+  {
+   "id": "CAF-2-119",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.corporation",
+   "tag": "edge",
+   "problem": "Income $90,000 including $100,000 of dividends (5% owned): the deduction is limited.",
+   "inputs": {
+    "tax_year": 2025,
+    "income_before_special_deductions": 90000,
+    "dividends": [
+     {
+      "amount": 100000,
+      "ownership": "under_20"
+     }
+    ]
+   },
+   "expected": {
+    "dividends_received_deduction": 45000,
+    "taxable_income": 45000,
+    "tax": 9450
+   }
+  },
+  {
+   "id": "CAF-2-120",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.corporation",
+   "tag": "edge",
+   "problem": "Income $40,000 including the same dividends: the full deduction creates a loss, so no limit applies.",
+   "inputs": {
+    "tax_year": 2025,
+    "income_before_special_deductions": 40000,
+    "dividends": [
+     {
+      "amount": 100000,
+      "ownership": "under_20"
+     }
+    ]
+   },
+   "expected": {
+    "dividends_received_deduction": 50000,
+    "tax": 0,
+    "net_operating_loss_carried_forward": 10000
+   }
+  },
+  {
+   "id": "CAF-2-121",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.corporation",
+   "problem": "2024 income $200,000, charity $30,000.",
+   "inputs": {
+    "tax_year": 2024,
+    "income_before_special_deductions": 200000,
+    "charitable_contributions": 30000
+   },
+   "expected": {
+    "charitable_deduction": 20000,
+    "charity_carried_forward": 10000,
+    "tax": 37800
+   }
+  },
+  {
+   "id": "CAF-2-122",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.corporation",
+   "problem": "The same in 2026, when the first 1% is not deductible.",
+   "inputs": {
+    "tax_year": 2026,
+    "income_before_special_deductions": 200000,
+    "charitable_contributions": 30000
+   },
+   "expected": {
+    "charitable_deduction": 18000,
+    "charity_carried_forward": 12000
+   }
+  },
+  {
+   "id": "CAF-2-123",
+   "outcome": "CAF-2.B3",
+   "rule": "us_tax.corporation",
+   "problem": "Income $100,000 and a loss carryforward of $150,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "income_before_special_deductions": 100000,
+    "net_operating_loss_carryforward": 150000
+   },
+   "expected": {
+    "net_operating_loss_used": 80000,
+    "taxable_income": 20000,
+    "tax": 4200,
+    "net_operating_loss_carried_forward": 70000
+   }
+  },
+  {
+   "id": "CAF-2-124",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.book_to_tax",
+   "problem": "Book profit $100,000 after $21,000 tax. Fines $2,000, meals $6,000, municipal interest $4,000, depreciation $10,000 in books and $25,000 for tax.",
+   "inputs": {
+    "net_income_per_books": 100000,
+    "federal_tax_expense": 21000,
+    "items": {
+     "fines_and_penalties": 2000,
+     "meals": 6000,
+     "municipal_bond_interest": 4000
+    },
+    "book_depreciation": 10000,
+    "tax_depreciation": 25000
+   },
+   "expected": {
+    "taxable_income": 107000,
+    "permanent": 22000,
+    "temporary": -15000
+   }
+  },
+  {
+   "id": "CAF-2-125",
+   "outcome": "CAF-2.B2",
+   "rule": "us_tax.payroll_taxes",
+   "problem": "First pay of the year in 2025: $5,000.",
+   "inputs": {
+    "tax_year": 2025,
+    "wages_this_period": 5000
+   },
+   "expected": {
+    "employee_social_security": 310,
+    "employee_medicare": 72.5,
+    "federal_unemployment": 30,
+    "employer_total": 412.5
+   }
+  },
+  {
+   "id": "CAF-2-126",
+   "outcome": "CAF-2.C1",
+   "rule": "us_tax.payroll_taxes",
+   "tag": "edge",
+   "problem": "2025 pay of $10,000 after $171,000 earlier in the year.",
+   "inputs": {
+    "tax_year": 2025,
+    "wages_this_period": 10000,
+    "wages_before_this_period": 171000
+   },
+   "expected": {
+    "employee_social_security": 316.2,
+    "employee_medicare": 145,
+    "federal_unemployment": 0
+   }
+  },
+  {
+   "id": "CAF-2-127",
+   "outcome": "CAF-2.C1",
+   "rule": "us_tax.payroll_taxes",
+   "tag": "edge",
+   "problem": "2025 pay of $20,000 after $190,000: extra Medicare tax for the employee.",
+   "inputs": {
+    "tax_year": 2025,
+    "wages_this_period": 20000,
+    "wages_before_this_period": 190000
+   },
+   "expected": {
+    "employee_social_security": 0,
+    "employee_medicare": 380,
+    "employer_medicare": 290
+   }
+  },
+  {
+   "id": "CAF-2-128",
+   "outcome": "CAF-2.D3",
+   "rule": "vat.return",
+   "problem": "Rate 18%. Sales: taxable 100,000, exports 50,000, exempt 50,000. Input tax: 5,000 on taxable, 1,000 on exempt, 4,000 shared.",
+   "inputs": {
+    "standard_rate_percent": 18,
+    "taxable_sales": 100000,
+    "zero_rated_sales": 50000,
+    "exempt_sales": 50000,
+    "input_tax_on_taxable_supplies": 5000,
+    "input_tax_on_exempt_supplies": 1000,
+    "shared_input_tax": 4000
+   },
+   "expected": {
+    "output_tax": 18000,
+    "shared_input_tax_claimed": 3000,
+    "tax_payable": 10000,
+    "input_tax_not_claimed": 2000
+   }
+  },
+  {
+   "id": "CAF-2-129",
+   "outcome": "CAF-2.D1",
+   "rule": "vat.return",
+   "problem": "Sales of 118,000 including 18% tax, input tax 6,000.",
+   "inputs": {
+    "standard_rate_percent": 18,
+    "taxable_sales": 118000,
+    "amounts_include_tax": true,
+    "input_tax_on_taxable_supplies": 6000
+   },
+   "expected": {
+    "output_tax": 18000,
+    "tax_payable": 12000
+   }
+  },
+  {
+   "id": "CAF-2-130",
+   "outcome": "CAF-2.D3",
+   "rule": "vat.return",
+   "tag": "edge",
+   "problem": "Exporter with 100,000 zero-rated sales and 8,000 input tax.",
+   "inputs": {
+    "standard_rate_percent": 18,
+    "zero_rated_sales": 100000,
+    "input_tax_on_taxable_supplies": 8000
+   },
+   "expected": {
+    "output_tax": 0,
+    "tax_payable": 0,
+    "credit_carried_forward_or_refund": 8000
+   }
+  },
+  {
+   "id": "CAF-2-131",
+   "outcome": "CAF-2.D3",
+   "rule": "vat.return",
+   "tag": "edge",
+   "problem": "Only exempt sales: shared input tax is lost.",
+   "inputs": {
+    "standard_rate_percent": 20,
+    "exempt_sales": 50000,
+    "shared_input_tax": 700
+   },
+   "expected": {
+    "input_tax_claimed": 0,
+    "input_tax_not_claimed": 700
+   }
+  },
+  {
+   "id": "CAF-2-132",
+   "outcome": "CAF-2.D1",
+   "rule": "us_tax.sales_tax",
+   "problem": "Goods for $100 and exempt food for $50 at a combined 8.25%.",
+   "inputs": {
+    "rate_percent": 8.25,
+    "items": [
+     {
+      "price": 100
+     },
+     {
+      "price": 50,
+      "exempt": true
+     }
+    ]
+   },
+   "expected": {
+    "tax": 8.25,
+    "total_with_tax": 158.25
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "calculate federal income tax for a single filer with taxable income of 90,000",
+   "expect": "us_tax.income_tax"
+  },
+  {
+   "query": "prepare form 1040 for a married couple with two w-2s",
+   "expect": "us_tax.individual_return"
+  },
+  {
+   "query": "standard deduction for a blind taxpayer over 65",
+   "expect": "us_tax.standard_deduction"
+  },
+  {
+   "query": "can I itemize mortgage interest and state and local taxes",
+   "expect": "us_tax.itemized_deductions"
+  },
+  {
+   "query": "how much of my social security benefits are taxed",
+   "expect": "us_tax.social_security_benefits"
+  },
+  {
+   "query": "self employment tax for a freelancer",
+   "expect": "us_tax.self_employment_tax"
+  },
+  {
+   "query": "schedule c home office and mileage",
+   "expect": "us_tax.sole_trader"
+  },
+  {
+   "query": "199a qualified business income deduction for a consultant",
+   "expect": "us_tax.qualified_business_income"
+  },
+  {
+   "query": "sold shares at a loss, how much can I deduct, capital loss carryover",
+   "expect": "us_tax.capital_gains"
+  },
+  {
+   "query": "child tax credit for three children",
+   "expect": "us_tax.child_tax_credit"
+  },
+  {
+   "query": "earned income credit with one child",
+   "expect": "us_tax.earned_income_credit"
+  },
+  {
+   "query": "american opportunity credit tuition",
+   "expect": "us_tax.education_credits"
+  },
+  {
+   "query": "daycare expenses credit form 2441",
+   "expect": "us_tax.dependent_care_credit"
+  },
+  {
+   "query": "premium tax credit 1095-a reconciliation",
+   "expect": "us_tax.premium_tax_credit"
+  },
+  {
+   "query": "can I claim my mother as a dependent",
+   "expect": "us_tax.dependent_test"
+  },
+  {
+   "query": "am I required to file a tax return",
+   "expect": "us_tax.filing_requirement"
+  },
+  {
+   "query": "failure to file penalty filed three months late",
+   "expect": "us_tax.late_penalties"
+  },
+  {
+   "query": "quarterly estimated tax payments safe harbor",
+   "expect": "us_tax.estimated_tax"
+  },
+  {
+   "query": "macrs depreciation of 7-year property with bonus",
+   "expect": "us_tax.depreciation"
+  },
+  {
+   "query": "depreciation recapture section 1245 on sold equipment",
+   "expect": "us_tax.property_sale"
+  },
+  {
+   "query": "sold inherited property stepped-up basis",
+   "expect": "us_tax.received_property_basis"
+  },
+  {
+   "query": "home sale exclusion 500,000",
+   "expect": "us_tax.home_sale"
+  },
+  {
+   "query": "ira deduction covered by a plan at work",
+   "expect": "us_tax.ira_deduction"
+  },
+  {
+   "query": "rental real estate passive loss",
+   "expect": "us_tax.rental_loss"
+  },
+  {
+   "query": "partner outside basis after distribution",
+   "expect": "us_tax.owner_basis"
+  },
+  {
+   "query": "c corporation dividends received deduction",
+   "expect": "us_tax.corporation"
+  },
+  {
+   "query": "reconcile book income to taxable income schedule m-1",
+   "expect": "us_tax.book_to_tax"
+  },
+  {
+   "query": "fica and futa on employee wages",
+   "expect": "us_tax.payroll_taxes"
+  },
+  {
+   "query": "output tax and input tax with zero-rated exports",
+   "expect": "vat.return"
+  },
+  {
+   "query": "us sales tax on taxable and exempt items",
+   "expect": "us_tax.sales_tax"
+  },
+  {
+   "query": "difference between tax evasion and tax avoidance",
+   "expect": "tax.evasion_avoidance"
+  },
+  {
+   "query": "direct tax versus indirect tax",
+   "expect": "policy.taxation_nature"
+  },
+  {
+   "query": "how long should I keep tax records in case of an irs audit",
+   "expect": "us_tax.audit_records"
+  },
+  {
+   "query": "statute of limitations for assessment",
+   "expect": "us_tax.assessment"
+  },
+  {
+   "query": "petition the tax court after a notice",
+   "expect": "us_tax.appeals"
+  },
+  {
+   "query": "offer in compromise",
+   "expect": "us_tax.dispute_resolution"
+  },
+  {
+   "query": "extension to file form 4868 due date",
+   "expect": "us_tax.filing_overview"
+  },
+  {
+   "query": "vat registration and tax invoice requirements",
+   "expect": "vat.overview"
+  },
+  {
+   "query": "economic nexus for a remote seller",
+   "expect": "us_tax.sales_tax_overview"
+  },
+  {
+   "query": "is a life insurance payout gross income",
+   "expect": "us_tax.income_scope"
+  },
+  {
+   "query": "how is an llc taxed compared with an s corporation",
+   "expect": "us_tax.business_forms"
+  },
+  {
+   "query": "alternative minimum tax on incentive stock options",
+   "expect": "us_tax.alternative_minimum_tax"
+  },
+  {
+   "query": "saver's credit for retirement contributions",
+   "expect": "us_tax.savers_credit"
+  },
+  {
+   "query": "which government can impose taxes under the sixteenth amendment",
+   "expect": "us_tax.powers"
+  }
+ ],
+ "out_of_scope": [
+  "income tax payable in Pakistan for a salaried individual",
+  "UK corporation tax return for HMRC taxable income",
+  "California state income tax return"
+ ]
+}

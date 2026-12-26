@@ -1,0 +1,2844 @@
+{
+ "outcomes": {
+  "CFAP-6.A1": {
+   "text": "Principles and duties in an audit, also of groups",
+   "kind": "calculation"
+  },
+  "CFAP-6.A2": {
+   "text": "Assessing risks and their effect on the strategy",
+   "kind": "calculation"
+  },
+  "CFAP-6.A3": {
+   "text": "Significant risks, also cyber risks",
+   "kind": "calculation"
+  },
+  "CFAP-6.A4": {
+   "text": "Using technology and data analytics to find risks and controls",
+   "kind": "calculation"
+  },
+  "CFAP-6.A5": {
+   "text": "How controls answer risks, also cyber risks",
+   "kind": "concept"
+  },
+  "CFAP-6.A6": {
+   "text": "Relevant, reliable and contradictory evidence",
+   "kind": "calculation"
+  },
+  "CFAP-6.A7": {
+   "text": "Judging and improving IT processes and controls",
+   "kind": "concept"
+  },
+  "CFAP-6.A8": {
+   "text": "Is the evidence enough and documented?",
+   "kind": "concept"
+  },
+  "CFAP-6.A9": {
+   "text": "Group audits, internal auditors and experts",
+   "kind": "calculation"
+  },
+  "CFAP-6.A10": {
+   "text": "Laws and regulations",
+   "kind": "concept"
+  },
+  "CFAP-6.A11": {
+   "text": "Going concern",
+   "kind": "calculation"
+  },
+  "CFAP-6.A12": {
+   "text": "Related parties",
+   "kind": "concept"
+  },
+  "CFAP-6.A13": {
+   "text": "Written representations",
+   "kind": "concept"
+  },
+  "CFAP-6.A14": {
+   "text": "Subsequent events",
+   "kind": "calculation"
+  },
+  "CFAP-6.A15": {
+   "text": "Service organisations",
+   "kind": "concept"
+  },
+  "CFAP-6.A16": {
+   "text": "Accounting standards in audit cases",
+   "kind": "calculation"
+  },
+  "CFAP-6.B1": {
+   "text": "Forming the opinion",
+   "kind": "calculation"
+  },
+  "CFAP-6.B2": {
+   "text": "Key audit matters, modified opinions and special paragraphs",
+   "kind": "calculation"
+  },
+  "CFAP-6.B3": {
+   "text": "Comparative and other information",
+   "kind": "concept"
+  },
+  "CFAP-6.C1": {
+   "text": "Special purpose frameworks",
+   "kind": "concept"
+  },
+  "CFAP-6.C2": {
+   "text": "Single statements and items",
+   "kind": "concept"
+  },
+  "CFAP-6.C3": {
+   "text": "Summary statements",
+   "kind": "concept"
+  },
+  "CFAP-6.C4": {
+   "text": "Review engagements",
+   "kind": "concept"
+  },
+  "CFAP-6.C5": {
+   "text": "Other assurance engagements",
+   "kind": "calculation"
+  },
+  "CFAP-6.C6": {
+   "text": "Prospective information",
+   "kind": "concept"
+  },
+  "CFAP-6.C7": {
+   "text": "Controls at a service organisation",
+   "kind": "concept"
+  },
+  "CFAP-6.C8": {
+   "text": "Greenhouse gas statements",
+   "kind": "concept"
+  },
+  "CFAP-6.C9": {
+   "text": "Pro forma information",
+   "kind": "calculation"
+  },
+  "CFAP-6.C10": {
+   "text": "Agreed-upon procedures",
+   "kind": "concept"
+  },
+  "CFAP-6.C11": {
+   "text": "Compilations",
+   "kind": "concept"
+  },
+  "CFAP-6.D1": {
+   "text": "Ethics in complex cases",
+   "kind": "calculation"
+  },
+  "CFAP-6.D2": {
+   "text": "Quality management",
+   "kind": "concept"
+  },
+  "CFAP-6.D3": {
+   "text": "Professional misconduct",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "stats.chi_square",
+   "title": "Chi-square test",
+   "kind": "calculation",
+   "description": "Test of independence in a table, or of fit to an expected pattern.",
+   "keywords": [
+    "chi-square test",
+    "chi square test of independence",
+    "contingency table",
+    "goodness of fit",
+    "observed and expected frequencies",
+    "degrees of freedom",
+    "association between two attributes"
+   ],
+   "everyday": "do answers of men and women differ or is it chance, is the die fair, link between two groups",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Pearson's chi-square test"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A4"
+   ],
+   "function": "audit_advanced:chi_square",
+   "framework_sensitive": false,
+   "related": [
+    "stats.regression",
+    "audit.data_tests"
+   ],
+   "pitfalls": [
+    "A link is not a cause.",
+    "Use counts, not percentages."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "table": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 50,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 50,
+       "items": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "Counts by row, for independence"
+     },
+     "observed": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Counts by class, for fit"
+     },
+     "expected": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "Expected counts. Default: all classes equal"
+     },
+     "expected_percent": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     },
+     "significance_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 50
+     },
+     "estimated_parameters": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Figures of the pattern that were estimated from the same data, such as the mean"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.group_scope",
+   "title": "Which components of a group need audit work?",
+   "kind": "calculation",
+   "description": "Scope by size, risk and coverage of the group's figures.",
+   "keywords": [
+    "group audit scoping",
+    "significant component",
+    "component auditor scope",
+    "coverage of group revenue",
+    "which subsidiaries to audit",
+    "full scope audit of component"
+   ],
+   "everyday": "which subsidiaries must the auditors visit, small daughter companies",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 600 (Revised); US: AU-C 600, PCAOB AS 2101.11-.14"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A1",
+    "CFAP-6.A2",
+    "CFAP-6.A9"
+   ],
+   "function": "audit_advanced:group_scope",
+   "framework_sensitive": false,
+   "related": [
+    "audit.component_materiality",
+    "audit.group"
+   ],
+   "pitfalls": [
+    "Size alone is not enough: a small trading desk can carry the largest risk."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "components"
+    ],
+    "properties": {
+     "components": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "revenue": {
+         "type": "number"
+        },
+        "assets": {
+         "type": "number"
+        },
+        "profit": {
+         "type": "number"
+        },
+        "risk": {
+         "enum": [
+          "normal",
+          "one_area",
+          "high"
+         ],
+         "description": "one_area: only some balances are risky"
+        }
+       }
+      }
+     },
+     "full_audit_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Firm policy. Default: 15"
+     },
+     "target_coverage_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Firm policy. Default: 70"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.component_materiality",
+   "title": "Performance materiality for components",
+   "kind": "calculation",
+   "description": "Splits group performance materiality over components.",
+   "keywords": [
+    "component materiality",
+    "component performance materiality",
+    "allocate materiality to subsidiaries",
+    "group materiality allocation"
+   ],
+   "everyday": "how large an error is allowed in each subsidiary",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 600 (Revised).35-36"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A1",
+    "CFAP-6.A9"
+   ],
+   "function": "audit_advanced:component_materiality",
+   "framework_sensitive": false,
+   "related": [
+    "audit.materiality",
+    "audit.group_scope"
+   ],
+   "pitfalls": [
+    "Clearly trivial for components must not be above the group's line."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "group_performance_materiality",
+     "components"
+    ],
+    "properties": {
+     "group_performance_materiality": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "components": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "size"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "size": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Revenue or assets"
+        },
+        "local_materiality": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "If a local audit needs a lower amount"
+        }
+       }
+      }
+     },
+     "method": {
+      "enum": [
+       "square_root",
+       "proportional"
+      ]
+     },
+     "multiple": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "proportional only, often 1.5 to 3 with more components"
+     },
+     "highest_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 100,
+      "description": "Default: 90"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.analytic_test",
+   "title": "Substantive analytical procedure",
+   "kind": "calculation",
+   "description": "Expected amount, also by regression with a range, against the recorded amount.",
+   "keywords": [
+    "substantive analytical procedure",
+    "expectation versus recorded",
+    "regression analysis in audit",
+    "reasonableness test",
+    "investigate difference threshold",
+    "predict revenue from drivers"
+   ],
+   "everyday": "expected sales from rooms or units against the books, does the figure look right",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 520; US: AU-C 520, PCAOB AS 2305"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A4",
+    "CFAP-6.A6"
+   ],
+   "function": "audit_advanced:analytic_test",
+   "framework_sensitive": false,
+   "related": [
+    "audit.analytical_procedures",
+    "stats.regression"
+   ],
+   "pitfalls": [
+    "For a significant risk, analytics alone are not enough."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "recorded"
+    ],
+    "properties": {
+     "recorded": {
+      "type": "number",
+      "description": "In the accounts"
+     },
+     "expected": {
+      "type": "number",
+      "description": "If already known, such as rooms x nights x price"
+     },
+     "threshold": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Difference accepted without explanation"
+     },
+     "history": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "driver",
+        "amount"
+       ],
+       "properties": {
+        "driver": {
+         "type": "number",
+         "description": "Such as units or staff"
+        },
+        "amount": {
+         "type": "number"
+        }
+       }
+      },
+      "description": "Audited past periods"
+     },
+     "driver": {
+      "type": "number",
+      "description": "This period"
+     },
+     "confidence_percent": {
+      "type": "number",
+      "exclusiveMinimum": 50,
+      "exclusiveMaximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.cash_headroom",
+   "title": "Going concern: cash forecast with stress test",
+   "kind": "calculation",
+   "description": "Lowest headroom, first month without cash and how far receipts can fall.",
+   "keywords": [
+    "going concern cash flow forecast",
+    "liquidity headroom",
+    "reverse stress test",
+    "will the company run out of cash",
+    "covenant headroom month",
+    "cash runway"
+   ],
+   "everyday": "will the company still have cash next year if sales drop, money runs out, how far can income fall",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 570; US: AU-C 570, ASC 205-40"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A11"
+   ],
+   "function": "audit_advanced:cash_headroom",
+   "framework_sensitive": false,
+   "related": [
+    "audit.going_concern",
+    "budget.cash"
+   ],
+   "pitfalls": [
+    "Test the forecast against past accuracy before you rely on it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening_cash",
+     "months"
+    ],
+    "properties": {
+     "opening_cash": {
+      "type": "number"
+     },
+     "months": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "receipts",
+        "payments"
+       ],
+       "properties": {
+        "receipts": {
+         "type": "number",
+         "minimum": 0
+        },
+        "payments": {
+         "type": "number",
+         "minimum": 0
+        },
+        "credit_line": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If it changes"
+        }
+       }
+      }
+     },
+     "credit_line": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Agreed and usable"
+     },
+     "minimum_cash": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Needed to run, or by a loan term"
+     },
+     "receipts_fall_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Stress"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.estimate_range",
+   "title": "Auditor's range for an estimate",
+   "kind": "calculation",
+   "description": "Misstatement against a point or range, width of the range and signs of bias.",
+   "keywords": [
+    "accounting estimate audit",
+    "auditor's range",
+    "point estimate",
+    "management bias",
+    "retrospective review of estimates",
+    "isa 540 misstatement"
+   ],
+   "everyday": "manager's guess too low, auditor's own figure",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 540 (Revised), 450; US: AU-C 540, PCAOB AS 2501"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A2",
+    "CFAP-6.A6"
+   ],
+   "function": "audit_advanced:estimate_range",
+   "framework_sensitive": false,
+   "related": [
+    "audit.estimates",
+    "audit.misstatements"
+   ],
+   "pitfalls": [
+    "Only amounts supported by evidence belong in the range."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "management_amount"
+    ],
+    "properties": {
+     "management_amount": {
+      "type": "number"
+     },
+     "range_low": {
+      "type": "number"
+     },
+     "range_high": {
+      "type": "number"
+     },
+     "auditor_amount": {
+      "type": "number",
+      "description": "Own point estimate"
+     },
+     "performance_materiality": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "past": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "estimate",
+        "actual"
+       ],
+       "properties": {
+        "estimate": {
+         "type": "number"
+        },
+        "actual": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.journal_tests",
+   "title": "Journal entry testing",
+   "kind": "calculation",
+   "description": "Flags entries by day, size, person, text and repetition.",
+   "keywords": [
+    "journal entry testing",
+    "manual journals fraud",
+    "weekend entries",
+    "round sum journals",
+    "entries after closing",
+    "management override test",
+    "unusual journal entries"
+   ],
+   "everyday": "bookings made at night or on sunday, strange entries by the finance director",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 240; US: AU-C 240, PCAOB AS 2401"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A3",
+    "CFAP-6.A4"
+   ],
+   "function": "audit_advanced:journal_tests",
+   "framework_sensitive": false,
+   "related": [
+    "audit.fraud",
+    "audit.data_tests"
+   ],
+   "pitfalls": [
+    "Choose tests from the fraud risks of this client, not from a list alone."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "entries",
+     "period_end"
+    ],
+    "properties": {
+     "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "date",
+        "amount",
+        "account"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "description": "Accounting date"
+        },
+        "entered": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "description": "Date of entry"
+        },
+        "amount": {
+         "type": "number"
+        },
+        "account": {
+         "type": "string",
+         "minLength": 1
+        },
+        "prepared_by": {
+         "type": "string",
+         "minLength": 1
+        },
+        "approved_by": {
+         "type": "string",
+         "minLength": 1
+        },
+        "description": {
+         "type": "string"
+        },
+        "manual": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "period_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "closing_day": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Books closed"
+     },
+     "approval_limit": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "usual_people": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.fee_dependence",
+   "title": "Does the audit firm depend on one client's fees?",
+   "kind": "calculation",
+   "description": "15% and 30% tests of the ethics code and the EU limit on other services.",
+   "keywords": [
+    "fee dependency",
+    "15% of total fees",
+    "client too large for the audit firm",
+    "non-audit fee cap 70%",
+    "self-interest threat fees",
+    "large audit client fees"
+   ],
+   "everyday": "one client pays a large part of the audit firm's income",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code section 410; EU Regulation 537/2014 article 4"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.D1"
+   ],
+   "function": "audit_advanced:fee_dependence",
+   "framework_sensitive": false,
+   "related": [
+    "audit.ethics",
+    "ethics.cases"
+   ],
+   "pitfalls": [
+    "Also look at the share of one partner's or office's fees."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "public_interest",
+     "years"
+    ],
+    "properties": {
+     "public_interest": {
+      "type": "boolean",
+      "description": "Listed company, bank, insurer and similar"
+     },
+     "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "client_fees",
+        "firm_fees"
+       ],
+       "properties": {
+        "client_fees": {
+         "type": "number",
+         "minimum": 0
+        },
+        "firm_fees": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "All fees of the firm"
+        }
+       }
+      },
+      "description": "Oldest first"
+     },
+     "other_service_fees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "EU public interest entity"
+     },
+     "audit_fees_last_three_years": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.partner_rotation",
+   "title": "Audit partner rotation",
+   "kind": "calculation",
+   "description": "Years on and years away under the ethics code or SEC rules.",
+   "keywords": [
+    "audit partner rotation",
+    "cooling-off period",
+    "key audit partner seven years",
+    "lead partner five years",
+    "how long can a partner audit the same client"
+   ],
+   "everyday": "auditor has done the same client for many years, must step down",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code section 540; US: SEC Regulation S-X Rule 2-01(c)(6)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.D1"
+   ],
+   "function": "audit_advanced:partner_rotation",
+   "framework_sensitive": false,
+   "related": [
+    "audit.ethics"
+   ],
+   "pitfalls": [
+    "Enter all years served, by role, in one call. The time away depends on the mix: 4 years as engagement partner mean 5 years away, whatever the last role was.",
+    "Local law can be stricter, for example rotation of the whole firm in the EU after 10 years."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "rules"
+    ],
+    "properties": {
+     "rules": {
+      "enum": [
+       "iesba",
+       "us_sec"
+      ]
+     },
+     "engagement_partner_years": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "quality_reviewer_years": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "other_partner_years": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "Other key audit partner"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.single_audit",
+   "title": "US single audit: which federal programs are major?",
+   "kind": "calculation",
+   "description": "Threshold, type A and B programs, high-risk choice and coverage.",
+   "keywords": [
+    "single audit",
+    "uniform guidance audit",
+    "major program determination",
+    "type a program threshold",
+    "federal awards audit",
+    "low-risk auditee",
+    "schedule of expenditures of federal awards"
+   ],
+   "everyday": "city or charity spent federal grant money",
+   "frameworks": [
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "2 CFR 200.501, 200.518, 200.520"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5"
+   ],
+   "function": "audit_advanced:single_audit",
+   "framework_sensitive": false,
+   "related": [
+    "audit.government"
+   ],
+   "pitfalls": [
+    "Loans, goods and money passed to others count as spent."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "programs"
+    ],
+    "properties": {
+     "programs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "spent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "spent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Federal money spent this year"
+        },
+        "low_risk": {
+         "type": "boolean",
+         "description": "Type A"
+        },
+        "high_risk": {
+         "type": "boolean",
+         "description": "Type B"
+        }
+       }
+      }
+     },
+     "low_risk_auditee": {
+      "type": "boolean",
+      "description": "Two years of clean single audits"
+     }
+    }
+   },
+   "reviewed": false,
+   "jurisdiction": "us_federal"
+  },
+  {
+   "id": "forensic.manipulation_score",
+   "title": "Beneish M-score: warning of manipulated profit",
+   "kind": "calculation",
+   "description": "Eight indexes from two years of accounts.",
+   "keywords": [
+    "beneish m-score",
+    "earnings manipulation",
+    "fraud score model",
+    "detect fake accounts with ratios",
+    "accounting red flags score"
+   ],
+   "everyday": "are the profits faked, cooked books, warning signs in figures",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Beneish (1999), The Detection of Earnings Manipulation"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A2",
+    "CFAP-6.A3"
+   ],
+   "function": "audit_advanced:manipulation_score",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "audit.fraud",
+    "analysis.ratios"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "this_year",
+     "last_year"
+    ],
+    "properties": {
+     "this_year": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "sales",
+       "cost_of_sales",
+       "receivables",
+       "current_assets",
+       "property_plant",
+       "total_assets",
+       "depreciation",
+       "selling_and_admin",
+       "current_liabilities",
+       "long_term_debt",
+       "net_income",
+       "operating_cash_flow"
+      ],
+      "properties": {
+       "sales": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "cost_of_sales": {
+        "type": "number",
+        "minimum": 0
+       },
+       "receivables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "property_plant": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Net"
+       },
+       "long_term_investments": {
+        "type": "number",
+        "minimum": 0
+       },
+       "total_assets": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "depreciation": {
+        "type": "number",
+        "minimum": 0
+       },
+       "selling_and_admin": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_liabilities": {
+        "type": "number",
+        "minimum": 0
+       },
+       "long_term_debt": {
+        "type": "number",
+        "minimum": 0
+       },
+       "net_income": {
+        "type": "number"
+       },
+       "operating_cash_flow": {
+        "type": "number"
+       }
+      }
+     },
+     "last_year": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "sales",
+       "cost_of_sales",
+       "receivables",
+       "current_assets",
+       "property_plant",
+       "total_assets",
+       "depreciation",
+       "selling_and_admin",
+       "current_liabilities",
+       "long_term_debt"
+      ],
+      "properties": {
+       "sales": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "cost_of_sales": {
+        "type": "number",
+        "minimum": 0
+       },
+       "receivables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "property_plant": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Net"
+       },
+       "long_term_investments": {
+        "type": "number",
+        "minimum": 0
+       },
+       "total_assets": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "depreciation": {
+        "type": "number",
+        "minimum": 0
+       },
+       "selling_and_admin": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_liabilities": {
+        "type": "number",
+        "minimum": 0
+       },
+       "long_term_debt": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "forensic.unexplained_income",
+   "title": "Unexplained money of a person",
+   "kind": "calculation",
+   "description": "Net worth method and bank deposits method.",
+   "keywords": [
+    "net worth method",
+    "bank deposits method",
+    "unexplained income",
+    "forensic accounting hidden income",
+    "living beyond means",
+    "illicit income calculation"
+   ],
+   "everyday": "suspect spends more than he earns, lives in luxury, where does the money come from",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Forensic accounting practice; US: Holland v. United States, 348 U.S. 121 (1954)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5"
+   ],
+   "function": "audit_advanced:unexplained_income",
+   "framework_sensitive": false,
+   "related": [
+    "forensic.engagements"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "known_income"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "net_worth",
+       "bank_deposits"
+      ]
+     },
+     "known_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "assets",
+       "debts"
+      ],
+      "properties": {
+       "assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "debts": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "closing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "assets",
+       "debts"
+      ],
+      "properties": {
+       "assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "debts": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "living_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "With taxes paid"
+     },
+     "gifts_and_loans": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Proven other sources"
+     },
+     "deposits": {
+      "type": "number",
+      "minimum": 0
+     },
+     "transfers": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Between own accounts"
+     },
+     "cash_spent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not from the bank"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "forensic.lost_profits",
+   "title": "Damages for lost profits",
+   "kind": "calculation",
+   "description": "Lost sales less saved costs, valued today, plus extra costs.",
+   "keywords": [
+    "lost profits calculation",
+    "business interruption claim",
+    "damages expert",
+    "economic damages",
+    "but-for sales",
+    "loss of profit insurance claim"
+   ],
+   "everyday": "fire or breach of contract stopped the business, how much profit did we lose, claim damages",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Litigation practice"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5"
+   ],
+   "function": "audit_advanced:lost_profits",
+   "framework_sensitive": false,
+   "related": [
+    "forensic.engagements",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "Do not count a loss twice as profit and as value of the business."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods",
+     "saved_costs_percent"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "expected_sales",
+        "actual_sales"
+       ],
+       "properties": {
+        "expected_sales": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Without the event"
+        },
+        "actual_sales": {
+         "type": "number",
+         "minimum": 0
+        },
+        "years_from_now": {
+         "type": "number",
+         "description": "Negative for the past"
+        }
+       }
+      }
+     },
+     "saved_costs_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of the lost sales"
+     },
+     "extra_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "To limit the damage"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "interest_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Simple, on past amounts"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assurance.pro_forma_profit",
+   "title": "Pro forma profit and earnings per share",
+   "kind": "calculation",
+   "description": "Figures as if a deal had happened on the first day of the period.",
+   "keywords": [
+    "pro forma financial information",
+    "pro forma earnings per share",
+    "prospectus pro forma",
+    "article 11 pro forma",
+    "as if the acquisition had taken place"
+   ],
+   "everyday": "as if we had bought the firm in january, profit per share after the deal",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3420; US: SEC Regulation S-X Article 11"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C9"
+   ],
+   "function": "audit_advanced:pro_forma_profit",
+   "framework_sensitive": false,
+   "related": [
+    "assurance.pro_forma_report",
+    "group.consolidate_profit"
+   ],
+   "pitfalls": [
+    "Pro forma figures are not a forecast and not a real result."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "company_profit",
+     "acquired_profit",
+     "company_shares"
+    ],
+    "properties": {
+     "company_profit": {
+      "type": "number"
+     },
+     "acquired_profit": {
+      "type": "number"
+     },
+     "company_shares": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Weighted average"
+     },
+     "adjustments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "description": "Before tax. Costs are negative"
+        },
+        "taxed": {
+         "type": "boolean",
+         "description": "Default: true"
+        }
+       }
+      }
+     },
+     "new_shares": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "sales": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "company",
+       "acquired"
+      ],
+      "properties": {
+       "company": {
+        "type": "number",
+        "minimum": 0
+       },
+       "acquired": {
+        "type": "number",
+        "minimum": 0
+       },
+       "between_them": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "audit.group",
+   "title": "Audit of group accounts",
+   "kind": "concept",
+   "description": "Duties of the group auditor, work of component auditors, consolidation.",
+   "keywords": [
+    "group audit",
+    "isa 600 revised",
+    "component auditor",
+    "group engagement partner",
+    "audit of consolidated financial statements",
+    "communication with component auditors",
+    "referred-to auditor",
+    "equity-accounted investee audit"
+   ],
+   "everyday": "audit of a parent with foreign daughters and other audit firms",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 600 (Revised); US: AU-C 600, SAS 149, PCAOB AS 1201, 1206 and 2101"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A1",
+    "CFAP-6.A9"
+   ],
+   "related": [
+    "audit.group_scope",
+    "audit.component_materiality",
+    "group.consolidate_many"
+   ],
+   "content": [
+    "The group auditor alone is responsible for the opinion on the group and leads and reviews the whole work. The report does not name component auditors, unless law asks.",
+    "Before accepting: will we get access to people, information and component auditors? Limits by law or by management of an associate can lead to a refusal or a modified opinion.",
+    "Plan from the top: understand the group, its common controls and the consolidation, find risks in the group accounts, then decide who does what, where.",
+    "Component auditors: check ethics, skill, time and local oversight. Give written instructions: risks, performance materiality, trivial line, related parties, dates. They are part of the team.",
+    "Be involved: discuss risks, agree the response for significant risks, visit or video call, review key papers. Evaluate if their work is enough. If not, do more.",
+    "Test the consolidation: complete list of companies, same policies, currency translation, eliminations, adjustments, different year ends (at most 3 months), fraud in top-side entries.",
+    "Tell the board: scope, concerns about component auditors, limits, fraud.",
+    "US: private company audits (AU-C 600) and PCAOB standards still allow dividing responsibility by naming the other auditor. The new AICPA standard (SAS 149) moves towards ISA 600 and applies to periods ending on or after 15 December 2026."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.cyber_risk",
+   "title": "Cyber risk in an audit",
+   "kind": "concept",
+   "description": "Kinds of attack, effect on the accounts, controls and response of the auditor.",
+   "keywords": [
+    "cyber risk audit",
+    "ransomware audit considerations",
+    "cyber security controls",
+    "phishing",
+    "data breach effect on financial statements",
+    "cyber incident auditor response",
+    "business email compromise"
+   ],
+   "everyday": "client was hacked, ransom paid, stolen data, what does the auditor do",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 250 and 330; NIST Cybersecurity Framework 2.0; SEC Form 8-K Item 1.05"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A3",
+    "CFAP-6.A5"
+   ],
+   "related": [
+    "security.loss_expectancy",
+    "audit.it_controls",
+    "security.management"
+   ],
+   "content": [
+    "Ways in: phishing, stolen passwords, unpatched systems, suppliers, insiders. Aims: money (false payment orders), data, ransom, stopping operations.",
+    "Effect on the accounts: lost or changed records, fines and claims (provisions), broken contracts, impairment, going concern, wrong disclosures, late reporting. Theft by false supplier details.",
+    "Ask: who owns the topic at board level, which systems feed the accounts, what happened this year, what tests and insurance exist?",
+    "Controls: multi-factor sign-in, least rights, patches, network split, safe and tested backups, monitoring, staff training, call back before bank details change, incident plan, supplier checks.",
+    "The auditor looks at cyber risk so far as it can lead to material misstatement. It is not a security review.",
+    "After an incident: what was reached, are records whole, were controls down for a time, legal duties, estimates, later events. Use an IT expert.",
+    "US listed companies report a material incident on Form 8-K within four business days after judging it material, and describe their risk process yearly.",
+    "A weakness in access to the ledger can be a material weakness even if nothing happened."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.it_controls",
+   "title": "Testing itgc and recommending improvements",
+   "kind": "concept",
+   "description": "Access, change, operations, automated controls and typical weaknesses with fixes.",
+   "keywords": [
+    "itgc testing by the auditor",
+    "audit test of automated controls",
+    "access management weakness",
+    "change management control",
+    "segregation of duties in erp",
+    "recommend it control improvements",
+    "recommend improvements to access controls"
+   ],
+   "everyday": "former staff can still log in, everyone is administrator",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 265 and 330; COBIT 2019"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A5",
+    "CFAP-6.A7",
+    "CFAP-6.C7"
+   ],
+   "related": [
+    "audit.internal_control",
+    "audit.cyber_risk",
+    "audit.computer_tools"
+   ],
+   "content": [
+    "General controls keep programs and data reliable: access, program changes, new systems, operations and backups.",
+    "If general controls work, test an automated control once and rely on it for the period. If not, test it more often or do more substantive work.",
+    "Access: leavers removed on the day, no shared or standing administrator accounts, reviews each quarter, duties split. Test: compare the user list with the staff list.",
+    "Changes: request, test, approval by the business, move to live by someone else, log. Test: take changes from the system log, not from a list of tickets.",
+    "Operations: failed jobs followed up, backups restored as a test, incidents solved.",
+    "Application controls: input checks, matching of order, receipt and invoice, limits, calculated fields, exception reports. Reports used by staff or the auditor must be complete and right.",
+    "Report a weakness as: what, why it matters, cause, advice, owner and date. Look first for other controls that make up for it.",
+    "AI tools: know the data they use, check samples of results, keep a person responsible, log versions."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.data_strategy",
+   "title": "Planning audit data analytics",
+   "kind": "concept",
+   "description": "Which analysis answers which risk, from data to conclusion.",
+   "keywords": [
+    "data analytics in audit planning",
+    "process mining",
+    "audit analytics examples by area",
+    "three-way match analytics",
+    "visualisation outliers",
+    "predictive model audit",
+    "population testing"
+   ],
+   "everyday": "check all transactions by computer",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 330, 500 and 520; US: PCAOB AS 1105 and 2301"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A4",
+    "CFAP-6.A6",
+    "CFAP-6.A7"
+   ],
+   "related": [
+    "audit.data_tests",
+    "audit.journal_tests",
+    "audit.analytic_test",
+    "data.analytics"
+   ],
+   "content": [
+    "Start with the question (risk and assertion), then the data, then the tool.",
+    "Steps: get data straight from the system, check completeness and accuracy, clean, analyse, sort exceptions into groups, follow up, conclude, document so that another can repeat it.",
+    "Revenue: match order, delivery, invoice and cash; sales by day around year end; credit notes after year end; unusual prices.",
+    "Purchases and payroll: same bank account for supplier and staff, double payments, split orders, staff without leave or tax number.",
+    "Stock and fixed assets: negative stock, no movement, margin by item, lives against policy.",
+    "Ledger: journal tests, digit test, process mining shows steps that were skipped.",
+    "Too many exceptions: refine by cause, do not just take a sample of them. An exception can be an error, a missing control or bad data.",
+    "Risk assessment and substantive work can come from one analysis if it is precise enough and exceptions are resolved."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.conflicting_evidence",
+   "title": "Reliable, sufficient and conflicting evidence",
+   "kind": "concept",
+   "description": "Judging evidence, dealing with contradictions and when to stop.",
+   "keywords": [
+    "contradictory audit evidence",
+    "conflicting evidence",
+    "sufficient appropriate evidence conclusion",
+    "reliability of information",
+    "professional scepticism",
+    "confirmation bias auditor",
+    "enough audit evidence"
+   ],
+   "everyday": "two papers say different things, whom to believe, is the proof enough",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 200, 230, 330 and 500; US: AU-C 500, PCAOB AS 1105 and 1215"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A6",
+    "CFAP-6.A8"
+   ],
+   "related": [
+    "audit.evidence",
+    "audit.documentation",
+    "audit.opinion"
+   ],
+   "content": [
+    "Relevant: tests the right assertion in the right direction. Reliable: from outside, under good controls, direct, written, original.",
+    "Information made by the client must be tested for completeness and accuracy before use.",
+    "If two sources disagree, do not choose the pleasant one. Find the reason, get more evidence, think again about the honesty of management and about other areas.",
+    "Look for evidence against as well as for. Beware of habits of thought: anchoring, easy confirmation, trust from past years, deadline pressure.",
+    "Enough? Look at the risk, size of possible error, results so far, quality of sources, and whether another experienced auditor would agree.",
+    "Cannot get it: try other work, then limit the opinion (qualified, or disclaimer if pervasive).",
+    "Document the contradiction, what was done and why the conclusion stands. Also document judgement on significant matters and who reviewed when.",
+    "A signed letter from management never replaces evidence that should exist."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.laws",
+   "title": "Laws and regulations in an audit",
+   "kind": "concept",
+   "description": "Direct and other laws, suspected breaches, reporting outside and confidentiality.",
+   "keywords": [
+    "isa 250",
+    "non-compliance with laws",
+    "noclar",
+    "illegal acts by client",
+    "auditor duty to report breach",
+    "money laundering tipping off",
+    "section 10a"
+   ],
+   "everyday": "client broke the law, must the auditor report it, pollution, bribes",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 250 (Revised); IESBA Code section 360; US: AU-C 250, PCAOB AS 2405, Exchange Act section 10A"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A10",
+    "CFAP-6.D1"
+   ],
+   "related": [
+    "law.aml",
+    "audit.fraud",
+    "ethics.cases"
+   ],
+   "content": [
+    "Laws with a direct effect on amounts (tax, pensions): get enough evidence. Other laws that can stop the business (licence, environment, safety): ask, read letters from authorities, stay alert.",
+    "Suspected breach: understand it, effect on the accounts (fines, provisions, going concern), talk to the level above those involved, legal advice.",
+    "If management or the board is involved, think about trust in all their statements, and about leaving.",
+    "Report: breach not shown properly -> qualified or adverse. Evidence denied -> qualified or disclaimer.",
+    "Outside reporting: only if law asks or allows, or the ethics code in the public interest after weighing harm, proof and protection. Money laundering suspicion goes to the authority without telling the client.",
+    "Ethics code (section 360): the auditor of the group tells and is told about breaches in components.",
+    "US: section 10A of the Exchange Act: if the board does not act on a material illegal act, the auditor reports and the company tells the SEC within one business day.",
+    "Do not play the judge: whether an act is illegal is for a court, but the risk is for the auditor to weigh."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.service_organisation",
+   "title": "Client uses a service organisation",
+   "kind": "concept",
+   "description": "Understanding, type 1 and type 2 reports, user controls and gaps.",
+   "keywords": [
+    "service organization audit",
+    "isa 402",
+    "type 1 and type 2 report",
+    "soc 1 report",
+    "outsourced payroll audit",
+    "complementary user entity controls",
+    "bridge letter",
+    "subservice organisation"
+   ],
+   "everyday": "client lets another firm do payroll, how to audit it",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 402; US: AU-C 402, PCAOB AS 2601"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A15"
+   ],
+   "related": [
+    "assurance.service_report",
+    "audit.it_controls"
+   ],
+   "content": [
+    "Matters when the provider's work is part of the client's accounting: payroll, cloud ledger, fund administration, claims.",
+    "Understand: what is done there, contract, size, controls at the client that check the provider (often enough for payroll).",
+    "Not enough at the client: use a type 1 report (design at a date, no proof of working) or type 2 (design and working over a period), visit, or use another auditor.",
+    "Read a report critically: auditor's name and standing, period covered, which services, exceptions, controls the client must do itself, other providers left out.",
+    "Period not covered: gap letter and own questions, more work if the gap is long.",
+    "Substantive evidence still counts: confirmation of balances, records at the client, recalculation.",
+    "No access and no report: scope limitation. An unmodified audit report does not mention the provider's auditor.",
+    "Fraud or errors at the provider must be told to the client. Ask."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.first_year",
+   "title": "First audits and opening balances",
+   "kind": "concept",
+   "description": "Work on opening balances, last auditor and reporting.",
+   "keywords": [
+    "opening balances",
+    "initial audit engagement",
+    "isa 510",
+    "first year audit",
+    "predecessor auditor",
+    "prior year audited by another auditor"
+   ],
+   "everyday": "we are new auditors, stock not counted last year, figures from the last auditor",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 510; US: AU-C 510, PCAOB AS 2610"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A1",
+    "CFAP-6.B3"
+   ],
+   "related": [
+    "audit.appointment",
+    "audit.comparatives"
+   ],
+   "content": [
+    "Aim: opening balances are right, brought forward correctly, and policies were the same.",
+    "Read last accounts and report, agree the brought forward figures, look at the last auditor's papers with the client's consent.",
+    "This year's work helps: cash from opening debtors, payments to opening creditors. Stock: count now, work back, test prices and margin. Long-term items: contracts, confirmations.",
+    "Wrong opening balances with effect on this year: ask for correction, else qualified or adverse.",
+    "No evidence, for example no stock count last year: qualified or disclaimer on profit and cash flows, while the closing position can be clean.",
+    "Last report was modified: think about whether the matter still counts.",
+    "Before accepting, ask the last auditor for reasons not to accept. No reply or a refusal by the client is a warning.",
+    "Prior year not audited: say so in an other matter paragraph. It does not remove the duty to test opening balances."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.estimates",
+   "title": "Auditing estimates and fair values",
+   "kind": "concept",
+   "description": "Method, assumptions, data, own range, bias and disclosure.",
+   "keywords": [
+    "auditing accounting estimates",
+    "fair value audit",
+    "isa 540",
+    "audit of expected credit loss",
+    "audit of impairment test",
+    "audit of provisions",
+    "management assumptions challenge",
+    "estimation uncertainty"
+   ],
+   "everyday": "checking a guess such as bad debts or legal claims",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 540 (Revised), 620; US: AU-C 540, PCAOB AS 2501"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A2",
+    "CFAP-6.A6",
+    "CFAP-6.A16"
+   ],
+   "related": [
+    "audit.estimate_range",
+    "assets.impairment",
+    "provisions.estimate",
+    "instruments.credit_loss"
+   ],
+   "content": [
+    "Risk grows with uncertainty, complexity and judgement. Score it before thinking about controls.",
+    "Three ways, alone or together: look at events up to the report date, test how management made it (method, assumptions, data), make an own amount or range.",
+    "Method: fits the standard and the market, same as last year or changed for a reason, maths right.",
+    "Assumptions: support, agreement with each other, with plans and with other parts of the accounts. The same growth in impairment, deferred tax and going concern.",
+    "Data: complete, right, relevant. Expert: competent and objective, and assumptions still tested.",
+    "Bias: compare last year's estimates with facts, look at the direction of all judgements together.",
+    "Disclosure: range of outcomes and key assumptions must be fair, also if the amount itself is fine.",
+    "Typical cases: impairment (discount rate, growth), credit losses (stages, scenarios), claims (lawyer's letter), pensions (rates, life), revenue over time (cost to finish), fair value level 3."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.governance_letters",
+   "title": "Telling the board and the management letter",
+   "kind": "concept",
+   "description": "What to report, when, and how to write up control weaknesses.",
+   "keywords": [
+    "communication with those charged with governance",
+    "isa 260",
+    "isa 265",
+    "management letter",
+    "letter of weakness",
+    "report control deficiencies",
+    "audit committee communication",
+    "required communications"
+   ],
+   "everyday": "tell the board what we found, weak controls letter",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 260 (Revised) and 265; US: AU-C 260 and 265, PCAOB AS 1301, 1305 and 2201"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A5",
+    "CFAP-6.A8"
+   ],
+   "related": [
+    "audit.internal_control",
+    "audit.report"
+   ],
+   "content": [
+    "To the board or audit committee: auditor's duties, planned scope and timing, significant risks, important findings, hard judgements, disagreements, uncorrected errors, independence (listed), going concern doubts, matters for the report.",
+    "In good time: plan at the start, findings before the accounts are approved. Main findings in writing.",
+    "Control weakness: likely or able to miss an error. Significant weakness: important enough for the board, in writing. Smaller ones to management.",
+    "Write each point: fact, effect, advice, answer of management with a date.",
+    "Say that the audit is not designed to find all weaknesses, and that the letter is for the client only.",
+    "Talk should go both ways. Poor contact with the board is itself a risk and may limit the audit.",
+    "US listed companies: opinion on controls (AS 2201). One material weakness means an adverse opinion on controls. Critical matters under AS 1301 before the report is filed."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.report_cases",
+   "title": "Hard choices in the audit report",
+   "kind": "concept",
+   "description": "Key audit matter, going concern section, emphasis, other matter or modified opinion?",
+   "keywords": [
+    "key audit matter or emphasis of matter",
+    "critique an audit report",
+    "which paragraph in auditor report",
+    "material uncertainty paragraph",
+    "draft audit report errors",
+    "modified opinion and kam",
+    "wording of basis for opinion"
+   ],
+   "everyday": "which words in the auditor's report, find mistakes in a draft",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 570, 700, 701, 705 and 706; US: AU-C 700 to 706, PCAOB AS 3101 and 3105"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.B1",
+    "CFAP-6.B2"
+   ],
+   "related": [
+    "audit.opinion",
+    "audit.report"
+   ],
+   "content": [
+    "Order of thinking: is there a misstatement or missing evidence? Is it material? Pervasive? Then the opinion. Only after that think about extra paragraphs.",
+    "Pervasive: spreads over many items, or is a large part, or is key to understanding.",
+    "Well disclosed going concern doubt: clean opinion plus its own section. Poorly disclosed: qualified or adverse. Close call without a material uncertainty: often a key audit matter.",
+    "Emphasis of matter needs a matter that is properly shown in the accounts. It never replaces a qualification or a missing note.",
+    "A matter that causes a qualified opinion is described in the basis paragraph, not as a key audit matter. No key matters with a disclaimer.",
+    "Key matters must be about this client: why it mattered, what was done, link to the note. No opinion on single items, no new facts that the company has not told, unless needed.",
+    "Common faults in drafts: wrong opinion type, 'except for' with a disclaimer, no amounts, vague words, wrong order, partner or date missing, blaming management.",
+    "Several problems together: judge each, then all as a whole. The heaviest decides."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.comparatives",
+   "title": "Last year's figures in this year's report",
+   "kind": "concept",
+   "description": "Corresponding figures, comparative statements and unsolved old problems.",
+   "keywords": [
+    "comparative information",
+    "isa 710",
+    "corresponding figures",
+    "prior period qualification unresolved",
+    "comparative financial statements opinion",
+    "prior year error found by auditor"
+   ],
+   "everyday": "last year's error is still there",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 710; US: AU-C 700 and 510, PCAOB AS 3105"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.B3"
+   ],
+   "related": [
+    "audit.first_year",
+    "errors.correct"
+   ],
+   "content": [
+    "Corresponding figures (common under ISA): the opinion is on this year only. Comparative statements (US listed companies): the opinion names each year.",
+    "Work: agree last year's figures and notes, same policies or changes shown properly.",
+    "Last year's report was modified and the matter is not solved: modify again. If it affects only comparison, say that.",
+    "Solved and shown properly: no need to mention it.",
+    "Error found in last year's figures, clean report then, not corrected now: qualified or adverse for the corresponding figures.",
+    "Last year audited by another firm: other matter paragraph with their opinion and date, if law allows. Not audited: say so.",
+    "Comparative statements: if you change your old opinion, give the reasons."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.other_information",
+   "title": "Other information in the annual report",
+   "kind": "concept",
+   "description": "Reading it, contradictions and what to report.",
+   "keywords": [
+    "other information annual report",
+    "isa 720",
+    "directors' report inconsistency",
+    "chairman's statement contradicts accounts",
+    "material misstatement of other information",
+    "md&a auditor"
+   ],
+   "everyday": "annual report brags about growth, chairman's story does not match the accounts",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 720 (Revised); US: AU-C 720, PCAOB AS 2710"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.B3"
+   ],
+   "related": [
+    "audit.report",
+    "audit.report_cases"
+   ],
+   "content": [
+    "Read the rest of the annual report. Compare it with the accounts and with what you know from the audit. No opinion on it.",
+    "A conflict: find out which is wrong, the accounts, the other text or your own knowledge.",
+    "Accounts wrong: correct or modify the opinion. Other text wrong: ask for a change, then the board.",
+    "Refused before the report date: describe it in the section on other information, get legal advice, or leave.",
+    "Received after the report: ask for correction, else tell the board, and act so that users are told.",
+    "The report has a separate section: what it covers, duties, and 'nothing to report' or the error. No such section with a disclaimer.",
+    "Typical cases: profit words that do not match, missing risks, growth on another basis, green claims without support.",
+    "Some laws ask for more, such as an opinion on whether the directors' report agrees with the accounts (UK, EU, Pakistan)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.accounting_cases",
+   "title": "Accounting and audit in one case",
+   "kind": "concept",
+   "description": "How to solve a case with a wrong accounting treatment.",
+   "keywords": [
+    "integrated case accounting and auditing",
+    "evaluate accounting treatment and audit implications",
+    "matters to consider and evidence",
+    "risk of material misstatement discussion case",
+    "audit scenario ifrs"
+   ],
+   "everyday": "client booked it wrongly, what now for the auditor",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 315 (Revised 2019), 330 and 450 with IFRS or US GAAP"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.A16",
+    "CFAP-6.A2"
+   ],
+   "related": [
+    "audit.misstatements",
+    "audit.opinion",
+    "audit.procedures_income",
+    "audit.procedures_position"
+   ],
+   "content": [
+    "For each matter: 1. materiality (amount against profit, revenue, assets). 2. What the standard asks. 3. What the client did. 4. Error in amount and its entries. 5. Risk and assertion. 6. Evidence that should be on file. 7. Effect on the report if not corrected.",
+    "Use the accounting rules of this engine for the correct amount, then audit.misstatements and audit.opinion for the effect.",
+    "Business risk is about the company's aims. Audit risk is about a wrong opinion. Say how one leads to the other.",
+    "Risks by story: new system, fast growth, bonus on profit, bank terms, listing plans, complex contracts, foreign subsidiary, first year, regulator, weak finance team.",
+    "Common traps: revenue before control passes, sale and buyback, capitalised costs, provisions without duty, impairment signs ignored, wrong control of a company, foreign goodwill, related party price, later events.",
+    "Evidence must be specific: 'inspect the signed contract of 12 May for transfer of title' and not 'check documents'.",
+    "Show the total effect on profit and on bank terms after all corrections."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.special_purpose",
+   "title": "Special purpose accounts, single statements and items",
+   "kind": "concept",
+   "description": "Tax or cash basis, contract basis, audit of one statement or one balance.",
+   "keywords": [
+    "special purpose framework",
+    "isa 800",
+    "isa 805",
+    "audit of a single financial statement",
+    "audit of accounts receivable only",
+    "cash basis accounts audit report",
+    "alert restricting use",
+    "regulatory basis"
+   ],
+   "everyday": "accounts only for the tax office or bank, audit just the rent roll",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 800 (Revised) and 805 (Revised); US: AU-C 800, 805 and 806"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C1",
+    "CFAP-6.C2"
+   ],
+   "related": [
+    "audit.report",
+    "audit.summary"
+   ],
+   "content": [
+    "Special purpose: made for certain users, such as tax basis, cash basis, rules of a regulator, a loan contract.",
+    "Accept only if the framework suits the purpose. Understand important readings of the contract.",
+    "Report: normal form, plus the purpose and users, plus an emphasis that the accounts may not suit others. Use can be limited.",
+    "Fair presentation or compliance opinion, as the framework says.",
+    "Single statement or item (such as debtors or rent income): all relevant standards apply. Materiality is lower, set for that item. Linked items must be looked at too (sales with debtors).",
+    "If you also audit the full accounts, give separate reports. A modified opinion there: think about the effect here. With an adverse opinion or disclaimer on the whole, a clean opinion on one item is possible only if it is a small part and not published together.",
+    "Going concern may not matter, for example for a list of receipts.",
+    "US: AU-C 800 and 805. The report on a contract or regulatory basis has a paragraph that restricts its use."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.summary",
+   "title": "Report on summary accounts",
+   "kind": "concept",
+   "description": "Conditions, work and wording.",
+   "keywords": [
+    "summary financial statements",
+    "isa 810",
+    "abridged accounts report",
+    "condensed statements audit report",
+    "opinion on summary"
+   ],
+   "everyday": "short version of the accounts for a newspaper",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISA 810 (Revised); US: AU-C 810"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C3"
+   ],
+   "related": [
+    "audit.special_purpose"
+   ],
+   "content": [
+    "Only the auditor of the full accounts may report on a summary.",
+    "Accept if the criteria are fit and management will say that it is a summary and where the full accounts are.",
+    "Work: compare with the full accounts, check the criteria, enough detail, not misleading.",
+    "Opinion: 'consistent, in all material respects, with' or 'a fair summary of' the audited accounts. No statement on true and fair view of the summary itself.",
+    "Full report adverse or disclaimer: no opinion on the summary is given. Qualified: say so and describe it.",
+    "Say that the summary does not hold all notes and does not replace reading the full accounts, and does not show events after the date of the first report.",
+    "If the company names the auditor with a summary that was not reported on, ask to change that."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.interim_review",
+   "title": "Review of interim accounts by the auditor",
+   "kind": "concept",
+   "description": "Work and report on quarterly or half-year figures.",
+   "keywords": [
+    "interim review by auditor",
+    "isre 2410",
+    "review of quarterly financial statements",
+    "sec form 10-q review",
+    "half-year review report",
+    "limited review"
+   ],
+   "everyday": "auditor looks quickly at quarter figures",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISRE 2410; US: PCAOB AS 4105, AU-C 930"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C4"
+   ],
+   "related": [
+    "audit.review",
+    "interim.reporting"
+   ],
+   "content": [
+    "Done by the company's own auditor, who already knows the business. Moderate assurance.",
+    "Questions and analysis: compare quarters, budget and last year, ask about unusual deals, estimates, later events, minutes, claims, control changes, reconcile to the ledger.",
+    "More work only if something looks wrong. No confirmations or counts as a rule.",
+    "Conclusion: 'nothing has come to our attention that causes us to believe' that the figures are not prepared by IAS 34 or the framework.",
+    "Known error: ask for a change, else qualified or adverse conclusion. Limits: no report, or a disclaimer in rare cases. Going concern doubt: extra section or paragraph.",
+    "US listed companies: a review of each quarter is required before filing Form 10-Q (AS 4105). The report itself is often not published.",
+    "First-time or one-off reviews by another accountant follow ISRE 2400 (audit.review)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.performing",
+   "title": "Doing an assurance engagement step by step",
+   "kind": "concept",
+   "description": "Acceptance, criteria, evidence and report for subjects other than accounts.",
+   "keywords": [
+    "isae 3000",
+    "perform assurance engagement",
+    "performance audit",
+    "assurance on kpi",
+    "limited or reasonable assurance decision",
+    "criteria suitable",
+    "due diligence report",
+    "assurance report contents",
+    "internal control assurance report"
+   ],
+   "everyday": "check something that is not accounts, step by step",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3000 (Revised); US: AICPA AT-C sections 105 to 320"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5"
+   ],
+   "related": [
+    "audit.assurance",
+    "audit.sustainability_assurance"
+   ],
+   "content": [
+    "Accept only with a proper subject, suitable criteria that users can see, access to evidence, a useful purpose and independence.",
+    "Agree in writing: subject, criteria, level of assurance, users, dates, limits.",
+    "Plan: understand the subject, set materiality in its own unit, find where it can be wrong.",
+    "Evidence for limited assurance: mostly questions and analysis. For reasonable: tests of controls and detail, outside evidence.",
+    "Report: title, addressee, subject and criteria, limits, duties of each party, quality and ethics statement, summary of work (longer for limited), conclusion, date, name.",
+    "Conclusion changes as in an audit: qualified, adverse, disclaimer.",
+    "Typical subjects: performance figures, compliance with a contract or grant, controls, value for money, systems, sustainability.",
+    "Due diligence for a buyer is mostly agreed-upon work or advice, not assurance: quality of profit, working capital, debt, tax, contracts, people.",
+    "US: AT-C 105, 205 (examination), 206 (direct), 210 (review) and 315 (compliance)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.prospective",
+   "title": "Forecasts and projections",
+   "kind": "concept",
+   "description": "Checking assumptions and reporting on future figures.",
+   "keywords": [
+    "prospective financial information",
+    "isae 3400",
+    "forecast and projection difference",
+    "report on profit forecast",
+    "cash forecast for bank loan review",
+    "hypothetical assumptions",
+    "examine a business plan"
+   ],
+   "everyday": "bank wants us to look at the client's forecast or business plan",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3400; US: AICPA AT-C 305"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C6"
+   ],
+   "related": [
+    "audit.cash_headroom",
+    "budget.planning"
+   ],
+   "content": [
+    "Forecast: what management expects. Projection: what would happen under 'what if' assumptions.",
+    "Refuse if assumptions are clearly unreal or if it is unfit for its use.",
+    "Ask: who will use it, how long is the period, how good were earlier forecasts, who made it, is it based on audited figures?",
+    "Work: past figures as a base, assumptions one by one (sales, prices, costs, pay, interest, tax, timing of cash), sums, agreement between profit, cash and balance sheet, sensitivity, notes on uncertainty, management letter.",
+    "Report: negative words on the assumptions ('nothing makes us believe that they are not a reasonable basis'), an opinion on whether it is properly prepared, and a warning that real results will differ. Never promise that the result will be reached.",
+    "Assumption without a basis: adverse, or leave. Important assumption not shown: adverse.",
+    "Independence: helping to write the forecast is a self-review threat.",
+    "US: AICPA AT-C 305 gives an examination opinion or agreed work, no reviews. General use only for forecasts, not projections."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.service_report",
+   "title": "Reporting on controls of a service organisation",
+   "kind": "concept",
+   "description": "Type 1 and type 2 reports, SOC 1, 2 and 3.",
+   "keywords": [
+    "isae 3402",
+    "soc 2 report",
+    "soc 1 versus soc 2",
+    "service auditor's report",
+    "report on controls at payroll provider",
+    "trust services criteria",
+    "carve-out method",
+    "inclusive method"
+   ],
+   "everyday": "cloud provider must prove its safety to customers",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3402; US: AICPA AT-C 320, SOC 2 Trust Services Criteria"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C7"
+   ],
+   "related": [
+    "audit.service_organisation",
+    "audit.it_controls"
+   ],
+   "content": [
+    "For providers whose controls matter for the accounts of their customers.",
+    "Management writes a description of the system and a statement. The service auditor gives reasonable assurance.",
+    "Type 1: description fair and controls suitably designed at a date. Type 2: also that they worked during a period, with tests and results listed.",
+    "Work: control objectives complete and reasonable, risks linked to controls, walk through, test each control, IT general controls (access, change, operations), changes in the period, internal audit work.",
+    "Other providers: carved out (named, not tested) or included.",
+    "Exceptions: describe them. Qualify if an objective was not reached.",
+    "Controls that customers must do themselves are listed. Use is limited to customers and their auditors.",
+    "US: SOC 1 (accounts, AT-C 320), SOC 2 (security, availability, processing, confidentiality, privacy), SOC 3 (short public version)."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.greenhouse",
+   "title": "Assurance on a greenhouse gas statement",
+   "kind": "concept",
+   "description": "Boundary, factors, estimates, scopes and report.",
+   "keywords": [
+    "isae 3410",
+    "greenhouse gas statement assurance",
+    "assurance on carbon emissions report",
+    "ghg inventory verification",
+    "emission factor audit"
+   ],
+   "everyday": "check the CO2 figures",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3410; ISSA 5000; US: AICPA AT-C 105 and 210"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C8"
+   ],
+   "related": [
+    "emissions.inventory",
+    "audit.sustainability_assurance"
+   ],
+   "content": [
+    "Team needs science and assurance skills. Criteria: such as the GHG Protocol, with boundary and factors shown.",
+    "Ask: which entities and sites (control or share), which scopes, base year, changes, offsets shown apart.",
+    "Risks: missing sites or gases, meter errors, wrong units, old factors, double counting, estimates, purchased power certificates, scope 3 data from others.",
+    "Work: site visits, meter readings and calibration, fuel invoices against litres, recalculation, factors to source, compare with production, reconcile to energy cost in the accounts.",
+    "Materiality in tonnes for the total, lower for sensitive parts.",
+    "Scientific uncertainty is not a misstatement if it is explained.",
+    "Report: limited or reasonable, by scope if they differ. State the uncertainty, offsets not covered or covered apart.",
+    "ISSA 5000 replaces ISAE 3410 for periods beginning on or after 15 December 2026."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.pro_forma_report",
+   "title": "Report on pro forma information in a prospectus",
+   "kind": "concept",
+   "description": "What is examined, adjustments and opinion.",
+   "keywords": [
+    "isae 3420",
+    "pro forma information prospectus report",
+    "reporting accountant",
+    "comfort letter",
+    "unadjusted financial information",
+    "pro forma adjustments test"
+   ],
+   "everyday": "report on as-if figures for a listing",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISAE 3420; US: SEC Regulation S-X Article 11, AICPA AT-C 310, PCAOB AS 6101"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C9"
+   ],
+   "related": [
+    "assurance.pro_forma_profit",
+    "securities.public_offering"
+   ],
+   "content": [
+    "Aim: is the information properly compiled on the stated basis? No opinion on the source figures or on what would really have happened.",
+    "Accept if the source is audited or reviewed, the criteria are fit and management takes responsibility.",
+    "Check: source figures right and suitable, date of the deal, each adjustment directly from the deal, supported by facts, by the company's policies, sums right, tax effect.",
+    "Notes must explain purpose, basis, adjustments and that the figures are hypothetical.",
+    "Typical adjustments: finance cost, extra depreciation on fair values, new shares, removed interest on repaid debt, deal costs. Not: hoped savings.",
+    "Opinion: 'compiled, in all material respects, on the basis stated'. If law asks, modified opinions may not be allowed: withdraw instead.",
+    "US: SEC rules in Regulation S-X Article 11. Auditors give comfort letters to underwriters (AS 6101), and examinations or reviews under AT-C 310."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.agreed_procedures",
+   "title": "Agreed-upon procedures",
+   "kind": "concept",
+   "description": "Fixed work, facts only, no assurance.",
+   "keywords": [
+    "agreed upon procedures engagement",
+    "isrs 4400",
+    "factual findings report",
+    "aup report",
+    "procedures agreed with the bank"
+   ],
+   "everyday": "bank wants only certain things checked and findings listed, no opinion",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISRS 4400 (Revised); US: AICPA AT-C 215"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C10"
+   ],
+   "related": [
+    "audit.assurance"
+   ],
+   "content": [
+    "The client and sometimes others agree on exact steps. The accountant does them and reports facts. Readers draw their own conclusion.",
+    "Describe steps in clear words: 'compare', 'recalculate', 'inspect'. Avoid 'review', 'ensure', 'verify', 'test' without detail.",
+    "Independence is not required by the standard, but say in the report if you are or are not.",
+    "Report: purpose, who agreed, steps and findings side by side, exceptions with numbers, no opinion, no assurance, use as agreed.",
+    "Good for: grant reports, bank terms, royalty checks, stock counts, sale of a business.",
+    "Something strange outside the steps: tell the client, and think about whether the report would mislead.",
+    "US: AT-C 215. A written statement of the responsible party is no longer required."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "assurance.compilation",
+   "title": "Compilation of accounts",
+   "kind": "concept",
+   "description": "Helping to prepare accounts without assurance.",
+   "keywords": [
+    "compilation engagement",
+    "isrs 4410",
+    "prepare financial statements for client",
+    "accountant's compilation report",
+    "no assurance report",
+    "preparation engagement ssars"
+   ],
+   "everyday": "just put the accounts together for a client, no check",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISRS 4410 (Revised); US: AR-C 70 and 80"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C11"
+   ],
+   "related": [
+    "audit.review"
+   ],
+   "content": [
+    "The accountant uses accounting skill to put together management's figures. No checking of evidence and no assurance.",
+    "Agree: purpose, framework, users, duties. Management stays responsible for figures and judgements.",
+    "Work: understand the business and its records, prepare, discuss key judgements, read the result for plain errors.",
+    "Information wrong or missing: ask. Refused: resign and say why.",
+    "Report: short, what was done, framework, no assurance. Special basis: say so and warn.",
+    "Independence is not required, but US rules want a sentence if it is missing.",
+    "US: AR-C 80 (compilation, with report) and AR-C 70 (preparation, no report, but each page says that no assurance is given).",
+    "Do not let your name stand next to figures that you know are misleading."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.government",
+   "title": "Government and public sector audits",
+   "kind": "concept",
+   "description": "Three kinds of audit, yellow book, single audit and accountability.",
+   "keywords": [
+    "government audit",
+    "public sector audit",
+    "yellow book",
+    "gagas",
+    "value for money audit",
+    "performance audit",
+    "supreme audit institution",
+    "compliance audit"
+   ],
+   "everyday": "audit of a ministry or public money",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISSAI framework; US: GAO Government Auditing Standards 2024 revision, 2 CFR 200 subpart F"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5",
+    "CFAP-6.A10"
+   ],
+   "related": [
+    "audit.single_audit"
+   ],
+   "content": [
+    "Three kinds: accounts, compliance (was money used as the law says?), performance (economy, efficiency, effectiveness).",
+    "Public money: law and budget matter as much as amounts, so materiality is often lower.",
+    "Supreme audit offices report to parliament and follow ISSAIs.",
+    "US: Government Auditing Standards (yellow book) add rules on independence, training, reports on controls and compliance, and views of officials.",
+    "Single audit for those who spend $1 million or more of federal money a year: accounts, schedule of awards, controls and compliance for major programs (audit.single_audit).",
+    "Findings: criteria, condition, cause, effect, advice. Questioned costs above $25,000 are listed.",
+    "Watch: politics, wide wish for information, no owners to complain, long chains of payments."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "forensic.engagements",
+   "title": "Forensic accounting",
+   "kind": "concept",
+   "description": "Investigations, evidence for court, fraud schemes and reports.",
+   "keywords": [
+    "forensic audit",
+    "fraud investigation steps",
+    "expert witness",
+    "chain of custody",
+    "interview suspect",
+    "fraud scheme types",
+    "forensic report",
+    "quantify loss",
+    "dispute services"
+   ],
+   "everyday": "investigate theft in the company, prove it in court",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Forensic accounting practice; US: AICPA Statement on Standards for Forensic Services 1"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.C5",
+    "CFAP-6.D1"
+   ],
+   "related": [
+    "audit.fraud",
+    "forensic.lost_profits",
+    "forensic.unexplained_income"
+   ],
+   "content": [
+    "Different from an audit: a clear question, more detail, no materiality, proof for court.",
+    "Accept: skill, conflicts, safety, scope in writing, who is the client (often a lawyer).",
+    "Steps: secure data and documents, plan theories, follow money, analyse, interview from the outside to the suspect, quantify, report, court.",
+    "Evidence: originals, log of who had it, copies of drives, no illegal access, respect rights of staff.",
+    "Schemes: false suppliers, kickbacks, payroll ghosts, skimming, expense claims, false sales, hidden debts, wrong values.",
+    "Report: facts, method, limits, amounts, no words on guilt. A court decides.",
+    "Expert witness: duty to the court, not to who pays. No fee that depends on the result.",
+    "For an audit client: advocacy and self-review threats, often not allowed for listed clients.",
+    "Tools: forensic.unexplained_income, forensic.lost_profits, audit.data_tests, forensic.manipulation_score."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ethics.cases",
+   "title": "Solving ethics cases in practice",
+   "kind": "concept",
+   "description": "Method and answers for common hard cases.",
+   "keywords": [
+    "ethical dilemma auditor case",
+    "threats and safeguards answer",
+    "conflict of interest between clients",
+    "client offers job to audit manager",
+    "overdue fees",
+    "loan from client",
+    "second opinion request",
+    "long association",
+    "gifts hospitality auditor",
+    "tender low fee"
+   ],
+   "everyday": "manager offered a job by the client, gift from a client, friend works there",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code parts 3 and 4A; US: AICPA Code, SEC Regulation S-X Rule 2-01"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.D1"
+   ],
+   "related": [
+    "audit.ethics",
+    "ethics.decision_models",
+    "audit.fee_dependence",
+    "audit.partner_rotation"
+   ],
+   "content": [
+    "Answer in four parts: which principle or threat and why, how serious (kind of client, role, amount, time), what the code says for this case, what to do now and who must know.",
+    "Shares or loan with an audit client: not allowed for the team, partners in the office and close family. Sell at once. Bank loans on normal terms are fine.",
+    "Job talks: tell the firm, leave the team, review past work. Key partner who joins a public interest client: 12 months of audited accounts must pass.",
+    "Overdue fees: like a loan. Settle before the next report, else outside review or leave.",
+    "Other services: never decide for the client. Public interest clients: no service that might be checked in the audit. Bookkeeping only for small clients, routine, with separate staff.",
+    "Two clients in conflict: tell both, get consent, separate teams, or refuse one.",
+    "Second opinion: get consent to talk to the present auditor, all facts. Refused: say no.",
+    "Low tender: allowed if time, staff and quality are right, and the price is not misleading.",
+    "Gifts: only trivial. Pressure from a boss: raise it inside, use the ethics partner, refuse to sign, leave as the last step.",
+    "Confidential data: own gain is banned, also after the client leaves.",
+    "US differences: SEC and PCAOB list banned services, audit committee must approve all services before, and direct or material indirect interests are banned."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "audit.quality_cases",
+   "title": "Quality management: cases and findings",
+   "kind": "concept",
+   "description": "Finding faults in a firm's system or in one audit file.",
+   "keywords": [
+    "quality management system evaluation",
+    "evaluate quality of an audit file",
+    "hot review and cold review",
+    "root cause analysis audit",
+    "engagement quality reviewer eligibility",
+    "monitoring findings",
+    "direction supervision review",
+    "small firm quality"
+   ],
+   "everyday": "audit firm works badly, files with gaps",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISQM 1, ISQM 2 and ISA 220 (Revised); US: SQMS 1 and 2, PCAOB QC 1000 and AS 1220"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.D2"
+   ],
+   "related": [
+    "audit.quality",
+    "audit.documentation"
+   ],
+   "content": [
+    "Firm level (ISQM 1): set goals, find quality risks, answer them, watch, fix. The leader of the firm is responsible and concludes at least once a year.",
+    "Faults to look for: partners paid only for fees, clients accepted without checks, no independence statements, too few hours, juniors on hard areas, review after signing, no consultation, no cold reviews, no action after findings.",
+    "Engagement level (ISA 220): the partner is involved enough through the whole audit, reviews at the right time, decides with the reviewer's questions closed before the date of the report.",
+    "Quality reviewer (ISQM 2): not in the team, skill and authority, time, objective. A former engagement partner waits two years. Needed for listed entities and where law or risk asks.",
+    "Findings: how serious and how widespread, root cause (not just 'human error'), correction, also for reports already issued.",
+    "Answer a file case in columns: what was wrong, why it matters, what should have been done.",
+    "Networks and tools: the firm stays responsible for methods and software, also AI, that it takes over.",
+    "Oversight: PCAOB inspections every year above 100 listed clients, else at least every three years. Other countries have audit oversight boards."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ethics.misconduct",
+   "title": "Professional misconduct and discipline",
+   "kind": "concept",
+   "description": "What counts as misconduct, who acts, penalties and liability of auditors.",
+   "keywords": [
+    "professional misconduct accountant",
+    "disciplinary action cpa",
+    "revoke cpa license",
+    "auditor negligence liability",
+    "disciplinary committee",
+    "sec rule 102(e)",
+    "pcaob enforcement",
+    "liability to third parties",
+    "sue the auditor"
+   ],
+   "everyday": "accountant lied or was careless, lose the licence, complaint",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IFAC Statement of Membership Obligations 6; US: SEC Rule of Practice 102(e), Sarbanes-Oxley Act sections 105 and 802, Securities Act section 11"
+    }
+   ],
+   "syllabus": [
+    "CFAP-6.D3"
+   ],
+   "related": [
+    "ethics.code",
+    "ethics.cases",
+    "audit.responsibilities"
+   ],
+   "content": [
+    "Misconduct: false statements, signing without work, gross carelessness, no independence, secret commissions, sharing fees with outsiders, breaking confidence, touting where banned, not answering the institute, crimes.",
+    "Process: complaint, first look, inquiry with a right to be heard, decision by a committee, appeal. Penalties: warning, fine, costs, training, suspension, removal.",
+    "In the US: state boards give and take the CPA licence. AICPA and state societies can expel. The SEC can ban a person from practice before it (Rule 102(e)). The PCAOB inspects, fines and bars firms and persons.",
+    "Pakistan and similar countries: a law with lists of misconduct, a disciplinary committee of the institute, and an audit oversight board for listed companies.",
+    "Civil liability: to the client for broken contract or negligence. To others: depends on place, from only known users to all who could be foreseen. US securities law: buyers can sue on a false registration statement, and the auditor must show due care.",
+    "Crime: knowing false statements, destroying records (up to 20 years in the US).",
+    "Defence: good files, standards followed, engagement letter, caps where legal, insurance, share of blame of the client.",
+    "If you find your own mistake: tell the firm, correct, tell the client and insurer. Do not hide it."
+   ],
+   "reviewed": false
+  }
+ ]
+}

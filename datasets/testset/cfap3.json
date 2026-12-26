@@ -1,0 +1,959 @@
+{
+ "about": "CFAP-3 Sustainability reporting and assurance. Every expected value was worked out by hand.",
+ "cases": [
+  {
+   "id": "CFAP-3-001",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.inventory",
+   "problem": "Factory in the US with gas, trucks, a cooling leak, power partly from certificates, and flights",
+   "inputs": {
+    "activities": [
+     {
+      "name": "Gas boiler",
+      "scope": 1,
+      "amount": 10000,
+      "factor": "natural_gas_therm"
+     },
+     {
+      "name": "Trucks",
+      "scope": 1,
+      "amount": 2000,
+      "factor": "diesel_gallon"
+     },
+     {
+      "name": "Cooling leak",
+      "scope": 1,
+      "amount": 10,
+      "factor": "r_410a_kg"
+     },
+     {
+      "name": "Power",
+      "scope": 2,
+      "amount": 500000,
+      "grid_region": "US",
+      "contracts": [
+       {
+        "amount": 200000,
+        "kg_per_unit": 0
+       }
+      ]
+     },
+     {
+      "name": "Flights",
+      "scope": 3,
+      "category": 6,
+      "amount": 100000,
+      "factor": "flight_long_passenger_mile"
+     }
+    ],
+    "revenue_millions": 50
+   },
+   "expected": {
+    "scope_1": 96.15512,
+    "scope_2_location": 175.817619,
+    "scope_2_market": 105.490571,
+    "scope_3": 16.44358,
+    "total_location": 288.416319,
+    "scope_3_by_category.6": 16.44358
+   }
+  },
+  {
+   "id": "CFAP-3-002",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.inventory",
+   "problem": "Same leak with older warming values",
+   "inputs": {
+    "activities": [
+     {
+      "name": "Cooling leak",
+      "scope": 1,
+      "amount": 10,
+      "factor": "r_410a_kg"
+     }
+    ],
+    "gwp_set": "ar5"
+   },
+   "expected": {
+    "scope_1": 19.235
+   }
+  },
+  {
+   "id": "CFAP-3-003",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.inventory",
+   "problem": "Own factors and a 40% joint venture by equity share",
+   "inputs": {
+    "approach": "equity_share",
+    "activities": [
+     {
+      "name": "Venture",
+      "scope": 1,
+      "amount": 1000,
+      "kg_per_unit": 2,
+      "ownership_percent": 40
+     },
+     {
+      "name": "Methane leak",
+      "scope": 1,
+      "amount": 100,
+      "gases_kg_per_unit": {
+       "ch4_fossil": 1
+      }
+     }
+    ]
+   },
+   "expected": {
+    "scope_1": 3.78
+   }
+  },
+  {
+   "id": "CFAP-3-004",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.inventory",
+   "problem": "Scope 3 without a category",
+   "inputs": {
+    "activities": [
+     {
+      "name": "Steel",
+      "scope": 3,
+      "amount": 5,
+      "kg_per_unit": 1900
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-3-005",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.inventory",
+   "tag": "edge",
+   "problem": "Certificates for more power than was used",
+   "inputs": {
+    "activities": [
+     {
+      "scope": 2,
+      "amount": 100,
+      "grid_region": "US",
+      "contracts": [
+       {
+        "amount": 150,
+        "kg_per_unit": 0
+       }
+      ]
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-3-006",
+   "outcome": "CFAP-3.B3",
+   "rule": "emissions.financed",
+   "problem": "A loan and a share holding",
+   "inputs": {
+    "positions": [
+     {
+      "name": "Loan to Steelco",
+      "asset_class": "business_loan_or_private_equity",
+      "outstanding": 10000000,
+      "base_value": 50000000,
+      "scope_1_and_2": 100000,
+      "data_quality": 2,
+      "revenue": 200000000,
+      "sector": "Steel"
+     },
+     {
+      "name": "Shares in Oilco",
+      "asset_class": "listed_equity_or_bond",
+      "outstanding": 5000000,
+      "base_value": 1000000000,
+      "scope_1_and_2": 2000000,
+      "scope_3": 8000000,
+      "data_quality": 1,
+      "revenue": 8000000000,
+      "sector": "Oil"
+     }
+    ],
+    "portfolio_total": 20000000
+   },
+   "expected": {
+    "financed_scope_1_and_2": 30000,
+    "financed_scope_3": 40000,
+    "data_quality_score": 1.666667,
+    "weighted_average_carbon_intensity": 416.666667,
+    "share_of_portfolio_covered_percent": 75,
+    "by_sector.Oil": 50000
+   }
+  },
+  {
+   "id": "CFAP-3-007",
+   "outcome": "CFAP-3.B4",
+   "rule": "emissions.financed",
+   "tag": "edge",
+   "problem": "Loan above the property value",
+   "inputs": {
+    "positions": [
+     {
+      "name": "House",
+      "asset_class": "mortgage",
+      "outstanding": 300000,
+      "base_value": 250000,
+      "scope_1_and_2": 5
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-3-008",
+   "outcome": "CFAP-3.B5",
+   "rule": "emissions.targets",
+   "problem": "Behind the straight line",
+   "inputs": {
+    "base_year": 2020,
+    "base_emissions": 100000,
+    "target_year": 2030,
+    "target_reduction_percent": 42,
+    "current_year": 2025,
+    "current_emissions": 85000,
+    "needed_yearly_percent": 4.2
+   },
+   "expected": {
+    "target": 58000,
+    "expected_now": 79000,
+    "on_track": false,
+    "gap": 6000,
+    "needed_each_year_from_now": 5400,
+    "as_ambitious_as_pathway": true
+   }
+  },
+  {
+   "id": "CFAP-3-009",
+   "outcome": "CFAP-3.B5",
+   "rule": "emissions.targets",
+   "problem": "Company bought in 2023 with 10,000 t in the base year",
+   "inputs": {
+    "base_year": 2020,
+    "base_emissions": 100000,
+    "target_year": 2030,
+    "target_reduction_percent": 42,
+    "current_year": 2025,
+    "current_emissions": 85000,
+    "structural_changes": [
+     {
+      "name": "Buyco",
+      "base_year_emissions": 10000
+     }
+    ]
+   },
+   "expected": {
+    "base_year_recalculated": true,
+    "base": 110000,
+    "target": 63800,
+    "expected_now": 86900,
+    "on_track": true
+   }
+  },
+  {
+   "id": "CFAP-3-010",
+   "outcome": "CFAP-3.B5",
+   "rule": "emissions.targets",
+   "problem": "Intensity target",
+   "inputs": {
+    "base_year": 2020,
+    "base_emissions": 100000,
+    "target_year": 2030,
+    "target_reduction_percent": 50,
+    "current_year": 2025,
+    "current_emissions": 90000,
+    "base_output": 50000,
+    "current_output": 60000
+   },
+   "expected": {
+    "base": 2,
+    "target": 1,
+    "on_track": true,
+    "absolute_change_percent": -10
+   }
+  },
+  {
+   "id": "CFAP-3-011",
+   "outcome": "CFAP-3.B7",
+   "rule": "emissions.obligation",
+   "problem": "1,000 units due, 600 held at 6, price 7",
+   "inputs": {
+    "emissions": 1000,
+    "credits_held": [
+     {
+      "quantity": 600,
+      "carrying_amount_each": 6
+     }
+    ],
+    "market_price": 7
+   },
+   "expected": {
+    "covered_part": 3600,
+    "uncovered_part": 2800,
+    "liability": 6400
+   }
+  },
+  {
+   "id": "CFAP-3-012",
+   "outcome": "CFAP-3.B7",
+   "rule": "emissions.obligation",
+   "tag": "edge",
+   "problem": "Free allowances cover everything",
+   "inputs": {
+    "emissions": 500,
+    "credits_held": [
+     {
+      "quantity": 600,
+      "carrying_amount_each": 0
+     }
+    ]
+   },
+   "expected": {
+    "liability": 0,
+    "uncovered_units": 0
+   }
+  },
+  {
+   "id": "CFAP-3-013",
+   "outcome": "CFAP-3.B7",
+   "rule": "emissions.obligation",
+   "problem": "Shortfall without a price",
+   "inputs": {
+    "emissions": 500
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-3-014",
+   "outcome": "CFAP-3.B2",
+   "rule": "climate.carbon_price_scenarios",
+   "problem": "Two scenarios over two years at 10%",
+   "inputs": {
+    "scenarios": [
+     {
+      "name": "Net zero",
+      "emissions": [
+       1000,
+       900
+      ],
+      "prices": [
+       50,
+       60
+      ],
+      "free_allowances": [
+       200,
+       200
+      ],
+      "probability_percent": 60
+     },
+     {
+      "name": "Slow",
+      "emissions": [
+       1000,
+       900
+      ],
+      "prices": [
+       20,
+       20
+      ],
+      "free_allowances": [
+       200,
+       200
+      ],
+      "probability_percent": 40
+     }
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "scenarios.0.present_value": 71074.380165,
+    "scenarios.1.present_value": 26115.702479,
+    "expected_present_value": 53090.909091
+   }
+  },
+  {
+   "id": "CFAP-3-015",
+   "outcome": "CFAP-3.B7",
+   "rule": "climate.carbon_price_scenarios",
+   "problem": "Half passed on to customers, tax 25%",
+   "inputs": {
+    "scenarios": [
+     {
+      "name": "A",
+      "emissions": [
+       1000
+      ],
+      "prices": [
+       50
+      ]
+     }
+    ],
+    "discount_rate_percent": 0,
+    "pass_on_percent": 50,
+    "tax_rate_percent": 25
+   },
+   "expected": {
+    "scenarios.0.present_value": 18750
+   }
+  },
+  {
+   "id": "CFAP-3-016",
+   "outcome": "CFAP-3.B5",
+   "rule": "climate.abatement_cost",
+   "problem": "Cut 250 tonnes at the lowest cost",
+   "inputs": {
+    "measures": [
+     {
+      "name": "Solar roof",
+      "investment": 300000,
+      "years": 10,
+      "tonnes_each_year": 200,
+      "yearly_saving": 20000
+     },
+     {
+      "name": "LED",
+      "investment": 100000,
+      "years": 10,
+      "tonnes_each_year": 100,
+      "yearly_saving": 15000
+     },
+     {
+      "name": "Capture",
+      "investment": 1000000,
+      "years": 10,
+      "tonnes_each_year": 1000,
+      "yearly_cost": 20000
+     }
+    ],
+    "discount_rate_percent": 0,
+    "tonnes_wanted": 250
+   },
+   "expected": {
+    "ranking.0.cost_for_each_tonne": -50,
+    "ranking.1.cost_for_each_tonne": 50,
+    "ranking.2.cost_for_each_tonne": 120,
+    "chosen": [
+     "LED",
+     "Solar roof"
+    ],
+    "tonnes_cut": 300,
+    "yearly_net_cost": 5000
+   }
+  },
+  {
+   "id": "CFAP-3-017",
+   "outcome": "CFAP-3.B7",
+   "rule": "climate.abatement_cost",
+   "problem": "Yearly payment at 10% over two years, carbon price 60",
+   "inputs": {
+    "measures": [
+     {
+      "name": "Pump",
+      "investment": 1000,
+      "years": 2,
+      "tonnes_each_year": 10
+     }
+    ],
+    "discount_rate_percent": 10,
+    "carbon_price": 60
+   },
+   "expected": {
+    "ranking.0.cost_for_each_tonne": 57.619048,
+    "chosen": [
+     "Pump"
+    ]
+   }
+  },
+  {
+   "id": "CFAP-3-018",
+   "outcome": "CFAP-3.B2",
+   "rule": "climate.physical_risk",
+   "problem": "Flood chance doubles in two years, half insured",
+   "inputs": {
+    "sites": [
+     {
+      "name": "Plant",
+      "value": 10000000,
+      "yearly_probability_percent": 2,
+      "damage_percent": 20,
+      "lost_profit": 500000,
+      "insured_percent": 50,
+      "probability_multiplier_at_end": 2
+     }
+    ],
+    "years": 2
+   },
+   "expected": {
+    "expected_yearly_loss_today": 25000,
+    "present_value": 87500
+   }
+  },
+  {
+   "id": "CFAP-3-019",
+   "outcome": "CFAP-3.A3",
+   "rule": "sustainability.workforce_metrics",
+   "problem": "Safety, turnover and pay",
+   "inputs": {
+    "hours_worked": 1000000,
+    "recordable_injuries": 8,
+    "lost_time_injuries": 3,
+    "average_staff": 800,
+    "leavers": 120,
+    "pay_men": 30,
+    "pay_women": 27
+   },
+   "expected": {
+    "recordable_injury_rate": 1.6,
+    "lost_time_frequency_per_million_hours": 3,
+    "turnover_percent": 15,
+    "gender_pay_gap_percent": 10
+   }
+  },
+  {
+   "id": "CFAP-3-020",
+   "outcome": "CFAP-3.B6",
+   "rule": "sustainability.workforce_metrics",
+   "tag": "edge",
+   "problem": "Nothing complete",
+   "inputs": {
+    "recordable_injuries": 8
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-3-021",
+   "outcome": "CFAP-3.B4",
+   "rule": "sustainability.operating_metrics",
+   "problem": "Energy, data centre and water",
+   "inputs": {
+    "energy_gj": 1000,
+    "renewable_energy_gj": 250,
+    "data_centre_energy": 1500,
+    "data_centre_computer_energy": 1000,
+    "water_withdrawn": 500,
+    "water_returned": 300,
+    "water_from_stressed_areas": 100
+   },
+   "expected": {
+    "renewable_energy_percent": 25,
+    "power_usage_effectiveness": 1.5,
+    "water_consumed": 200,
+    "water_from_stressed_areas_percent": 20
+   }
+  },
+  {
+   "id": "CFAP-3-022",
+   "outcome": "CFAP-3.B6",
+   "rule": "sustainability.operating_metrics",
+   "problem": "Power cuts of a utility",
+   "inputs": {
+    "customers": 10000,
+    "customer_minutes_lost": 1200000,
+    "customer_interruptions": 15000
+   },
+   "expected": {
+    "saidi_minutes_for_each_customer": 120,
+    "saifi_interruptions_for_each_customer": 1.5,
+    "caidi_minutes_for_each_interruption": 80
+   }
+  },
+  {
+   "id": "CFAP-3-023",
+   "outcome": "CFAP-3.B6",
+   "rule": "sustainability.operating_metrics",
+   "problem": "Fleet economy is a harmonic average",
+   "inputs": {
+    "vehicle_sales": [
+     {
+      "name": "Truck",
+      "sold": 100,
+      "miles_per_gallon": 20
+     },
+     {
+      "name": "Small car",
+      "sold": 100,
+      "miles_per_gallon": 40
+     },
+     {
+      "name": "Electric",
+      "sold": 50,
+      "zero_emission": true
+     }
+    ]
+   },
+   "expected": {
+    "fleet_miles_per_gallon": 26.666667,
+    "zero_emission_sales_percent": 20
+   }
+  },
+  {
+   "id": "CFAP-3-024",
+   "outcome": "CFAP-3.A4",
+   "rule": "sustainability.disclosure_check",
+   "problem": "Report without scope 3 and compliance statement",
+   "inputs": {
+    "provided": [
+     "s1_entity",
+     "s1_risks_identified",
+     "s1_governance",
+     "s1_strategy",
+     "s1_risk_management",
+     "s1_metrics",
+     "s1_connected",
+     "s1_comparatives",
+     "s1_judgements",
+     "s1_uncertainty",
+     "s1_errors",
+     "s2_governance",
+     "s2_risks",
+     "s2_business_model",
+     "s2_transition_plan",
+     "s2_financial_effects",
+     "s2_resilience",
+     "s2_risk_management",
+     "s2_scope_1_2",
+     "s2_exposed_assets",
+     "s2_capital",
+     "s2_carbon_price",
+     "s2_pay",
+     "s2_industry_metrics",
+     "s2_targets"
+    ]
+   },
+   "expected": {
+    "complete": false,
+    "items_asked": 27,
+    "items_present": 25,
+    "missing.0.item": "s1_statement"
+   }
+  },
+  {
+   "id": "CFAP-3-025",
+   "outcome": "CFAP-3.A7",
+   "rule": "sustainability.disclosure_check",
+   "problem": "First year, climate only",
+   "inputs": {
+    "provided": [
+     "s2_governance",
+     "s2_risks",
+     "s2_business_model",
+     "s2_transition_plan",
+     "s2_financial_effects",
+     "s2_resilience",
+     "s2_risk_management",
+     "s2_scope_1_2",
+     "s2_exposed_assets",
+     "s2_capital",
+     "s2_carbon_price",
+     "s2_pay",
+     "s2_industry_metrics",
+     "s2_targets",
+     "s1_entity",
+     "s1_connected",
+     "s1_judgements",
+     "s1_uncertainty",
+     "s1_errors",
+     "s1_statement"
+    ],
+    "first_year": true,
+    "climate_only_in_first_year": true
+   },
+   "expected": {
+    "complete": true,
+    "items_asked": 20
+   }
+  },
+  {
+   "id": "CFAP-3-026",
+   "outcome": "CFAP-3.B1",
+   "rule": "sustainability.disclosure_check",
+   "problem": "Bank: financed emissions missing",
+   "inputs": {
+    "provided": [
+     "s1_entity",
+     "s1_risks_identified",
+     "s1_governance",
+     "s1_strategy",
+     "s1_risk_management",
+     "s1_metrics",
+     "s1_connected",
+     "s1_comparatives",
+     "s1_judgements",
+     "s1_uncertainty",
+     "s1_errors",
+     "s1_statement",
+     "s2_governance",
+     "s2_risks",
+     "s2_business_model",
+     "s2_transition_plan",
+     "s2_financial_effects",
+     "s2_resilience",
+     "s2_risk_management",
+     "s2_scope_1_2",
+     "s2_scope_3",
+     "s2_exposed_assets",
+     "s2_capital",
+     "s2_carbon_price",
+     "s2_pay",
+     "s2_industry_metrics",
+     "s2_targets"
+    ],
+    "has_borrowed_or_invested_for_others": true
+   },
+   "expected": {
+    "complete": false,
+    "missing.0.item": "s2_financed_emissions"
+   }
+  },
+  {
+   "id": "CFAP-3-027",
+   "outcome": "CFAP-3.A3",
+   "rule": "sustainability.disclosure_check",
+   "tag": "edge",
+   "problem": "Climate only in the second year",
+   "inputs": {
+    "provided": [
+     "s1_entity",
+     "s1_risks_identified",
+     "s1_governance",
+     "s1_strategy",
+     "s1_risk_management",
+     "s1_metrics",
+     "s1_connected",
+     "s1_comparatives",
+     "s1_judgements",
+     "s1_uncertainty",
+     "s1_errors",
+     "s1_statement",
+     "s2_governance",
+     "s2_risks",
+     "s2_business_model",
+     "s2_transition_plan",
+     "s2_financial_effects",
+     "s2_resilience",
+     "s2_risk_management",
+     "s2_scope_1_2",
+     "s2_scope_3",
+     "s2_exposed_assets",
+     "s2_capital",
+     "s2_carbon_price",
+     "s2_pay",
+     "s2_industry_metrics",
+     "s2_targets"
+    ],
+    "climate_only_in_first_year": true
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-3-028",
+   "outcome": "CFAP-3.C1",
+   "rule": "sustainability.assurance_conclusion",
+   "problem": "Error above materiality in one figure",
+   "inputs": {
+    "level": "limited",
+    "pervasive": false,
+    "topics": [
+     {
+      "name": "Scope 1",
+      "amount": 100000,
+      "materiality_percent": 5,
+      "misstatement": 6000
+     },
+     {
+      "name": "Injury rate",
+      "amount": 2,
+      "materiality_percent": 10,
+      "misstatement": 0.1
+     }
+    ]
+   },
+   "expected": {
+    "conclusion": "qualified",
+    "topics.0.material": true,
+    "topics.1.material": false
+   }
+  },
+  {
+   "id": "CFAP-3-029",
+   "outcome": "CFAP-3.C1",
+   "rule": "sustainability.assurance_conclusion",
+   "problem": "No evidence for most topics",
+   "inputs": {
+    "level": "reasonable",
+    "pervasive": true,
+    "topics": [
+     {
+      "name": "Scope 3",
+      "amount": 100000,
+      "materiality_percent": 5,
+      "evidence_missing": true
+     }
+    ]
+   },
+   "expected": {
+    "conclusion": "disclaimer"
+   }
+  },
+  {
+   "id": "CFAP-3-030",
+   "outcome": "CFAP-3.C1",
+   "rule": "sustainability.assurance_conclusion",
+   "problem": "Clean limited conclusion",
+   "inputs": {
+    "level": "limited",
+    "topics": [
+     {
+      "name": "Water",
+      "amount": 1000,
+      "materiality_percent": 5,
+      "misstatement": -20
+     }
+    ]
+   },
+   "expected": {
+    "conclusion": "unmodified"
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "calculate scope 1 and scope 2 emissions",
+   "expect": "emissions.inventory"
+  },
+  {
+   "query": "tonnes of co2e from natural gas and diesel",
+   "expect": "emissions.inventory"
+  },
+  {
+   "query": "financed emissions of a loan portfolio",
+   "expect": "emissions.financed"
+  },
+  {
+   "query": "are we on track to our 2030 emissions target",
+   "expect": "emissions.targets"
+  },
+  {
+   "query": "accounting for emission allowances",
+   "expect": "emissions.obligation"
+  },
+  {
+   "query": "effect of a carbon tax under climate scenarios",
+   "expect": "climate.carbon_price_scenarios"
+  },
+  {
+   "query": "marginal abatement cost curve",
+   "expect": "climate.abatement_cost"
+  },
+  {
+   "query": "expected flood damage physical risk",
+   "expect": "climate.physical_risk"
+  },
+  {
+   "query": "total recordable incident rate",
+   "expect": "sustainability.workforce_metrics"
+  },
+  {
+   "query": "saidi and saifi of a utility",
+   "expect": "sustainability.operating_metrics"
+  },
+  {
+   "query": "ifrs s2 gap analysis",
+   "expect": "sustainability.disclosure_check"
+  },
+  {
+   "query": "qualified conclusion on a ghg statement",
+   "expect": "sustainability.assurance_conclusion"
+  },
+  {
+   "query": "objective and scope of ifrs s1",
+   "expect": "sustainability.s1_basics"
+  },
+  {
+   "query": "single versus double materiality",
+   "expect": "sustainability.materiality"
+  },
+  {
+   "query": "governance strategy risk management metrics and targets",
+   "expect": "sustainability.core_content"
+  },
+  {
+   "query": "where and when to publish sustainability disclosures",
+   "expect": "sustainability.general_requirements"
+  },
+  {
+   "query": "prior period error in a sustainability report",
+   "expect": "sustainability.judgement_errors"
+  },
+  {
+   "query": "qualitative characteristics of sustainability information",
+   "expect": "sustainability.information_quality"
+  },
+  {
+   "query": "transition reliefs in the first year of ifrs s1",
+   "expect": "sustainability.first_year"
+  },
+  {
+   "query": "who must report under csrd",
+   "expect": "sustainability.local_laws"
+  },
+  {
+   "query": "california sb 253",
+   "expect": "sustainability.local_laws"
+  },
+  {
+   "query": "physical and transition risks",
+   "expect": "climate.core_content"
+  },
+  {
+   "query": "climate scenario analysis for resilience",
+   "expect": "climate.resilience"
+  },
+  {
+   "query": "operational control boundary under the ghg protocol",
+   "expect": "emissions.rules"
+  },
+  {
+   "query": "cross-industry climate metrics",
+   "expect": "climate.metrics"
+  },
+  {
+   "query": "net zero claims and gross targets",
+   "expect": "climate.targets"
+  },
+  {
+   "query": "voluntary carbon credits quality",
+   "expect": "carbon.credits"
+  },
+  {
+   "query": "which sasb standard applies to us",
+   "expect": "sasb.overview"
+  },
+  {
+   "query": "sasb topics for commercial banks",
+   "expect": "sasb.banks"
+  },
+  {
+   "query": "sustainability topics for oil and gas producers",
+   "expect": "sasb.oil_gas"
+  },
+  {
+   "query": "sasb metrics for automobiles",
+   "expect": "sasb.automobiles"
+  },
+  {
+   "query": "limited versus reasonable assurance on sustainability",
+   "expect": "sustainability.assurance_work"
+  },
+  {
+   "query": "independence rules iessa",
+   "expect": "sustainability.assurance_ethics"
+  }
+ ],
+ "out_of_scope": []
+}

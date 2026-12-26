@@ -1,0 +1,1424 @@
+{
+ "about": "CFAP-2 Corporate laws and governance (US law). Every expected value was worked out by hand.",
+ "cases": [
+  {
+   "id": "CFAP-2-001",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "10-K of a large accelerated filer, year end 31 December 2025. 60 days end on Sunday 1 March 2026",
+   "inputs": {
+    "kind": "form_10_k",
+    "start_date": "2025-12-31",
+    "filer_status": "large_accelerated"
+   },
+   "expected": {
+    "due": "2026-03-02",
+    "due_with_form_12b_25": "2026-03-17"
+   }
+  },
+  {
+   "id": "CFAP-2-002",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "10-Q of a small filer, quarter to 30 June 2026",
+   "inputs": {
+    "kind": "form_10_q",
+    "start_date": "2026-06-30",
+    "filer_status": "non_accelerated"
+   },
+   "expected": {
+    "due": "2026-08-14",
+    "due_with_form_12b_25": "2026-08-19"
+   }
+  },
+  {
+   "id": "CFAP-2-003",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "Contract signed on Thursday 2 July 2026: 3 July is the holiday seen",
+   "inputs": {
+    "kind": "form_8_k",
+    "start_date": "2026-07-02"
+   },
+   "expected": {
+    "due": "2026-07-09"
+   }
+  },
+  {
+   "id": "CFAP-2-004",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "Event on Saturday counts from Monday",
+   "inputs": {
+    "kind": "form_8_k",
+    "start_date": "2026-03-07"
+   },
+   "expected": {
+    "due": "2026-03-12"
+   }
+  },
+  {
+   "id": "CFAP-2-005",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "Director trades on Friday before Labor Day weekend",
+   "inputs": {
+    "kind": "form_4",
+    "start_date": "2026-09-04"
+   },
+   "expected": {
+    "due": "2026-09-09"
+   }
+  },
+  {
+   "id": "CFAP-2-006",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.filing_deadline",
+   "problem": "First sale under Regulation D",
+   "inputs": {
+    "kind": "form_d",
+    "start_date": "2026-05-15"
+   },
+   "expected": {
+    "due": "2026-06-01"
+   }
+  },
+  {
+   "id": "CFAP-2-007",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "Shortest tender offer counts the first day",
+   "inputs": {
+    "kind": "tender_offer_shortest",
+    "start_date": "2026-03-02"
+   },
+   "expected": {
+    "due": "2026-03-27"
+   }
+  },
+  {
+   "id": "CFAP-2-008",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.filing_deadline",
+   "problem": "Filer status missing",
+   "inputs": {
+    "kind": "form_10_k",
+    "start_date": "2025-12-31"
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-2-009",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "problem": "Activist passes 5% on Monday 9 March 2026",
+   "inputs": {
+    "percent": 5.4,
+    "holder": "active",
+    "event_date": "2026-03-09"
+   },
+   "expected": {
+    "form": "Schedule 13D",
+    "due": "2026-03-16"
+   }
+  },
+  {
+   "id": "CFAP-2-010",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "problem": "Fund manager holds 6% in February",
+   "inputs": {
+    "percent": 6,
+    "holder": "institution",
+    "event_date": "2026-02-10"
+   },
+   "expected": {
+    "form": "Schedule 13G",
+    "due": "2026-05-15"
+   }
+  },
+  {
+   "id": "CFAP-2-011",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "problem": "Fund manager passes 10%",
+   "inputs": {
+    "percent": 10.5,
+    "holder": "institution",
+    "event_date": "2026-02-10",
+    "event": "crossed_10"
+   },
+   "expected": {
+    "form": "Schedule 13G amendment",
+    "due": "2026-03-06"
+   }
+  },
+  {
+   "id": "CFAP-2-012",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "problem": "Passive holder reaches 20%",
+   "inputs": {
+    "percent": 20,
+    "holder": "passive",
+    "event_date": "2026-03-09",
+    "event": "important_change"
+   },
+   "expected": {
+    "form": "Schedule 13D",
+    "due": "2026-03-16"
+   }
+  },
+  {
+   "id": "CFAP-2-013",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "problem": "Active holder adds 1%",
+   "inputs": {
+    "percent": 8,
+    "holder": "active",
+    "event_date": "2026-03-09",
+    "event": "important_change"
+   },
+   "expected": {
+    "form": "Schedule 13D amendment",
+    "due": "2026-03-11"
+   }
+  },
+  {
+   "id": "CFAP-2-014",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.ownership_report",
+   "tag": "edge",
+   "problem": "Exactly 5% is not more than 5%",
+   "inputs": {
+    "percent": 5,
+    "holder": "active",
+    "event_date": "2026-03-09"
+   },
+   "expected": {
+    "form": "none"
+   }
+  },
+  {
+   "id": "CFAP-2-015",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.short_swing",
+   "problem": "Best matching gives more than first in, first out",
+   "inputs": {
+    "trades": [
+     {
+      "type": "buy",
+      "date": "2026-01-05",
+      "shares": 100,
+      "price": 10
+     },
+     {
+      "type": "buy",
+      "date": "2026-02-05",
+      "shares": 100,
+      "price": 14
+     },
+     {
+      "type": "sell",
+      "date": "2026-04-01",
+      "shares": 100,
+      "price": 12
+     },
+     {
+      "type": "sell",
+      "date": "2026-05-01",
+      "shares": 50,
+      "price": 20
+     }
+    ]
+   },
+   "expected": {
+    "profit_to_company": 600
+   }
+  },
+  {
+   "id": "CFAP-2-016",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.short_swing",
+   "problem": "Sold first and bought back cheaper",
+   "inputs": {
+    "trades": [
+     {
+      "type": "sell",
+      "date": "2026-03-02",
+      "shares": 1000,
+      "price": 30
+     },
+     {
+      "type": "buy",
+      "date": "2026-06-01",
+      "shares": 600,
+      "price": 25
+     }
+    ]
+   },
+   "expected": {
+    "profit_to_company": 3000
+   }
+  },
+  {
+   "id": "CFAP-2-017",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.short_swing",
+   "tag": "edge",
+   "problem": "Seven months apart",
+   "inputs": {
+    "trades": [
+     {
+      "type": "buy",
+      "date": "2026-01-05",
+      "shares": 100,
+      "price": 10
+     },
+     {
+      "type": "sell",
+      "date": "2026-08-05",
+      "shares": 100,
+      "price": 20
+     }
+    ]
+   },
+   "expected": {
+    "profit_to_company": 0
+   }
+  },
+  {
+   "id": "CFAP-2-018",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.resale_limit",
+   "problem": "Director of a listed company: weekly volume above 1%",
+   "inputs": {
+    "affiliate": true,
+    "restricted": false,
+    "shares_outstanding": 20000000,
+    "average_weekly_volume": 350000,
+    "sold_in_last_three_months": 100000,
+    "planned_shares": 200000
+   },
+   "expected": {
+    "limit": 250000,
+    "plan_fits": true,
+    "form_144_needed": true
+   }
+  },
+  {
+   "id": "CFAP-2-019",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.resale_limit",
+   "problem": "Restricted shares held four months",
+   "inputs": {
+    "affiliate": false,
+    "restricted": true,
+    "months_held": 4
+   },
+   "expected": {
+    "may_sell_now": false,
+    "months_to_wait": 2
+   }
+  },
+  {
+   "id": "CFAP-2-020",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.resale_limit",
+   "problem": "Company without SEC reports, held 13 months, not an insider",
+   "inputs": {
+    "affiliate": false,
+    "restricted": true,
+    "months_held": 13,
+    "company_reports": false
+   },
+   "expected": {
+    "may_sell_now": true,
+    "limit": null
+   }
+  },
+  {
+   "id": "CFAP-2-021",
+   "outcome": "CFAP-2.A3",
+   "rule": "securities.resale_limit",
+   "problem": "Volume unknown",
+   "inputs": {
+    "affiliate": true,
+    "restricted": false,
+    "shares_outstanding": 1000000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-2-022",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.crowdfunding_limit",
+   "problem": "Income below the line",
+   "inputs": {
+    "annual_income": 60000,
+    "net_worth": 200000
+   },
+   "expected": {
+    "limit": 10000
+   }
+  },
+  {
+   "id": "CFAP-2-023",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.crowdfunding_limit",
+   "problem": "Both above the line, part used",
+   "inputs": {
+    "annual_income": 150000,
+    "net_worth": 300000,
+    "invested_in_last_12_months": 12000
+   },
+   "expected": {
+    "limit": 30000,
+    "still_free": 18000
+   }
+  },
+  {
+   "id": "CFAP-2-024",
+   "outcome": "CFAP-2.A2",
+   "rule": "securities.crowdfunding_limit",
+   "tag": "edge",
+   "problem": "Low figures get the floor",
+   "inputs": {
+    "annual_income": 20000,
+    "net_worth": 10000
+   },
+   "expected": {
+    "limit": 2500
+   }
+  },
+  {
+   "id": "CFAP-2-025",
+   "outcome": "CFAP-2.A4",
+   "rule": "governance.director_independence",
+   "problem": "Supplier got 1.5 million, 2% of its revenue is 1.2 million (NYSE)",
+   "inputs": {
+    "exchange": "nyse",
+    "payments_to_other_company": 1500000,
+    "other_company_revenue": 60000000
+   },
+   "expected": {
+    "independent": false
+   }
+  },
+  {
+   "id": "CFAP-2-026",
+   "outcome": "CFAP-2.A4",
+   "rule": "governance.director_independence",
+   "problem": "Same payment on Nasdaq: 5% of the receiver's revenue is 3 million",
+   "inputs": {
+    "exchange": "nasdaq",
+    "payments_to_other_company": 1500000,
+    "recipient_revenue": 60000000
+   },
+   "expected": {
+    "independent": true
+   }
+  },
+  {
+   "id": "CFAP-2-027",
+   "outcome": "CFAP-2.A4",
+   "rule": "governance.director_independence",
+   "problem": "Small advisory fee and audit committee",
+   "inputs": {
+    "exchange": "nyse",
+    "highest_pay_in_12_months": 50000,
+    "on_audit_committee": true,
+    "other_fees_from_company": true
+   },
+   "expected": {
+    "independent": false
+   }
+  },
+  {
+   "id": "CFAP-2-028",
+   "outcome": "CFAP-2.B4",
+   "rule": "governance.board_check",
+   "problem": "Board that meets the NYSE rules",
+   "inputs": {
+    "exchange": "nyse",
+    "directors": [
+     {
+      "name": "A",
+      "independent": false
+     },
+     {
+      "name": "B",
+      "independent": true,
+      "audit_committee": true,
+      "financial_expert": true,
+      "compensation_committee": true,
+      "nominating_committee": true
+     },
+     {
+      "name": "C",
+      "independent": true,
+      "audit_committee": true,
+      "compensation_committee": true,
+      "nominating_committee": true
+     },
+     {
+      "name": "D",
+      "independent": true,
+      "audit_committee": true
+     },
+     {
+      "name": "E",
+      "independent": false
+     }
+    ]
+   },
+   "expected": {
+    "complies": true
+   }
+  },
+  {
+   "id": "CFAP-2-029",
+   "outcome": "CFAP-2.A4",
+   "rule": "governance.board_check",
+   "problem": "Two of five audit members only",
+   "inputs": {
+    "exchange": "nasdaq",
+    "directors": [
+     {
+      "name": "A",
+      "independent": false,
+      "audit_committee": false
+     },
+     {
+      "name": "B",
+      "independent": true,
+      "audit_committee": true,
+      "financial_expert": true,
+      "compensation_committee": true,
+      "nominating_committee": true
+     },
+     {
+      "name": "C",
+      "independent": true,
+      "audit_committee": true,
+      "compensation_committee": true,
+      "nominating_committee": true
+     },
+     {
+      "name": "D",
+      "independent": true,
+      "audit_committee": false
+     },
+     {
+      "name": "E",
+      "independent": false,
+      "audit_committee": false
+     }
+    ]
+   },
+   "expected": {
+    "complies": false,
+    "tests.1.passed": false
+   }
+  },
+  {
+   "id": "CFAP-2-030",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.merger_notification",
+   "problem": "Large deal in June 2026",
+   "inputs": {
+    "deal_value": 600000000,
+    "closing_date": "2026-06-30"
+   },
+   "expected": {
+    "filing_needed": true,
+    "filing_fee": 275000,
+    "waiting_period_days": 30
+   }
+  },
+  {
+   "id": "CFAP-2-031",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.merger_notification",
+   "problem": "Middle band, parties big enough",
+   "inputs": {
+    "deal_value": 200000000,
+    "closing_date": "2026-06-30",
+    "buyer_sales": 900000000,
+    "buyer_assets": 500000000,
+    "target_sales": 40000000,
+    "target_assets": 30000000
+   },
+   "expected": {
+    "filing_needed": true,
+    "filing_fee": 110000
+   }
+  },
+  {
+   "id": "CFAP-2-032",
+   "outcome": "CFAP-2.B3",
+   "rule": "competition.merger_notification",
+   "problem": "Middle band, both small",
+   "inputs": {
+    "deal_value": 200000000,
+    "closing_date": "2026-06-30",
+    "buyer_sales": 90000000,
+    "buyer_assets": 250000000,
+    "target_sales": 40000000,
+    "target_assets": 30000000
+   },
+   "expected": {
+    "filing_needed": false
+   }
+  },
+  {
+   "id": "CFAP-2-033",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.merger_notification",
+   "tag": "edge",
+   "problem": "Just below the limit",
+   "inputs": {
+    "deal_value": 133900000,
+    "closing_date": "2026-06-30"
+   },
+   "expected": {
+    "filing_needed": false
+   }
+  },
+  {
+   "id": "CFAP-2-034",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.merger_notification",
+   "problem": "Same deal value under the 2025 limits",
+   "inputs": {
+    "deal_value": 520000000,
+    "closing_date": "2025-09-30"
+   },
+   "expected": {
+    "filing_needed": true,
+    "filing_fee": 105000
+   }
+  },
+  {
+   "id": "CFAP-2-035",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.merger_notification",
+   "problem": "Limits for 2027 are not stored",
+   "inputs": {
+    "deal_value": 520000000,
+    "closing_date": "2027-06-30"
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CFAP-2-036",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.concentration",
+   "problem": "Merger of D and E",
+   "inputs": {
+    "shares": [
+     {
+      "name": "A",
+      "percent": 30
+     },
+     {
+      "name": "B",
+      "percent": 25
+     },
+     {
+      "name": "C",
+      "percent": 20
+     },
+     {
+      "name": "D",
+      "percent": 15
+     },
+     {
+      "name": "E",
+      "percent": 10
+     }
+    ],
+    "merging": [
+     "D",
+     "E"
+    ]
+   },
+   "expected": {
+    "hhi": 2250,
+    "hhi_after": 2550,
+    "change": 300,
+    "presumed_harmful": true,
+    "market": "highly concentrated"
+   }
+  },
+  {
+   "id": "CFAP-2-037",
+   "outcome": "CFAP-2.D1",
+   "rule": "competition.concentration",
+   "problem": "Small merger in a wide market",
+   "inputs": {
+    "shares": [
+     {
+      "name": "0",
+      "percent": 5
+     },
+     {
+      "name": "1",
+      "percent": 5
+     },
+     {
+      "name": "2",
+      "percent": 5
+     },
+     {
+      "name": "3",
+      "percent": 5
+     },
+     {
+      "name": "4",
+      "percent": 5
+     },
+     {
+      "name": "5",
+      "percent": 5
+     },
+     {
+      "name": "6",
+      "percent": 5
+     },
+     {
+      "name": "7",
+      "percent": 5
+     },
+     {
+      "name": "8",
+      "percent": 5
+     },
+     {
+      "name": "9",
+      "percent": 5
+     },
+     {
+      "name": "10",
+      "percent": 5
+     },
+     {
+      "name": "11",
+      "percent": 5
+     },
+     {
+      "name": "12",
+      "percent": 5
+     },
+     {
+      "name": "13",
+      "percent": 5
+     },
+     {
+      "name": "14",
+      "percent": 5
+     },
+     {
+      "name": "15",
+      "percent": 5
+     },
+     {
+      "name": "16",
+      "percent": 5
+     },
+     {
+      "name": "17",
+      "percent": 5
+     },
+     {
+      "name": "18",
+      "percent": 5
+     },
+     {
+      "name": "19",
+      "percent": 5
+     }
+    ],
+    "merging": [
+     "1",
+     "2"
+    ]
+   },
+   "expected": {
+    "hhi": 500,
+    "change": 50,
+    "presumed_harmful": false,
+    "market": "not concentrated"
+   }
+  },
+  {
+   "id": "CFAP-2-038",
+   "outcome": "CFAP-2.C3",
+   "rule": "banking.capital",
+   "problem": "Well capitalised bank",
+   "inputs": {
+    "common_equity_tier_1": 90,
+    "additional_tier_1": 10,
+    "tier_2": 20,
+    "average_assets": 1500,
+    "exposures": [
+     {
+      "amount": 200,
+      "risk_weight_percent": 0
+     },
+     {
+      "amount": 400,
+      "risk_weight_percent": 50
+     },
+     {
+      "amount": 700,
+      "risk_weight_percent": 100
+     },
+     {
+      "name": "Commitments",
+      "amount": 200,
+      "conversion_percent": 50,
+      "risk_weight_percent": 100
+     }
+    ]
+   },
+   "expected": {
+    "risk_weighted_assets": 1000,
+    "ratios_percent.common_equity_tier_1": 9,
+    "ratios_percent.total": 12,
+    "ratios_percent.leverage": 6.666667,
+    "category": "well capitalised",
+    "payout_limit_percent": null
+   }
+  },
+  {
+   "id": "CFAP-2-039",
+   "outcome": "CFAP-2.C3",
+   "rule": "banking.capital",
+   "problem": "Thin buffer limits dividends",
+   "inputs": {
+    "common_equity_tier_1": 60,
+    "additional_tier_1": 20,
+    "tier_2": 15,
+    "risk_weighted_assets": 1000,
+    "average_assets": 1500
+   },
+   "expected": {
+    "category": "adequately capitalised",
+    "capital_buffer_percent": 1.5,
+    "payout_limit_percent": 40
+   }
+  },
+  {
+   "id": "CFAP-2-040",
+   "outcome": "CFAP-2.C3",
+   "rule": "banking.capital",
+   "problem": "Failing bank",
+   "inputs": {
+    "common_equity_tier_1": 20,
+    "risk_weighted_assets": 1000,
+    "average_assets": 1500,
+    "tangible_equity": 20
+   },
+   "expected": {
+    "category": "critically undercapitalised",
+    "payout_limit_percent": 0
+   }
+  },
+  {
+   "id": "CFAP-2-041",
+   "outcome": "CFAP-2.C3",
+   "rule": "banking.deposit_insurance",
+   "problem": "Couple with single, joint and payable-on-death accounts",
+   "inputs": {
+    "accounts": [
+     {
+      "category": "single",
+      "owners": [
+       "Ann"
+      ],
+      "amount": 300000
+     },
+     {
+      "category": "joint",
+      "owners": [
+       "Ann",
+       "Bob"
+      ],
+      "amount": 600000
+     },
+     {
+      "category": "trust",
+      "owners": [
+       "Ann"
+      ],
+      "amount": 700000,
+      "beneficiaries": [
+       "Cy",
+       "Di"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "insured": 1250000,
+    "not_insured": 350000
+   }
+  },
+  {
+   "id": "CFAP-2-042",
+   "outcome": "CFAP-2.C2",
+   "rule": "insurance.regulatory_capital",
+   "problem": "Ratio from the charges",
+   "inputs": {
+    "total_adjusted_capital": 120,
+    "risk_charges": {
+     "affiliates": 20,
+     "shares": 30,
+     "credit": 40,
+     "premiums": 120
+    }
+   },
+   "expected": {
+    "authorized_control_level": 75,
+    "ratio_percent": 160,
+    "level": "company action level"
+   }
+  },
+  {
+   "id": "CFAP-2-043",
+   "outcome": "CFAP-2.C2",
+   "rule": "insurance.regulatory_capital",
+   "problem": "Trend test",
+   "inputs": {
+    "total_adjusted_capital": 250,
+    "authorized_control_level": 100,
+    "combined_ratio_percent": 125
+   },
+   "expected": {
+    "ratio_percent": 250,
+    "level": "company action level"
+   }
+  },
+  {
+   "id": "CFAP-2-044",
+   "outcome": "CFAP-2.C2",
+   "rule": "insurance.regulatory_capital",
+   "problem": "Regulator must act",
+   "inputs": {
+    "total_adjusted_capital": 60,
+    "authorized_control_level": 100
+   },
+   "expected": {
+    "level": "mandatory control level"
+   }
+  },
+  {
+   "id": "CFAP-2-045",
+   "outcome": "CFAP-2.B3",
+   "rule": "law.reorganisation_plan",
+   "problem": "Trade class has 60% by amount only, but nothing goes to owners",
+   "inputs": {
+    "classes": [
+     {
+      "name": "Bank",
+      "kind": "secured",
+      "paid_percent": 100,
+      "impaired": false
+     },
+     {
+      "name": "Bonds",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 700,
+      "amount_against": 300,
+      "number_for": 12,
+      "number_against": 8,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Trade",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 300,
+      "amount_against": 200,
+      "number_for": 30,
+      "number_against": 10,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Owners",
+      "kind": "equity",
+      "paid_percent": 0,
+      "liquidation_percent": 0
+     }
+    ]
+   },
+   "expected": {
+    "can_be_confirmed": true,
+    "classes.1.accepted": true,
+    "classes.2.accepted": false
+   }
+  },
+  {
+   "id": "CFAP-2-046",
+   "outcome": "CFAP-2.B3",
+   "rule": "law.reorganisation_plan",
+   "problem": "Owners keep value while a class that said no is not paid in full",
+   "inputs": {
+    "classes": [
+     {
+      "name": "Bank",
+      "kind": "secured",
+      "paid_percent": 100,
+      "impaired": false
+     },
+     {
+      "name": "Bonds",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 700,
+      "amount_against": 300,
+      "number_for": 12,
+      "number_against": 8,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Trade",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 300,
+      "amount_against": 200,
+      "number_for": 30,
+      "number_against": 10,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Owners",
+      "kind": "equity",
+      "paid_percent": 10,
+      "amount_for": 100,
+      "liquidation_percent": 0
+     }
+    ]
+   },
+   "expected": {
+    "can_be_confirmed": false
+   }
+  },
+  {
+   "id": "CFAP-2-047",
+   "outcome": "CFAP-2.B3",
+   "rule": "law.reorganisation_plan",
+   "problem": "Same plan in subchapter V",
+   "inputs": {
+    "classes": [
+     {
+      "name": "Bank",
+      "kind": "secured",
+      "paid_percent": 100,
+      "impaired": false
+     },
+     {
+      "name": "Bonds",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 700,
+      "amount_against": 300,
+      "number_for": 12,
+      "number_against": 8,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Trade",
+      "kind": "unsecured",
+      "paid_percent": 60,
+      "amount_for": 300,
+      "amount_against": 200,
+      "number_for": 30,
+      "number_against": 10,
+      "liquidation_percent": 40
+     },
+     {
+      "name": "Owners",
+      "kind": "equity",
+      "paid_percent": 10,
+      "amount_for": 100,
+      "liquidation_percent": 0
+     }
+    ],
+    "small_business": true
+   },
+   "expected": {
+    "can_be_confirmed": true
+   }
+  },
+  {
+   "id": "CFAP-2-048",
+   "outcome": "CFAP-2.C1",
+   "rule": "funds.limits",
+   "problem": "Fund that is diversified",
+   "inputs": {
+    "total_assets": 1000,
+    "holdings": [
+     {
+      "name": "Treasury bonds",
+      "value": 300,
+      "cash_or_government": true
+     },
+     {
+      "name": "Big",
+      "value": 200,
+      "percent_of_votes": 4
+     },
+     {
+      "name": "S0",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S1",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S2",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S3",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S4",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S5",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S6",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S7",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S8",
+      "value": 50,
+      "percent_of_votes": 2
+     },
+     {
+      "name": "S9",
+      "value": 50,
+      "percent_of_votes": 2
+     }
+    ]
+   },
+   "expected": {
+    "all_passed": true,
+    "tests.2.passed": true
+   }
+  },
+  {
+   "id": "CFAP-2-049",
+   "outcome": "CFAP-2.C1",
+   "rule": "funds.limits",
+   "problem": "One holding of 30%, too much debt",
+   "inputs": {
+    "total_assets": 1000,
+    "holdings": [
+     {
+      "name": "Big",
+      "value": 300
+     },
+     {
+      "name": "Cash",
+      "value": 700,
+      "cash_or_government": true
+     }
+    ],
+    "bank_debt": 400
+   },
+   "expected": {
+    "all_passed": false,
+    "tests.0.passed": false,
+    "tests.1.passed": true,
+    "tests.2.passed": false,
+    "tests.4.passed": false
+   }
+  },
+  {
+   "id": "CFAP-2-050",
+   "outcome": "CFAP-2.D5",
+   "rule": "trusts.income_and_principal",
+   "problem": "Rental trust for one year",
+   "inputs": {
+    "items": [
+     {
+      "kind": "rent",
+      "amount": 40000
+     },
+     {
+      "kind": "cash_dividend",
+      "amount": 10000
+     },
+     {
+      "kind": "stock_split_or_stock_dividend",
+      "amount": 5000
+     },
+     {
+      "kind": "ordinary_repairs",
+      "amount": 6000
+     },
+     {
+      "kind": "trustee_fee",
+      "amount": 4000
+     },
+     {
+      "kind": "capital_improvement",
+      "amount": 9000
+     }
+    ],
+    "opening_principal": 500000,
+    "paid_to_income_beneficiary": 30000
+   },
+   "expected": {
+    "net_income": 42000,
+    "change_in_principal": -6000,
+    "closing_principal": 494000,
+    "due_to_income_beneficiary": 12000
+   }
+  },
+  {
+   "id": "CFAP-2-051",
+   "outcome": "CFAP-2.D5",
+   "rule": "trusts.income_and_principal",
+   "problem": "Unitrust of 4%",
+   "inputs": {
+    "items": [
+     {
+      "kind": "rent",
+      "amount": 40000
+     },
+     {
+      "kind": "cash_dividend",
+      "amount": 10000
+     },
+     {
+      "kind": "stock_split_or_stock_dividend",
+      "amount": 5000
+     },
+     {
+      "kind": "ordinary_repairs",
+      "amount": 6000
+     },
+     {
+      "kind": "trustee_fee",
+      "amount": 4000
+     },
+     {
+      "kind": "capital_improvement",
+      "amount": 9000
+     }
+    ],
+    "opening_principal": 500000,
+    "unitrust_percent": 4,
+    "average_value": 900000
+   },
+   "expected": {
+    "net_income": 36000,
+    "closing_principal": 500000
+   }
+  },
+  {
+   "id": "CFAP-2-052",
+   "outcome": "CFAP-2.A5",
+   "rule": "law.shareholder_vote",
+   "problem": "Merger needs a majority of all votes: 480 of 1,000 for, 100 against",
+   "inputs": {
+    "votes_outstanding": 1000,
+    "votes_present": 600,
+    "votes_for": 480,
+    "votes_against": 100,
+    "rule": "majority_of_outstanding"
+   },
+   "expected": {
+    "passed": false
+   }
+  },
+  {
+   "id": "CFAP-2-053",
+   "outcome": "CFAP-2.D5",
+   "rule": "trusts.income_and_principal",
+   "problem": "Royalty without a split",
+   "inputs": {
+    "items": [
+     {
+      "kind": "royalty",
+      "amount": 1000
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-2-054",
+   "outcome": "CFAP-2.A1",
+   "rule": "law.dividend_limit",
+   "problem": "Dividend under the two Model Act tests",
+   "inputs": {
+    "law": "mbca",
+    "assets": 900,
+    "liabilities": 600,
+    "preferred_on_liquidation": 100,
+    "can_pay_debts_after": true,
+    "proposed": 150
+   },
+   "expected": {
+    "most_that_can_be_paid": 200,
+    "allowed": true
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "when is form 10-q due",
+   "expect": "securities.filing_deadline"
+  },
+  {
+   "query": "investor crossed 5% of a listed company",
+   "expect": "securities.ownership_report"
+  },
+  {
+   "query": "insider bought and sold within six months",
+   "expect": "securities.short_swing"
+  },
+  {
+   "query": "rule 144 volume limit",
+   "expect": "securities.resale_limit"
+  },
+  {
+   "query": "maximum investment under regulation crowdfunding",
+   "expect": "securities.crowdfunding_limit"
+  },
+  {
+   "query": "is this director independent under nyse rules",
+   "expect": "governance.director_independence"
+  },
+  {
+   "query": "audit committee needs three independent members",
+   "expect": "governance.board_check"
+  },
+  {
+   "query": "hart-scott-rodino filing fee",
+   "expect": "competition.merger_notification"
+  },
+  {
+   "query": "herfindahl index after a merger",
+   "expect": "competition.concentration"
+  },
+  {
+   "query": "capital adequacy ratio of a bank",
+   "expect": "banking.capital"
+  },
+  {
+   "query": "fdic coverage of joint accounts",
+   "expect": "banking.deposit_insurance"
+  },
+  {
+   "query": "risk-based capital ratio of an insurer",
+   "expect": "insurance.regulatory_capital"
+  },
+  {
+   "query": "cramdown of a chapter 11 plan",
+   "expect": "law.reorganisation_plan"
+  },
+  {
+   "query": "fund holds more than 5% in one issuer",
+   "expect": "funds.limits"
+  },
+  {
+   "query": "allocate trustee fee between income and principal",
+   "expect": "trusts.income_and_principal"
+  },
+  {
+   "query": "steps in an initial public offering",
+   "expect": "securities.public_offering"
+  },
+  {
+   "query": "hostile takeover defences",
+   "expect": "securities.takeovers"
+  },
+  {
+   "query": "insider trading penalties",
+   "expect": "securities.insider_trading"
+  },
+  {
+   "query": "oppression of minority shareholders",
+   "expect": "law.minority_protection"
+  },
+  {
+   "query": "mediation and conciliation",
+   "expect": "law.mediation"
+  },
+  {
+   "query": "rights of dissenting shareholders in a merger",
+   "expect": "law.mergers"
+  },
+  {
+   "query": "automatic stay in bankruptcy",
+   "expect": "law.restructuring"
+  },
+  {
+   "query": "sarbanes-oxley requirements for governance",
+   "expect": "governance.codes"
+  },
+  {
+   "query": "draft minutes of a board meeting",
+   "expect": "law.resolutions_minutes"
+  },
+  {
+   "query": "rules for non-banking finance companies",
+   "expect": "funds.regulation"
+  },
+  {
+   "query": "who regulates insurance companies",
+   "expect": "insurance.regulation"
+  },
+  {
+   "query": "lending limit to a single borrower",
+   "expect": "banking.regulation"
+  },
+  {
+   "query": "price fixing between competitors",
+   "expect": "competition.law"
+  },
+  {
+   "query": "report foreign bank accounts fbar",
+   "expect": "law.foreign_exchange"
+  },
+  {
+   "query": "terrorist financing fatf",
+   "expect": "law.terror_finance"
+  },
+  {
+   "query": "governance of state-owned enterprises",
+   "expect": "governance.public_sector"
+  },
+  {
+   "query": "duties of a trustee",
+   "expect": "trusts.law"
+  }
+ ],
+ "out_of_scope": []
+}

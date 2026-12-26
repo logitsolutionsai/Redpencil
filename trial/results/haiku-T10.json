@@ -1,0 +1,165 @@
+[
+ {
+  "id": "T10",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [],
+  "seconds": 6.2,
+  "cost_usd": 0.0007907000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual LIFO** (cost layers updated after each sale)\n\n- **9 Mar:** Sell 200. Take 180 from the 5 Mar layer at 17.50 (3,150) and 20 from the opening layer at 15.00 (300). COGS = 3,450. Remaining: 100 at 15.00.\n- **20 Mar:** Sell 230. Take all 230 from the 14 Mar layer at 18.20 (4,186). Remaining: 100 at 15.00, 20 at 18.20.\n\nPerpetual COGS = 3,450 + 4,186 = **7,636.00**\n\n**Periodic LIFO** (cost determined at period end)\n\n- Goods available: 1,800 + 3,150 + 4,550 + 1,900 = 11,400 (650 units)\n- Units sold: 200 + 230 = 430, so ending inventory is 220 units.\n- Under periodic LIFO, ending inventory comes from the oldest layers: 120 at 15.00 (1,800) and 100 at 17.50 (1,750), totaling 3,550.\n\nPeriodic COGS = 11,400 − 3,550 = **7,850.00**\n\nThe two methods differ because perpetual LIFO matches each sale against the latest purchases available at that date, while periodic LIFO matches all sales against the latest purchases of the whole month.\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}"
+ },
+ {
+  "id": "T10",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 7636.0,
+   "periodic": 7850.0
+  },
+  "want": {
+   "perpetual": 7636,
+   "periodic": 7850
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual periodic inventory"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "inventory.cost_flow"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "framework": "us_gaap",
+     "as_of": "2026-03-31",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "framework": "us_gaap",
+     "as_of": "2026-03-31",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 120,
+      "opening_unit_cost": 15,
+      "movements": [
+       {
+        "date": "2026-03-05",
+        "type": "purchase",
+        "units": 180,
+        "unit_cost": 17.5
+       },
+       {
+        "date": "2026-03-09",
+        "type": "sale",
+        "units": 200
+       },
+       {
+        "date": "2026-03-14",
+        "type": "purchase",
+        "units": 250,
+        "unit_cost": 18.2
+       },
+       {
+        "date": "2026-03-20",
+        "type": "sale",
+        "units": 230
+       },
+       {
+        "date": "2026-03-28",
+        "type": "purchase",
+        "units": 100,
+        "unit_cost": 19
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.0,
+  "cost_usd": 0.00240005,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Under US GAAP LIFO, March cost of goods sold is **7,636.00** under the perpetual system and **7,850.00** under the periodic system. The two differ because LIFO costs depend on the timing of each sale.\n\n**Perpetual LIFO** (cost is assigned at each sale, from the latest layers on hand):\n- 9 March, sell 200: take all 180 units bought at 17.50 (= 3,150.00), then 20 units from the opening layer at 15.00 (= 300.00). Cost = 3,450.00.\n- 20 March, sell 230: take 230 of the 250 units bought at 18.20. Cost = 4,186.00.\n- Total cost of sales = 3,450.00 + 4,186.00 = **7,636.00**. The 28 March purchase comes after the last sale, so it does not affect cost of sales.\n\n**Periodic LIFO** (cost is assigned once, at month end, from the latest purchases):\n- Goods available = 1,800.00 + 3,150.00 + 4,550.00 + 1,900.00 = 11,400.00 (650 units).\n- Units sold = 430, so 220 units remain. Under periodic LIFO these come from the oldest layers: 120 at 15.00 (1,800.00) and 100 at 17.50 (1,750.00), total 3,550.00.\n- Cost of sales = 11,400.00 − 3,550.00 = **7,850.00**.\n\nBoth results agree with the engine's closing inventory check (220 units, 3,764.00 perpetual and 3,550.00 periodic).\n\nAssumptions: the movements are in date order, all 430 units issued were sales, and there were no returns or losses. The `inventory.cost_flow` rule is marked `reviewed_by_accountant: false`, so an accountant should check it before the figures are relied on.\n\nANSWER: {\"perpetual\": 7636.00, \"periodic\": 7850.00}"
+ }
+]

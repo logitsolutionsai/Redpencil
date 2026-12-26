@@ -1,0 +1,193 @@
+{
+ "outcomes": {
+  "CASE.A1": {
+   "text": "Understand the company, its position and the question",
+   "kind": "concept"
+  },
+  "CASE.B1": {
+   "text": "Bring several subjects together",
+   "kind": "concept"
+  },
+  "CASE.C1": {
+   "text": "Judge, decide and recommend",
+   "kind": "concept"
+  },
+  "CASE.D1": {
+   "text": "Write for the reader",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "case.method",
+   "title": "How to solve a long case with several subjects",
+   "kind": "concept",
+   "description": "Steps from reading to a checked answer.",
+   "keywords": [
+    "case study method",
+    "strategic case study",
+    "multi-subject case",
+    "integrated case",
+    "long business case",
+    "how to answer a case study",
+    "big problem with many parts"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Professional practice"
+    }
+   ],
+   "syllabus": [
+    "CASE.A1",
+    "CASE.B1"
+   ],
+   "related": [
+    "case.links",
+    "case.judgement",
+    "case.board_paper"
+   ],
+   "content": [
+    "1. Question first: list each thing asked, for whom, in what form, by when.",
+    "2. Facts: a table with number, unit, currency, date, page. Mark opinions, wishes and doubtful figures. Note who said it and what they gain.",
+    "3. Company: what it sells, how it earns, owners, lenders, market, strategy, money, main risks.",
+    "4. Issues: name each in one line and give it a subject. Use case.links to see which subjects one event touches.",
+    "5. Order: correct the accounts first, then tax, then ratios and value, then the decision, then reporting and audit. A later figure must use the corrected earlier one.",
+    "6. Calculate with the engine, one rule per step. Pass results on as they are, not rounded or retyped.",
+    "7. Check: does it add up, is the size sensible, does it agree with other parts, what if the main assumption is wrong (appraisal.sensitivity)?",
+    "8. Weigh what is not a number: people, law, ethics, reputation, climate, feasibility.",
+    "9. Recommend one thing, with reasons, conditions, first steps and open questions.",
+    "Weight your time by importance. A rough answer to every part beats a perfect answer to one."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "case.links",
+   "title": "Which subjects does one business event touch?",
+   "kind": "concept",
+   "description": "Map from event to rules for accounting, tax, finance, law and audit.",
+   "keywords": [
+    "which rules apply to an acquisition",
+    "effects of a transaction across subjects",
+    "accounting tax finance audit law of one event",
+    "issues checklist by event",
+    "business event map"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Professional practice"
+    }
+   ],
+   "syllabus": [
+    "CASE.B1"
+   ],
+   "related": [
+    "case.method"
+   ],
+   "content": [
+    "Buying a company: value (valuation.free_cash_flow, valuation.multiples), price and gain (mergers.deal), money (finance.wacc, finance.raising_capital), accounts (group.goodwill, group.consolidate), profit per share (assurance.pro_forma_profit), tax (us_tax.loss_after_change), audit (audit.group_scope).",
+    "Selling part of a group: group.loss_of_control or group.ownership_change, valuation.sum_of_parts, us_tax.distribution for the cash paid out.",
+    "New plant: appraisal.project, appraisal.sensitivity, options.real, ppe.depreciation, us_tax.depreciation, tax.deferred, emissions.inventory.",
+    "Going abroad: appraisal.international, hedging.currency, fx.foreign_subsidiary, us_tax.foreign_tax_credit, us_tax.controlled_companies, intl_tax.transfer_price.",
+    "Trouble with cash: audit.cash_headroom, credit.risk, working_capital.need, assets.cash_generating_unit, provisions.estimate, law.restructuring, audit.going_concern, audit.opinion.",
+    "Borrowing with terms: finance.cost_of_debt, analysis.ratios, leases.lessee, hedge_accounting.cash_flow, us_tax.interest_limit.",
+    "Going public: valuation.multiples, eps.earnings_per_share, assurance.pro_forma_report, governance.director_independence, segments.reportable, audit.partner_rotation.",
+    "Suspected fraud: audit.fraud, audit.journal_tests, forensic.manipulation_score, errors.correct, audit.laws, forensic.engagements.",
+    "Climate duty or carbon price: emissions.inventory, climate.carbon_price_scenarios, climate.abatement_cost, assets.cash_generating_unit, audit.sustainability_assurance.",
+    "Paying the owners: equity.dividend_policy, us_tax.distribution, us_tax.buyback_tax, us_tax.choice_of_form."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "case.judgement",
+   "title": "From numbers to a decision",
+   "kind": "concept",
+   "description": "How to weigh results, doubts, ethics and people.",
+   "keywords": [
+    "recommendation in a case study",
+    "professional judgement decision",
+    "weigh options",
+    "go or no go decision",
+    "qualitative factors",
+    "recommend with conditions"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Professional practice"
+    }
+   ],
+   "syllabus": [
+    "CASE.C1"
+   ],
+   "related": [
+    "case.method",
+    "appraisal.sensitivity",
+    "ethics.decision_models"
+   ],
+   "content": [
+    "Compare every option with doing nothing and with the best alternative.",
+    "Test each option: does it fit the strategy, will owners, lenders and staff accept it, can it be done with the money, people and time at hand?",
+    "Give the number that decides, and the point where the decision turns. A small gain with a large doubt is not a yes.",
+    "Look for traps: old costs already spent, profit in place of cash, tax left out, double counting of synergy, figures from a person with an interest, survival bias.",
+    "Ask what would have to be true for the plan to work, and who has checked it.",
+    "Law and ethics are limits, not costs. Name a problem openly, even if nobody asked.",
+    "Say how sure you are. Separate facts, assumptions and opinion.",
+    "Conditions make a recommendation useful: price limit, checks before signing, exit point, who watches what."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "case.board_paper",
+   "title": "Writing the paper for the board or client",
+   "kind": "concept",
+   "description": "Structure, tone and checks for reports, letters and mails.",
+   "keywords": [
+    "write a board paper",
+    "report to the board",
+    "client letter",
+    "executive summary",
+    "business report structure",
+    "briefing note",
+    "memo to partner"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Professional practice"
+    }
+   ],
+   "syllabus": [
+    "CASE.D1"
+   ],
+   "related": [
+    "case.method",
+    "case.judgement"
+   ],
+   "content": [
+    "Start with the answer: what to decide, what you advise, the one number, the main risk. Half a page.",
+    "Then for each issue: what is the point, what we found, what it means, what to do.",
+    "Write for the reader: a board wants a decision, a lender wants safety, a partner wants the rule and its source, staff want what changes for them.",
+    "Short sentences, no jargon without a word of explanation, active voice, same units everywhere.",
+    "Tables for figures, long workings in an appendix, each figure with its source.",
+    "State assumptions, limits, what was not checked, and who may use the paper.",
+    "Bad news early and plain. No blame, only facts.",
+    "Before sending: every question answered, sums agree, names and dates right, nothing confidential about others."
+   ],
+   "reviewed": false
+  }
+ ]
+}

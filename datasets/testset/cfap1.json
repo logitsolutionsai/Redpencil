@@ -1,0 +1,2991 @@
+{
+ "about": "CFAP-1 Advanced corporate reporting. Every expected value was worked out by hand.",
+ "cases": [
+  {
+   "id": "CFAP-1-001",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.step_acquisition",
+   "framework": "ifrs",
+   "problem": "10% holding at fair value, then 60% bought",
+   "inputs": {
+    "earlier_percent": 10,
+    "earlier_kind": "shares_through_profit",
+    "earlier_carrying_amount": 90000,
+    "earlier_fair_value": 100000,
+    "bought_percent": 60,
+    "price_paid": 650000,
+    "net_assets_fair_value": 800000,
+    "nci_method": "proportionate"
+   },
+   "expected": {
+    "goodwill": 190000,
+    "gain_on_earlier_holding_in_profit": 10000,
+    "non_controlling_interest": 240000
+   }
+  },
+  {
+   "id": "CFAP-1-002",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.step_acquisition",
+   "framework": "us_gaap",
+   "problem": "Associate becomes a subsidiary, with translation gains in OCI",
+   "inputs": {
+    "earlier_percent": 30,
+    "earlier_kind": "associate",
+    "earlier_carrying_amount": 320,
+    "earlier_fair_value": 400,
+    "earlier_gains_in_oci": 15,
+    "bought_percent": 50,
+    "price_paid": 700,
+    "net_assets_fair_value": 1000,
+    "nci_method": "fair_value",
+    "nci_fair_value": 210
+   },
+   "expected": {
+    "goodwill": 310,
+    "gain_on_earlier_holding_in_profit": 95
+   }
+  },
+  {
+   "id": "CFAP-1-003",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.step_acquisition",
+   "framework": "ifrs",
+   "problem": "Earlier shares measured through OCI",
+   "inputs": {
+    "earlier_percent": 30,
+    "earlier_kind": "shares_through_oci",
+    "earlier_carrying_amount": 320,
+    "earlier_fair_value": 400,
+    "earlier_gains_in_oci": 15,
+    "bought_percent": 50,
+    "price_paid": 700,
+    "net_assets_fair_value": 1000,
+    "nci_method": "fair_value",
+    "nci_fair_value": 210
+   },
+   "expected": {
+    "goodwill": 310,
+    "gain_on_earlier_holding_in_profit": 0,
+    "gain_on_earlier_holding_in_oci": 80
+   }
+  },
+  {
+   "id": "CFAP-1-004",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.step_acquisition",
+   "framework": "us_gaap",
+   "problem": "US GAAP has no shares through OCI",
+   "inputs": {
+    "earlier_percent": 30,
+    "earlier_kind": "shares_through_oci",
+    "earlier_carrying_amount": 320,
+    "earlier_fair_value": 400,
+    "earlier_gains_in_oci": 15,
+    "bought_percent": 50,
+    "price_paid": 700,
+    "net_assets_fair_value": 1000,
+    "nci_method": "fair_value",
+    "nci_fair_value": 210
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-1-005",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.step_acquisition",
+   "framework": "ifrs",
+   "problem": "Holdings above 100%",
+   "inputs": {
+    "earlier_percent": 30,
+    "earlier_kind": "associate",
+    "earlier_carrying_amount": 320,
+    "earlier_fair_value": 400,
+    "earlier_gains_in_oci": 15,
+    "bought_percent": 80,
+    "price_paid": 700,
+    "net_assets_fair_value": 1000,
+    "nci_method": "fair_value",
+    "nci_fair_value": 210
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-006",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.loss_of_control",
+   "problem": "Whole 80% holding sold",
+   "inputs": {
+    "proceeds": 3000,
+    "percent_before": 80,
+    "percent_sold": 80,
+    "net_assets": 2500,
+    "goodwill_left": 300,
+    "non_controlling_interest": 500,
+    "cost_of_investment": 1500
+   },
+   "expected": {
+    "group_gain": 700,
+    "parent_own_gain": 1500,
+    "retained_investment": 0
+   }
+  },
+  {
+   "id": "CFAP-1-007",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.loss_of_control",
+   "problem": "50% sold, 30% kept, translation gains of 40",
+   "inputs": {
+    "proceeds": 2000,
+    "percent_before": 80,
+    "percent_sold": 50,
+    "net_assets": 2500,
+    "goodwill_left": 300,
+    "non_controlling_interest": 500,
+    "cost_of_investment": 1500,
+    "retained_fair_value": 900,
+    "oci_moved_to_profit": 40
+   },
+   "expected": {
+    "group_gain": 640,
+    "parent_own_gain": 1062.5,
+    "retained_investment": 900,
+    "percent_retained": 30
+   }
+  },
+  {
+   "id": "CFAP-1-008",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.loss_of_control",
+   "problem": "Fair value of the part kept is missing",
+   "inputs": {
+    "proceeds": 3000,
+    "percent_before": 80,
+    "percent_sold": 50,
+    "net_assets": 2500,
+    "goodwill_left": 300,
+    "non_controlling_interest": 500,
+    "cost_of_investment": 1500
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-009",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.loss_of_control",
+   "problem": "Control is kept",
+   "inputs": {
+    "proceeds": 3000,
+    "percent_before": 80,
+    "percent_sold": 20,
+    "net_assets": 2500,
+    "goodwill_left": 300,
+    "non_controlling_interest": 500,
+    "cost_of_investment": 1500
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-010",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.ownership_change",
+   "framework": "ifrs",
+   "problem": "Sale of 10%, NCI at fair value",
+   "inputs": {
+    "direction": "sell",
+    "percent": 10,
+    "price": 150,
+    "net_assets": 1000,
+    "goodwill_left": 200,
+    "non_controlling_percent": 20,
+    "nci_method": "fair_value"
+   },
+   "expected": {
+    "change_in_non_controlling_interest": 120,
+    "change_in_equity_of_owners": 30,
+    "gain_in_profit": 0,
+    "non_controlling_percent_after": 30
+   }
+  },
+  {
+   "id": "CFAP-1-011",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.ownership_change",
+   "framework": "ifrs",
+   "problem": "Sale of 10%, NCI at share of net assets",
+   "inputs": {
+    "direction": "sell",
+    "percent": 10,
+    "price": 150,
+    "net_assets": 1000,
+    "goodwill_left": 200,
+    "non_controlling_percent": 20,
+    "nci_method": "proportionate"
+   },
+   "expected": {
+    "change_in_non_controlling_interest": 100,
+    "change_in_equity_of_owners": 50
+   }
+  },
+  {
+   "id": "CFAP-1-012",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.ownership_change",
+   "framework": "us_gaap",
+   "problem": "Half of the NCI is bought",
+   "inputs": {
+    "direction": "buy",
+    "percent": 10,
+    "price": 160,
+    "net_assets": 1000,
+    "non_controlling_percent": 20,
+    "non_controlling_interest": 250
+   },
+   "expected": {
+    "change_in_non_controlling_interest": -125,
+    "change_in_equity_of_owners": -35
+   }
+  },
+  {
+   "id": "CFAP-1-013",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.ownership_change",
+   "framework": "ifrs",
+   "problem": "Sale that loses control",
+   "inputs": {
+    "direction": "sell",
+    "percent": 30,
+    "price": 150,
+    "net_assets": 1000,
+    "goodwill_left": 200,
+    "non_controlling_percent": 20,
+    "nci_method": "fair_value"
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-014",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.consolidate_many",
+   "framework": "ifrs",
+   "problem": "Vertical group: 80% of S, which holds 75% of T",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Investment in S": 800,
+      "Other assets": 1700
+     },
+     "liabilities": {
+      "Loans": 500
+     },
+     "equity": {
+      "share_capital": 1000,
+      "retained_earnings": 1000
+     }
+    },
+    "subsidiaries": [
+     {
+      "name": "T",
+      "assets": {
+       "Other assets": 500
+      },
+      "liabilities": {
+       "Loans": 100
+      },
+      "equity": {
+       "share_capital": 200,
+       "retained_earnings": 200
+      },
+      "equity_at_acquisition": {
+       "share_capital": 200,
+       "retained_earnings": 120
+      },
+      "holdings": [
+       {
+        "owner": "S",
+        "percent": 75,
+        "cost": 300
+       }
+      ],
+      "nci_method": "proportionate"
+     },
+     {
+      "name": "S",
+      "assets": {
+       "Investment in T": 300,
+       "Other assets": 900
+      },
+      "liabilities": {
+       "Loans": 200
+      },
+      "equity": {
+       "share_capital": 500,
+       "retained_earnings": 500
+      },
+      "equity_at_acquisition": {
+       "share_capital": 500,
+       "retained_earnings": 300
+      },
+      "holdings": [
+       {
+        "owner": "parent",
+        "percent": 80,
+        "cost": 800
+       }
+      ],
+      "nci_method": "proportionate"
+     }
+    ]
+   },
+   "expected": {
+    "goodwill": 208,
+    "non_controlling_interest": 300,
+    "retained_earnings": 1208,
+    "total_assets": 3308,
+    "total_equity_and_liabilities": 3308,
+    "subsidiaries.1.effective_ownership_percent": 60,
+    "subsidiaries.1.goodwill": 48,
+    "subsidiaries.0.non_controlling_interest": 140
+   }
+  },
+  {
+   "id": "CFAP-1-015",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.consolidate_many",
+   "framework": "ifrs",
+   "problem": "Mixed group: T is held by the parent and by S",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Investment in S": 700,
+      "Investment in T": 100,
+      "Other assets": 1200
+     },
+     "equity": {
+      "share_capital": 1000,
+      "retained_earnings": 1000
+     }
+    },
+    "subsidiaries": [
+     {
+      "name": "S",
+      "assets": {
+       "Investment in T": 330,
+       "Other assets": 770
+      },
+      "equity": {
+       "share_capital": 600,
+       "retained_earnings": 500
+      },
+      "equity_at_acquisition": {
+       "share_capital": 600,
+       "retained_earnings": 400
+      },
+      "holdings": [
+       {
+        "owner": "parent",
+        "percent": 70,
+        "cost": 700
+       }
+      ],
+      "nci_method": "proportionate"
+     },
+     {
+      "name": "T",
+      "assets": {
+       "Other assets": 500
+      },
+      "equity": {
+       "share_capital": 300,
+       "retained_earnings": 200
+      },
+      "equity_at_acquisition": {
+       "share_capital": 300,
+       "retained_earnings": 100
+      },
+      "holdings": [
+       {
+        "owner": "parent",
+        "percent": 20,
+        "cost": 100
+       },
+       {
+        "owner": "S",
+        "percent": 60,
+        "cost": 330
+       }
+      ],
+      "nci_method": "proportionate"
+     }
+    ]
+   },
+   "expected": {
+    "goodwill": 83,
+    "non_controlling_interest": 421,
+    "retained_earnings": 1132,
+    "total_assets": 2553,
+    "subsidiaries.1.effective_ownership_percent": 62
+   }
+  },
+  {
+   "id": "CFAP-1-016",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.consolidate_many",
+   "framework": "us_gaap",
+   "problem": "US GAAP does not allow the share of net assets method",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Investment in S": 800,
+      "Other assets": 1700
+     },
+     "liabilities": {
+      "Loans": 500
+     },
+     "equity": {
+      "share_capital": 1000,
+      "retained_earnings": 1000
+     }
+    },
+    "subsidiaries": [
+     {
+      "name": "T",
+      "assets": {
+       "Other assets": 500
+      },
+      "liabilities": {
+       "Loans": 100
+      },
+      "equity": {
+       "share_capital": 200,
+       "retained_earnings": 200
+      },
+      "equity_at_acquisition": {
+       "share_capital": 200,
+       "retained_earnings": 120
+      },
+      "holdings": [
+       {
+        "owner": "S",
+        "percent": 75,
+        "cost": 300
+       }
+      ],
+      "nci_method": "proportionate"
+     },
+     {
+      "name": "S",
+      "assets": {
+       "Investment in T": 300,
+       "Other assets": 900
+      },
+      "liabilities": {
+       "Loans": 200
+      },
+      "equity": {
+       "share_capital": 500,
+       "retained_earnings": 500
+      },
+      "equity_at_acquisition": {
+       "share_capital": 500,
+       "retained_earnings": 300
+      },
+      "holdings": [
+       {
+        "owner": "parent",
+        "percent": 80,
+        "cost": 800
+       }
+      ],
+      "nci_method": "proportionate"
+     }
+    ]
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-1-017",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.consolidate_many",
+   "framework": "ifrs",
+   "problem": "Circular holdings",
+   "inputs": {
+    "parent": {
+     "assets": {
+      "Investment in S": 800,
+      "Other assets": 1700
+     },
+     "liabilities": {
+      "Loans": 500
+     },
+     "equity": {
+      "share_capital": 1000,
+      "retained_earnings": 1000
+     }
+    },
+    "subsidiaries": [
+     {
+      "name": "S",
+      "assets": {
+       "Investment in T": 300,
+       "Other assets": 900
+      },
+      "liabilities": {
+       "Loans": 200
+      },
+      "equity": {
+       "share_capital": 500,
+       "retained_earnings": 500
+      },
+      "equity_at_acquisition": {
+       "share_capital": 500,
+       "retained_earnings": 300
+      },
+      "holdings": [
+       {
+        "owner": "T",
+        "percent": 80,
+        "cost": 800
+       }
+      ],
+      "nci_method": "proportionate"
+     },
+     {
+      "name": "T",
+      "assets": {
+       "Other assets": 500
+      },
+      "liabilities": {
+       "Loans": 100
+      },
+      "equity": {
+       "share_capital": 200,
+       "retained_earnings": 200
+      },
+      "equity_at_acquisition": {
+       "share_capital": 200,
+       "retained_earnings": 120
+      },
+      "holdings": [
+       {
+        "owner": "S",
+        "percent": 75,
+        "cost": 300
+       }
+      ],
+      "nci_method": "proportionate"
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-018",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.joint_operation",
+   "problem": "40% of a joint oil field",
+   "inputs": {
+    "own": {
+     "assets": {
+      "Plant": 1000
+     },
+     "liabilities": {
+      "Loan": 300
+     },
+     "income": {
+      "Sales": 500
+     },
+     "expenses": {
+      "Costs": 350
+     }
+    },
+    "joint": {
+     "assets": {
+      "Plant": 500
+     },
+     "liabilities": {
+      "Loan": 100
+     },
+     "income": {
+      "Sales": 200
+     },
+     "expenses": {
+      "Costs": 150
+     }
+    },
+    "share_percent": 40
+   },
+   "expected": {
+    "assets.Plant": 1200,
+    "liabilities.Loan": 340,
+    "profit": 170,
+    "net_assets": 860
+   }
+  },
+  {
+   "id": "CFAP-1-019",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.cash_flow_lines",
+   "problem": "All group items",
+   "inputs": {
+    "non_controlling_interest": {
+     "opening": 100,
+     "share_of_profit": 30,
+     "closing": 110
+    },
+    "associate": {
+     "opening": 200,
+     "share_of_profit": 25,
+     "closing": 215
+    },
+    "purchase": {
+     "cash_paid": 500,
+     "cash_in_subsidiary": 40
+    },
+    "property": {
+     "opening": 1000,
+     "closing": 1300,
+     "depreciation": 100,
+     "bought_with_subsidiary": 150
+    },
+    "working_capital": [
+     {
+      "name": "Receivables",
+      "kind": "asset",
+      "opening": 200,
+      "closing": 280,
+      "bought_with_subsidiary": 50
+     },
+     {
+      "name": "Payables",
+      "kind": "liability",
+      "opening": 90,
+      "closing": 120,
+      "bought_with_subsidiary": 20
+     }
+    ]
+   },
+   "expected": {
+    "dividends_paid_to_non_controlling_interest": 20,
+    "dividends_received_from_associate": 10,
+    "purchase_of_subsidiary_net_of_cash": -460,
+    "purchase_of_property": -250,
+    "working_capital_total": -20
+   }
+  },
+  {
+   "id": "CFAP-1-020",
+   "outcome": "CFAP-1.A1",
+   "rule": "group.cash_flow_lines",
+   "problem": "Nothing given",
+   "inputs": {},
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-021",
+   "outcome": "CFAP-1.A3a",
+   "rule": "fx.foreign_subsidiary",
+   "problem": "80% subsidiary with goodwill and a dividend",
+   "inputs": {
+    "opening_net_assets": 1000,
+    "profit": 200,
+    "opening_rate": 2,
+    "average_rate": 2.1,
+    "closing_rate": 2.3,
+    "dividends": 50,
+    "dividend_rate": 2.2,
+    "ownership_percent": 80,
+    "goodwill_foreign": 100
+   },
+   "expected": {
+    "exchange_difference_on_net_assets": 335,
+    "exchange_difference_on_goodwill": 30,
+    "exchange_difference_of_non_controlling_interest": 67,
+    "exchange_difference_of_owners": 298,
+    "closing_net_assets": 2645,
+    "goodwill": 230,
+    "profit": 420
+   }
+  },
+  {
+   "id": "CFAP-1-022",
+   "outcome": "CFAP-1.A3a",
+   "rule": "fx.foreign_subsidiary",
+   "problem": "NCI shares the goodwill difference; earlier reserve of 50",
+   "inputs": {
+    "opening_net_assets": 1000,
+    "profit": 200,
+    "opening_rate": 2,
+    "average_rate": 2.1,
+    "closing_rate": 2.3,
+    "dividends": 50,
+    "dividend_rate": 2.2,
+    "ownership_percent": 80,
+    "goodwill_foreign": 100,
+    "nci_shares_goodwill": true,
+    "earlier_differences": 50
+   },
+   "expected": {
+    "exchange_difference_of_non_controlling_interest": 73,
+    "translation_reserve_of_owners": 342
+   }
+  },
+  {
+   "id": "CFAP-1-023",
+   "outcome": "CFAP-1.A3a",
+   "rule": "fx.foreign_subsidiary",
+   "problem": "Lines that do not agree with the movements",
+   "inputs": {
+    "opening_net_assets": 1000,
+    "profit": 200,
+    "opening_rate": 2,
+    "average_rate": 2.1,
+    "closing_rate": 2.3,
+    "dividends": 50,
+    "dividend_rate": 2.2,
+    "ownership_percent": 80,
+    "goodwill_foreign": 100,
+    "assets": {
+     "Cash": 900
+    }
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-024",
+   "outcome": "CFAP-1.A3a",
+   "rule": "fx.remeasure",
+   "problem": "Books in a foreign currency, first year",
+   "inputs": {
+    "lines": [
+     {
+      "name": "Cash",
+      "kind": "asset",
+      "amount": 100
+     },
+     {
+      "name": "Machine",
+      "kind": "asset",
+      "amount": 500,
+      "monetary": false,
+      "rate": 1
+     },
+     {
+      "name": "Loan",
+      "kind": "liability",
+      "amount": 200
+     },
+     {
+      "name": "Share capital",
+      "kind": "equity",
+      "amount": 300,
+      "rate": 1
+     },
+     {
+      "name": "Sales",
+      "kind": "income",
+      "amount": 400
+     },
+     {
+      "name": "Costs",
+      "kind": "expense",
+      "amount": 250
+     },
+     {
+      "name": "Depreciation",
+      "kind": "expense",
+      "amount": 50,
+      "rate": 1
+     }
+    ],
+    "closing_rate": 1.2,
+    "average_rate": 1.1,
+    "opening_retained_earnings": 0
+   },
+   "expected": {
+    "exchange_gain_in_profit": -35,
+    "profit": 80,
+    "total_assets": 620
+   }
+  },
+  {
+   "id": "CFAP-1-025",
+   "outcome": "CFAP-1.A3a",
+   "rule": "fx.remeasure",
+   "problem": "Machine without its old rate",
+   "inputs": {
+    "lines": [
+     {
+      "name": "Machine",
+      "kind": "asset",
+      "amount": 500,
+      "monetary": false
+     }
+    ],
+    "closing_rate": 1.2,
+    "average_rate": 1.1,
+    "opening_retained_earnings": 0
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-026",
+   "outcome": "CFAP-1.C7e",
+   "rule": "hyperinflation.restate",
+   "framework": "ifrs",
+   "problem": "Prices doubled since the machine was bought",
+   "inputs": {
+    "lines": [
+     {
+      "name": "Cash",
+      "kind": "asset",
+      "amount": 500,
+      "monetary": true
+     },
+     {
+      "name": "Machine",
+      "kind": "asset",
+      "amount": 1000,
+      "index": 100
+     },
+     {
+      "name": "Loan",
+      "kind": "liability",
+      "amount": 300,
+      "monetary": true
+     },
+     {
+      "name": "Share capital",
+      "kind": "equity",
+      "amount": 800,
+      "index": 80
+     },
+     {
+      "name": "Sales",
+      "kind": "income",
+      "amount": 900,
+      "index": 150
+     },
+     {
+      "name": "Costs",
+      "kind": "expense",
+      "amount": 500,
+      "index": 150
+     }
+    ],
+    "closing_index": 200
+   },
+   "expected": {
+    "gain_on_net_monetary_position": -333.33,
+    "profit": 200,
+    "total_assets": 2500
+   }
+  },
+  {
+   "id": "CFAP-1-027",
+   "outcome": "CFAP-1.C7e",
+   "rule": "hyperinflation.restate",
+   "framework": "us_gaap",
+   "problem": "Not used under US GAAP",
+   "inputs": {
+    "lines": [
+     {
+      "name": "Cash",
+      "kind": "asset",
+      "amount": 500,
+      "monetary": true
+     },
+     {
+      "name": "Machine",
+      "kind": "asset",
+      "amount": 1000,
+      "index": 100
+     },
+     {
+      "name": "Loan",
+      "kind": "liability",
+      "amount": 300,
+      "monetary": true
+     },
+     {
+      "name": "Share capital",
+      "kind": "equity",
+      "amount": 800,
+      "index": 80
+     },
+     {
+      "name": "Sales",
+      "kind": "income",
+      "amount": 900,
+      "index": 150
+     },
+     {
+      "name": "Costs",
+      "kind": "expense",
+      "amount": 500,
+      "index": 150
+     }
+    ],
+    "closing_index": 200
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-1-028",
+   "outcome": "CFAP-1.C7e",
+   "rule": "hyperinflation.restate",
+   "framework": "ifrs",
+   "problem": "Books that do not balance",
+   "inputs": {
+    "lines": [
+     {
+      "name": "Cash",
+      "kind": "asset",
+      "amount": 500,
+      "monetary": true
+     },
+     {
+      "name": "Machine",
+      "kind": "asset",
+      "amount": 1000,
+      "index": 100
+     },
+     {
+      "name": "Loan",
+      "kind": "liability",
+      "amount": 300,
+      "monetary": true
+     },
+     {
+      "name": "Share capital",
+      "kind": "equity",
+      "amount": 800,
+      "index": 80
+     },
+     {
+      "name": "Sales",
+      "kind": "income",
+      "amount": 900,
+      "index": 150
+     }
+    ],
+    "closing_index": 200
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-029",
+   "outcome": "CFAP-1.A3b",
+   "rule": "assets.held_for_sale",
+   "framework": "ifrs",
+   "problem": "Disposal group with goodwill",
+   "inputs": {
+    "items": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 100
+     },
+     {
+      "name": "Plant",
+      "kind": "non_current",
+      "carrying_amount": 600
+     },
+     {
+      "name": "Land",
+      "kind": "non_current",
+      "carrying_amount": 400
+     },
+     {
+      "name": "Inventory",
+      "kind": "other",
+      "carrying_amount": 200
+     }
+    ],
+    "liabilities": 300,
+    "fair_value_less_costs": 800
+   },
+   "expected": {
+    "impairment_loss": 200,
+    "items.0.loss": 100,
+    "items.1.loss": 60,
+    "items.2.loss": 40,
+    "items.3.loss": 0,
+    "carrying_amount_of_group": 800
+   }
+  },
+  {
+   "id": "CFAP-1-030",
+   "outcome": "CFAP-1.A3b",
+   "rule": "assets.held_for_sale",
+   "framework": "ifrs",
+   "problem": "Value recovers later: goodwill does not come back",
+   "inputs": {
+    "items": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 100
+     },
+     {
+      "name": "Plant",
+      "kind": "non_current",
+      "carrying_amount": 600
+     },
+     {
+      "name": "Land",
+      "kind": "non_current",
+      "carrying_amount": 400
+     },
+     {
+      "name": "Inventory",
+      "kind": "other",
+      "carrying_amount": 200
+     }
+    ],
+    "liabilities": 300,
+    "fair_value_less_costs": 800,
+    "later_fair_value_less_costs": 950
+   },
+   "expected": {
+    "later_gain": 100,
+    "later_carrying_amount": 900
+   }
+  },
+  {
+   "id": "CFAP-1-031",
+   "outcome": "CFAP-1.A3b",
+   "rule": "assets.held_for_sale",
+   "framework": "ifrs",
+   "problem": "Loss larger than the assets in scope",
+   "inputs": {
+    "items": [
+     {
+      "name": "Tools",
+      "kind": "non_current",
+      "carrying_amount": 50
+     },
+     {
+      "name": "Inventory",
+      "kind": "other",
+      "carrying_amount": 500
+     }
+    ],
+    "fair_value_less_costs": 450
+   },
+   "expected": {
+    "impairment_loss": 100,
+    "loss_not_allocated": 50,
+    "items.0.loss": 50
+   }
+  },
+  {
+   "id": "CFAP-1-032",
+   "outcome": "CFAP-1.A3b",
+   "rule": "assets.held_for_sale",
+   "framework": "us_gaap",
+   "problem": "One machine goes back into use",
+   "inputs": {
+    "items": [
+     {
+      "name": "Machine",
+      "kind": "non_current",
+      "carrying_amount": 100
+     }
+    ],
+    "fair_value_less_costs": 90,
+    "back_in_use": {
+     "carrying_amount_if_never_for_sale": 80,
+     "recoverable_amount": 95
+    }
+   },
+   "expected": {
+    "impairment_loss": 10,
+    "carrying_amount_when_back_in_use": 80
+   }
+  },
+  {
+   "id": "CFAP-1-033",
+   "outcome": "CFAP-1.C1a",
+   "rule": "assets.cash_generating_unit",
+   "framework": "ifrs",
+   "problem": "Goodwill first, and the brand has a floor",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 200
+     },
+     {
+      "name": "Building",
+      "kind": "asset",
+      "carrying_amount": 600
+     },
+     {
+      "name": "Plant",
+      "kind": "asset",
+      "carrying_amount": 400
+     },
+     {
+      "name": "Brand",
+      "kind": "asset",
+      "carrying_amount": 200,
+      "floor": 190
+     }
+    ],
+    "recoverable_amount": 1000
+   },
+   "expected": {
+    "impairment_loss": 400,
+    "goodwill_loss": 200,
+    "items.1.loss": 114,
+    "items.2.loss": 76,
+    "items.3.loss": 10
+   }
+  },
+  {
+   "id": "CFAP-1-034",
+   "outcome": "CFAP-1.C1a",
+   "rule": "assets.cash_generating_unit",
+   "framework": "ifrs",
+   "problem": "Goodwill of the owners only (80%)",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 80
+     },
+     {
+      "name": "Assets",
+      "kind": "asset",
+      "carrying_amount": 500
+     }
+    ],
+    "recoverable_amount": 540,
+    "owners_percent_of_goodwill": 80
+   },
+   "expected": {
+    "impairment_loss": 48,
+    "goodwill_loss": 48,
+    "items.1.loss": 0
+   }
+  },
+  {
+   "id": "CFAP-1-035",
+   "outcome": "CFAP-1.C1a",
+   "rule": "assets.cash_generating_unit",
+   "framework": "us_gaap",
+   "problem": "US reporting unit",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 150
+     },
+     {
+      "name": "Assets",
+      "kind": "asset",
+      "carrying_amount": 850
+     }
+    ],
+    "recoverable_amount": 900
+   },
+   "expected": {
+    "impairment_loss": 100
+   }
+  },
+  {
+   "id": "CFAP-1-036",
+   "outcome": "CFAP-1.C1a",
+   "rule": "assets.cash_generating_unit",
+   "framework": "us_gaap",
+   "problem": "US loss is limited to goodwill",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 150
+     },
+     {
+      "name": "Assets",
+      "kind": "asset",
+      "carrying_amount": 850
+     }
+    ],
+    "recoverable_amount": 700
+   },
+   "expected": {
+    "impairment_loss": 150
+   }
+  },
+  {
+   "id": "CFAP-1-037",
+   "outcome": "CFAP-1.C1a",
+   "rule": "assets.cash_generating_unit",
+   "framework": "ifrs",
+   "problem": "No loss",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Goodwill",
+      "kind": "goodwill",
+      "carrying_amount": 200
+     },
+     {
+      "name": "Building",
+      "kind": "asset",
+      "carrying_amount": 600
+     },
+     {
+      "name": "Plant",
+      "kind": "asset",
+      "carrying_amount": 400
+     },
+     {
+      "name": "Brand",
+      "kind": "asset",
+      "carrying_amount": 200,
+      "floor": 190
+     }
+    ],
+    "recoverable_amount": 1500
+   },
+   "expected": {
+    "impairment_loss": 0
+   }
+  },
+  {
+   "id": "CFAP-1-038",
+   "outcome": "CFAP-1.C1d",
+   "rule": "fair_value.measure",
+   "problem": "No principal market: most advantageous",
+   "inputs": {
+    "markets": [
+     {
+      "name": "A",
+      "price": 50,
+      "transport_costs": 4,
+      "transaction_costs": 6
+     },
+     {
+      "name": "B",
+      "price": 48,
+      "transport_costs": 3,
+      "transaction_costs": 2
+     }
+    ]
+   },
+   "expected": {
+    "market": "B",
+    "fair_value": 45
+   }
+  },
+  {
+   "id": "CFAP-1-039",
+   "outcome": "CFAP-1.C1d",
+   "rule": "fair_value.measure",
+   "problem": "Market A has the largest volume",
+   "inputs": {
+    "markets": [
+     {
+      "name": "A",
+      "price": 50,
+      "transport_costs": 4,
+      "transaction_costs": 6,
+      "volume": 900
+     },
+     {
+      "name": "B",
+      "price": 48,
+      "transport_costs": 3,
+      "transaction_costs": 2,
+      "volume": 100
+     }
+    ]
+   },
+   "expected": {
+    "market": "A",
+    "fair_value": 46
+   }
+  },
+  {
+   "id": "CFAP-1-040",
+   "outcome": "CFAP-1.C1d",
+   "rule": "fair_value.measure",
+   "problem": "Factory land that could hold homes",
+   "inputs": {
+    "uses": [
+     {
+      "name": "Factory",
+      "value": 800
+     },
+     {
+      "name": "Homes",
+      "value": 1100,
+      "costs_to_convert": 200
+     },
+     {
+      "name": "Casino",
+      "value": 3000,
+      "possible": false
+     }
+    ]
+   },
+   "expected": {
+    "fair_value": 900,
+    "highest_and_best_use": "Homes"
+   }
+  },
+  {
+   "id": "CFAP-1-041",
+   "outcome": "CFAP-1.C1d",
+   "rule": "fair_value.measure",
+   "problem": "Nothing given",
+   "inputs": {},
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-042",
+   "outcome": "CFAP-1.B2c",
+   "rule": "tax.uncertain_position",
+   "framework": "us_gaap",
+   "problem": "US two-step test",
+   "inputs": {
+    "outcomes": [
+     {
+      "benefit": 100,
+      "probability": 0.1
+     },
+     {
+      "benefit": 80,
+      "probability": 0.2
+     },
+     {
+      "benefit": 60,
+      "probability": 0.25
+     },
+     {
+      "benefit": 50,
+      "probability": 0.2
+     },
+     {
+      "benefit": 40,
+      "probability": 0.1
+     },
+     {
+      "benefit": 20,
+      "probability": 0.1
+     },
+     {
+      "benefit": 0,
+      "probability": 0.05
+     }
+    ],
+    "accepted_probability_percent": 70
+   },
+   "expected": {
+    "benefit_recorded": 60,
+    "liability_for_uncertain_tax": 40
+   }
+  },
+  {
+   "id": "CFAP-1-043",
+   "outcome": "CFAP-1.B2c",
+   "rule": "tax.uncertain_position",
+   "framework": "us_gaap",
+   "problem": "US: not more likely than not",
+   "inputs": {
+    "outcomes": [
+     {
+      "benefit": 100,
+      "probability": 0.1
+     },
+     {
+      "benefit": 80,
+      "probability": 0.2
+     },
+     {
+      "benefit": 60,
+      "probability": 0.25
+     },
+     {
+      "benefit": 50,
+      "probability": 0.2
+     },
+     {
+      "benefit": 40,
+      "probability": 0.1
+     },
+     {
+      "benefit": 20,
+      "probability": 0.1
+     },
+     {
+      "benefit": 0,
+      "probability": 0.05
+     }
+    ],
+    "accepted_probability_percent": 50
+   },
+   "expected": {
+    "benefit_recorded": 0,
+    "liability_for_uncertain_tax": 100
+   }
+  },
+  {
+   "id": "CFAP-1-044",
+   "outcome": "CFAP-1.B2c",
+   "rule": "tax.uncertain_position",
+   "framework": "ifrs",
+   "problem": "IFRS expected value",
+   "inputs": {
+    "outcomes": [
+     {
+      "benefit": 100,
+      "probability": 0.1
+     },
+     {
+      "benefit": 80,
+      "probability": 0.2
+     },
+     {
+      "benefit": 60,
+      "probability": 0.25
+     },
+     {
+      "benefit": 50,
+      "probability": 0.2
+     },
+     {
+      "benefit": 40,
+      "probability": 0.1
+     },
+     {
+      "benefit": 20,
+      "probability": 0.1
+     },
+     {
+      "benefit": 0,
+      "probability": 0.05
+     }
+    ],
+    "many_outcomes": true,
+    "accepted_probability_percent": 40
+   },
+   "expected": {
+    "benefit_recorded": 57
+   }
+  },
+  {
+   "id": "CFAP-1-045",
+   "outcome": "CFAP-1.B2c",
+   "rule": "tax.uncertain_position",
+   "framework": "ifrs",
+   "problem": "IFRS: probably accepted, so follow the return",
+   "inputs": {
+    "outcomes": [
+     {
+      "benefit": 100,
+      "probability": 0.1
+     },
+     {
+      "benefit": 80,
+      "probability": 0.2
+     },
+     {
+      "benefit": 60,
+      "probability": 0.25
+     },
+     {
+      "benefit": 50,
+      "probability": 0.2
+     },
+     {
+      "benefit": 40,
+      "probability": 0.1
+     },
+     {
+      "benefit": 20,
+      "probability": 0.1
+     },
+     {
+      "benefit": 0,
+      "probability": 0.05
+     }
+    ],
+    "accepted_probability_percent": 70
+   },
+   "expected": {
+    "benefit_recorded": 100,
+    "liability_for_uncertain_tax": 0
+   }
+  },
+  {
+   "id": "CFAP-1-046",
+   "outcome": "CFAP-1.A3c",
+   "rule": "interim.tax",
+   "problem": "Four quarters with a yearly rate of 25%",
+   "inputs": {
+    "periods": [
+     100,
+     150,
+     200,
+     50
+    ],
+    "annual_profit": 500,
+    "tax_rate_percent": 25,
+    "permanent_differences": 40,
+    "tax_credits": 10,
+    "one_off_tax": [
+     {
+      "period": 2,
+      "amount": 8
+     }
+    ]
+   },
+   "expected": {
+    "effective_rate_percent": 25,
+    "periods.0.tax": 25,
+    "periods.1.tax": 45.5,
+    "periods.2.tax": 50,
+    "periods.3.tax": 12.5,
+    "tax_to_date": 133
+   }
+  },
+  {
+   "id": "CFAP-1-047",
+   "outcome": "CFAP-1.A3c",
+   "rule": "interim.tax",
+   "problem": "Loss forecast",
+   "inputs": {
+    "periods": [
+     -5
+    ],
+    "annual_profit": -10,
+    "tax_rate_percent": 25
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CFAP-1-048",
+   "outcome": "CFAP-1.B2b",
+   "rule": "revenue.contract_modification",
+   "problem": "30 more units at a special price",
+   "inputs": {
+    "original_units": 120,
+    "original_price": 100,
+    "units_delivered": 60,
+    "units_added": 30,
+    "price_of_added_units": 2400
+   },
+   "expected": {
+    "treatment": "new_contract_for_the_rest",
+    "price_per_remaining_unit": 93.333333,
+    "remaining_revenue": 8400
+   }
+  },
+  {
+   "id": "CFAP-1-049",
+   "outcome": "CFAP-1.B2b",
+   "rule": "revenue.contract_modification",
+   "problem": "30 more units at the normal price",
+   "inputs": {
+    "original_units": 120,
+    "original_price": 100,
+    "units_delivered": 60,
+    "units_added": 30,
+    "price_of_added_units": 2850,
+    "added_price_is_standalone": true
+   },
+   "expected": {
+    "treatment": "separate_contract",
+    "price_per_added_unit": 95
+   }
+  },
+  {
+   "id": "CFAP-1-050",
+   "outcome": "CFAP-1.B2b",
+   "rule": "revenue.contract_modification",
+   "problem": "Building project changed half-way",
+   "inputs": {
+    "original_units": 1,
+    "original_price": 800000,
+    "units_delivered": 0,
+    "price_change": 100000,
+    "remaining_goods_distinct": false,
+    "percent_complete_after": 36,
+    "revenue_recognised_before": 320000
+   },
+   "expected": {
+    "treatment": "catch_up",
+    "revenue_to_date": 324000,
+    "revenue_adjustment_now": 4000
+   }
+  },
+  {
+   "id": "CFAP-1-051",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sale_and_leaseback",
+   "framework": "ifrs",
+   "problem": "Sale at fair value, IFRS",
+   "inputs": {
+    "sale_price": 1000,
+    "fair_value": 1000,
+    "carrying_amount": 600,
+    "payments": [
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 10
+   },
+   "expected": {
+    "right_of_use_asset": 149.21,
+    "lease_liability": 248.69,
+    "gain": 300.52
+   }
+  },
+  {
+   "id": "CFAP-1-052",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sale_and_leaseback",
+   "framework": "ifrs",
+   "problem": "Sale above fair value, IFRS",
+   "inputs": {
+    "sale_price": 1100,
+    "fair_value": 1000,
+    "carrying_amount": 600,
+    "payments": [
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 10
+   },
+   "expected": {
+    "extra_financing": 100,
+    "lease_liability": 148.69,
+    "right_of_use_asset": 89.21,
+    "gain": 340.52
+   }
+  },
+  {
+   "id": "CFAP-1-053",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sale_and_leaseback",
+   "framework": "us_gaap",
+   "problem": "Whole gain under US GAAP",
+   "inputs": {
+    "sale_price": 1000,
+    "fair_value": 1000,
+    "carrying_amount": 600,
+    "payments": [
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 10
+   },
+   "expected": {
+    "gain": 400,
+    "right_of_use_asset": 248.69
+   }
+  },
+  {
+   "id": "CFAP-1-054",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sale_and_leaseback",
+   "framework": "us_gaap",
+   "problem": "Finance leaseback is a loan under US GAAP",
+   "inputs": {
+    "sale_price": 1000,
+    "fair_value": 1000,
+    "carrying_amount": 600,
+    "payments": [
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 10,
+    "leaseback_is_finance": true
+   },
+   "expected": {
+    "treatment": "loan",
+    "loan": 1000,
+    "gain": 0
+   }
+  },
+  {
+   "id": "CFAP-1-055",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.change",
+   "framework": "ifrs",
+   "problem": "Rent goes up with an index",
+   "inputs": {
+    "change": "index_or_rate",
+    "liability_before": 173.55,
+    "asset_before": 160,
+    "remaining_payments": [
+     110,
+     110
+    ],
+    "rate_percent_per_period": 10
+   },
+   "expected": {
+    "lease_liability": 190.91,
+    "right_of_use_asset": 177.36,
+    "gain": 0
+   }
+  },
+  {
+   "id": "CFAP-1-056",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.change",
+   "framework": "us_gaap",
+   "problem": "Index changes under US GAAP",
+   "inputs": {
+    "change": "index_or_rate",
+    "liability_before": 173.55,
+    "asset_before": 160,
+    "remaining_payments": [
+     110,
+     110
+    ],
+    "rate_percent_per_period": 10
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-1-057",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.change",
+   "framework": "ifrs",
+   "problem": "Half of the space is given back",
+   "inputs": {
+    "change": "smaller_scope",
+    "liability_before": 1000,
+    "asset_before": 900,
+    "remaining_payments": [
+     300,
+     300
+    ],
+    "rate_percent_per_period": 8,
+    "scope_decrease_percent": 50
+   },
+   "expected": {
+    "lease_liability": 534.98,
+    "right_of_use_asset": 484.98,
+    "gain": 50
+   }
+  },
+  {
+   "id": "CFAP-1-058",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.change",
+   "framework": "us_gaap",
+   "problem": "Lease ended early",
+   "inputs": {
+    "change": "ends_early",
+    "liability_before": 500,
+    "asset_before": 420,
+    "settlement_paid": 30
+   },
+   "expected": {
+    "gain": 50,
+    "lease_liability": 0
+   }
+  },
+  {
+   "id": "CFAP-1-059",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sublease",
+   "framework": "ifrs",
+   "problem": "Sublet for 4 of 5 years",
+   "inputs": {
+    "right_of_use_asset": 300,
+    "sublease_term_periods": 4,
+    "head_lease_periods_left": 5,
+    "payments": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 6
+   },
+   "expected": {
+    "classification": "finance",
+    "net_investment": 346.51,
+    "gain": 46.51
+   }
+  },
+  {
+   "id": "CFAP-1-060",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sublease",
+   "framework": "ifrs",
+   "problem": "Sublet for 2 of 5 years",
+   "inputs": {
+    "right_of_use_asset": 300,
+    "sublease_term_periods": 2,
+    "head_lease_periods_left": 5,
+    "payments": [
+     100,
+     120
+    ],
+    "rate_percent_per_period": 6
+   },
+   "expected": {
+    "classification": "operating",
+    "income_per_period": 110
+   }
+  },
+  {
+   "id": "CFAP-1-061",
+   "outcome": "CFAP-1.C1e",
+   "rule": "leases.sublease",
+   "framework": "us_gaap",
+   "problem": "US GAAP looks at the asset's life",
+   "inputs": {
+    "right_of_use_asset": 300,
+    "sublease_term_periods": 4,
+    "head_lease_periods_left": 5,
+    "asset_life_periods": 20,
+    "payments": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "rate_percent_per_period": 6
+   },
+   "expected": {
+    "classification": "operating"
+   }
+  },
+  {
+   "id": "CFAP-1-062",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.defined_benefit",
+   "framework": "ifrs",
+   "problem": "IFRS year with a plan change",
+   "inputs": {
+    "opening_obligation": 2000,
+    "opening_assets": 1700,
+    "closing_obligation": 2290,
+    "closing_assets": 1860,
+    "discount_rate_percent": 5,
+    "current_service_cost": 180,
+    "past_service_cost": 60,
+    "contributions": 150,
+    "benefits_paid": 120
+   },
+   "expected": {
+    "net_interest": 15,
+    "cost_in_profit": 255,
+    "loss_on_obligation": 70,
+    "return_above_interest": 45,
+    "loss_in_oci": 25,
+    "net_liability": 430
+   }
+  },
+  {
+   "id": "CFAP-1-063",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.defined_benefit",
+   "framework": "ifrs",
+   "problem": "Surplus with an asset ceiling",
+   "inputs": {
+    "opening_obligation": 500,
+    "opening_assets": 600,
+    "closing_obligation": 545,
+    "closing_assets": 670,
+    "discount_rate_percent": 5,
+    "current_service_cost": 40,
+    "contributions": 30,
+    "benefits_paid": 25,
+    "asset_ceiling": 90,
+    "opening_ceiling_effect": 20
+   },
+   "expected": {
+    "cost_in_profit": 36,
+    "loss_in_oci": -16,
+    "ceiling_effect": 35,
+    "net_liability": -90
+   }
+  },
+  {
+   "id": "CFAP-1-064",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.defined_benefit",
+   "framework": "us_gaap",
+   "problem": "US GAAP with corridor",
+   "inputs": {
+    "opening_obligation": 2000,
+    "opening_assets": 1700,
+    "closing_obligation": 2230,
+    "closing_assets": 1860,
+    "discount_rate_percent": 5,
+    "current_service_cost": 180,
+    "past_service_cost": 0,
+    "contributions": 150,
+    "benefits_paid": 120,
+    "expected_return_percent": 7,
+    "opening_prior_service_cost": 60,
+    "prior_service_cost_amortised": 10,
+    "opening_unrecognised_loss": 320,
+    "average_remaining_service_years": 12
+   },
+   "expected": {
+    "cost_in_profit": 181,
+    "loss_amortised": 10,
+    "loss_in_oci": 39,
+    "net_liability": 370,
+    "closing_unrecognised_loss": 369
+   }
+  },
+  {
+   "id": "CFAP-1-065",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.defined_benefit",
+   "framework": "us_gaap",
+   "problem": "US GAAP without the expected return",
+   "inputs": {
+    "opening_obligation": 2000,
+    "opening_assets": 1700,
+    "closing_obligation": 2290,
+    "closing_assets": 1860,
+    "discount_rate_percent": 5,
+    "current_service_cost": 180,
+    "past_service_cost": 60,
+    "contributions": 150,
+    "benefits_paid": 120
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-066",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.projected_unit_credit",
+   "problem": "Three years of service",
+   "inputs": {
+    "salary_now": 20000,
+    "salary_growth_percent": 5,
+    "benefit_percent_of_final_salary": 2,
+    "years_of_service": 3,
+    "discount_rate_percent": 8
+   },
+   "expected": {
+    "final_salary": 22050,
+    "benefit_at_end": 1323,
+    "schedule.0.current_service_cost": 378.09,
+    "schedule.1.current_service_cost": 408.33,
+    "schedule.1.closing": 816.67,
+    "schedule.2.interest": 65.33,
+    "schedule.2.closing": 1323
+   }
+  },
+  {
+   "id": "CFAP-1-067",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.short_term",
+   "problem": "Leave and a bonus after bonus",
+   "inputs": {
+    "leave": {
+     "groups": [
+      {
+       "employees": 15,
+       "extra_days_expected": 2
+      }
+     ],
+     "pay_per_day": 150
+    },
+    "bonus": {
+     "profit_before_bonus_and_tax": 1100000,
+     "percent": 10,
+     "basis": "after_bonus"
+    }
+   },
+   "expected": {
+    "leave_liability": 4500,
+    "bonus": 100000,
+    "total_liability": 104500
+   }
+  },
+  {
+   "id": "CFAP-1-068",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.short_term",
+   "problem": "Bonus after bonus and tax",
+   "inputs": {
+    "bonus": {
+     "profit_before_bonus_and_tax": 1075000,
+     "percent": 10,
+     "basis": "after_bonus_and_tax",
+     "tax_rate_percent": 25
+    }
+   },
+   "expected": {
+    "bonus": 75000
+   }
+  },
+  {
+   "id": "CFAP-1-069",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.short_term",
+   "problem": "Bonus after tax but before bonus",
+   "inputs": {
+    "bonus": {
+     "profit_before_bonus_and_tax": 975000,
+     "percent": 10,
+     "basis": "after_tax",
+     "tax_rate_percent": 25
+    }
+   },
+   "expected": {
+    "bonus": 75000
+   }
+  },
+  {
+   "id": "CFAP-1-070",
+   "outcome": "CFAP-1.C1b",
+   "rule": "employee.short_term",
+   "problem": "Tax rate missing",
+   "inputs": {
+    "bonus": {
+     "profit_before_bonus_and_tax": 975000,
+     "percent": 10,
+     "basis": "after_tax"
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-071",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.equity_settled",
+   "framework": "ifrs",
+   "problem": "Options with leavers",
+   "inputs": {
+    "employees": 200,
+    "instruments_each": 50,
+    "fair_value": 12,
+    "vesting_years": 3,
+    "years": [
+     {
+      "left": 6,
+      "expected_to_leave": 24
+     },
+     {
+      "left": 8,
+      "expected_to_leave": 10
+     },
+     {
+      "left": 7
+     }
+    ]
+   },
+   "expected": {
+    "years.0.expense": 34000,
+    "years.1.expense": 36400,
+    "years.2.expense": 37000,
+    "total_expense": 107400
+   }
+  },
+  {
+   "id": "CFAP-1-072",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.equity_settled",
+   "framework": "ifrs",
+   "problem": "Better terms after year 1",
+   "inputs": {
+    "employees": 200,
+    "instruments_each": 50,
+    "fair_value": 12,
+    "vesting_years": 3,
+    "years": [
+     {
+      "left": 6,
+      "expected_to_leave": 24
+     },
+     {
+      "left": 8,
+      "expected_to_leave": 10
+     },
+     {
+      "left": 7
+     }
+    ],
+    "modification": {
+     "at_end_of_year": 1,
+     "incremental_fair_value": 3
+    }
+   },
+   "expected": {
+    "years.1.expense": 49600,
+    "years.2.expense": 50650,
+    "total_expense": 134250
+   }
+  },
+  {
+   "id": "CFAP-1-073",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.equity_settled",
+   "framework": "ifrs",
+   "problem": "Cancelled and paid out in year 2",
+   "inputs": {
+    "employees": 200,
+    "instruments_each": 50,
+    "fair_value": 12,
+    "vesting_years": 3,
+    "years": [
+     {
+      "left": 6,
+      "expected_to_leave": 24
+     },
+     {
+      "left": 8,
+      "expected_to_leave": 10
+     },
+     {
+      "left": 7
+     }
+    ],
+    "cancellation": {
+     "at_end_of_year": 2,
+     "paid_per_instrument": 14,
+     "fair_value_now": 13
+    }
+   },
+   "expected": {
+    "years.1.expense": 86900,
+    "years.1.speeded_up": 41200,
+    "years.1.paid_above_fair_value": 9300,
+    "total_expense": 120900
+   }
+  },
+  {
+   "id": "CFAP-1-074",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.equity_settled",
+   "framework": "us_gaap",
+   "problem": "US choice: leavers only when they leave",
+   "inputs": {
+    "employees": 200,
+    "instruments_each": 50,
+    "fair_value": 12,
+    "vesting_years": 3,
+    "years": [
+     {
+      "left": 6,
+      "expected_to_leave": 24
+     },
+     {
+      "left": 8,
+      "expected_to_leave": 10
+     },
+     {
+      "left": 7
+     }
+    ],
+    "expect_forfeitures": false
+   },
+   "expected": {
+    "years.0.expense": 38800,
+    "total_expense": 107400
+   }
+  },
+  {
+   "id": "CFAP-1-075",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.equity_settled",
+   "framework": "ifrs",
+   "problem": "That choice does not exist under IFRS",
+   "inputs": {
+    "employees": 200,
+    "instruments_each": 50,
+    "fair_value": 12,
+    "vesting_years": 3,
+    "years": [
+     {
+      "left": 6,
+      "expected_to_leave": 24
+     },
+     {
+      "left": 8,
+      "expected_to_leave": 10
+     },
+     {
+      "left": 7
+     }
+    ],
+    "expect_forfeitures": false
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CFAP-1-076",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.cash_settled",
+   "problem": "Rights used over two years",
+   "inputs": {
+    "employees": 100,
+    "rights_each": 40,
+    "vesting_years": 2,
+    "years": [
+     {
+      "left": 5,
+      "expected_to_leave": 5,
+      "fair_value": 10
+     },
+     {
+      "left": 4,
+      "fair_value": 12,
+      "exercised_by": 30,
+      "paid_per_right": 11
+     },
+     {
+      "fair_value": 15,
+      "exercised_by": 61,
+      "paid_per_right": 15
+     }
+    ]
+   },
+   "expected": {
+    "years.0.liability": 18000,
+    "years.1.liability": 29280,
+    "years.1.expense": 24480,
+    "years.2.expense": 7320,
+    "total_expense": 49800,
+    "liability": 0
+   }
+  },
+  {
+   "id": "CFAP-1-077",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.cash_settled",
+   "problem": "Used before vesting",
+   "inputs": {
+    "employees": 100,
+    "rights_each": 40,
+    "vesting_years": 2,
+    "years": [
+     {
+      "fair_value": 10,
+      "exercised_by": 5,
+      "paid_per_right": 3
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CFAP-1-078",
+   "outcome": "CFAP-1.C1c",
+   "rule": "share_payment.with_choice",
+   "problem": "Cash for 500 shares or 600 locked shares",
+   "inputs": {
+    "cash_shares": 500,
+    "share_price_at_grant": 40,
+    "share_alternative_fair_value": 22800,
+    "vesting_years": 2,
+    "share_prices": [
+     42,
+     45
+    ],
+    "chosen": "shares"
+   },
+   "expected": {
+    "debt_part_at_grant": 20000,
+    "equity_part": 2800,
+    "years.0.expense": 11900,
+    "years.1.expense": 13400,
+    "liability": 22500
+   }
+  },
+  {
+   "id": "CFAP-1-079",
+   "outcome": "CFAP-1.B2a",
+   "rule": "derivatives.forward",
+   "problem": "Purchase of 100,000 euros forward",
+   "inputs": {
+    "direction": "buy",
+    "amount": 100000,
+    "contract_rate": 1.1,
+    "dates": [
+     {
+      "date": "start",
+      "forward_rate": 1.1
+     },
+     {
+      "date": "year end",
+      "forward_rate": 1.14,
+      "years_left": 0.25,
+      "discount_rate_percent": 4
+     },
+     {
+      "date": "settlement",
+      "forward_rate": 1.16
+     }
+    ]
+   },
+   "expected": {
+    "dates.0.fair_value": 0,
+    "dates.1.fair_value": 3960.97,
+    "dates.2.gain": 2039.03,
+    "total_gain": 6000
+   }
+  },
+  {
+   "id": "CFAP-1-080",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.fair_value",
+   "framework": "ifrs",
+   "problem": "Inventory hedged with futures",
+   "inputs": {
+    "item": "asset",
+    "periods": [
+     {
+      "change_in_instrument": 950,
+      "change_in_item": -1000
+     }
+    ],
+    "item_carrying_amount": 8000
+   },
+   "expected": {
+    "net_effect": -50,
+    "item_carrying_amount": 7000
+   }
+  },
+  {
+   "id": "CFAP-1-081",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.fair_value",
+   "framework": "us_gaap",
+   "problem": "Half of a loan is hedged",
+   "inputs": {
+    "item": "debt",
+    "hedged_percent": 50,
+    "periods": [
+     {
+      "change_in_instrument": -90,
+      "change_in_item": 200
+     }
+    ]
+   },
+   "expected": {
+    "net_effect": 10,
+    "adjustment_of_item": 100
+   }
+  },
+  {
+   "id": "CFAP-1-082",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.cash_flow",
+   "framework": "ifrs",
+   "problem": "Lower-of test, then the asset is bought",
+   "inputs": {
+    "periods": [
+     {
+      "change_in_instrument": 200,
+      "change_in_item": -180
+     },
+     {
+      "change_in_instrument": 60,
+      "change_in_item": -95
+     }
+    ],
+    "ends_in": "asset_bought",
+    "item_amount": 5000
+   },
+   "expected": {
+    "periods.0.to_oci": 180,
+    "periods.0.ineffective_in_profit": 20,
+    "periods.1.to_oci": 80,
+    "periods.1.ineffective_in_profit": -20,
+    "item_first_amount": 4740
+   }
+  },
+  {
+   "id": "CFAP-1-083",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.cash_flow",
+   "framework": "us_gaap",
+   "problem": "US GAAP keeps all in OCI",
+   "inputs": {
+    "periods": [
+     {
+      "change_in_instrument": 200,
+      "change_in_item": -180
+     },
+     {
+      "change_in_instrument": 60,
+      "change_in_item": -95
+     }
+    ],
+    "ends_in": "asset_bought",
+    "item_amount": 5000
+   },
+   "expected": {
+    "reserve": 260,
+    "total_ineffective": 0,
+    "item_first_amount": 5000
+   }
+  },
+  {
+   "id": "CFAP-1-084",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.cash_flow",
+   "framework": "ifrs",
+   "problem": "IFRS without the change in the item",
+   "inputs": {
+    "periods": [
+     {
+      "change_in_instrument": 5
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-085",
+   "outcome": "CFAP-1.B2a",
+   "rule": "hedge_accounting.cash_flow",
+   "framework": "ifrs",
+   "problem": "Sale no longer expected",
+   "inputs": {
+    "periods": [
+     {
+      "change_in_instrument": -50,
+      "change_in_item": 50
+     }
+    ],
+    "ends_in": "no_longer_expected"
+   },
+   "expected": {
+    "moved_to_profit": -50,
+    "reserve": 0
+   }
+  },
+  {
+   "id": "CFAP-1-086",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_change",
+   "framework": "ifrs",
+   "tag": "rounded",
+   "problem": "Below 10%, IFRS",
+   "inputs": {
+    "carrying_amount": 1000,
+    "effective_rate_percent": 10,
+    "new_payments": [
+     60,
+     60,
+     1060
+    ]
+   },
+   "expected": {
+    "treatment": "old_debt_goes_on",
+    "gain": 99.47,
+    "carrying_amount": 900.53,
+    "effective_rate_percent": 10
+   }
+  },
+  {
+   "id": "CFAP-1-087",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_change",
+   "framework": "us_gaap",
+   "problem": "Below 10%, US GAAP",
+   "inputs": {
+    "carrying_amount": 1000,
+    "effective_rate_percent": 10,
+    "new_payments": [
+     60,
+     60,
+     1060
+    ]
+   },
+   "expected": {
+    "treatment": "old_debt_goes_on",
+    "gain": 0,
+    "carrying_amount": 1000,
+    "effective_rate_percent": 6
+   }
+  },
+  {
+   "id": "CFAP-1-088",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_change",
+   "framework": "ifrs",
+   "problem": "Above 10%",
+   "inputs": {
+    "carrying_amount": 1000,
+    "effective_rate_percent": 10,
+    "new_payments": [
+     50,
+     50,
+     1050
+    ],
+    "market_rate_percent": 8
+   },
+   "expected": {
+    "treatment": "old_debt_ends",
+    "carrying_amount": 922.69,
+    "gain": 77.31
+   }
+  },
+  {
+   "id": "CFAP-1-089",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_change",
+   "framework": "ifrs",
+   "problem": "Above 10% without a market rate",
+   "inputs": {
+    "carrying_amount": 1000,
+    "effective_rate_percent": 10,
+    "new_payments": [
+     50,
+     50,
+     1050
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-090",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_change",
+   "framework": "us_gaap",
+   "problem": "Troubled debt under US GAAP",
+   "inputs": {
+    "carrying_amount": 1000,
+    "effective_rate_percent": 10,
+    "new_payments": [
+     300,
+     300,
+     300
+    ],
+    "in_financial_difficulty": true
+   },
+   "expected": {
+    "treatment": "troubled_debt_restructuring",
+    "gain": 100,
+    "carrying_amount": 900
+   }
+  },
+  {
+   "id": "CFAP-1-091",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_for_shares",
+   "framework": "ifrs",
+   "problem": "Lender takes 200,000 shares",
+   "inputs": {
+    "carrying_amount": 1000000,
+    "shares_issued": 200000,
+    "share_fair_value": 4.2,
+    "nominal_value_per_share": 1
+   },
+   "expected": {
+    "gain": 160000,
+    "equity_issued": 840000
+   }
+  },
+  {
+   "id": "CFAP-1-092",
+   "outcome": "CFAP-1.B2a",
+   "rule": "instruments.debt_for_shares",
+   "framework": "ifrs",
+   "problem": "No value known",
+   "inputs": {
+    "carrying_amount": 1000000,
+    "shares_issued": 200000
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CFAP-1-093",
+   "outcome": "CFAP-1.C3b",
+   "rule": "funds.unit_value",
+   "problem": "Fund with loads and new units",
+   "inputs": {
+    "assets": {
+     "Shares": 1000000,
+     "Cash": 50000
+    },
+    "liabilities": {
+     "Fees": 50000
+    },
+    "units": 100000,
+    "front_load_percent": 3,
+    "back_load_percent": 1,
+    "issue_units": 10000,
+    "undistributed_income": 50000
+   },
+   "expected": {
+    "net_asset_value_per_unit": 10,
+    "offer_price": 10.3,
+    "redemption_price": 9.9,
+    "element_of_income_in_new_units": 5000,
+    "net_assets_after": 1100000
+   }
+  },
+  {
+   "id": "CFAP-1-094",
+   "outcome": "CFAP-1.C7b",
+   "rule": "insurance.general_model",
+   "framework": "ifrs",
+   "problem": "Profitable group",
+   "inputs": {
+    "premiums": [
+     1000
+    ],
+    "claims_and_costs": [
+     250,
+     250,
+     250
+    ],
+    "discount_rate_percent": 4,
+    "risk_adjustment": 90
+   },
+   "expected": {
+    "contractual_service_margin": 216.23,
+    "schedule.0.released_to_revenue": 74.96,
+    "schedule.1.contractual_service_margin": 77.96,
+    "schedule.2.contractual_service_margin": 0
+   }
+  },
+  {
+   "id": "CFAP-1-095",
+   "outcome": "CFAP-1.C7b",
+   "rule": "insurance.general_model",
+   "framework": "ifrs",
+   "problem": "Onerous group",
+   "inputs": {
+    "premiums": [
+     600
+    ],
+    "claims_and_costs": [
+     250,
+     250,
+     250
+    ],
+    "discount_rate_percent": 4,
+    "risk_adjustment": 90
+   },
+   "expected": {
+    "loss_at_start": 183.77,
+    "contractual_service_margin": 0
+   }
+  },
+  {
+   "id": "CFAP-1-096",
+   "outcome": "CFAP-1.C7b",
+   "rule": "insurance.general_model",
+   "framework": "us_gaap",
+   "problem": "Not covered for US GAAP",
+   "inputs": {
+    "premiums": [
+     1000
+    ],
+    "claims_and_costs": [
+     250,
+     250,
+     250
+    ],
+    "discount_rate_percent": 4,
+    "risk_adjustment": 90
+   },
+   "status": "not_covered"
+  },
+  {
+   "id": "CFAP-1-097",
+   "outcome": "CFAP-1.C7b",
+   "rule": "insurance.premium_allocation",
+   "framework": "ifrs",
+   "problem": "One-year policy after three months",
+   "inputs": {
+    "premium": 1200,
+    "coverage_months": 12,
+    "months_passed": 3,
+    "acquisition_costs": 120,
+    "claims_incurred": 150,
+    "claims_paid": 100
+   },
+   "expected": {
+    "insurance_revenue": 300,
+    "liability_for_remaining_coverage": 810,
+    "liability_for_incurred_claims": 50,
+    "insurance_service_result": 120
+   }
+  },
+  {
+   "id": "CFAP-1-098",
+   "outcome": "CFAP-1.C3c",
+   "rule": "insurance.premium_allocation",
+   "framework": "ifrs",
+   "problem": "Expected claims above the unearned premium",
+   "inputs": {
+    "premium": 1200,
+    "coverage_months": 12,
+    "months_passed": 3,
+    "acquisition_costs": 120,
+    "claims_incurred": 150,
+    "claims_paid": 100,
+    "expected_claims_for_rest": 900
+   },
+   "expected": {
+    "loss_component": 90,
+    "liability_for_remaining_coverage": 900,
+    "insurance_service_result": 30
+   }
+  },
+  {
+   "id": "CFAP-1-099",
+   "outcome": "CFAP-1.B2c",
+   "rule": "tax.deferred",
+   "framework": "ifrs",
+   "problem": "Fair value adjustment on buying a subsidiary",
+   "inputs": {
+    "items": [
+     {
+      "name": "Building",
+      "kind": "asset",
+      "carrying_amount": 900,
+      "tax_base": 700
+     }
+    ],
+    "tax_rate_percent": 25
+   },
+   "expected": {
+    "net_liability": 50
+   }
+  },
+  {
+   "id": "CFAP-1-100",
+   "outcome": "CFAP-1.C3a",
+   "rule": "instruments.credit_loss",
+   "framework": "ifrs",
+   "problem": "Bank loan in stage 2",
+   "inputs": {
+    "exposures": [
+     {
+      "name": "Loan",
+      "balance": 100000,
+      "stage": 2,
+      "lifetime_default_percent": 10,
+      "loss_if_default_percent": 40
+     }
+    ]
+   },
+   "expected": {
+    "allowance": 4000
+   }
+  },
+  {
+   "id": "CFAP-1-101",
+   "outcome": "CFAP-1.A2",
+   "rule": "analysis.ratios",
+   "problem": "Current ratio",
+   "inputs": {
+    "current": {
+     "current_assets": 300,
+     "current_liabilities": 200
+    }
+   },
+   "expected": {
+    "ratios.current_ratio": 1.5
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "step acquisition from 30% to 80%",
+   "expect": "group.step_acquisition"
+  },
+  {
+   "query": "gain on disposal of subsidiary with retained interest",
+   "expect": "group.loss_of_control"
+  },
+  {
+   "query": "parent buys out part of the non-controlling interest",
+   "expect": "group.ownership_change"
+  },
+  {
+   "query": "vertical group with a sub-subsidiary",
+   "expect": "group.consolidate_many"
+  },
+  {
+   "query": "share of a joint operation",
+   "expect": "group.joint_operation"
+  },
+  {
+   "query": "consolidated cash flow dividends paid to non-controlling interest",
+   "expect": "group.cash_flow_lines"
+  },
+  {
+   "query": "translate a foreign subsidiary",
+   "expect": "fx.foreign_subsidiary"
+  },
+  {
+   "query": "temporal method remeasurement",
+   "expect": "fx.remeasure"
+  },
+  {
+   "query": "restate for hyperinflation",
+   "expect": "hyperinflation.restate"
+  },
+  {
+   "query": "disposal group held for sale",
+   "expect": "assets.held_for_sale"
+  },
+  {
+   "query": "impairment of a cash-generating unit with goodwill",
+   "expect": "assets.cash_generating_unit"
+  },
+  {
+   "query": "principal market and highest and best use",
+   "expect": "fair_value.measure"
+  },
+  {
+   "query": "uncertain tax position",
+   "expect": "tax.uncertain_position"
+  },
+  {
+   "query": "interim tax charge with yearly effective rate",
+   "expect": "interim.tax"
+  },
+  {
+   "query": "contract modification with extra units",
+   "expect": "revenue.contract_modification"
+  },
+  {
+   "query": "sale and leaseback of a building",
+   "expect": "leases.sale_and_leaseback"
+  },
+  {
+   "query": "remeasurement of lease liability",
+   "expect": "leases.change"
+  },
+  {
+   "query": "sublease by intermediate lessor",
+   "expect": "leases.sublease"
+  },
+  {
+   "query": "defined benefit plan remeasurement",
+   "expect": "employee.defined_benefit"
+  },
+  {
+   "query": "projected unit credit method",
+   "expect": "employee.projected_unit_credit"
+  },
+  {
+   "query": "unused leave accrual",
+   "expect": "employee.short_term"
+  },
+  {
+   "query": "employee share options vesting over three years",
+   "expect": "share_payment.equity_settled"
+  },
+  {
+   "query": "share appreciation rights liability",
+   "expect": "share_payment.cash_settled"
+  },
+  {
+   "query": "employees choose cash or shares",
+   "expect": "share_payment.with_choice"
+  },
+  {
+   "query": "fair value of a forward contract",
+   "expect": "derivatives.forward"
+  },
+  {
+   "query": "fair value hedge",
+   "expect": "hedge_accounting.fair_value"
+  },
+  {
+   "query": "cash flow hedge reserve",
+   "expect": "hedge_accounting.cash_flow"
+  },
+  {
+   "query": "debt modification 10% test",
+   "expect": "instruments.debt_change"
+  },
+  {
+   "query": "debt for equity swap",
+   "expect": "instruments.debt_for_shares"
+  },
+  {
+   "query": "net asset value per unit of a mutual fund",
+   "expect": "funds.unit_value"
+  },
+  {
+   "query": "contractual service margin",
+   "expect": "insurance.general_model"
+  },
+  {
+   "query": "premium allocation approach",
+   "expect": "insurance.premium_allocation"
+  },
+  {
+   "query": "separate financial statements of a parent",
+   "expect": "group.separate_statements"
+  },
+  {
+   "query": "reverse acquisition",
+   "expect": "group.special_topics"
+  },
+  {
+   "query": "discontinued operation",
+   "expect": "statements.discontinued"
+  },
+  {
+   "query": "contents of an interim financial report",
+   "expect": "interim.reporting"
+  },
+  {
+   "query": "related party disclosures",
+   "expect": "related_parties.disclosure"
+  },
+  {
+   "query": "hedge accounting conditions and documentation",
+   "expect": "hedge_accounting.rules"
+  },
+  {
+   "query": "derecognition of factored receivables",
+   "expect": "instruments.derecognition"
+  },
+  {
+   "query": "first-time adoption of IFRS",
+   "expect": "framework.first_time"
+  },
+  {
+   "query": "IFRS for SMEs",
+   "expect": "framework.smes"
+  },
+  {
+   "query": "IPSAS cash basis for government",
+   "expect": "public_sector.ipsas"
+  },
+  {
+   "query": "accounting for bitcoin",
+   "expect": "digital_assets.accounting"
+  },
+  {
+   "query": "fair value hierarchy level 3",
+   "expect": "fair_value.levels"
+  },
+  {
+   "query": "regulatory deferral accounts",
+   "expect": "regulatory.balances"
+  },
+  {
+   "query": "exploration and evaluation of mineral resources",
+   "expect": "assets.exploration"
+  }
+ ],
+ "out_of_scope": []
+}

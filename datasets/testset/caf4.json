@@ -1,0 +1,647 @@
+{
+ "about": "Hand-worked problems for CAF-4 (business and company law, US).",
+ "cases": [
+  {
+   "id": "CAF-4-001",
+   "outcome": "CAF-4.B6",
+   "rule": "law.contract_damages",
+   "problem": "A builder's client cancels. Price 100,000, nothing paid. 20,000 spent, 60,000 still to spend.",
+   "inputs": {
+    "measure": "expectation",
+    "loss_in_value": 100000,
+    "cost_saved": 60000
+   },
+   "expected": {
+    "damages": 40000
+   }
+  },
+  {
+   "id": "CAF-4-002",
+   "outcome": "CAF-4.B6",
+   "rule": "law.contract_damages",
+   "problem": "Goods promised at 500 are not delivered. The buyer pays 620 elsewhere, 10 for transport, and had paid 100 in advance.",
+   "inputs": {
+    "measure": "buyer_cover",
+    "contract_price": 500,
+    "cover_price": 620,
+    "incidental_loss": 10,
+    "already_paid": 100
+   },
+   "expected": {
+    "damages": 130,
+    "net_amount_due": 230
+   }
+  },
+  {
+   "id": "CAF-4-003",
+   "outcome": "CAF-4.B6",
+   "rule": "law.contract_damages",
+   "problem": "Buyer refuses goods at 1,000. The seller resells for 850, pays 40 for storage, saves 15 of freight and keeps a deposit of 100.",
+   "inputs": {
+    "measure": "seller_resale",
+    "contract_price": 1000,
+    "resale_price": 850,
+    "incidental_loss": 40,
+    "cost_saved": 15,
+    "already_paid": 100
+   },
+   "expected": {
+    "damages": 175,
+    "net_amount_due": 75
+   }
+  },
+  {
+   "id": "CAF-4-004",
+   "outcome": "CAF-4.B6",
+   "rule": "law.contract_damages",
+   "tag": "edge",
+   "problem": "The buyer finds the goods cheaper elsewhere.",
+   "inputs": {
+    "measure": "buyer_market",
+    "contract_price": 500,
+    "market_price": 450
+   },
+   "expected": {
+    "main_loss": -50,
+    "damages": 0
+   }
+  },
+  {
+   "id": "CAF-4-005",
+   "outcome": "CAF-4.B6",
+   "rule": "law.contract_damages",
+   "tag": "edge",
+   "problem": "A seller claims consequential loss.",
+   "inputs": {
+    "measure": "seller_market",
+    "contract_price": 500,
+    "market_price": 450,
+    "consequential_loss": 100
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-4-006",
+   "outcome": "CAF-4.C1",
+   "rule": "law.partnership_settlement",
+   "problem": "A 50, B 30, C 10 of capital share equally. Debts 20, assets 110 sold for 80.",
+   "inputs": {
+    "partners": [
+     {
+      "name": "A",
+      "capital": 50,
+      "profit_share": 1
+     },
+     {
+      "name": "B",
+      "capital": 30,
+      "profit_share": 1
+     },
+     {
+      "name": "C",
+      "capital": 10,
+      "profit_share": 1
+     }
+    ],
+    "sale_proceeds": 80,
+    "outside_debts": 20,
+    "book_value_of_assets": 110
+   },
+   "expected": {
+    "gain_or_loss": -30,
+    "partners.0.receives": 40,
+    "partners.1.receives": 20,
+    "partners.2.receives": 0
+   }
+  },
+  {
+   "id": "CAF-4-007",
+   "outcome": "CAF-4.C2",
+   "rule": "law.partnership_settlement",
+   "problem": "A 100, B 60, C 5 share 2:2:1. Debts 35, assets 200 sold for 100. C cannot pay.",
+   "inputs": {
+    "partners": [
+     {
+      "name": "A",
+      "capital": 100,
+      "profit_share": 2
+     },
+     {
+      "name": "B",
+      "capital": 60,
+      "profit_share": 2
+     },
+     {
+      "name": "C",
+      "capital": 5,
+      "profit_share": 1,
+      "loan": 0,
+      "insolvent": true
+     }
+    ],
+    "sale_proceeds": 100,
+    "outside_debts": 35
+   },
+   "expected": {
+    "gain_or_loss": -100,
+    "partners.0.receives": 52.5,
+    "partners.1.receives": 12.5,
+    "partners.2.shortfall_borne_by_others": 15
+   }
+  },
+  {
+   "id": "CAF-4-008",
+   "outcome": "CAF-4.C2",
+   "rule": "law.partnership_settlement",
+   "tag": "edge",
+   "problem": "The same under the older English rule.",
+   "inputs": {
+    "partners": [
+     {
+      "name": "A",
+      "capital": 100,
+      "profit_share": 2
+     },
+     {
+      "name": "B",
+      "capital": 60,
+      "profit_share": 2
+     },
+     {
+      "name": "C",
+      "capital": 5,
+      "profit_share": 1,
+      "loan": 0,
+      "insolvent": true
+     }
+    ],
+    "sale_proceeds": 100,
+    "outside_debts": 35,
+    "insolvent_loss_shared_by": "capital"
+   },
+   "expected": {
+    "partners.0.receives": 50.63,
+    "partners.1.receives": 14.37
+   }
+  },
+  {
+   "id": "CAF-4-009",
+   "outcome": "CAF-4.C2",
+   "rule": "law.partnership_settlement",
+   "tag": "edge",
+   "problem": "Figures that do not balance.",
+   "inputs": {
+    "partners": [
+     {
+      "name": "A",
+      "capital": 50,
+      "profit_share": 1
+     },
+     {
+      "name": "B",
+      "capital": 30,
+      "profit_share": 1
+     }
+    ],
+    "sale_proceeds": 80,
+    "outside_debts": 20,
+    "book_value_of_assets": 110
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-4-010",
+   "outcome": "CAF-4.E1",
+   "rule": "law.creditor_priority",
+   "problem": "Building sold for 100, other assets 50. Bank 80 first, second lender 40, wages 10, suppliers 60. Costs 4.",
+   "inputs": {
+    "claims": [
+     {
+      "name": "Bank",
+      "amount": 80,
+      "class": "secured",
+      "collateral": "Building",
+      "rank": 1
+     },
+     {
+      "name": "Second lender",
+      "amount": 40,
+      "class": "secured",
+      "collateral": "Building",
+      "rank": 2
+     },
+     {
+      "name": "Wages",
+      "amount": 10,
+      "class": "priority"
+     },
+     {
+      "name": "Suppliers",
+      "amount": 60,
+      "class": "unsecured"
+     }
+    ],
+    "collateral": [
+     {
+      "name": "Building",
+      "value": 100
+     }
+    ],
+    "other_assets": 50,
+    "costs": 4
+   },
+   "expected": {
+    "claims.0.paid": 80,
+    "claims.1.paid": 29,
+    "claims.2.paid": 10,
+    "claims.3.paid": 27,
+    "unsecured_percent": 45,
+    "left_for_owners": 0
+   }
+  },
+  {
+   "id": "CAF-4-011",
+   "outcome": "CAF-4.E1",
+   "rule": "law.creditor_priority",
+   "tag": "edge",
+   "problem": "Everything is paid and money is left.",
+   "inputs": {
+    "claims": [
+     {
+      "name": "Bank",
+      "amount": 80,
+      "class": "secured",
+      "collateral": "Building",
+      "rank": 1
+     },
+     {
+      "name": "Suppliers",
+      "amount": 60,
+      "class": "unsecured"
+     }
+    ],
+    "collateral": [
+     {
+      "name": "Building",
+      "value": 100
+     }
+    ],
+    "other_assets": 50
+   },
+   "expected": {
+    "unsecured_percent": 100,
+    "left_for_owners": 10
+   }
+  },
+  {
+   "id": "CAF-4-012",
+   "outcome": "CAF-4.E1",
+   "rule": "law.creditor_priority",
+   "tag": "edge",
+   "problem": "Secured claim without a rank.",
+   "inputs": {
+    "claims": [
+     {
+      "name": "Bank",
+      "amount": 80,
+      "class": "secured",
+      "collateral": "Building"
+     }
+    ],
+    "collateral": [
+     {
+      "name": "Building",
+      "value": 100
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-4-013",
+   "outcome": "CAF-4.F3",
+   "rule": "law.dividend_limit",
+   "problem": "Model Act state. Assets 500, liabilities 350, preferred gets 50 on winding up. It can pay its debts. Dividend of 120?",
+   "inputs": {
+    "law": "mbca",
+    "assets": 500,
+    "liabilities": 350,
+    "preferred_on_liquidation": 50,
+    "can_pay_debts_after": true,
+    "proposed": 120
+   },
+   "expected": {
+    "most_that_can_be_paid": 100,
+    "allowed": false,
+    "excess": 20
+   }
+  },
+  {
+   "id": "CAF-4-014",
+   "outcome": "CAF-4.F3",
+   "rule": "law.dividend_limit",
+   "problem": "Delaware. Assets 500, liabilities 350, capital 100.",
+   "inputs": {
+    "law": "delaware",
+    "assets": 500,
+    "liabilities": 350,
+    "capital": 100,
+    "proposed": 50
+   },
+   "expected": {
+    "most_that_can_be_paid": 50,
+    "source": "surplus",
+    "allowed": true
+   }
+  },
+  {
+   "id": "CAF-4-015",
+   "outcome": "CAF-4.F3",
+   "rule": "law.dividend_limit",
+   "tag": "edge",
+   "problem": "Delaware, no surplus. Profit 30 this year, loss of 10 last year.",
+   "inputs": {
+    "law": "delaware",
+    "assets": 400,
+    "liabilities": 350,
+    "capital": 100,
+    "profit_this_year": 30,
+    "profit_last_year": -10
+   },
+   "expected": {
+    "most_that_can_be_paid": 20,
+    "source": "profits of this and last year"
+   }
+  },
+  {
+   "id": "CAF-4-016",
+   "outcome": "CAF-4.F3",
+   "rule": "law.dividend_limit",
+   "tag": "edge",
+   "problem": "Model Act company with good net assets that cannot pay its debts.",
+   "inputs": {
+    "law": "mbca",
+    "assets": 500,
+    "liabilities": 100,
+    "can_pay_debts_after": false
+   },
+   "expected": {
+    "most_that_can_be_paid": 0
+   }
+  },
+  {
+   "id": "CAF-4-017",
+   "outcome": "CAF-4.F3",
+   "rule": "law.dividend_limit",
+   "tag": "edge",
+   "problem": "Model Act, but cash position not known.",
+   "inputs": {
+    "law": "mbca",
+    "assets": 500,
+    "liabilities": 100
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-4-018",
+   "outcome": "CAF-4.F1",
+   "rule": "law.shareholder_vote",
+   "problem": "1,000 shares, 600 present, 290 for, 250 against. Model Act.",
+   "inputs": {
+    "votes_outstanding": 1000,
+    "votes_present": 600,
+    "votes_for": 290,
+    "votes_against": 250,
+    "rule": "more_for_than_against"
+   },
+   "expected": {
+    "quorum_met": true,
+    "passed": true,
+    "abstained": 60
+   }
+  },
+  {
+   "id": "CAF-4-019",
+   "outcome": "CAF-4.F1",
+   "rule": "law.shareholder_vote",
+   "tag": "edge",
+   "problem": "The same vote where a majority of those present is needed.",
+   "inputs": {
+    "votes_outstanding": 1000,
+    "votes_present": 600,
+    "votes_for": 290,
+    "votes_against": 250,
+    "rule": "majority_of_present"
+   },
+   "expected": {
+    "passed": false
+   }
+  },
+  {
+   "id": "CAF-4-020",
+   "outcome": "CAF-4.F1",
+   "rule": "law.shareholder_vote",
+   "tag": "edge",
+   "problem": "Exactly half are present.",
+   "inputs": {
+    "rule": "more_for_than_against",
+    "votes_outstanding": 1000,
+    "votes_present": 500,
+    "votes_for": 500,
+    "votes_against": 0
+   },
+   "expected": {
+    "quorum_met": false,
+    "passed": false
+   }
+  },
+  {
+   "id": "CAF-4-021",
+   "outcome": "CAF-4.F1",
+   "rule": "law.cumulative_voting",
+   "problem": "1,000 shares vote for 4 directors. How many shares are needed for one seat?",
+   "inputs": {
+    "votes_present": 1000,
+    "directors": 4,
+    "seats_wanted": 1
+   },
+   "expected": {
+    "shares_needed": 201
+   }
+  },
+  {
+   "id": "CAF-4-022",
+   "outcome": "CAF-4.F2",
+   "rule": "law.cumulative_voting",
+   "problem": "The same company: what do 200 and 401 shares win? Here 401.",
+   "inputs": {
+    "votes_present": 1000,
+    "directors": 4,
+    "own_shares": 401
+   },
+   "expected": {
+    "seats_certain": 2
+   }
+  },
+  {
+   "id": "CAF-4-023",
+   "outcome": "CAF-4.F2",
+   "rule": "law.cumulative_voting",
+   "tag": "edge",
+   "problem": "200 shares, exactly one fifth.",
+   "inputs": {
+    "votes_present": 1000,
+    "directors": 4,
+    "own_shares": 200
+   },
+   "expected": {
+    "seats_certain": 0
+   }
+  },
+  {
+   "id": "CAF-4-024",
+   "outcome": "CAF-4.F1",
+   "rule": "law.meeting_dates",
+   "problem": "Delaware meeting on 20 May 2026, notice on 5 May, record date 1 April.",
+   "inputs": {
+    "law": "delaware",
+    "meeting_date": "2026-05-20",
+    "notice_date": "2026-05-05",
+    "record_date": "2026-04-01"
+   },
+   "expected": {
+    "notice_days": 15,
+    "record_days": 49,
+    "valid": true
+   }
+  },
+  {
+   "id": "CAF-4-025",
+   "outcome": "CAF-4.F1",
+   "rule": "law.meeting_dates",
+   "tag": "edge",
+   "problem": "The same notice for a merger vote.",
+   "inputs": {
+    "law": "delaware",
+    "meeting_date": "2026-05-20",
+    "notice_date": "2026-05-05",
+    "merger_vote": true
+   },
+   "expected": {
+    "notice_ok": false,
+    "valid": false
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "damages when the buyer has to cover",
+   "expect": "law.contract_damages"
+  },
+  {
+   "query": "settle accounts on dissolution of a partnership with an insolvent partner",
+   "expect": "law.partnership_settlement"
+  },
+  {
+   "query": "order of payment to secured and unsecured creditors",
+   "expect": "law.creditor_priority"
+  },
+  {
+   "query": "is this dividend lawful under delaware surplus test",
+   "expect": "law.dividend_limit"
+  },
+  {
+   "query": "was the shareholder resolution passed with this quorum",
+   "expect": "law.shareholder_vote"
+  },
+  {
+   "query": "cumulative voting to elect a director",
+   "expect": "law.cumulative_voting"
+  },
+  {
+   "query": "is the notice of meeting given in time",
+   "expect": "law.meeting_dates"
+  },
+  {
+   "query": "sources of law federal and state",
+   "expect": "law.sources"
+  },
+  {
+   "query": "offer and acceptance by post",
+   "expect": "law.contract_formation"
+  },
+  {
+   "query": "contract with a minor void or voidable",
+   "expect": "law.contract_validity"
+  },
+  {
+   "query": "contingent contract",
+   "expect": "law.contingent_contracts"
+  },
+  {
+   "query": "discharge of contract by frustration",
+   "expect": "law.performance"
+  },
+  {
+   "query": "unjust enrichment quasi contract",
+   "expect": "law.quasi_contract"
+  },
+  {
+   "query": "remedies for breach of contract specific performance",
+   "expect": "law.breach"
+  },
+  {
+   "query": "apparent authority of an agent",
+   "expect": "law.agency"
+  },
+  {
+   "query": "partners' rights without a partnership agreement",
+   "expect": "law.partnership"
+  },
+  {
+   "query": "liability of a retiring partner to third parties",
+   "expect": "law.partners_third_parties"
+  },
+  {
+   "query": "holder in due course of a promissory note",
+   "expect": "law.negotiable_instruments"
+  },
+  {
+   "query": "placement layering integration money laundering",
+   "expect": "law.aml"
+  },
+  {
+   "query": "setting aside an arbitration award",
+   "expect": "law.arbitration"
+  },
+  {
+   "query": "articles of incorporation and bylaws",
+   "expect": "law.incorporation"
+  },
+  {
+   "query": "private placement of shares regulation d",
+   "expect": "law.share_issue"
+  },
+  {
+   "query": "perfection of a security interest",
+   "expect": "law.secured_lending"
+  },
+  {
+   "query": "disclosure of interest by directors form 4",
+   "expect": "law.company_control"
+  },
+  {
+   "query": "annual general meeting and proxy",
+   "expect": "law.meetings"
+  },
+  {
+   "query": "fiduciary duties of directors",
+   "expect": "law.directors"
+  },
+  {
+   "query": "form 10-k filing deadline",
+   "expect": "law.company_reporting"
+  }
+ ],
+ "out_of_scope": []
+}

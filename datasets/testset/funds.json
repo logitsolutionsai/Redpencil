@@ -1,0 +1,618 @@
+{
+ "about": "Funds, tranches, bank balance-sheet risk and factor models. Answers worked out by hand in the problem text.",
+ "cases": [
+  {
+   "id": "FND-01",
+   "outcome": "FIN.F",
+   "rule": "funds.private_equity",
+   "problem": "A fund called 60 and 40, paid out 50 and is still worth 90. What are DPI, RVPI and TVPI?",
+   "inputs": {
+    "flows": [
+     {
+      "date": "2020-01-01",
+      "called": 60
+     },
+     {
+      "date": "2021-01-01",
+      "called": 40
+     },
+     {
+      "date": "2023-01-01",
+      "distributed": 50
+     }
+    ],
+    "remaining_value": 90,
+    "valuation_date": "2024-01-01",
+    "committed": 125
+   },
+   "expected": {
+    "distributed_to_paid_in": 0.5,
+    "remaining_to_paid_in": 0.9,
+    "total_to_paid_in": 1.4,
+    "still_to_call": 25
+   }
+  },
+  {
+   "id": "FND-02",
+   "outcome": "FIN.F",
+   "rule": "funds.private_equity",
+   "problem": "No capital called",
+   "inputs": {
+    "flows": [
+     {
+      "date": "2020-01-01",
+      "distributed": 5
+     }
+    ],
+    "remaining_value": 90,
+    "valuation_date": "2024-01-01"
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FND-03",
+   "outcome": "FIN.F",
+   "rule": "funds.carried_interest",
+   "problem": "100 grows to 200 in 5 years; 8% hurdle, 20% carry, full catch-up. The manager gets 20% of all profit.",
+   "inputs": {
+    "invested": 100,
+    "proceeds": 200,
+    "years": 5,
+    "hurdle_percent": 8
+   },
+   "expected": {
+    "preferred_return": 46.932808,
+    "catch_up_to_manager": 11.733202,
+    "carried_interest": 20,
+    "investors_receive": 180
+   }
+  },
+  {
+   "id": "FND-04",
+   "outcome": "FIN.F",
+   "rule": "funds.carried_interest",
+   "problem": "The same without catch-up: 20% of profit above the hurdle, (100 - 46.9328) x 20%.",
+   "inputs": {
+    "invested": 100,
+    "proceeds": 200,
+    "years": 5,
+    "hurdle_percent": 8,
+    "catch_up_percent": 0
+   },
+   "expected": {
+    "carried_interest": 10.613438
+   }
+  },
+  {
+   "id": "FND-05",
+   "outcome": "FIN.F",
+   "rule": "funds.carried_interest",
+   "problem": "Proceeds below the hurdle give no carry",
+   "inputs": {
+    "invested": 100,
+    "proceeds": 120,
+    "years": 5,
+    "hurdle_percent": 8
+   },
+   "expected": {
+    "carried_interest": 0,
+    "investors_receive": 120
+   }
+  },
+  {
+   "id": "FND-06",
+   "outcome": "FIN.F",
+   "rule": "funds.performance_fee",
+   "problem": "100 falls 10%, then rises 20%, 20% fee with a high-water mark: 90, then 108, fee on 8 only.",
+   "inputs": {
+    "start_value": 100,
+    "returns_percent": [
+     -10,
+     20
+    ]
+   },
+   "expected": {
+    "years.0.performance_fee": 0,
+    "years.1.performance_fee": 1.6,
+    "end_value": 106.4
+   }
+  },
+  {
+   "id": "FND-07",
+   "outcome": "FIN.F",
+   "rule": "funds.performance_fee",
+   "problem": "2 and 20 with a 5% soft hurdle: 120 - 2 = 118, fee on the whole gain of 18.",
+   "inputs": {
+    "start_value": 100,
+    "returns_percent": [
+     20
+    ],
+    "management_fee_percent": 2,
+    "hurdle_percent": 5,
+    "hurdle_kind": "soft"
+   },
+   "expected": {
+    "years.0.performance_fee": 3.6,
+    "end_value": 114.4
+   }
+  },
+  {
+   "id": "FND-08",
+   "outcome": "FIN.C",
+   "rule": "credit.tranches",
+   "problem": "A pool of 100 loses 12. Equity 5, mezzanine 15, senior 80.",
+   "inputs": {
+    "pool": 100,
+    "loss": 12,
+    "tranches": [
+     {
+      "name": "Equity",
+      "size": 5
+     },
+     {
+      "name": "Mezzanine",
+      "size": 15
+     },
+     {
+      "name": "Senior",
+      "size": 80
+     }
+    ]
+   },
+   "expected": {
+    "tranches.0.loss": 5,
+    "tranches.1.loss": 7,
+    "tranches.2.loss": 0,
+    "tranches.1.wiped_out_at_percent": 20
+   }
+  },
+  {
+   "id": "FND-09",
+   "outcome": "FIN.C",
+   "rule": "credit.tranches",
+   "problem": "Tranches that do not add up to the pool",
+   "inputs": {
+    "pool": 100,
+    "loss": 12,
+    "tranches": [
+     {
+      "name": "Equity",
+      "size": 5
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FND-10",
+   "outcome": "FIN.C",
+   "rule": "credit.rating_migration",
+   "problem": "Good firms: 90% stay, 8% fall to weak, 2% default. Weak: 10%, 70%, 20%. Two-year default of a good firm = 2 + 0.9 x 2 + 8 x 0.2 + ... = 0.9x2+0.08x20+2.",
+   "inputs": {
+    "ratings": [
+     "Good",
+     "Weak",
+     "Default"
+    ],
+    "matrix_percent": [
+     [
+      90,
+      8,
+      2
+     ],
+     [
+      10,
+      70,
+      20
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "years": 2
+   },
+   "expected": {
+    "default_percent.Good": 5.4,
+    "default_percent.Weak": 34.2
+   }
+  },
+  {
+   "id": "FND-11",
+   "outcome": "FIN.C",
+   "rule": "credit.rating_migration",
+   "problem": "Rows must add up to 100%",
+   "inputs": {
+    "ratings": [
+     "Good",
+     "Default"
+    ],
+    "matrix_percent": [
+     [
+      90,
+      8
+     ],
+     [
+      0,
+      100
+     ]
+    ],
+    "years": 2
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FND-12",
+   "outcome": "FIN.D",
+   "rule": "banking.rate_gap",
+   "problem": "Assets 100 with duration 5, debts 90 with duration 3, yield 10%, rates up 1 point: gap 2.3, equity falls 2.09.",
+   "inputs": {
+    "assets": [
+     {
+      "amount": 100,
+      "duration": 5
+     }
+    ],
+    "liabilities": [
+     {
+      "amount": 90,
+      "duration": 3
+     }
+    ],
+    "rate_change_percent": 1,
+    "yield_percent": 10
+   },
+   "expected": {
+    "duration_gap": 2.3,
+    "change_in_equity": -2.090909
+   }
+  },
+  {
+   "id": "FND-13",
+   "outcome": "FIN.D",
+   "rule": "banking.liquidity",
+   "problem": "Liquid assets 80 level 1 and 40 level 2A (34 after the haircut), outflows 150, inflows 60: 114 / 90.",
+   "inputs": {
+    "level_1": 80,
+    "level_2a": 40,
+    "outflows": 150,
+    "inflows": 60
+   },
+   "expected": {
+    "liquid_assets": 114,
+    "net_outflows": 90,
+    "liquidity_coverage_percent": 126.666667
+   }
+  },
+  {
+   "id": "FND-14",
+   "outcome": "FIN.D",
+   "rule": "banking.liquidity",
+   "problem": "Level 2 above the 40% limit: 30 of level 1 allows at most 20.",
+   "inputs": {
+    "level_1": 30,
+    "level_2a": 100,
+    "outflows": 100
+   },
+   "expected": {
+    "liquid_assets": 50,
+    "coverage_is_enough": false
+   }
+  },
+  {
+   "id": "FND-15",
+   "outcome": "FIN.D",
+   "rule": "banking.liquidity",
+   "problem": "Nothing given",
+   "inputs": {},
+   "status": "needs_input"
+  },
+  {
+   "id": "FND-16",
+   "outcome": "FIN.B",
+   "rule": "bonds.immunise",
+   "problem": "Pay 1,000 in 3 years at 6% with a 1-year and a 5-year zero-coupon bond: half each.",
+   "inputs": {
+    "liability": 1000,
+    "due_in_years": 3,
+    "yield_percent": 6,
+    "bonds": [
+     {
+      "name": "A",
+      "coupon_percent": 0,
+      "years": 1
+     },
+     {
+      "name": "B",
+      "coupon_percent": 0,
+      "years": 5
+     }
+    ]
+   },
+   "expected": {
+    "value_of_liability": 839.619283,
+    "bonds.0.invest": 419.809642,
+    "bonds.1.invest": 419.809642
+   }
+  },
+  {
+   "id": "FND-17",
+   "outcome": "FIN.B",
+   "rule": "bonds.immunise",
+   "problem": "Both bonds are shorter than the liability",
+   "inputs": {
+    "liability": 1000,
+    "due_in_years": 9,
+    "yield_percent": 6,
+    "bonds": [
+     {
+      "name": "A",
+      "coupon_percent": 0,
+      "years": 1
+     },
+     {
+      "name": "B",
+      "coupon_percent": 0,
+      "years": 5
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "FND-18",
+   "outcome": "FIN.J",
+   "rule": "stats.multiple_regression",
+   "problem": "y = 1 + 2a - 3b exactly",
+   "inputs": {
+    "y": [
+     1,
+     3,
+     -2,
+     0,
+     8
+    ],
+    "factors": [
+     {
+      "name": "a",
+      "values": [
+       0,
+       1,
+       0,
+       1,
+       5
+      ]
+     },
+     {
+      "name": "b",
+      "values": [
+       0,
+       0,
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    "factor_values": {
+     "a": 2,
+     "b": 2
+    }
+   },
+   "expected": {
+    "coefficients.0.coefficient": 1,
+    "coefficients.1.coefficient": 2,
+    "coefficients.2.coefficient": -3,
+    "r_squared": 1,
+    "predicted": -1
+   }
+  },
+  {
+   "id": "FND-19",
+   "outcome": "FIN.J",
+   "rule": "stats.multiple_regression",
+   "problem": "One factor is twice the other",
+   "inputs": {
+    "y": [
+     1,
+     3,
+     -2,
+     0,
+     8
+    ],
+    "factors": [
+     {
+      "name": "a",
+      "values": [
+       0,
+       1,
+       0,
+       1,
+       5
+      ]
+     },
+     {
+      "name": "b",
+      "values": [
+       0,
+       2,
+       0,
+       2,
+       10
+      ]
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FND-20",
+   "outcome": "FIN.F",
+   "rule": "portfolio.black_litterman",
+   "problem": "No views: implied return of shares = 2.5 x (0.6 x 0.04 + 0.4 x 0.004) = 6.4%, and the best weights are the market's.",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Shares",
+      "market_weight_percent": 60,
+      "deviation_percent": 20
+     },
+     {
+      "name": "Bonds",
+      "market_weight_percent": 40,
+      "deviation_percent": 10
+     }
+    ],
+    "correlations": [
+     [
+      1,
+      0.2
+     ],
+     [
+      0.2,
+      1
+     ]
+    ],
+    "risk_aversion": 2.5
+   },
+   "expected": {
+    "assets.0.implied_return_percent": 6.4,
+    "assets.1.implied_return_percent": 1.6,
+    "assets.0.best_weight_percent": 60
+   }
+  },
+  {
+   "id": "FND-21",
+   "outcome": "FIN.F",
+   "rule": "portfolio.black_litterman",
+   "problem": "Weights must add up to 100%",
+   "inputs": {
+    "assets": [
+     {
+      "name": "Shares",
+      "market_weight_percent": 60,
+      "deviation_percent": 20
+     },
+     {
+      "name": "x",
+      "market_weight_percent": 60,
+      "deviation_percent": 20
+     }
+    ],
+    "correlations": [
+     [
+      1,
+      0.2
+     ],
+     [
+      0.2,
+      1
+     ]
+    ],
+    "risk_aversion": 2.5
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FND-22",
+   "outcome": "FIN.F",
+   "rule": "fx.cross_rate",
+   "problem": "EUR/USD 1.10/1.11, USD/JPY 150/151; EUR/JPY quoted 163/164: sell EUR for 165 JPY, buy back at 164.",
+   "inputs": {
+    "first": {
+     "bid": 1.1,
+     "ask": 1.11
+    },
+    "second": {
+     "bid": 150,
+     "ask": 151
+    },
+    "quoted": {
+     "bid": 163,
+     "ask": 164
+    },
+    "amount": 1000
+   },
+   "expected": {
+    "bid": 165,
+    "ask": 167.61,
+    "arbitrage": true,
+    "gain": 6.097561
+   }
+  },
+  {
+   "id": "FND-23",
+   "outcome": "FIN.E",
+   "rule": "options.warrant",
+   "problem": "100 shares at 50 and very few warrants: no dilution to speak of.",
+   "inputs": {
+    "share_price": 50,
+    "exercise_price": 50,
+    "years": 1,
+    "risk_free_percent": 5,
+    "volatility_percent": 30,
+    "shares": 1000000,
+    "warrants": 1
+   },
+   "expected": {
+    "value": 7.115625
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "carried interest with hurdle and catch-up",
+   "expect": "funds.carried_interest"
+  },
+  {
+   "query": "TVPI and DPI of a private equity fund",
+   "expect": "funds.private_equity"
+  },
+  {
+   "query": "hedge fund performance fee high-water mark",
+   "expect": "funds.performance_fee"
+  },
+  {
+   "query": "CDO tranche loss",
+   "expect": "credit.tranches"
+  },
+  {
+   "query": "rating transition matrix cumulative default",
+   "expect": "credit.rating_migration"
+  },
+  {
+   "query": "bank duration gap",
+   "expect": "banking.rate_gap"
+  },
+  {
+   "query": "liquidity coverage ratio",
+   "expect": "banking.liquidity"
+  },
+  {
+   "query": "immunization of a pension liability with two bonds",
+   "expect": "bonds.immunise"
+  },
+  {
+   "query": "multiple regression t statistics",
+   "expect": "stats.multiple_regression"
+  },
+  {
+   "query": "Black-Litterman expected returns",
+   "expect": "portfolio.black_litterman"
+  },
+  {
+   "query": "triangular arbitrage cross rate",
+   "expect": "fx.cross_rate"
+  },
+  {
+   "query": "value of warrants with dilution",
+   "expect": "options.warrant"
+  },
+  {
+   "query": "incomplete records single entry",
+   "expect": "accounts.incomplete_records"
+  }
+ ],
+ "out_of_scope": []
+}

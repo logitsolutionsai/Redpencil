@@ -1,0 +1,4139 @@
+{
+ "outcomes": {
+  "FIN.A": {
+   "text": "Interest, day counts, loans and household finance",
+   "kind": "calculation"
+  },
+  "FIN.B": {
+   "text": "Bonds, spreads, embedded options and mortgage pools",
+   "kind": "calculation"
+  },
+  "FIN.C": {
+   "text": "Credit derivatives and default models",
+   "kind": "calculation"
+  },
+  "FIN.D": {
+   "text": "Market risk models and position size",
+   "kind": "calculation"
+  },
+  "FIN.E": {
+   "text": "Options beyond the plain ones, caps and swaptions",
+   "kind": "calculation"
+  },
+  "FIN.F": {
+   "text": "Fund returns, attribution and rebalancing",
+   "kind": "calculation"
+  },
+  "FIN.G": {
+   "text": "Property and project finance",
+   "kind": "calculation"
+  },
+  "FIN.H": {
+   "text": "Start-ups and subscription business",
+   "kind": "calculation"
+  },
+  "FIN.I": {
+   "text": "Insurance reserves and life cover",
+   "kind": "calculation"
+  },
+  "FIN.J": {
+   "text": "Financial analysis and forecasting",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "interest.day_count",
+   "title": "Day count and interest between two dates",
+   "kind": "calculation",
+   "description": "Days and part of a year under five market conventions, and the interest.",
+   "keywords": [
+    "day count",
+    "day count convention",
+    "30/360",
+    "actual/360",
+    "actual/365",
+    "actual/actual",
+    "interest between dates",
+    "days of interest",
+    "year fraction"
+   ],
+   "everyday": "how many days interest, interest from one date to another",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISDA 2006 Definitions, section 4.16"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "fixed_income:day_count",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.on_date",
+    "interest.simple"
+   ],
+   "pitfalls": [
+    "The basis is a term of the contract. US corporate bonds mostly use 30/360, money markets actual/360, sterling actual/365."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "start",
+     "end"
+    ],
+    "properties": {
+     "start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "basis": {
+      "enum": [
+       "30/360",
+       "30E/360",
+       "actual/360",
+       "actual/365",
+       "actual/actual"
+      ]
+     },
+     "amount": {
+      "type": "number"
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "interest.money_market",
+   "title": "Treasury bill and money market yields",
+   "kind": "calculation",
+   "description": "Price, discount yield, money market yield, bond equivalent yield and effective yearly yield of a bill.",
+   "keywords": [
+    "treasury bill",
+    "t-bill",
+    "discount yield",
+    "bank discount yield",
+    "bond equivalent yield",
+    "money market yield",
+    "commercial paper yield",
+    "holding period yield"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "US Treasury and CFA Institute conventions for money market yields"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "fixed_income:money_market",
+   "framework_sensitive": false,
+   "related": [
+    "interest.effective_rate"
+   ],
+   "pitfalls": [
+    "The discount yield divides by the face value and 360 days, so it understates the return."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "face",
+     "days"
+    ],
+    "properties": {
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 366
+     },
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "discount_yield_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "rates.forward_agreement",
+   "title": "Forward rate agreement: fair rate, value and settlement",
+   "kind": "calculation",
+   "description": "Fair rate from two spot rates, value today, and the cash paid at settlement.",
+   "keywords": [
+    "forward rate agreement",
+    "fra settlement",
+    "fra value",
+    "fra fair rate",
+    "implied forward rate money market"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISDA conventions for forward rate agreements"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "fixed_income:forward_agreement",
+   "framework_sensitive": false,
+   "related": [
+    "hedging.interest_rate"
+   ],
+   "pitfalls": [
+    "Settlement is paid when the loan starts, so it is discounted."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "notional",
+     "contract_rate_percent",
+     "days"
+    ],
+    "properties": {
+     "notional": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "contract_rate_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     },
+     "days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Length of the loan"
+     },
+     "start_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650,
+      "description": "Until the loan starts"
+     },
+     "settlement_rate_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000,
+      "description": "Market rate when the loan starts"
+     },
+     "spot_rates_percent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "to_start",
+       "to_end"
+      ],
+      "properties": {
+       "to_start": {
+        "type": "number",
+        "minimum": -99,
+        "maximum": 1000
+       },
+       "to_end": {
+        "type": "number",
+        "minimum": -99,
+        "maximum": 1000
+       }
+      }
+     },
+     "basis_days": {
+      "enum": [
+       360,
+       365
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tvm.solve",
+   "title": "Time value of money: solve for any one part",
+   "kind": "calculation",
+   "description": "Finds the present value, future value, payment, rate or number of periods from the others, like a financial calculator, also with growing payments.",
+   "keywords": [
+    "time value of money solver",
+    "growing annuity",
+    "solve for rate",
+    "solve for number of periods",
+    "nper",
+    "pmt",
+    "financial calculator",
+    "how long to reach",
+    "savings goal"
+   ],
+   "everyday": "how long until I have saved enough, what rate do I need",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:time_value",
+   "framework_sensitive": false,
+   "related": [
+    "tvm.annuity",
+    "interest.compound"
+   ],
+   "pitfalls": [
+    "Signs matter: a loan received is positive and its payments are negative.",
+    "Rate and periods must use the same period, such as months."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "find"
+    ],
+    "properties": {
+     "find": {
+      "enum": [
+       "present_value",
+       "future_value",
+       "payment",
+       "rate",
+       "periods"
+      ]
+     },
+     "periods": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 12000
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000,
+      "description": "For each period"
+     },
+     "present_value": {
+      "type": "number",
+      "description": "Received positive, paid negative"
+     },
+     "payment": {
+      "type": "number",
+      "description": "For each period"
+     },
+     "future_value": {
+      "type": "number"
+     },
+     "timing": {
+      "enum": [
+       "end",
+       "start"
+      ]
+     },
+     "growth_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 100,
+      "description": "Growth of the payment each period"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "loan.apr",
+   "title": "Annual percentage rate of a loan with fees",
+   "kind": "calculation",
+   "description": "APR, amount financed and finance charge of a level-payment loan.",
+   "keywords": [
+    "annual percentage rate",
+    "apr",
+    "loan fees",
+    "points on a loan",
+    "finance charge",
+    "amount financed",
+    "true cost of a loan"
+   ],
+   "everyday": "real cost of a loan with an arrangement fee, dealer charges processing fee",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Truth in Lending Act, Regulation Z, 12 CFR 1026.22 and Appendix J"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:annual_percentage_rate",
+   "framework_sensitive": false,
+   "related": [
+    "loan.schedule",
+    "interest.effective_rate"
+   ],
+   "pitfalls": [
+    "Not every fee is a finance charge: title, appraisal and similar mortgage fees are often left out (12 CFR 1026.4)."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "amount",
+     "rate_percent",
+     "months",
+     "finance_charges"
+    ],
+    "properties": {
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+     },
+     "months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1200
+     },
+     "finance_charges": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Fees that count as finance charges, paid at the start"
+     },
+     "payment": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "If not the calculated one"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "loan.refinance",
+   "title": "Refinance a loan: saving and break-even",
+   "kind": "calculation",
+   "description": "Compares keeping a loan with replacing it, and the months until the costs come back.",
+   "keywords": [
+    "refinance",
+    "refinancing mortgage",
+    "break-even months",
+    "new mortgage lower rate",
+    "closing costs"
+   ],
+   "everyday": "swap my mortgage for a cheaper one, is it worth switching loan",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:refinance",
+   "framework_sensitive": false,
+   "related": [
+    "loan.apr",
+    "loan.early_payoff"
+   ],
+   "pitfalls": [
+    "A lower payment is not a saving if the new loan runs longer."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "balance",
+     "rate_percent",
+     "months_left",
+     "new_rate_percent",
+     "new_months",
+     "costs"
+    ],
+    "properties": {
+     "balance": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+     },
+     "months_left": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "new_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+     },
+     "new_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "costs_added_to_loan": {
+      "type": "boolean"
+     },
+     "months_until_sale": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600,
+      "description": "If the loan will be repaid early"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "loan.early_payoff",
+   "title": "Effect of extra loan payments",
+   "kind": "calculation",
+   "description": "Months and interest saved by paying more each month or a lump sum.",
+   "keywords": [
+    "extra payments",
+    "early payoff",
+    "prepay mortgage",
+    "overpayment",
+    "pay off loan early",
+    "lump sum on loan"
+   ],
+   "everyday": "pay extra each month on my mortgage",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:early_payoff",
+   "framework_sensitive": false,
+   "related": [
+    "loan.schedule",
+    "personal.debt_payoff"
+   ],
+   "pitfalls": [
+    "Check the contract for a prepayment fee."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "balance",
+     "rate_percent"
+    ],
+    "properties": {
+     "balance": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+     },
+     "months_left": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "payment": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "extra_each_month": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lump_sum": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "loan.affordability",
+   "title": "Highest loan a household can carry",
+   "kind": "calculation",
+   "description": "Loan and price allowed by the debt-to-income limits.",
+   "keywords": [
+    "debt to income",
+    "dti",
+    "mortgage affordability",
+    "how much house",
+    "front-end ratio",
+    "back-end ratio",
+    "28/36 rule",
+    "borrowing capacity"
+   ],
+   "everyday": "how expensive a house can I buy with my salary",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "US lending practice (28/36 guideline)"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:affordability",
+   "framework_sensitive": false,
+   "related": [
+    "loan.apr"
+   ],
+   "pitfalls": [
+    "The limits are a guideline, not law."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "monthly_income",
+     "rate_percent",
+     "months"
+    ],
+    "properties": {
+     "monthly_income": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Before tax"
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+     },
+     "months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "monthly_debts": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Other debt payments"
+     },
+     "housing_limit_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "debt_limit_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "tax_and_insurance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Each month"
+     },
+     "down_payment": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "personal.debt_payoff",
+   "title": "Pay off several debts: dearest first or smallest first",
+   "kind": "calculation",
+   "description": "Months, interest and order under the avalanche and snowball methods.",
+   "keywords": [
+    "debt snowball",
+    "debt avalanche",
+    "credit card payoff",
+    "pay off debts",
+    "which debt first"
+   ],
+   "everyday": "several credit cards which one should I pay first",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Personal finance practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:debt_payoff",
+   "framework_sensitive": false,
+   "related": [
+    "loan.early_payoff"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "debts",
+     "monthly_budget"
+    ],
+    "properties": {
+     "debts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "balance",
+        "rate_percent",
+        "minimum_payment"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "balance": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 200
+        },
+        "minimum_payment": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "monthly_budget": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "For all debts together"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "personal.retirement",
+   "title": "Retirement savings plan",
+   "kind": "calculation",
+   "description": "Pot needed, saving needed each year, and how long a given plan lasts.",
+   "keywords": [
+    "retirement planning",
+    "retirement savings",
+    "nest egg",
+    "pension pot needed",
+    "how much to save for retirement",
+    "withdrawal years"
+   ],
+   "everyday": "will my money last when I stop working",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Personal finance practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:retirement",
+   "framework_sensitive": false,
+   "related": [
+    "tvm.solve"
+   ],
+   "pitfalls": [
+    "Use a return after inflation or give inflation, not both."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "years_to_retirement",
+     "years_in_retirement",
+     "yearly_spending_today",
+     "return_before_percent",
+     "return_after_percent"
+    ],
+    "properties": {
+     "years_to_retirement": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "years_in_retirement": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+     },
+     "yearly_spending_today": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "In today's money"
+     },
+     "return_before_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 50
+     },
+     "return_after_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 50
+     },
+     "inflation_percent": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 50
+     },
+     "saved_now": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_income_today": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Pension or social security, in today's money, rising with inflation"
+     },
+     "yearly_saving": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In the first year"
+     },
+     "saving_growth_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 50
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.lease_or_buy",
+   "title": "Lease or buy an asset",
+   "kind": "calculation",
+   "description": "After-tax present cost of leasing against buying with a loan.",
+   "keywords": [
+    "lease or buy",
+    "lease versus buy",
+    "lease vs purchase",
+    "net advantage to leasing",
+    "leasing decision"
+   ],
+   "everyday": "rent the machine or purchase it",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.A"
+   ],
+   "function": "lending:lease_or_buy",
+   "framework_sensitive": false,
+   "related": [
+    "leases.lessee",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "Use the after-tax borrowing rate, not the cost of capital.",
+    "This is the financing decision. Whether the asset is worth having is a separate question."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "lease_payments",
+     "borrowing_rate_percent"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "lease_payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "One for each year"
+     },
+     "borrowing_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200,
+      "description": "Before tax"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100
+     },
+     "tax_depreciation": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Sale at the end of the lease"
+     },
+     "payments_in_advance": {
+      "type": "boolean"
+     },
+     "yearly_owner_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Costs that only an owner pays, before tax"
+     },
+     "tax_residual_gain": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.on_date",
+   "title": "Bond price and accrued interest on a date",
+   "kind": "calculation",
+   "description": "Clean and dirty price, accrued interest, yield and duration between coupon dates.",
+   "keywords": [
+    "accrued interest",
+    "clean price",
+    "dirty price",
+    "settlement date bond",
+    "full price",
+    "price between coupon dates",
+    "invoice price"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Securities Industry and Financial Markets Association, Standard Securities Calculation Methods"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:bond_on_date",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.value",
+    "interest.day_count"
+   ],
+   "pitfalls": [
+    "Quoted prices are clean. The buyer pays the dirty price.",
+    "US Treasury bonds count actual days, US corporate and municipal bonds 30/360."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "settlement",
+     "maturity",
+     "coupon_percent"
+    ],
+    "properties": {
+     "settlement": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "maturity": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     },
+     "basis": {
+      "enum": [
+       "30/360",
+       "30E/360",
+       "actual/actual"
+      ]
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 1000
+     },
+     "clean_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.spread",
+   "title": "Yield spread and zero-volatility spread",
+   "kind": "calculation",
+   "description": "Spread over a benchmark yield and over the whole spot curve.",
+   "keywords": [
+    "z-spread",
+    "zero volatility spread",
+    "yield spread",
+    "g-spread",
+    "spread over treasuries",
+    "static spread"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Fixed income theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:bond_spread",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.yield_curve",
+    "bonds.embedded_option"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "coupon_percent",
+     "years",
+     "spot_rates_percent"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "spot_rates_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "minimum": -10,
+       "maximum": 1000
+      }
+     },
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "benchmark_yield_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.convertible_analysis",
+   "title": "Convertible bond: conversion value and premium",
+   "kind": "calculation",
+   "description": "Conversion value, premium, minimum value and payback of the premium for an investor.",
+   "keywords": [
+    "conversion premium",
+    "conversion ratio",
+    "conversion value",
+    "market conversion price",
+    "convertible premium",
+    "parity price convertible"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Fixed income theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:convertible_bond",
+   "framework_sensitive": false,
+   "related": [
+    "instruments.convertible"
+   ],
+   "pitfalls": [
+    "Price and face must be for the same bond, not a percentage and an amount."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "share_price"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "share_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "conversion_ratio": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Shares for one bond"
+     },
+     "conversion_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default: 1000"
+     },
+     "straight_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Value as a plain bond"
+     },
+     "coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "dividend_per_share": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.rate_risk",
+   "title": "Duration and convexity of a portfolio, and effective duration",
+   "kind": "calculation",
+   "description": "Portfolio duration, value of one basis point and price change; effective duration from three prices.",
+   "keywords": [
+    "effective duration",
+    "effective convexity",
+    "portfolio duration",
+    "dv01",
+    "pvbp",
+    "price value of a basis point",
+    "rate shock"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Fixed income theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:rate_risk",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.value",
+    "futures.hedge"
+   ],
+   "pitfalls": [
+    "For bonds that can be called or prepaid, use effective duration."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "holdings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "modified_duration"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number"
+        },
+        "modified_duration": {
+         "type": "number"
+        },
+        "convexity": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "price_now": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "price_if_down": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "price_if_up": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "change_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20,
+      "description": "Size of the move, in points, such as 0.5"
+     },
+     "yield_change_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 50,
+      "description": "For the forecast, in points"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.embedded_option",
+   "title": "Callable or putable bond and option-adjusted spread",
+   "kind": "calculation",
+   "description": "Values the bond on a rate tree fitted to the curve, the option inside it and the OAS.",
+   "keywords": [
+    "callable bond",
+    "putable bond",
+    "option-adjusted spread",
+    "oas",
+    "embedded option",
+    "binomial interest rate tree",
+    "call option value bond"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Fixed income theory (Kalotay, Williams and Fabozzi, 1993)"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:embedded_option",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.yield_curve",
+    "options.binomial"
+   ],
+   "pitfalls": [
+    "A callable bond is worth less than a straight one, a putable bond more."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "par_rates_percent",
+     "volatility_percent",
+     "coupon_percent",
+     "kind"
+    ],
+    "properties": {
+     "par_rates_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 100
+      },
+      "description": "Par yield for each year"
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+     },
+     "coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "kind": {
+      "enum": [
+       "callable",
+       "putable"
+      ]
+     },
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "exercise_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "first_year": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "description": "First year of use"
+     },
+     "market_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.inflation_linked",
+   "title": "Inflation-linked bond",
+   "kind": "calculation",
+   "description": "Principal and coupons that follow a price index, and the floor at maturity.",
+   "keywords": [
+    "tips",
+    "treasury inflation-protected",
+    "inflation-linked bond",
+    "index-linked",
+    "real yield bond"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "US Treasury, 31 CFR part 356, Appendix B"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:inflation_bond",
+   "framework_sensitive": false,
+   "related": [
+    "index.real_values"
+   ],
+   "pitfalls": [
+    "The rise in principal is taxed each year in the US, before the cash comes."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "principal",
+     "real_coupon_percent",
+     "index_at_issue",
+     "index_levels"
+    ],
+    "properties": {
+     "principal": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "real_coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "index_at_issue": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "index_levels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "At each payment"
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "mortgage_pool.cash_flows",
+   "title": "Mortgage-backed security: prepayment and average life",
+   "kind": "calculation",
+   "description": "Monthly principal, prepayment and interest of a mortgage pool under CPR or PSA.",
+   "keywords": [
+    "mortgage-backed security",
+    "mbs",
+    "prepayment",
+    "cpr",
+    "smm",
+    "psa",
+    "pass-through",
+    "average life"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Bond Market Association, Standard Formulas (PSA model)"
+    }
+   ],
+   "syllabus": [
+    "FIN.B"
+   ],
+   "function": "fixed_income:mortgage_pool",
+   "framework_sensitive": false,
+   "related": [
+    "loan.schedule",
+    "bonds.rate_risk"
+   ],
+   "pitfalls": [
+    "Falling rates bring faster prepayment, so investors get money back when it earns least."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "balance",
+     "mortgage_rate_percent",
+     "months_left",
+     "pass_through_rate_percent",
+     "prepayment"
+    ],
+    "properties": {
+     "balance": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "mortgage_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "months_left": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "pass_through_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "prepayment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "percent"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "cpr",
+         "psa"
+        ]
+       },
+       "percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2000,
+        "description": "CPR a year, or percent of PSA such as 150"
+       }
+      }
+     },
+     "age_months": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.default_swap",
+   "title": "Credit default swap: spread and value",
+   "kind": "calculation",
+   "description": "Fair spread from the default intensity or the reverse, and the value of a running contract.",
+   "keywords": [
+    "credit default swap",
+    "cds",
+    "cds spread",
+    "default intensity",
+    "hazard rate",
+    "protection buyer",
+    "survival probability"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Hull, Options, Futures and Other Derivatives, credit derivatives"
+    }
+   ],
+   "syllabus": [
+    "FIN.C"
+   ],
+   "function": "fixed_income:default_swap",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "credit.structural_model"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "notional",
+     "years",
+     "risk_free_percent",
+     "recovery_percent"
+    ],
+    "properties": {
+     "notional": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 50,
+      "description": "Continuous"
+     },
+     "recovery_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100
+     },
+     "hazard_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "description": "Yearly, continuous"
+     },
+     "spread_points": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20000,
+      "description": "Market spread in basis points"
+     },
+     "contract_spread_points": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20000,
+      "description": "Spread of the running contract"
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.structural_model",
+   "title": "Merton model: default risk from share price",
+   "kind": "calculation",
+   "description": "Asset value, distance to default, chance of default and credit spread.",
+   "keywords": [
+    "merton model",
+    "distance to default",
+    "structural model",
+    "kmv",
+    "probability of default from equity"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Merton (1974), On the Pricing of Corporate Debt"
+    }
+   ],
+   "syllabus": [
+    "FIN.C"
+   ],
+   "function": "fixed_income:structural_default",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "options.black_scholes"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "equity_value",
+     "equity_volatility_percent",
+     "debt",
+     "years",
+     "risk_free_percent"
+    ],
+    "properties": {
+     "equity_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "equity_volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 300
+     },
+     "debt": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 50
+     },
+     "asset_growth_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 100,
+      "description": "Expected real growth, for the real-world chance"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.counterparty",
+   "title": "Counterparty risk adjustment (CVA and DVA)",
+   "kind": "calculation",
+   "description": "Value lost because the other side of a derivative may fail, and the own-credit side.",
+   "keywords": [
+    "credit valuation adjustment",
+    "cva",
+    "dva",
+    "counterparty credit risk",
+    "expected exposure"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IFRS 13.42 and ASC 820-10-35-17 require credit risk in fair value; formula from credit risk theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.C"
+   ],
+   "function": "fixed_income:counterparty_risk",
+   "framework_sensitive": false,
+   "related": [
+    "credit.default_swap"
+   ],
+   "pitfalls": [
+    "Netting and collateral reduce the exposure. Put them into expected_exposure first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods",
+     "recovery_percent"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 400,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "expected_exposure",
+        "default_percent"
+       ],
+       "properties": {
+        "expected_exposure": {
+         "type": "number",
+         "minimum": 0
+        },
+        "default_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Within this period, seen from today"
+        },
+        "discount_factor": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 2
+        },
+        "expected_owed": {
+         "type": "number",
+         "minimum": 0
+        },
+        "own_default_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "recovery_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "own_recovery_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "risk.volatility",
+   "title": "Volatility from returns: sample, EWMA and GARCH",
+   "kind": "calculation",
+   "description": "Latest and yearly volatility, and the forecast over a horizon.",
+   "keywords": [
+    "ewma",
+    "garch",
+    "volatility forecast",
+    "historical volatility",
+    "annualised volatility",
+    "annualized volatility",
+    "riskmetrics"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "RiskMetrics Technical Document (1996); Bollerslev (1986)"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "trading:volatility",
+   "framework_sensitive": false,
+   "related": [
+    "risk.value_at_risk",
+    "options.black_scholes"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "returns_percent",
+     "method"
+    ],
+    "properties": {
+     "returns_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 1000
+      },
+      "description": "Oldest first"
+     },
+     "method": {
+      "enum": [
+       "sample",
+       "ewma",
+       "garch"
+      ]
+     },
+     "decay": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+     },
+     "omega": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "In squared fractions, not percent"
+     },
+     "alpha": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+     },
+     "beta": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+     },
+     "start_variance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10,
+      "description": "In squared fractions"
+     },
+     "periods_in_year": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 400
+     },
+     "horizon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Periods ahead"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "risk.model_test",
+   "title": "Backtest of a value-at-risk model",
+   "kind": "calculation",
+   "description": "Kupiec test and the Basel traffic light.",
+   "keywords": [
+    "backtesting",
+    "kupiec",
+    "var exceptions",
+    "traffic light approach",
+    "value at risk backtest"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Kupiec (1995); Basel Framework MAR99"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "trading:risk_model_test",
+   "framework_sensitive": false,
+   "related": [
+    "risk.value_at_risk"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "observations",
+     "exceptions",
+     "confidence_percent"
+    ],
+    "properties": {
+     "observations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     },
+     "exceptions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+     },
+     "confidence_percent": {
+      "type": "number",
+      "minimum": 50,
+      "exclusiveMaximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "risk.position_size",
+   "title": "Kelly criterion: how much to stake",
+   "kind": "calculation",
+   "description": "Share of capital that gives the fastest long-run growth.",
+   "keywords": [
+    "kelly criterion",
+    "position sizing",
+    "optimal bet",
+    "optimal f",
+    "how much to risk"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Kelly (1956)"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "trading:position_size",
+   "framework_sensitive": false,
+   "related": [
+    "decision.expected_value"
+   ],
+   "pitfalls": [
+    "Estimated odds are often too hopeful. A full Kelly stake then loses."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "win_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 100
+     },
+     "gain_per_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Gain for each 1 staked"
+     },
+     "loss_per_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Loss for each 1 staked. Default: 1"
+     },
+     "expected_excess_return_percent": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 1000
+     },
+     "deviation_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "fraction_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Such as 50 for half Kelly"
+     },
+     "capital": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "risk.adjusted_return",
+   "title": "Risk-adjusted return on capital (RAROC)",
+   "kind": "calculation",
+   "description": "RAROC, adjusted RAROC and economic profit of a loan or business.",
+   "keywords": [
+    "raroc",
+    "risk-adjusted return on capital",
+    "economic capital",
+    "hurdle rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Bank risk management practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.D"
+   ],
+   "function": "trading:risk_adjusted_return",
+   "framework_sensitive": false,
+   "related": [
+    "credit.risk",
+    "valuation.economic_profit"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "revenue",
+     "costs",
+     "expected_loss",
+     "economic_capital"
+    ],
+    "properties": {
+     "revenue": {
+      "type": "number"
+     },
+     "costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "expected_loss": {
+      "type": "number",
+      "minimum": 0
+     },
+     "economic_capital": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "capital_income": {
+      "type": "number",
+      "description": "Earned on the capital held"
+     },
+     "hurdle_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     },
+     "beta": {
+      "type": "number"
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     },
+     "market_return_percent": {
+      "type": "number",
+      "minimum": -99,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.exotic",
+   "title": "Exotic options: digital, gap, barrier, average and exchange",
+   "kind": "calculation",
+   "description": "Closed-form prices beyond plain calls and puts.",
+   "keywords": [
+    "barrier option",
+    "knock-out",
+    "knock-in",
+    "down-and-out",
+    "up-and-in",
+    "digital option",
+    "binary option",
+    "cash-or-nothing",
+    "gap option",
+    "asian option",
+    "exchange option",
+    "margrabe"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Reiner and Rubinstein (1991); Kemna and Vorst (1990); Margrabe (1978)"
+    }
+   ],
+   "syllabus": [
+    "FIN.E"
+   ],
+   "function": "trading:exotic_option",
+   "framework_sensitive": false,
+   "related": [
+    "options.black_scholes",
+    "options.binomial"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "spot",
+     "strike",
+     "years",
+     "risk_free_percent",
+     "volatility_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "cash_or_nothing",
+       "asset_or_nothing",
+       "gap",
+       "asian_geometric",
+       "exchange",
+       "down_and_out",
+       "down_and_in",
+       "up_and_out",
+       "up_and_in"
+      ]
+     },
+     "spot": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "strike": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Not used for an exchange option"
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 100,
+      "description": "Continuous"
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 500
+     },
+     "side": {
+      "enum": [
+       "call",
+       "put"
+      ]
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 100
+     },
+     "payout": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "trigger": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "barrier": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "second_spot": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "second_volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 500
+     },
+     "second_yield_percent": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 100
+     },
+     "correlation": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.rate_cap",
+   "title": "Caps, floors and swaptions (Black's model)",
+   "kind": "calculation",
+   "description": "Value of interest rate caps, floors, payer and receiver swaptions.",
+   "keywords": [
+    "caplet",
+    "interest rate cap value",
+    "floorlet",
+    "swaption",
+    "black 76",
+    "black's model"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Black (1976)"
+    }
+   ],
+   "syllabus": [
+    "FIN.E"
+   ],
+   "function": "trading:rate_cap",
+   "framework_sensitive": false,
+   "related": [
+    "hedging.rate_options",
+    "swaps.value"
+   ],
+   "pitfalls": [
+    "The model needs positive rates."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "notional",
+     "strike_percent",
+     "volatility_percent",
+     "periods"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "cap",
+       "floor",
+       "payer_swaption",
+       "receiver_swaption"
+      ]
+     },
+     "notional": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "strike_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 500
+     },
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 240,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "starts_in_years",
+        "forward_percent",
+        "discount_factor"
+       ],
+       "properties": {
+        "starts_in_years": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 60
+        },
+        "forward_percent": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 100
+        },
+        "discount_factor": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 2
+        }
+       }
+      }
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.dated_cash_flows",
+   "title": "XNPV and XIRR: cash flows on exact dates",
+   "kind": "calculation",
+   "description": "Net present value and yearly return when payments are not equally spaced.",
+   "keywords": [
+    "xirr",
+    "xnpv",
+    "irregular cash flows",
+    "dated cash flows",
+    "irr with dates"
+   ],
+   "everyday": "put money in on different dates what return did I make",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory; years as days / 365"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "trading:dated_cash_flows",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.irr",
+    "portfolio.fund_return"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows"
+    ],
+    "properties": {
+     "cash_flows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "date",
+        "amount"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "amount": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 10000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.fund_return",
+   "title": "Money-weighted, time-weighted and Modified Dietz return",
+   "kind": "calculation",
+   "description": "Return of a fund with money coming in and out.",
+   "keywords": [
+    "money-weighted return",
+    "time-weighted return",
+    "modified dietz",
+    "dollar-weighted",
+    "fund return",
+    "personal rate of return"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "CFA Institute, Global Investment Performance Standards"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "trading:fund_return",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.performance",
+    "appraisal.dated_cash_flows"
+   ],
+   "pitfalls": [
+    "A manager who does not control the flows is judged by the time-weighted return."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "start_date",
+     "start_value",
+     "end_date",
+     "end_value"
+    ],
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "start_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "end_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "end_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "flows": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "date",
+        "amount"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "amount": {
+         "type": "number",
+         "description": "In positive, out negative"
+        },
+        "value_before": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Value of the fund just before"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.attribution",
+   "title": "Performance attribution (Brinson)",
+   "kind": "calculation",
+   "description": "Splits the excess return into allocation, selection and interaction.",
+   "keywords": [
+    "performance attribution",
+    "brinson",
+    "allocation effect",
+    "selection effect",
+    "interaction effect"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Brinson and Fachler (1985)"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "trading:attribution",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.performance"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sectors"
+    ],
+    "properties": {
+     "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "portfolio_weight_percent",
+        "benchmark_weight_percent",
+        "portfolio_return_percent",
+        "benchmark_return_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "portfolio_weight_percent": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "benchmark_weight_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "portfolio_return_percent": {
+         "type": "number",
+         "minimum": -100,
+         "maximum": 10000
+        },
+        "benchmark_return_percent": {
+         "type": "number",
+         "minimum": -100,
+         "maximum": 10000
+        }
+       }
+      }
+     },
+     "combine_interaction": {
+      "type": "boolean",
+      "description": "Adds interaction to selection"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.downside",
+   "title": "Drawdown, Sortino, Omega, Calmar and capture ratios",
+   "kind": "calculation",
+   "description": "Risk measures that look at losses only.",
+   "keywords": [
+    "sortino ratio",
+    "maximum drawdown",
+    "calmar ratio",
+    "omega ratio",
+    "downside deviation",
+    "upside capture",
+    "downside capture"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Investment performance practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "trading:downside",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.performance",
+    "risk.value_at_risk"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "returns_percent"
+    ],
+    "properties": {
+     "returns_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 10000
+      },
+      "description": "Oldest first"
+     },
+     "target_percent": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "description": "For each period"
+     },
+     "periods_in_year": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 400
+     },
+     "benchmark_returns_percent": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 10000
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.rebalance",
+   "title": "Rebalance a portfolio to its targets",
+   "kind": "calculation",
+   "description": "Trades needed, with new cash, a tolerance band and trading costs.",
+   "keywords": [
+    "rebalance",
+    "rebalancing",
+    "target weights",
+    "asset allocation drift",
+    "tolerance band"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Investment practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.F"
+   ],
+   "function": "trading:rebalance",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.best_mix"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "holdings"
+    ],
+    "properties": {
+     "holdings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value",
+        "target_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "target_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "cash": {
+      "type": "number",
+      "description": "New money, or minus for a withdrawal"
+     },
+     "tolerance_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "In points"
+     },
+     "cost_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "description": "Of each trade"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "property.rental",
+   "title": "Rental property: income, cap rate and debt cover",
+   "kind": "calculation",
+   "description": "Net operating income, cap rate, cash on cash, debt cover, loan to value and value by income.",
+   "keywords": [
+    "cap rate",
+    "capitalization rate",
+    "net operating income",
+    "noi",
+    "debt service coverage",
+    "dscr",
+    "loan to value",
+    "cash on cash",
+    "gross rent multiplier",
+    "rental property",
+    "real estate investment"
+   ],
+   "everyday": "buying a flat to let out is it a good investment",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Appraisal Institute, income approach"
+    }
+   ],
+   "syllabus": [
+    "FIN.G"
+   ],
+   "function": "lending:rental_property",
+   "framework_sensitive": false,
+   "related": [
+    "loan.schedule",
+    "valuation.multiples"
+   ],
+   "pitfalls": [
+    "Loan payments are not an operating cost."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "gross_rent"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "gross_rent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "A year, if fully let"
+     },
+     "vacancy_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100
+     },
+     "other_income": {
+      "type": "number",
+      "minimum": 0
+     },
+     "operating_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Without loan payments and depreciation"
+     },
+     "loan": {
+      "type": "number",
+      "minimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "loan_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "buying_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "market_cap_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "required_cover": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20,
+      "description": "Lowest debt cover the lender accepts"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "project_finance.debt_size",
+   "title": "Project finance: debt size and cover ratios",
+   "kind": "calculation",
+   "description": "Debt sculpted to a cover ratio, with its schedule, loan life and project life cover.",
+   "keywords": [
+    "project finance",
+    "debt sizing",
+    "sculpted debt",
+    "loan life coverage ratio",
+    "llcr",
+    "plcr",
+    "debt service cover ratio"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Project finance practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.G"
+   ],
+   "function": "lending:project_debt",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.equity_return"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows_available",
+     "rate_percent",
+     "cover_required"
+    ],
+    "properties": {
+     "cash_flows_available": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "For debt service, each loan year"
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "cover_required": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "tail_cash_flows": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "After the loan ends"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "venture.funding_round",
+   "title": "Funding round: price, safes, notes and option pool",
+   "kind": "calculation",
+   "description": "Price per share and ownership after a round with converting notes and a larger option pool.",
+   "keywords": [
+    "cap table",
+    "pre-money",
+    "post-money",
+    "safe note",
+    "convertible note conversion",
+    "valuation cap",
+    "option pool",
+    "dilution",
+    "series a",
+    "seed round"
+   ],
+   "everyday": "investor wants part of my startup how much do founders keep",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Y Combinator post-money safe; venture capital practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.H"
+   ],
+   "function": "ventures:funding_round",
+   "framework_sensitive": false,
+   "related": [
+    "venture.exit_waterfall",
+    "venture.target_price"
+   ],
+   "pitfalls": [
+    "A pool added before the round lowers the real pre-money value for the founders.",
+    "Read each note: capitalisation is defined differently in many of them."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "holders",
+     "investment",
+     "pre_money"
+    ],
+    "properties": {
+     "holders": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "shares"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "shares": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "option_pool": {
+         "type": "boolean",
+         "description": "Unused options"
+        }
+       }
+      }
+     },
+     "investment": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "pre_money": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "option_pool_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100,
+      "description": "Unused pool wanted after the round"
+     },
+     "notes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "interest": {
+         "type": "number",
+         "minimum": 0
+        },
+        "discount_percent": {
+         "type": "number",
+         "minimum": 0,
+         "exclusiveMaximum": 100
+        },
+        "cap": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "cap_type": {
+         "enum": [
+          "pre_money",
+          "post_money"
+         ]
+        }
+       },
+       "dependentRequired": {
+        "cap": [
+         "cap_type"
+        ],
+        "cap_type": [
+         "cap"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "venture.exit_waterfall",
+   "title": "Exit waterfall: liquidation preferences",
+   "kind": "calculation",
+   "description": "Splits sale proceeds between preferred classes and common shares, with conversion.",
+   "keywords": [
+    "liquidation preference",
+    "exit waterfall",
+    "participating preferred",
+    "sale proceeds shareholders",
+    "seniority preferred",
+    "1x preference"
+   ],
+   "everyday": "startup is sold who gets how much",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Venture capital practice (NVCA model charter)"
+    }
+   ],
+   "syllabus": [
+    "FIN.H"
+   ],
+   "function": "ventures:exit_waterfall",
+   "framework_sensitive": false,
+   "related": [
+    "venture.funding_round"
+   ],
+   "pitfalls": [
+    "Each class converts only if that pays it more."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "proceeds",
+     "classes",
+     "common_shares"
+    ],
+    "properties": {
+     "proceeds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "After debt and fees"
+     },
+     "classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "invested",
+        "shares",
+        "rank"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "invested": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "shares": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "As converted"
+        },
+        "rank": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 50,
+         "description": "1 is paid first. Equal ranks share"
+        },
+        "multiple": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 20
+        },
+        "participating": {
+         "type": "boolean"
+        },
+        "cap_multiple": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 100,
+         "description": "Highest total for participating shares, as a multiple"
+        }
+       }
+      }
+     },
+     "common_shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "venture.target_price",
+   "title": "Venture capital method",
+   "kind": "calculation",
+   "description": "Company value and stake from an exit value and a target return.",
+   "keywords": [
+    "venture capital method",
+    "vc method",
+    "target return",
+    "required ownership",
+    "exit value"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Venture capital practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.H"
+   ],
+   "function": "ventures:venture_value",
+   "framework_sensitive": false,
+   "related": [
+    "venture.funding_round",
+    "mergers.leveraged_buyout"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "exit_value",
+     "years",
+     "target_return_percent",
+     "investment"
+    ],
+    "properties": {
+     "exit_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50
+     },
+     "target_return_percent": {
+      "type": "number",
+      "exclusiveMinimum": -50,
+      "maximum": 1000
+     },
+     "investment": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "later_dilution_percent": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "business.subscription_metrics",
+   "title": "Subscription business: churn, lifetime value and runway",
+   "kind": "calculation",
+   "description": "Recurring revenue, churn, retention, LTV, CAC, payback, runway, burn multiple and rule of 40.",
+   "keywords": [
+    "mrr",
+    "arr",
+    "churn",
+    "customer lifetime value",
+    "ltv",
+    "cac",
+    "customer acquisition cost",
+    "net revenue retention",
+    "runway",
+    "burn rate",
+    "burn multiple",
+    "rule of 40",
+    "saas metrics"
+   ],
+   "everyday": "app with monthly subscribers, how long until our cash runs out",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Software industry practice; there is no accounting standard for these measures"
+    }
+   ],
+   "syllabus": [
+    "FIN.H"
+   ],
+   "function": "ventures:subscription",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.return_breakdown"
+   ],
+   "pitfalls": [
+    "Definitions differ between companies, so compare only like with like."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "customers_at_start",
+     "revenue_at_start"
+    ],
+    "properties": {
+     "customers_at_start": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "revenue_at_start": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Monthly recurring revenue"
+     },
+     "new_customers": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lost_customers": {
+      "type": "number",
+      "minimum": 0
+     },
+     "new_revenue": {
+      "type": "number",
+      "minimum": 0
+     },
+     "expansion_revenue": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contraction_revenue": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lost_revenue": {
+      "type": "number",
+      "minimum": 0
+     },
+     "gross_margin_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "sales_and_marketing": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash": {
+      "type": "number",
+      "minimum": 0
+     },
+     "net_burn": {
+      "type": "number",
+      "description": "Cash used in the month"
+     },
+     "profit_margin_percent": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 100
+     },
+     "growth_percent": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100000,
+      "description": "Yearly"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "insurance.claims_reserve",
+   "title": "Claims reserve: chain ladder and Bornhuetter-Ferguson",
+   "kind": "calculation",
+   "description": "Development factors, ultimate claims and reserve from a triangle.",
+   "keywords": [
+    "chain ladder",
+    "loss reserve",
+    "claims triangle",
+    "ibnr",
+    "incurred but not reported",
+    "development factors",
+    "bornhuetter-ferguson"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Friedland, Estimating Unpaid Claims Using Basic Techniques"
+    }
+   ],
+   "syllabus": [
+    "FIN.I"
+   ],
+   "function": "ventures:claims_reserve",
+   "framework_sensitive": false,
+   "related": [
+    "insurance.general_model"
+   ],
+   "pitfalls": [
+    "Use cumulative figures, not those of each year."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cumulative_claims"
+    ],
+    "properties": {
+     "cumulative_claims": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 60,
+      "items": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 60,
+       "items": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "One row for each accident year, oldest first"
+     },
+     "tail_factor": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "expected_claims": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Ultimate claims expected for each year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "insurance.underwriting_ratios",
+   "title": "Loss, expense and combined ratio",
+   "kind": "calculation",
+   "description": "Whether an insurer earns money on insurance itself.",
+   "keywords": [
+    "combined ratio",
+    "loss ratio",
+    "expense ratio insurance",
+    "underwriting profit",
+    "operating ratio insurer"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "US insurance industry practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.I"
+   ],
+   "function": "ventures:underwriting_ratios",
+   "framework_sensitive": false,
+   "related": [
+    "insurance.regulatory_capital"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "earned_premium",
+     "incurred_losses",
+     "underwriting_expenses"
+    ],
+    "properties": {
+     "earned_premium": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "incurred_losses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "underwriting_expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "written_premium": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "dividends": {
+      "type": "number",
+      "minimum": 0,
+      "description": "To policyholders"
+     },
+     "investment_income": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "insurance.life_premium",
+   "title": "Life cover and annuities from a mortality table",
+   "kind": "calculation",
+   "description": "Net single and yearly premium of term, whole life, endowment and annuity contracts.",
+   "keywords": [
+    "life insurance premium",
+    "mortality table",
+    "net single premium",
+    "term insurance",
+    "whole life",
+    "endowment",
+    "life annuity",
+    "actuarial present value"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Actuarial mathematics (Bowers and others)"
+    }
+   ],
+   "syllabus": [
+    "FIN.I"
+   ],
+   "function": "ventures:life_cover",
+   "framework_sensitive": false,
+   "related": [
+    "employee.projected_unit_credit"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "yearly_death_percent",
+     "interest_percent",
+     "kind"
+    ],
+    "properties": {
+     "yearly_death_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 121,
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "description": "Chance of death in each year, from the person's present age"
+     },
+     "interest_percent": {
+      "type": "number",
+      "exclusiveMinimum": -50,
+      "maximum": 100
+     },
+     "kind": {
+      "enum": [
+       "term",
+       "whole_life",
+       "pure_endowment",
+       "endowment",
+       "annuity"
+      ]
+     },
+     "sum_insured": {
+      "type": "number",
+      "minimum": 0
+     },
+     "yearly_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For an annuity, paid at the end of each year"
+     },
+     "premium_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 121
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "analysis.financial_strength",
+   "title": "Piotroski F-score",
+   "kind": "calculation",
+   "description": "Nine yes-or-no tests of profit, debt and efficiency.",
+   "keywords": [
+    "piotroski",
+    "f-score",
+    "financial strength score",
+    "value stock quality"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Piotroski (2000)"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "ventures:financial_strength",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.ratios",
+    "credit.risk"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "this_year",
+     "last_year"
+    ],
+    "properties": {
+     "this_year": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "net_income",
+       "operating_cash_flow",
+       "total_assets",
+       "long_term_debt",
+       "current_assets",
+       "current_liabilities",
+       "shares",
+       "gross_profit",
+       "revenue"
+      ],
+      "properties": {
+       "net_income": {
+        "type": "number"
+       },
+       "operating_cash_flow": {
+        "type": "number"
+       },
+       "total_assets": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "long_term_debt": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_liabilities": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "gross_profit": {
+        "type": "number"
+       },
+       "revenue": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "last_year": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "net_income",
+       "operating_cash_flow",
+       "total_assets",
+       "long_term_debt",
+       "current_assets",
+       "current_liabilities",
+       "shares",
+       "gross_profit",
+       "revenue"
+      ],
+      "properties": {
+       "net_income": {
+        "type": "number"
+       },
+       "operating_cash_flow": {
+        "type": "number"
+       },
+       "total_assets": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "long_term_debt": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_assets": {
+        "type": "number",
+        "minimum": 0
+       },
+       "current_liabilities": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "gross_profit": {
+        "type": "number"
+       },
+       "revenue": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "analysis.return_breakdown",
+   "title": "DuPont analysis and sustainable growth",
+   "kind": "calculation",
+   "description": "Splits return on equity into margin, turnover and leverage, and finds the growth a firm can pay for itself.",
+   "keywords": [
+    "dupont",
+    "du pont",
+    "return on equity breakdown",
+    "equity multiplier",
+    "sustainable growth",
+    "internal growth rate",
+    "retention ratio growth"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "ventures:return_breakdown",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.ratios"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "net_income",
+     "revenue",
+     "total_assets",
+     "equity"
+    ],
+    "properties": {
+     "net_income": {
+      "type": "number"
+     },
+     "revenue": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "total_assets": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "equity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "profit_before_tax": {
+      "type": "number"
+     },
+     "operating_profit": {
+      "type": "number"
+     },
+     "dividends": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "analysis.common_size",
+   "title": "Common-size and trend analysis",
+   "kind": "calculation",
+   "description": "Each line as a percentage of a base, and its change from last year.",
+   "keywords": [
+    "common size",
+    "common-size",
+    "vertical analysis",
+    "horizontal analysis",
+    "percentage of sales",
+    "trend analysis"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Financial statement analysis practice"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "ventures:common_size",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.ratios"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items",
+     "base"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "base": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the item that is 100%"
+     },
+     "previous": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 300,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "forecast.smoothing",
+   "title": "Moving average and exponential smoothing",
+   "kind": "calculation",
+   "description": "Forecasts with a moving or weighted average, exponential smoothing or Holt's trend, with their errors.",
+   "keywords": [
+    "moving average forecast",
+    "weighted moving average",
+    "exponential smoothing",
+    "holt",
+    "mean absolute deviation",
+    "mape",
+    "forecast error",
+    "demand forecast"
+   ],
+   "everyday": "guess next month's sales from the last months",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Operations management theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "ventures:forecast",
+   "framework_sensitive": false,
+   "related": [
+    "stats.regression",
+    "forecast.seasonal"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "values",
+     "method"
+    ],
+    "properties": {
+     "values": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+       "type": "number"
+      },
+      "description": "Oldest first"
+     },
+     "method": {
+      "enum": [
+       "moving_average",
+       "exponential",
+       "trend"
+      ]
+     },
+     "periods": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "weights": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1000,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Oldest first"
+     },
+     "smoothing": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+     },
+     "trend_smoothing": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+     },
+     "start": {
+      "type": "number",
+      "description": "First forecast"
+     },
+     "ahead": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "forecast.seasonal",
+   "title": "Seasonal decomposition and forecast",
+   "kind": "calculation",
+   "description": "Seasonal index, seasonally adjusted figures, trend and forecast.",
+   "keywords": [
+    "seasonal index",
+    "seasonal variation",
+    "seasonally adjusted",
+    "deseasonalise",
+    "deseasonalize",
+    "time series decomposition",
+    "quarterly sales forecast"
+   ],
+   "everyday": "sales go up every winter",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Business statistics theory"
+    }
+   ],
+   "syllabus": [
+    "FIN.J"
+   ],
+   "function": "ventures:seasonal",
+   "framework_sensitive": false,
+   "related": [
+    "forecast.smoothing"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "values",
+     "season_length"
+    ],
+    "properties": {
+     "values": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 2000,
+      "items": {
+       "type": "number"
+      },
+      "description": "Oldest first, starting in season 1"
+     },
+     "season_length": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 366
+     },
+     "model": {
+      "enum": [
+       "multiplicative",
+       "additive"
+      ]
+     },
+     "ahead": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+     }
+    }
+   },
+   "reviewed": false
+  }
+ ]
+}

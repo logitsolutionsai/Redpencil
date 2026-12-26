@@ -1,0 +1,2546 @@
+{
+ "outcomes": {
+  "CAF-7.Aa1": {
+   "text": "Political, legal and social environment",
+   "kind": "concept"
+  },
+  "CAF-7.Aa2": {
+   "text": "Technological disruption",
+   "kind": "concept"
+  },
+  "CAF-7.Aa3": {
+   "text": "Economic environment",
+   "kind": "concept"
+  },
+  "CAF-7.Aa4": {
+   "text": "Competitive environment",
+   "kind": "concept"
+  },
+  "CAF-7.Ab1": {
+   "text": "Internal environment",
+   "kind": "calculation"
+  },
+  "CAF-7.Ab2": {
+   "text": "Business model and value chain",
+   "kind": "concept"
+  },
+  "CAF-7.Ac1": {
+   "text": "Ethical decision-making models",
+   "kind": "concept"
+  },
+  "CAF-7.B1": {
+   "text": "Sources of finance",
+   "kind": "concept"
+  },
+  "CAF-7.B2": {
+   "text": "Cost of equity, debt and WACC",
+   "kind": "calculation"
+  },
+  "CAF-7.B3": {
+   "text": "Systematic risk and expected return",
+   "kind": "calculation"
+  },
+  "CAF-7.B4": {
+   "text": "Risk management and hedging",
+   "kind": "calculation"
+  },
+  "CAF-7.C1": {
+   "text": "Budgets, metrics and targets",
+   "kind": "calculation"
+  },
+  "CAF-7.C2": {
+   "text": "Cash flow and working capital",
+   "kind": "calculation"
+  },
+  "CAF-7.C3": {
+   "text": "NPV, IRR and payback",
+   "kind": "calculation"
+  },
+  "CAF-7.D1": {
+   "text": "Sustainability concepts and stakeholders",
+   "kind": "concept"
+  },
+  "CAF-7.D2": {
+   "text": "Three pillars of sustainability",
+   "kind": "concept"
+  },
+  "CAF-7.D3": {
+   "text": "Measuring sustainability and ESG",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "finance.cost_of_equity",
+   "title": "Cost of equity",
+   "kind": "calculation",
+   "description": "By the dividend growth model or CAPM.",
+   "keywords": [
+    "cost of equity",
+    "dividend growth model",
+    "gordon growth",
+    "dividend valuation model",
+    "capm cost of equity",
+    "ex-div price",
+    "cum div",
+    "required return of shareholders"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B2",
+    "CFAP-4.A1",
+    "CFAP-4.B1",
+    "CFAP-4.B3"
+   ],
+   "function": "finance:cost_of_equity",
+   "framework_sensitive": false,
+   "related": [
+    "finance.wacc",
+    "finance.beta"
+   ],
+   "pitfalls": [
+    "'Market risk premium' is already the difference. Do not subtract the risk-free rate again."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "dividend_growth",
+       "capm"
+      ]
+     },
+     "share_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "last_dividend": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Just paid, or about to be paid"
+     },
+     "next_dividend": {
+      "type": "number",
+      "minimum": 0
+     },
+     "growth_percent": {
+      "type": "number",
+      "description": "0 if dividends are constant"
+     },
+     "past_dividends": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 50,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "Oldest first, to estimate growth"
+     },
+     "retention_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "return_on_reinvestment_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "price_includes_dividend": {
+      "type": "boolean",
+      "description": "Cum dividend: the last dividend is still to be paid to the buyer"
+     },
+     "risk_free_percent": {
+      "type": "number"
+     },
+     "beta": {
+      "type": "number"
+     },
+     "market_return_percent": {
+      "type": "number"
+     },
+     "market_premium_percent": {
+      "type": "number",
+      "description": "Market return less risk-free rate"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "finance.cost_of_debt",
+   "title": "Cost of debt and preference shares",
+   "kind": "calculation",
+   "description": "Before and after tax, for loans, irredeemable and redeemable debt.",
+   "keywords": [
+    "cost of debt",
+    "after-tax cost of debt",
+    "redeemable bonds",
+    "irredeemable debentures",
+    "yield to maturity",
+    "ytm",
+    "cost of preference shares",
+    "loan notes"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B2",
+    "CFAP-4.A5"
+   ],
+   "function": "finance:cost_of_debt",
+   "framework_sensitive": false,
+   "related": [
+    "finance.wacc",
+    "instruments.amortised_cost"
+   ],
+   "pitfalls": [
+    "Use market price, not nominal value.",
+    "Textbooks may find the rate by trying two rates, which gives a slightly different figure."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "interest_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "bank_loan",
+       "irredeemable",
+       "redeemable",
+       "preference_shares"
+      ]
+     },
+     "interest_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Coupon or dividend on nominal value"
+     },
+     "market_price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Without interest about to be paid"
+     },
+     "nominal_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default 100"
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "To redemption",
+      "maximum": 200
+     },
+     "redemption_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "payments_per_year": {
+      "type": "number",
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "finance.wacc",
+   "title": "Weighted average cost of capital",
+   "kind": "calculation",
+   "description": "WACC from market values and after-tax costs.",
+   "keywords": [
+    "wacc",
+    "weighted average cost of capital",
+    "cost of capital",
+    "capital structure weights"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B2",
+    "CFAP-4.A1",
+    "CFAP-4.B1"
+   ],
+   "function": "finance:wacc",
+   "framework_sensitive": false,
+   "related": [
+    "finance.cost_of_equity",
+    "finance.cost_of_debt"
+   ],
+   "pitfalls": [
+    "Reserves are already in the share price. Do not add them."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sources"
+    ],
+    "properties": {
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "market_value",
+        "cost_percent_after_tax"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "market_value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cost_percent_after_tax": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "finance.beta",
+   "title": "Beta, CAPM and alpha",
+   "kind": "calculation",
+   "description": "Beta from data or a portfolio, required return, alpha, and gearing up or down.",
+   "keywords": [
+    "beta",
+    "capital asset pricing model",
+    "capm",
+    "systematic risk",
+    "security market line",
+    "alpha",
+    "portfolio beta",
+    "ungear beta",
+    "asset beta",
+    "equity beta",
+    "risk-free rate",
+    "market return",
+    "covariance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B3",
+    "CFAP-4.B3"
+   ],
+   "function": "finance:beta_analysis",
+   "framework_sensitive": false,
+   "related": [
+    "finance.cost_of_equity"
+   ],
+   "pitfalls": [
+    "For a project in another business, ungear the beta of a company in that business, then gear it to your own structure."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "beta": {
+      "type": "number"
+     },
+     "covariance_with_market": {
+      "type": "number"
+     },
+     "market_variance": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "correlation": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+     },
+     "share_deviation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "market_deviation": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "returns": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "share",
+        "market"
+       ],
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "market": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "portfolio": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "beta"
+       ],
+       "properties": {
+        "value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "beta": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "risk_free_percent": {
+      "type": "number"
+     },
+     "market_return_percent": {
+      "type": "number"
+     },
+     "forecast_return_percent": {
+      "type": "number"
+     },
+     "ungear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "debt",
+       "equity"
+      ],
+      "properties": {
+       "debt": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Market value"
+       },
+       "equity": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Market value"
+       },
+       "tax_rate_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       }
+      },
+      "description": "Company the beta comes from"
+     },
+     "regear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "debt",
+       "equity"
+      ],
+      "properties": {
+       "debt": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Market value"
+       },
+       "equity": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Market value"
+       },
+       "tax_rate_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       }
+      },
+      "description": "Company or project it is for"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.project",
+   "title": "Project appraisal with tax, inflation and working capital",
+   "kind": "calculation",
+   "description": "Builds yearly cash flows and finds NPV and IRR.",
+   "keywords": [
+    "project npv",
+    "net present value with tax",
+    "capital allowances",
+    "tax depreciation",
+    "inflation in npv",
+    "real rate",
+    "nominal rate",
+    "working capital in project",
+    "investment appraisal",
+    "relevant cash flows",
+    "buy a machine",
+    "should it invest"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C3",
+    "CFAP-4.A3",
+    "CFAP-4.B2"
+   ],
+   "function": "finance:project_appraisal",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.npv",
+    "appraisal.capital_rationing",
+    "us_tax.depreciation"
+   ],
+   "pitfalls": [
+    "Never mix real cash flows with a money rate.",
+    "Interest is already in the discount rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "initial_cost",
+     "years",
+     "lines",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "initial_cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amounts": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 60,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each year. Income positive, cost negative"
+        },
+        "yearly_amount": {
+         "type": "number",
+         "description": "Year 1 amount, instead of amounts"
+        },
+        "growth_percent": {
+         "type": "number",
+         "description": "Price rise a year"
+        },
+        "in_todays_prices": {
+         "type": "boolean",
+         "description": "True if growth already applies to year 1"
+        },
+        "taxable": {
+         "type": "boolean",
+         "description": "Default true"
+        }
+       }
+      }
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100
+     },
+     "inflation_percent": {
+      "type": "number"
+     },
+     "rate_is_real": {
+      "type": "boolean",
+      "description": "True: the rate is turned into a money rate with inflation"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "tax_delay_years": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "1 if tax is paid a year later"
+     },
+     "tax_depreciation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "method"
+      ],
+      "properties": {
+       "method": {
+        "enum": [
+         "straight_line",
+         "reducing_balance",
+         "amounts",
+         "none"
+        ]
+       },
+       "rate_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "amounts": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 60,
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "description": "For example MACRS amounts"
+       }
+      }
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash from sale at the end"
+     },
+     "working_capital": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Level needed at time 0, 1, 2 ... It is released at the end"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.capital_rationing",
+   "title": "Capital rationing",
+   "kind": "calculation",
+   "description": "Best set of projects when money is limited.",
+   "keywords": [
+    "capital rationing",
+    "limited capital",
+    "profitability index ranking",
+    "divisible projects",
+    "indivisible projects",
+    "investment budget",
+    "choose between investments",
+    "limited money to spend"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C3",
+    "CFAP-4.B2"
+   ],
+   "function": "finance:capital_rationing",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.npv"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "projects",
+     "budget"
+    ],
+    "properties": {
+     "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "investment",
+        "npv"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "investment": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "npv": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "budget": {
+      "type": "number",
+      "minimum": 0
+     },
+     "divisible": {
+      "type": "boolean",
+      "description": "Default true"
+     },
+     "exclusive": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 50,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "description": "Groups of which only one can be chosen"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.replacement_cycle",
+   "title": "When to replace an asset",
+   "kind": "calculation",
+   "description": "Equivalent annual cost of each replacement cycle.",
+   "keywords": [
+    "asset replacement",
+    "replacement cycle",
+    "equivalent annual cost",
+    "how often to replace",
+    "optimum replacement"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C3",
+    "CFAP-4.B2"
+   ],
+   "function": "finance:replacement_cycle",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.npv"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cost",
+     "discount_rate_percent",
+     "running_costs",
+     "resale_values"
+    ],
+    "properties": {
+     "cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "running_costs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Each year of the asset's life"
+     },
+     "resale_values": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "At the end of each year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.need",
+   "title": "Working capital needed",
+   "kind": "calculation",
+   "description": "Investment in stock, receivables and payables from days.",
+   "keywords": [
+    "working capital requirement",
+    "working capital needed",
+    "cash conversion cycle",
+    "operating cycle",
+    "financing working capital"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2"
+   ],
+   "function": "finance:working_capital_need",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.ratios"
+   ],
+   "pitfalls": [
+    "Value stock and payables at cost, not at selling price."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "revenue",
+     "items"
+    ],
+    "properties": {
+     "revenue": {
+      "type": "number",
+      "minimum": 0,
+      "description": "A year"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "days",
+        "percent_of_revenue"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "asset",
+          "liability"
+         ]
+        },
+        "days": {
+         "type": "number",
+         "minimum": 0
+        },
+        "percent_of_revenue": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Cost at which it is valued, as a percent of sales"
+        }
+       }
+      }
+     },
+     "cash_balance": {
+      "type": "number",
+      "minimum": 0
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.early_payment",
+   "title": "Cost of an early payment discount",
+   "kind": "calculation",
+   "description": "Yearly cost of giving up, or offering, a cash discount.",
+   "keywords": [
+    "cash discount",
+    "early payment discount",
+    "2/10 net 30",
+    "cost of trade credit",
+    "settlement discount",
+    "creditors management",
+    "supplier offers discount",
+    "pay within ten days"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2"
+   ],
+   "function": "finance:early_payment_discount",
+   "framework_sensitive": false,
+   "related": [
+    "working_capital.credit_policy"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "discount_percent",
+     "discount_days",
+     "full_days"
+    ],
+    "properties": {
+     "discount_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 100
+     },
+     "discount_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "full_days": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "borrowing_rate_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.credit_policy",
+   "title": "Change of credit terms",
+   "kind": "calculation",
+   "description": "Gain or loss from longer credit or a discount.",
+   "keywords": [
+    "credit policy",
+    "credit period",
+    "extend credit",
+    "debtors management",
+    "receivables management",
+    "relax credit terms",
+    "discount to customers",
+    "offer a discount to customers",
+    "customers take days to pay"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2"
+   ],
+   "function": "finance:credit_policy",
+   "framework_sensitive": false,
+   "related": [
+    "working_capital.factoring"
+   ],
+   "pitfalls": [
+    "Work out the new average days first: weight each group of customers."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "current_sales",
+     "current_days",
+     "finance_rate_percent",
+     "new_days"
+    ],
+    "properties": {
+     "current_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On credit, a year"
+     },
+     "current_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "finance_rate_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "new_days": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Average over all customers"
+     },
+     "new_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contribution_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of sales"
+     },
+     "current_bad_debt_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "new_bad_debt_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "discount_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "sales_taking_discount_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "extra_yearly_costs": {
+      "type": "number",
+      "description": "Savings negative"
+     },
+     "value_receivables_at_variable_cost": {
+      "type": "boolean"
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.factoring",
+   "title": "Using a factor",
+   "kind": "calculation",
+   "description": "Cost and benefit of a debt factor.",
+   "keywords": [
+    "factoring",
+    "factor receivables",
+    "without recourse",
+    "invoice discounting",
+    "sell receivables"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2"
+   ],
+   "function": "finance:factoring",
+   "framework_sensitive": false,
+   "related": [
+    "working_capital.credit_policy"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "credit_sales",
+     "current_days",
+     "factor_days",
+     "fee_percent",
+     "finance_rate_percent"
+    ],
+    "properties": {
+     "credit_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "current_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "factor_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "fee_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of sales"
+     },
+     "finance_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The company's own"
+     },
+     "advance_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of receivables"
+     },
+     "advance_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Charged by the factor"
+     },
+     "costs_saved": {
+      "type": "number",
+      "minimum": 0
+     },
+     "bad_debts_saved": {
+      "type": "number",
+      "minimum": 0
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.cash_model",
+   "title": "How much cash to hold",
+   "kind": "calculation",
+   "description": "Baumol and Miller-Orr models.",
+   "keywords": [
+    "baumol",
+    "miller-orr",
+    "miller orr",
+    "cash management model",
+    "optimum cash balance",
+    "return point"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2"
+   ],
+   "function": "finance:cash_model",
+   "framework_sensitive": false,
+   "related": [
+    "budget.cash"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "model",
+     "transaction_cost",
+     "interest_rate_percent"
+    ],
+    "properties": {
+     "model": {
+      "enum": [
+       "baumol",
+       "miller_orr"
+      ]
+     },
+     "transaction_cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "interest_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "A year"
+     },
+     "yearly_cash_need": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "daily_variance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Standard deviation squared"
+     },
+     "lower_limit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "budget.cash",
+   "title": "Cash budget",
+   "kind": "calculation",
+   "description": "Period by period receipts, payments and balance, with collection patterns.",
+   "keywords": [
+    "cash budget",
+    "cash forecast",
+    "cash flow forecast",
+    "monthly receipts and payments",
+    "collection pattern",
+    "overdraft needed",
+    "cash at the end of each month"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C1",
+    "CAF-7.C2"
+   ],
+   "function": "finance:cash_budget",
+   "framework_sensitive": false,
+   "related": [
+    "budget.production",
+    "working_capital.need"
+   ],
+   "pitfalls": [
+    "Bad debts: let the pattern add up to less than 100%.",
+    "Take discounts off by lowering the percent."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "periods",
+     "opening_balance"
+    ],
+    "properties": {
+     "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "opening_balance": {
+      "type": "number"
+     },
+     "receipts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amounts"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amounts": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 60,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each period: sales or purchases if a pattern is given, else cash"
+        },
+        "pattern_percent": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 12,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "description": "Percent paid in the same period, one later, two later ..."
+        },
+        "amounts_before": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 12,
+         "items": {
+          "type": "number"
+         },
+         "description": "Sales or purchases of earlier periods, oldest first"
+        }
+       }
+      },
+      "description": "Money in"
+     },
+     "payments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amounts"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amounts": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 60,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each period: sales or purchases if a pattern is given, else cash"
+        },
+        "pattern_percent": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 12,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "description": "Percent paid in the same period, one later, two later ..."
+        },
+        "amounts_before": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 12,
+         "items": {
+          "type": "number"
+         },
+         "description": "Sales or purchases of earlier periods, oldest first"
+        }
+       }
+      },
+      "description": "Money out"
+     },
+     "minimum_balance": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "budget.production",
+   "title": "Production, purchases and labour budgets",
+   "kind": "calculation",
+   "description": "Works back from sales through stock to units, materials and hours.",
+   "keywords": [
+    "production budget",
+    "purchases budget",
+    "material usage budget",
+    "labour budget",
+    "master budget",
+    "functional budget",
+    "sales budget"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C1"
+   ],
+   "function": "finance:production_budget",
+   "framework_sensitive": false,
+   "related": [
+    "budget.cash",
+    "budget.flexible"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sales_units",
+     "opening_finished_goods"
+    ],
+    "properties": {
+     "sales_units": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "One period more than needed if stock depends on the next period"
+     },
+     "opening_finished_goods": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_finished_goods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "closing_percent_of_next_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "materials": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "quantity_per_unit",
+        "price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "quantity_per_unit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "opening_stock": {
+         "type": "number",
+         "minimum": 0
+        },
+        "closing_stock": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 60,
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        },
+        "closing_percent_of_next_use": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "labour_hours_per_unit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "labour_rate": {
+      "type": "number",
+      "minimum": 0
+     },
+     "variable_overhead_per_hour": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "budget.flexible",
+   "title": "Flexible budget",
+   "kind": "calculation",
+   "description": "Restates the budget at actual output and compares it with actual figures.",
+   "keywords": [
+    "flexible budget",
+    "flexed budget",
+    "budgetary control",
+    "budget variance report",
+    "performance report"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C1"
+   ],
+   "function": "finance:flexible_budget",
+   "framework_sensitive": false,
+   "related": [
+    "costing.operating_statement"
+   ],
+   "pitfalls": [
+    "Split semi-variable costs first with costing.high_low."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "budgeted_units",
+     "actual_units",
+     "lines"
+    ],
+    "properties": {
+     "budgeted_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "actual_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "kind",
+        "actual"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "income",
+          "cost"
+         ]
+        },
+        "per_unit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fixed": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hedging.currency",
+   "title": "Hedging foreign currency",
+   "kind": "calculation",
+   "description": "Forward, money market, futures and options for one payment or receipt.",
+   "keywords": [
+    "currency hedge",
+    "foreign exchange risk",
+    "money market hedge",
+    "forward contract",
+    "currency futures",
+    "currency option",
+    "hedge a payment in euros",
+    "fx hedging",
+    "transaction risk",
+    "exchange rate protection",
+    "importer",
+    "exporter"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B4",
+    "CFAP-4.C1b"
+   ],
+   "function": "finance:currency_hedge",
+   "framework_sensitive": false,
+   "related": [
+    "risk.hedging_tools",
+    "fx.transactions"
+   ],
+   "pitfalls": [
+    "If rates are quoted as foreign for one home unit, use 1 / rate for each of them.",
+    "A payer needs a call option on the foreign currency, a receiver a put."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "direction",
+     "amount",
+     "months",
+     "spot_rate"
+    ],
+    "properties": {
+     "direction": {
+      "enum": [
+       "payment",
+       "receipt"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Foreign currency"
+     },
+     "months": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+     },
+     "spot_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Home currency for one foreign unit today"
+     },
+     "forward_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "money_market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "foreign_deposit_rate_percent": {
+        "type": "number",
+        "minimum": 0
+       },
+       "foreign_borrowing_rate_percent": {
+        "type": "number",
+        "minimum": 0
+       },
+       "home_deposit_rate_percent": {
+        "type": "number",
+        "minimum": 0
+       },
+       "home_borrowing_rate_percent": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "Yearly rates. Payment: foreign deposit and home borrowing. Receipt: foreign borrowing and home deposit"
+     },
+     "futures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "contract_size",
+       "price_now"
+      ],
+      "properties": {
+       "contract_size": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Foreign currency"
+       },
+       "price_now": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "price_at_close": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "months_to_expiry_now": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "If the closing price must be estimated"
+       }
+      }
+     },
+     "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "strike_rate"
+      ],
+      "properties": {
+       "strike_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "premium_per_unit": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Home currency"
+       },
+       "premium_finance_rate_percent": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "spot_at_settlement": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Later spot rate, known or assumed"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hedging.interest_rate",
+   "title": "Hedging an interest rate",
+   "kind": "calculation",
+   "description": "FRA, futures and options for a future loan or deposit.",
+   "keywords": [
+    "interest rate hedge",
+    "forward rate agreement",
+    "fra",
+    "interest rate futures",
+    "interest rate option",
+    "cap",
+    "floor",
+    "interest rate risk",
+    "rates will rise",
+    "fear of higher interest rates"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B4",
+    "CFAP-4.C1c"
+   ],
+   "function": "finance:interest_hedge",
+   "framework_sensitive": false,
+   "related": [
+    "risk.hedging_tools"
+   ],
+   "pitfalls": [
+    "A 3-9 FRA covers 6 months that start in 3 months."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "direction",
+     "amount",
+     "loan_months",
+     "market_rate_at_start_percent"
+    ],
+    "properties": {
+     "direction": {
+      "enum": [
+       "borrowing",
+       "deposit"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "loan_months": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "market_rate_at_start_percent": {
+      "type": "number",
+      "description": "Reference rate when the loan starts"
+     },
+     "spread_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Above the reference for a borrower, below it for a depositor"
+     },
+     "fra_rate_percent": {
+      "type": "number"
+     },
+     "futures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "contract_size",
+       "price_now"
+      ],
+      "properties": {
+       "contract_size": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "price_now": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "100 less the rate"
+       },
+       "price_at_close": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "contract_months": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Default 3"
+       }
+      }
+     },
+     "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "strike_rate_percent"
+      ],
+      "properties": {
+       "strike_rate_percent": {
+        "type": "number"
+       },
+       "premium_percent_a_year": {
+        "type": "number",
+        "minimum": 0
+       },
+       "premium": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Total"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "strategy.growth_share",
+   "title": "Boston Consulting Group matrix",
+   "kind": "calculation",
+   "description": "Places products as star, cash cow, question mark or dog.",
+   "keywords": [
+    "bcg matrix",
+    "boston consulting group",
+    "cash cow",
+    "question mark",
+    "relative market share",
+    "product portfolio",
+    "star product"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Ab1"
+   ],
+   "function": "finance:growth_share_matrix",
+   "framework_sensitive": false,
+   "related": [
+    "strategy.internal"
+   ],
+   "pitfalls": [
+    "The limits are rules of thumb, and links between products are ignored."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "market_share",
+        "largest_rival_share",
+        "market_growth_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "market_share": {
+         "type": "number",
+         "minimum": 0
+        },
+        "largest_rival_share": {
+         "type": "number",
+         "minimum": 0
+        },
+        "market_growth_percent": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "growth_cut_percent": {
+      "type": "number",
+      "description": "Default 10"
+     },
+     "share_cut": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default 1"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "strategy.external",
+   "title": "PESTEL: the wider environment",
+   "kind": "concept",
+   "description": "Political, economic, social, technological, environmental and legal forces.",
+   "keywords": [
+    "pestel",
+    "pest analysis",
+    "external environment",
+    "macro environment",
+    "political factors",
+    "social factors",
+    "legal factors",
+    "economic environment",
+    "inflation effect on business"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Aa1",
+    "CAF-7.Aa3"
+   ],
+   "related": [
+    "strategy.internal",
+    "strategy.five_forces"
+   ],
+   "content": [
+    "Political: stability, taxes, trade rules, subsidies. Legal: employment, competition, safety, data and consumer law.",
+    "Economic: growth, interest, inflation, exchange rates, unemployment, the business cycle. Ask how each changes demand, costs and finance.",
+    "Social: population, education, tastes, health. Environmental: climate, waste, energy.",
+    "Good answers name the few factors that matter most to this business, their effect, and a response, not a long list.",
+    "Turn the results into opportunities and threats for SWOT."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "strategy.disruption",
+   "title": "Technological disruption",
+   "kind": "concept",
+   "description": "How new technology threatens and helps businesses.",
+   "keywords": [
+    "technological disruption",
+    "disruptive technology",
+    "digital transformation",
+    "disruptive innovation",
+    "automation effect",
+    "platform business"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Aa2"
+   ],
+   "related": [
+    "strategy.external"
+   ],
+   "content": [
+    "Disruption starts with simpler or cheaper offers that established firms ignore, then improves until it takes their main customers.",
+    "Threats: new rivals, lower prices, skills and systems that go out of date. Opportunities: new products, reach, data, lower costs.",
+    "Responses: buy or partner, build a separate unit, change the business model, train staff, drop old products in time.",
+    "Judge a technology by customer value, cost, readiness, risk and fit with strategy."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "strategy.five_forces",
+   "title": "Porter's five forces",
+   "kind": "concept",
+   "description": "How competition shapes profit in an industry.",
+   "keywords": [
+    "five forces",
+    "porter",
+    "competitive environment",
+    "bargaining power of suppliers",
+    "threat of new entrants",
+    "substitutes",
+    "rivalry",
+    "barriers to entry",
+    "competitive advantage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Aa4"
+   ],
+   "related": [
+    "strategy.external"
+   ],
+   "content": [
+    "New entrants: weaker if there are barriers such as scale, brands, patents, capital, licences or switching costs.",
+    "Suppliers' power: strong if they are few, their input is special, or they could enter your business.",
+    "Buyers' power: strong if they buy a lot, products are alike and switching is cheap.",
+    "Substitutes: other ways to meet the same need. They cap prices.",
+    "Rivalry: high with many equal rivals, slow growth, high fixed costs and hard exit.",
+    "Strong forces mean low industry profit. Ways to compete: lowest cost, difference, or focus on a niche."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "strategy.internal",
+   "title": "SWOT, resources and product life cycle",
+   "kind": "concept",
+   "description": "Looking inside an organisation.",
+   "keywords": [
+    "swot",
+    "strengths and weaknesses",
+    "internal analysis",
+    "product life cycle",
+    "core competence",
+    "resources and capabilities",
+    "maturity stage",
+    "decline stage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Ab1"
+   ],
+   "related": [
+    "strategy.growth_share",
+    "strategy.value_chain"
+   ],
+   "content": [
+    "SWOT: strengths and weaknesses are inside, opportunities and threats outside. Match strengths to opportunities and turn weaknesses round (TOWS).",
+    "Check resources: people, money, materials, machines, methods, information. A lasting advantage needs resources that are valuable, rare, hard to copy and well organised.",
+    "Product life cycle: introduction (losses, few buyers), growth (rising profit), maturity (highest cash, price competition), decline (cut costs, sell or stop).",
+    "The BCG matrix sets market growth against relative market share. Use cash cows to feed stars and good question marks."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "strategy.value_chain",
+   "title": "Business model and value chain",
+   "kind": "concept",
+   "description": "How an organisation creates value and earns money.",
+   "keywords": [
+    "value chain",
+    "business model",
+    "business model canvas",
+    "primary activities",
+    "support activities",
+    "value proposition",
+    "revenue model",
+    "value system"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Ab2"
+   ],
+   "related": [
+    "strategy.internal"
+   ],
+   "content": [
+    "Business model: who the customers are, what value they get, how it reaches them, how money is earned, and the key resources, activities, partners and costs.",
+    "Value chain primary activities: inbound logistics, operations, outbound logistics, marketing and sales, service. Support: buying, technology, people, infrastructure.",
+    "For each activity ask: does it add value or cost, can it be done better or cheaper, should it be bought in?",
+    "Links matter: better buying may cut service costs. Suppliers' and customers' chains together form the value system."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ethics.decision_models",
+   "title": "Ethical decision models",
+   "kind": "concept",
+   "description": "Tucker's five questions and the American Accounting Association's seven steps.",
+   "keywords": [
+    "tucker",
+    "tucker 5 question",
+    "american accounting association model",
+    "aaa model",
+    "ethical decision making",
+    "seven step model",
+    "ethical dilemma steps",
+    "stakeholders affected"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Tucker's five-question model; American Accounting Association model"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.Ac1",
+    "CFAP-2.D6",
+    "CFAP-6.D1"
+   ],
+   "related": [
+    "ethics.code",
+    "business.ethics"
+   ],
+   "content": [
+    "Tucker: is the decision profitable, legal, fair, right, and sustainable? A clear 'no' to any one needs a change of plan. Order and weight depend on the case.",
+    "AAA seven steps: 1 the facts, 2 the ethical issues, 3 the principles, rules and values that apply, 4 the possible actions, 5 which actions fit step 3, 6 the results of each, 7 the decision.",
+    "Use Tucker to test one proposal and AAA to choose between several.",
+    "Apply each question to facts in the case and name who gains and who is harmed.",
+    "For accountants, also test against the code of ethics."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.management",
+   "title": "Risk management process (ISO 31000)",
+   "kind": "concept",
+   "description": "Principles, framework and steps for managing risk.",
+   "keywords": [
+    "iso 31000",
+    "risk management process",
+    "risk appetite",
+    "risk register",
+    "risk assessment steps",
+    "avoid reduce transfer accept",
+    "erm",
+    "likelihood and impact",
+    "risk treatment"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISO 31000:2018"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B4",
+    "CFAP-4.C2"
+   ],
+   "related": [
+    "risk.hedging_tools"
+   ],
+   "content": [
+    "Risk is the effect of uncertainty on objectives. Managing it must create and protect value.",
+    "ISO 31000 has principles (part of all work, structured, tailored, inclusive, responsive, best information, people, constant improvement), a framework led from the top, and a process.",
+    "Process: set scope and criteria, identify, analyse (likelihood and effect), evaluate, treat, with communication, review and records all the way.",
+    "Treatments: avoid, reduce, share or transfer (insurance, contracts, hedging), or accept within the risk appetite.",
+    "Kinds: strategic, operational, financial (market, credit, liquidity), compliance, reputation.",
+    "COSO ERM is a common alternative in the US."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.hedging_tools",
+   "title": "Hedging tools compared",
+   "kind": "concept",
+   "description": "Forwards, futures, options, swaps and natural hedges.",
+   "keywords": [
+    "forward versus futures",
+    "difference between forward and futures",
+    "compare forward and futures contract",
+    "hedging instruments",
+    "options versus forwards",
+    "natural hedge",
+    "basis risk",
+    "commodity hedge",
+    "translation risk",
+    "economic risk",
+    "swap",
+    "netting"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.B4"
+   ],
+   "related": [
+    "hedging.currency",
+    "hedging.interest_rate"
+   ],
+   "content": [
+    "First try methods without a market: invoice in own currency, match income with costs, net amounts, pay early or late.",
+    "Forward or FRA: exact amount and date, no cost at the start, but binding and no gain from good moves.",
+    "Futures: traded, standard size and dates, daily margin. Basis risk and rounding leave a small open amount.",
+    "Options: protect from bad moves and keep the good ones, for a premium. Best when the deal itself is not certain.",
+    "Swaps suit long-term interest or currency needs.",
+    "Commodity users buy futures against price rises. Producers sell futures against falls.",
+    "Transaction risk: a known payment. Economic risk: long-term competitiveness. Translation risk: figures of foreign subsidiaries."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "budget.planning",
+   "title": "Budgeting systems and targets",
+   "kind": "concept",
+   "description": "Purposes, types and problems of budgets, and setting measures.",
+   "keywords": [
+    "budgeting",
+    "zero-based budgeting",
+    "incremental budget",
+    "rolling budget",
+    "top-down",
+    "participative budgeting",
+    "principal budget factor",
+    "budgetary slack",
+    "kpi",
+    "balanced scorecard",
+    "key performance indicators"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C1"
+   ],
+   "related": [
+    "budget.cash",
+    "budget.flexible",
+    "stats.regression"
+   ],
+   "content": [
+    "Budgets plan, coordinate, allow spending, set targets, motivate and control.",
+    "Start with the principal budget factor, the thing that limits output, usually sales.",
+    "Incremental: last year plus changes, quick but keeps waste. Zero-based: each cost must be justified. Rolling: always looks 12 months ahead. Activity-based: from cost drivers. Flexible: changes with output.",
+    "Taking part motivates managers but may lead to slack. Targets should be hard but possible, and cover only what the manager controls.",
+    "Good measures are specific, measurable, achievable, relevant and time-bound. Mix money with other measures, as the balanced scorecard does: finance, customers, processes, learning.",
+    "Forecast with past trends, regression and seasonal patterns, then adjust for what is known about the future."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "working_capital.management",
+   "title": "Managing working capital",
+   "kind": "concept",
+   "description": "Policies for stock, receivables, payables and cash.",
+   "keywords": [
+    "working capital management",
+    "overtrading",
+    "signs of overtrading",
+    "aggressive working capital policy",
+    "conservative policy",
+    "credit control",
+    "manage creditors",
+    "liquidity problems",
+    "supplier credit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard corporate finance"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.C2",
+    "CFAP-4.C1d"
+   ],
+   "related": [
+    "working_capital.need",
+    "working_capital.credit_policy"
+   ],
+   "content": [
+    "Goal: enough cash to pay bills, without tying up more than needed. Profit and liquidity pull in opposite ways.",
+    "Receivables: check credit, set limits, bill at once, follow up, offer discounts, insure or sell the debts.",
+    "Payables: use the credit agreed, but weigh lost discounts, supplier trust and supply risk. Late payment has a price.",
+    "Stock: order quantity, reorder levels, just-in-time.",
+    "Aggressive policy: less stock and receivables, short-term loans, more risk. Conservative: the opposite.",
+    "Overtrading: sales grow faster than finance. Signs: rising payables and overdraft, falling liquidity ratios."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.pillars",
+   "title": "Sustainability: pillars, stakeholders and measures",
+   "kind": "concept",
+   "description": "Environmental, social and economic sides and how they connect.",
+   "keywords": [
+    "three pillars of sustainability",
+    "triple bottom line",
+    "people planet profit",
+    "sustainable development",
+    "stakeholders in sustainability",
+    "brundtland",
+    "carbon footprint",
+    "circular economy",
+    "sustainability measures"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard strategy and management models"
+    }
+   ],
+   "syllabus": [
+    "CAF-7.D1",
+    "CAF-7.D2",
+    "CAF-7.D3",
+    "CFAP-3.A1"
+   ],
+   "related": [
+    "sustainability.esg"
+   ],
+   "content": [
+    "Sustainable development meets today's needs without harming future generations' ability to meet theirs (Brundtland, 1987).",
+    "Three pillars: environmental, social and economic. They depend on each other: without a healthy environment and society there is no lasting business. This is also called people, planet, profit.",
+    "Stakeholders: owners, staff, customers, suppliers, communities, government, lenders, future generations. Map them by interest and power.",
+    "Measures: emissions, energy, water and waste for each unit of output, injuries, pay gaps, staff turnover, local buying, board diversity, fines.",
+    "ESG turns these into scores for investors. Ratings differ widely between agencies because their methods differ."
+   ],
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,1680 @@
+{
+ "about": "Finance beyond the ICAP syllabus. Several problems are published examples (Excel's PRICE, XIRR and XNPV help pages, Hull's Merton and caplet examples, the Kalotay-Williams-Fabozzi callable bond). tests/test_independent_finance.py works the rules out again by other methods.",
+ "cases": [
+  {
+   "id": "FIN-001",
+   "outcome": "FIN.A",
+   "rule": "interest.day_count",
+   "problem": "Day count and interest between two dates",
+   "inputs": {
+    "start": "2025-01-31",
+    "end": "2025-07-31",
+    "basis": "30/360",
+    "amount": 1000,
+    "rate_percent": 6
+   },
+   "expected": {
+    "days": 180,
+    "years": 0.5,
+    "all.0.basis": "30/360",
+    "all.0.days": 180,
+    "all.0.years": 0.5,
+    "all.1.basis": "30E/360",
+    "all.1.days": 180,
+    "all.1.years": 0.5
+   }
+  },
+  {
+   "id": "FIN-002",
+   "outcome": "FIN.A",
+   "rule": "interest.money_market",
+   "problem": "Treasury bill and money market yields",
+   "inputs": {
+    "face": 10000,
+    "days": 150,
+    "price": 9800
+   },
+   "expected": {
+    "price": 9800,
+    "discount": 200,
+    "discount_yield_percent": 4.8,
+    "holding_period_yield_percent": 2.040816,
+    "money_market_yield_percent": 4.897959,
+    "bond_equivalent_yield_percent": 4.965986,
+    "effective_yearly_yield_percent": 5.038832
+   }
+  },
+  {
+   "id": "FIN-003",
+   "outcome": "FIN.A",
+   "rule": "rates.forward_agreement",
+   "problem": "Forward rate agreement: fair rate, value and settlement",
+   "inputs": {
+    "notional": 1000000,
+    "contract_rate_percent": 5.5,
+    "days": 90,
+    "start_days": 30,
+    "settlement_rate_percent": 6,
+    "spot_rates_percent": {
+     "to_start": 4,
+     "to_end": 5
+    }
+   },
+   "expected": {
+    "fair_rate_percent": 5.315615,
+    "value_to_payer_now": -453.406677,
+    "paid_to_buyer": 1231.527094
+   }
+  },
+  {
+   "id": "FIN-004",
+   "outcome": "FIN.A",
+   "rule": "tvm.solve",
+   "problem": "Time value of money: solve for any one part",
+   "inputs": {
+    "find": "payment",
+    "periods": 360,
+    "rate_percent": 0.5,
+    "present_value": 100000
+   },
+   "expected": {
+    "payment": -599.550525
+   }
+  },
+  {
+   "id": "FIN-005",
+   "outcome": "FIN.A",
+   "rule": "tvm.solve",
+   "problem": "Time value of money: solve for any one part",
+   "inputs": {
+    "find": "rate",
+    "periods": 60,
+    "present_value": 20000,
+    "payment": -400
+   },
+   "expected": {
+    "rate_percent": 0.618341
+   }
+  },
+  {
+   "id": "FIN-006",
+   "outcome": "FIN.A",
+   "rule": "tvm.solve",
+   "problem": "Time value of money: solve for any one part",
+   "inputs": {
+    "find": "periods",
+    "rate_percent": 1,
+    "present_value": -0.0,
+    "payment": -100,
+    "future_value": 10000
+   },
+   "expected": {
+    "periods": 69.660717
+   }
+  },
+  {
+   "id": "FIN-007",
+   "outcome": "FIN.A",
+   "rule": "loan.apr",
+   "problem": "Annual percentage rate of a loan with fees",
+   "inputs": {
+    "amount": 100000,
+    "rate_percent": 6,
+    "months": 360,
+    "finance_charges": 3000
+   },
+   "expected": {
+    "payment": 599.550525,
+    "amount_financed": 97000,
+    "apr_percent": 6.286504,
+    "effective_yearly_rate_percent": 6.470839,
+    "total_finance_charge": 118838.189055,
+    "total_of_payments": 215838.189055
+   }
+  },
+  {
+   "id": "FIN-008",
+   "outcome": "FIN.A",
+   "rule": "loan.refinance",
+   "problem": "Refinance a loan: saving and break-even",
+   "inputs": {
+    "balance": 200000,
+    "rate_percent": 7,
+    "months_left": 300,
+    "new_rate_percent": 5.5,
+    "new_months": 300,
+    "costs": 4000
+   },
+   "expected": {
+    "old_payment": 1413.558395,
+    "new_payment": 1228.174985,
+    "monthly_saving": 185.38341,
+    "total_saving": 51615.022996,
+    "worth_it": true,
+    "months_to_break_even": 22
+   }
+  },
+  {
+   "id": "FIN-009",
+   "outcome": "FIN.A",
+   "rule": "loan.early_payoff",
+   "problem": "Effect of extra loan payments",
+   "inputs": {
+    "balance": 200000,
+    "rate_percent": 6,
+    "months_left": 360,
+    "extra_each_month": 200
+   },
+   "expected": {
+    "payment": 1199.10105,
+    "months_before": 360,
+    "months_after": 252,
+    "months_saved": 108,
+    "interest_before": 231676.37811,
+    "interest_after": 151875.871646,
+    "interest_saved": 79800.506464
+   }
+  },
+  {
+   "id": "FIN-010",
+   "outcome": "FIN.A",
+   "rule": "loan.affordability",
+   "problem": "Highest loan a household can carry",
+   "inputs": {
+    "monthly_income": 8000,
+    "rate_percent": 6,
+    "months": 360,
+    "monthly_debts": 800,
+    "tax_and_insurance": 400
+   },
+   "expected": {
+    "highest_payment": 1680,
+    "highest_loan": 280209.912179,
+    "highest_price": 280209.912179,
+    "limited_by": "all debts"
+   }
+  },
+  {
+   "id": "FIN-011",
+   "outcome": "FIN.A",
+   "rule": "personal.debt_payoff",
+   "problem": "Pay off several debts: dearest first or smallest first",
+   "inputs": {
+    "debts": [
+     {
+      "name": "A",
+      "balance": 5000,
+      "rate_percent": 22,
+      "minimum_payment": 100
+     },
+     {
+      "name": "B",
+      "balance": 1000,
+      "rate_percent": 10,
+      "minimum_payment": 30
+     }
+    ],
+    "monthly_budget": 400
+   },
+   "expected": {
+    "highest_rate_first.months": 18,
+    "highest_rate_first.interest": 914.675452,
+    "highest_rate_first.order.0.name": "A",
+    "highest_rate_first.order.0.month": 16,
+    "highest_rate_first.order.1.name": "B",
+    "highest_rate_first.order.1.month": 18,
+    "smallest_balance_first.months": 18,
+    "smallest_balance_first.interest": 1051.203291
+   }
+  },
+  {
+   "id": "FIN-012",
+   "outcome": "FIN.A",
+   "rule": "personal.retirement",
+   "problem": "Retirement savings plan",
+   "inputs": {
+    "years_to_retirement": 30,
+    "years_in_retirement": 25,
+    "yearly_spending_today": 40000,
+    "return_before_percent": 7,
+    "return_after_percent": 5,
+    "inflation_percent": 3,
+    "yearly_saving": 20000
+   },
+   "expected": {
+    "first_year_spending": 97090.498848,
+    "pot_needed": 1945628.802378,
+    "savings_will_grow_to": 0,
+    "first_yearly_saving_needed": 20597.211585,
+    "pot_with_this_saving": 1889215.726475,
+    "surplus": -56413.075903,
+    "money_lasts_years": 24
+   }
+  },
+  {
+   "id": "FIN-013",
+   "outcome": "FIN.A",
+   "rule": "appraisal.lease_or_buy",
+   "problem": "Lease or buy an asset",
+   "inputs": {
+    "price": 10000,
+    "lease_payments": [
+     2500,
+     2500,
+     2500,
+     2500,
+     2500
+    ],
+    "borrowing_rate_percent": 7.575757,
+    "tax_rate_percent": 34,
+    "tax_depreciation": [
+     2000,
+     2000,
+     2000,
+     2000,
+     2000
+    ]
+   },
+   "expected": {
+    "cost_of_leasing": 7143.636582,
+    "cost_of_buying": 7055.955833,
+    "advantage_of_leasing": -87.680749,
+    "cheaper": "buy",
+    "discount_rate_percent": 5
+   }
+  },
+  {
+   "id": "FIN-014",
+   "outcome": "FIN.B",
+   "rule": "bonds.on_date",
+   "problem": "Bond price and accrued interest on a date",
+   "inputs": {
+    "settlement": "2008-02-15",
+    "maturity": "2017-11-15",
+    "coupon_percent": 5.75,
+    "yield_percent": 6.5
+   },
+   "expected": {
+    "clean_price": 94.634362,
+    "accrued_interest": 1.4375,
+    "dirty_price": 96.071862,
+    "yield_percent": 6.5,
+    "coupons_left": 20,
+    "previous_coupon": "2007-11-15",
+    "next_coupon": "2008-05-15",
+    "days_accrued": 90
+   }
+  },
+  {
+   "id": "FIN-015",
+   "outcome": "FIN.B",
+   "rule": "bonds.spread",
+   "problem": "Yield spread and zero-volatility spread",
+   "inputs": {
+    "price": 95,
+    "coupon_percent": 5,
+    "years": 3,
+    "spot_rates_percent": [
+     3,
+     4,
+     5
+    ],
+    "benchmark_yield_percent": 4.9
+   },
+   "expected": {
+    "z_spread_points": 196.967614,
+    "yield_percent": 6.901842,
+    "value_without_spread": 100.180098,
+    "yield_spread_points": 200.184245
+   }
+  },
+  {
+   "id": "FIN-016",
+   "outcome": "FIN.B",
+   "rule": "bonds.convertible_analysis",
+   "problem": "Convertible bond: conversion value and premium",
+   "inputs": {
+    "price": 1065,
+    "share_price": 30,
+    "conversion_ratio": 25,
+    "straight_value": 980,
+    "coupon_percent": 8,
+    "dividend_per_share": 1
+   },
+   "expected": {
+    "conversion_ratio": 25,
+    "conversion_value": 750,
+    "market_conversion_price": 42.6,
+    "premium_per_share": 12.6,
+    "premium_percent": 42,
+    "minimum_value": 980,
+    "downside_risk_percent": 8.673469,
+    "extra_income_per_share": 2.2
+   }
+  },
+  {
+   "id": "FIN-017",
+   "outcome": "FIN.B",
+   "rule": "bonds.rate_risk",
+   "problem": "Duration and convexity of a portfolio, and effective duration",
+   "inputs": {
+    "price_now": 100,
+    "price_if_down": 102.5,
+    "price_if_up": 97.6,
+    "change_percent": 0.5,
+    "yield_change_percent": 1
+   },
+   "expected": {
+    "value": 100,
+    "duration": 4.9,
+    "convexity": 40,
+    "value_of_one_basis_point": 0.049,
+    "price_change_percent": -4.7,
+    "price_change": -4.7
+   }
+  },
+  {
+   "id": "FIN-018",
+   "outcome": "FIN.B",
+   "rule": "bonds.embedded_option",
+   "problem": "Callable or putable bond and option-adjusted spread",
+   "inputs": {
+    "par_rates_percent": [
+     3.5,
+     4.2,
+     4.7,
+     5.2
+    ],
+    "volatility_percent": 10,
+    "coupon_percent": 6.5,
+    "kind": "callable",
+    "market_price": 102.218
+   },
+   "expected": {
+    "straight_value": 104.643098,
+    "value": 102.898551,
+    "option_value": 1.744547,
+    "rate_tree_percent.0.0": 3.5,
+    "rate_tree_percent.1.0": 4.444803,
+    "rate_tree_percent.1.1": 5.428895,
+    "rate_tree_percent.2.0": 4.695766,
+    "rate_tree_percent.2.1": 5.735421
+   }
+  },
+  {
+   "id": "FIN-019",
+   "outcome": "FIN.B",
+   "rule": "bonds.inflation_linked",
+   "problem": "Inflation-linked bond",
+   "inputs": {
+    "principal": 1000,
+    "real_coupon_percent": 2,
+    "index_at_issue": 100,
+    "index_levels": [
+     101,
+     103
+    ]
+   },
+   "expected": {
+    "periods.0.period": 1,
+    "periods.0.adjusted_principal": 1010,
+    "periods.0.coupon": 10.1,
+    "periods.1.period": 2,
+    "periods.1.adjusted_principal": 1030,
+    "periods.1.coupon": 10.3,
+    "coupons": 20.4,
+    "repaid_at_end": 1030
+   }
+  },
+  {
+   "id": "FIN-020",
+   "outcome": "FIN.B",
+   "rule": "mortgage_pool.cash_flows",
+   "problem": "Mortgage-backed security: prepayment and average life",
+   "inputs": {
+    "balance": 100000000,
+    "mortgage_rate_percent": 6,
+    "months_left": 357,
+    "pass_through_rate_percent": 5.5,
+    "prepayment": {
+     "kind": "psa",
+     "percent": 165
+    },
+    "age_months": 3
+   },
+   "expected": {
+    "average_life_years": 8.474022,
+    "interest_to_investors": 46607120.648985,
+    "prepaid": 77783160.425539,
+    "first_months.0.month": 1,
+    "first_months.0.interest_to_investors": 458333.333333,
+    "first_months.0.scheduled_principal": 101355.477515,
+    "first_months.0.prepaid": 110558.995677,
+    "first_months.0.balance": 99788085.526808
+   }
+  },
+  {
+   "id": "FIN-021",
+   "outcome": "FIN.C",
+   "rule": "credit.default_swap",
+   "problem": "Credit default swap: spread and value",
+   "inputs": {
+    "notional": 1,
+    "years": 5,
+    "risk_free_percent": 5,
+    "recovery_percent": 40,
+    "hazard_percent": 2,
+    "payments_per_year": 1
+   },
+   "expected": {
+    "fair_spread_points": 123.002576,
+    "default_intensity_percent": 2,
+    "chance_of_default_percent": 9.516258,
+    "protection_leg": 0.050615,
+    "value_of_one_basis_point": 0.000411
+   }
+  },
+  {
+   "id": "FIN-022",
+   "outcome": "FIN.C",
+   "rule": "credit.structural_model",
+   "problem": "Merton model: default risk from share price",
+   "inputs": {
+    "equity_value": 3,
+    "equity_volatility_percent": 80,
+    "debt": 10,
+    "years": 1,
+    "risk_free_percent": 5
+   },
+   "expected": {
+    "asset_value": 12.395387,
+    "asset_volatility_percent": 21.230471,
+    "distance_to_default": 1.140826,
+    "chance_of_default_percent": 12.697124,
+    "debt_value": 9.395387,
+    "credit_spread_points": 123.662488
+   }
+  },
+  {
+   "id": "FIN-023",
+   "outcome": "FIN.C",
+   "rule": "credit.counterparty",
+   "problem": "Counterparty risk adjustment (CVA and DVA)",
+   "inputs": {
+    "periods": [
+     {
+      "expected_exposure": 100,
+      "default_percent": 2,
+      "discount_factor": 0.95
+     }
+    ],
+    "recovery_percent": 40
+   },
+   "expected": {
+    "credit_adjustment": 1.14
+   }
+  },
+  {
+   "id": "FIN-024",
+   "outcome": "FIN.D",
+   "rule": "risk.volatility",
+   "problem": "Volatility from returns: sample, EWMA and GARCH",
+   "inputs": {
+    "returns_percent": [
+     1,
+     -2,
+     1.5
+    ],
+    "method": "garch",
+    "omega": 2e-06,
+    "alpha": 0.13,
+    "beta": 0.86,
+    "horizon": 10
+   },
+   "expected": {
+    "variance": 0.000216,
+    "volatility_percent": 1.469678,
+    "yearly_volatility_percent": 23.330407,
+    "volatility_over_horizon_percent": 4.639981,
+    "long_run_volatility_percent": 1.414214
+   }
+  },
+  {
+   "id": "FIN-025",
+   "outcome": "FIN.D",
+   "rule": "risk.model_test",
+   "problem": "Backtest of a value-at-risk model",
+   "inputs": {
+    "observations": 250,
+    "exceptions": 6,
+    "confidence_percent": 99
+   },
+   "expected": {
+    "expected_exceptions": 2.5,
+    "statistic": 3.555355,
+    "p_value": 0.059354,
+    "model_rejected_at_5_percent": false,
+    "basel_zone": "yellow",
+    "increase_in_multiplier": 0.5
+   }
+  },
+  {
+   "id": "FIN-026",
+   "outcome": "FIN.D",
+   "rule": "risk.position_size",
+   "problem": "Kelly criterion: how much to stake",
+   "inputs": {
+    "win_percent": 60,
+    "gain_per_unit": 1,
+    "capital": 1000
+   },
+   "expected": {
+    "expected_gain_per_unit": 0.2,
+    "kelly_percent": 20,
+    "stake_percent": 20,
+    "stake": 200
+   }
+  },
+  {
+   "id": "FIN-027",
+   "outcome": "FIN.D",
+   "rule": "risk.adjusted_return",
+   "problem": "Risk-adjusted return on capital (RAROC)",
+   "inputs": {
+    "revenue": 100,
+    "costs": 30,
+    "expected_loss": 10,
+    "economic_capital": 400,
+    "tax_rate_percent": 25,
+    "hurdle_percent": 10
+   },
+   "expected": {
+    "profit_after_tax": 45,
+    "raroc_percent": 11.25,
+    "economic_profit": 5,
+    "creates_value": true
+   }
+  },
+  {
+   "id": "FIN-028",
+   "outcome": "FIN.E",
+   "rule": "options.exotic",
+   "problem": "Exotic options: digital, gap, barrier, average and exchange",
+   "inputs": {
+    "kind": "down_and_out",
+    "spot": 100,
+    "strike": 100,
+    "years": 1,
+    "risk_free_percent": 5,
+    "volatility_percent": 20,
+    "barrier": 90
+   },
+   "expected": {
+    "price": 8.665472,
+    "same_option_without_barrier": 10.450584
+   }
+  },
+  {
+   "id": "FIN-029",
+   "outcome": "FIN.E",
+   "rule": "options.exotic",
+   "problem": "Exotic options: digital, gap, barrier, average and exchange",
+   "inputs": {
+    "kind": "down_and_in",
+    "spot": 100,
+    "strike": 100,
+    "years": 1,
+    "risk_free_percent": 5,
+    "volatility_percent": 20,
+    "barrier": 90
+   },
+   "expected": {
+    "price": 1.785112,
+    "same_option_without_barrier": 10.450584
+   }
+  },
+  {
+   "id": "FIN-030",
+   "outcome": "FIN.E",
+   "rule": "options.exotic",
+   "problem": "Exotic options: digital, gap, barrier, average and exchange",
+   "inputs": {
+    "kind": "exchange",
+    "spot": 100,
+    "strike": 1,
+    "years": 1,
+    "risk_free_percent": 5,
+    "volatility_percent": 20,
+    "second_spot": 100,
+    "second_volatility_percent": 30,
+    "correlation": 0.5
+   },
+   "expected": {
+    "price": 10.524316,
+    "relative_volatility_percent": 26.457513
+   }
+  },
+  {
+   "id": "FIN-031",
+   "outcome": "FIN.E",
+   "rule": "options.rate_cap",
+   "problem": "Caps, floors and swaptions (Black's model)",
+   "inputs": {
+    "kind": "cap",
+    "notional": 10000,
+    "strike_percent": 8,
+    "volatility_percent": 20,
+    "periods": [
+     {
+      "starts_in_years": 1,
+      "forward_percent": 7,
+      "discount_factor": 0.9169
+     }
+    ]
+   },
+   "expected": {
+    "value": 5.161544,
+    "parts.0": 5.161544
+   }
+  },
+  {
+   "id": "FIN-032",
+   "outcome": "FIN.E",
+   "rule": "options.rate_cap",
+   "problem": "Caps, floors and swaptions (Black's model)",
+   "inputs": {
+    "kind": "payer_swaption",
+    "notional": 100,
+    "strike_percent": 6.2,
+    "volatility_percent": 20,
+    "periods": [
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     },
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     },
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     },
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     },
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     },
+     {
+      "starts_in_years": 5,
+      "forward_percent": 6.0909,
+      "discount_factor": 0.7
+     }
+    ],
+    "payments_per_year": 2
+   },
+   "expected": {
+    "value": 2.170661,
+    "forward_swap_rate_percent": 6.0909,
+    "annuity": 2.1
+   }
+  },
+  {
+   "id": "FIN-033",
+   "outcome": "FIN.F",
+   "rule": "appraisal.dated_cash_flows",
+   "problem": "XNPV and XIRR: cash flows on exact dates",
+   "inputs": {
+    "cash_flows": [
+     {
+      "date": "2008-01-01",
+      "amount": -10000
+     },
+     {
+      "date": "2008-03-01",
+      "amount": 2750
+     },
+     {
+      "date": "2008-10-30",
+      "amount": 4250
+     },
+     {
+      "date": "2009-02-15",
+      "amount": 3250
+     },
+     {
+      "date": "2009-04-01",
+      "amount": 2750
+     }
+    ],
+    "rate_percent": 9
+   },
+   "expected": {
+    "net_present_value": 2086.647602,
+    "irr_percent": 37.336253
+   }
+  },
+  {
+   "id": "FIN-034",
+   "outcome": "FIN.F",
+   "rule": "portfolio.fund_return",
+   "problem": "Money-weighted, time-weighted and Modified Dietz return",
+   "inputs": {
+    "start_date": "2024-01-01",
+    "start_value": 100,
+    "end_date": "2024-12-31",
+    "end_value": 250,
+    "flows": [
+     {
+      "date": "2024-07-01",
+      "amount": 100,
+      "value_before": 120
+     }
+    ]
+   },
+   "expected": {
+    "gain": 50,
+    "modified_dietz_percent": 33.30292,
+    "money_weighted_yearly_percent": 34.136209,
+    "time_weighted_percent": 36.363636,
+    "time_weighted_yearly_percent": 36.363636
+   }
+  },
+  {
+   "id": "FIN-035",
+   "outcome": "FIN.F",
+   "rule": "portfolio.attribution",
+   "problem": "Performance attribution (Brinson)",
+   "inputs": {
+    "sectors": [
+     {
+      "name": "a",
+      "portfolio_weight_percent": 60,
+      "benchmark_weight_percent": 50,
+      "portfolio_return_percent": 10,
+      "benchmark_return_percent": 8
+     },
+     {
+      "name": "b",
+      "portfolio_weight_percent": 40,
+      "benchmark_weight_percent": 50,
+      "portfolio_return_percent": 3,
+      "benchmark_return_percent": 4
+     }
+    ]
+   },
+   "expected": {
+    "portfolio_return_percent": 7.2,
+    "benchmark_return_percent": 6,
+    "excess_percent": 1.2,
+    "allocation": 0.4,
+    "selection": 0.5,
+    "interaction": 0.3,
+    "sectors.0.name": "a",
+    "sectors.0.allocation": 0.2
+   }
+  },
+  {
+   "id": "FIN-036",
+   "outcome": "FIN.F",
+   "rule": "portfolio.downside",
+   "problem": "Drawdown, Sortino, Omega, Calmar and capture ratios",
+   "inputs": {
+    "returns_percent": [
+     5,
+     -3,
+     2,
+     -6,
+     4
+    ],
+    "benchmark_returns_percent": [
+     4,
+     -2,
+     1,
+     -5,
+     3
+    ]
+   },
+   "expected": {
+    "yearly_return_percent": 3.784801,
+    "total_return_percent": 1.559931,
+    "largest_drawdown_percent": 6.9964,
+    "longest_time_below_peak": 4,
+    "downside_deviation_percent": 3,
+    "sortino_ratio": 0.133333,
+    "sortino_ratio_yearly": 0.46188,
+    "omega_ratio": 1.222222
+   }
+  },
+  {
+   "id": "FIN-037",
+   "outcome": "FIN.F",
+   "rule": "portfolio.rebalance",
+   "problem": "Rebalance a portfolio to its targets",
+   "inputs": {
+    "holdings": [
+     {
+      "name": "s",
+      "value": 70,
+      "target_percent": 60
+     },
+     {
+      "name": "b",
+      "value": 30,
+      "target_percent": 40
+     }
+    ],
+    "cost_percent": 1
+   },
+   "expected": {
+    "rebalance": true,
+    "trades.0.name": "s",
+    "trades.0.weight_now_percent": 70,
+    "trades.0.drift_percent": 10,
+    "trades.0.trade": -10.12024,
+    "trades.1.name": "b",
+    "trades.1.weight_now_percent": 30,
+    "trades.1.drift_percent": -10
+   }
+  },
+  {
+   "id": "FIN-038",
+   "outcome": "FIN.G",
+   "rule": "property.rental",
+   "problem": "Rental property: income, cap rate and debt cover",
+   "inputs": {
+    "price": 1000000,
+    "gross_rent": 120000,
+    "vacancy_percent": 5,
+    "operating_costs": 40000,
+    "loan": 700000,
+    "rate_percent": 6,
+    "loan_months": 360,
+    "required_cover": 1.25
+   },
+   "expected": {
+    "effective_income": 114000,
+    "net_operating_income": 74000,
+    "cap_rate_percent": 7.4,
+    "gross_rent_multiplier": 8.333333,
+    "expense_ratio_percent": 35.087719,
+    "debt_service": 50362.244113,
+    "debt_service_cover": 1.469355,
+    "loan_to_value_percent": 70
+   }
+  },
+  {
+   "id": "FIN-039",
+   "outcome": "FIN.G",
+   "rule": "project_finance.debt_size",
+   "problem": "Project finance: debt size and cover ratios",
+   "inputs": {
+    "cash_flows_available": [
+     100,
+     110,
+     120
+    ],
+    "rate_percent": 6,
+    "cover_required": 1.3,
+    "tail_cash_flows": [
+     100
+    ]
+   },
+   "expected": {
+    "debt": 225.37965,
+    "schedule.0.year": 1,
+    "schedule.0.debt_service": 76.923077,
+    "schedule.0.interest": 13.522779,
+    "schedule.0.principal": 63.400298,
+    "schedule.0.balance": 161.979352,
+    "schedule.1.year": 2,
+    "schedule.1.debt_service": 84.615385
+   }
+  },
+  {
+   "id": "FIN-040",
+   "outcome": "FIN.H",
+   "rule": "venture.funding_round",
+   "problem": "Funding round: price, safes, notes and option pool",
+   "inputs": {
+    "holders": [
+     {
+      "name": "F",
+      "shares": 9000000
+     },
+     {
+      "name": "Pool",
+      "shares": 1000000,
+      "option_pool": true
+     }
+    ],
+    "investment": 5000000,
+    "pre_money": 15000000,
+    "option_pool_percent": 10,
+    "notes": [
+     {
+      "name": "S",
+      "amount": 1000000,
+      "cap": 10000000,
+      "cap_type": "post_money"
+     }
+    ]
+   },
+   "expected": {
+    "price_per_share": 1.285714,
+    "post_money": 20000000,
+    "total_shares": 15555555.555556,
+    "holders.0.name": "F",
+    "holders.0.shares": 9000000,
+    "holders.0.percent": 57.857143,
+    "holders.1.name": "Pool",
+    "holders.1.shares": 1000000
+   }
+  },
+  {
+   "id": "FIN-041",
+   "outcome": "FIN.H",
+   "rule": "venture.exit_waterfall",
+   "problem": "Exit waterfall: liquidation preferences",
+   "inputs": {
+    "proceeds": 20,
+    "classes": [
+     {
+      "name": "A",
+      "invested": 5,
+      "shares": 2,
+      "rank": 2
+     },
+     {
+      "name": "B",
+      "invested": 10,
+      "shares": 2,
+      "rank": 1
+     }
+    ],
+    "common_shares": 6
+   },
+   "expected": {
+    "classes.0.name": "A",
+    "classes.0.gets": 5,
+    "classes.0.converts": false,
+    "classes.0.times_invested": 1,
+    "classes.1.name": "B",
+    "classes.1.gets": 10,
+    "classes.1.converts": false,
+    "classes.1.times_invested": 1
+   }
+  },
+  {
+   "id": "FIN-042",
+   "outcome": "FIN.H",
+   "rule": "venture.target_price",
+   "problem": "Venture capital method",
+   "inputs": {
+    "exit_value": 100,
+    "years": 5,
+    "target_return_percent": 50,
+    "investment": 5
+   },
+   "expected": {
+    "post_money": 13.168724,
+    "pre_money": 8.168724,
+    "stake_now_percent": 37.96875,
+    "stake_at_exit_percent": 37.96875,
+    "multiple_needed": 7.59375
+   }
+  },
+  {
+   "id": "FIN-043",
+   "outcome": "FIN.H",
+   "rule": "business.subscription_metrics",
+   "problem": "Subscription business: churn, lifetime value and runway",
+   "inputs": {
+    "customers_at_start": 1000,
+    "revenue_at_start": 50000,
+    "new_customers": 100,
+    "lost_customers": 20,
+    "new_revenue": 5000,
+    "expansion_revenue": 1000,
+    "lost_revenue": 1000,
+    "gross_margin_percent": 80,
+    "sales_and_marketing": 30000,
+    "cash": 600000,
+    "net_burn": 50000
+   },
+   "expected": {
+    "monthly_revenue_at_end": 55000,
+    "yearly_run_rate": 660000,
+    "customers_at_end": 1080,
+    "customer_churn_percent": 2,
+    "revenue_churn_percent": 2,
+    "net_revenue_retention_percent": 100,
+    "gross_revenue_retention_percent": 98,
+    "revenue_per_customer": 50
+   }
+  },
+  {
+   "id": "FIN-044",
+   "outcome": "FIN.I",
+   "rule": "insurance.claims_reserve",
+   "problem": "Claims reserve: chain ladder and Bornhuetter-Ferguson",
+   "inputs": {
+    "cumulative_claims": [
+     [
+      100,
+      150,
+      165
+     ],
+     [
+      110,
+      165
+     ],
+     [
+      120
+     ]
+    ],
+    "expected_claims": [
+     165,
+     180,
+     200
+    ]
+   },
+   "expected": {
+    "factors.0": 1.5,
+    "factors.1": 1.1,
+    "years.0.year": 1,
+    "years.0.paid_so_far": 165,
+    "years.0.ultimate": 165,
+    "years.0.reserve": 0,
+    "years.0.reserve_with_expected_claims": 0,
+    "years.1.year": 2
+   }
+  },
+  {
+   "id": "FIN-045",
+   "outcome": "FIN.I",
+   "rule": "insurance.underwriting_ratios",
+   "problem": "Loss, expense and combined ratio",
+   "inputs": {
+    "earned_premium": 100,
+    "incurred_losses": 65,
+    "underwriting_expenses": 30
+   },
+   "expected": {
+    "loss_ratio_percent": 65,
+    "expense_ratio_percent": 30,
+    "combined_ratio_percent": 95,
+    "operating_ratio_percent": 95,
+    "underwriting_result": 5
+   }
+  },
+  {
+   "id": "FIN-046",
+   "outcome": "FIN.I",
+   "rule": "insurance.life_premium",
+   "problem": "Life cover and annuities from a mortality table",
+   "inputs": {
+    "yearly_death_percent": [
+     1,
+     2,
+     3
+    ],
+    "interest_percent": 5,
+    "kind": "endowment",
+    "sum_insured": 1000
+   },
+   "expected": {
+    "single_premium": 865.578231,
+    "chance_to_survive_percent": 94.1094,
+    "yearly_premium": 306.631965
+   }
+  },
+  {
+   "id": "FIN-047",
+   "outcome": "FIN.J",
+   "rule": "analysis.financial_strength",
+   "problem": "Piotroski F-score",
+   "inputs": {
+    "this_year": {
+     "net_income": 10,
+     "operating_cash_flow": 12,
+     "total_assets": 100,
+     "long_term_debt": 20,
+     "current_assets": 30,
+     "current_liabilities": 15,
+     "shares": 10,
+     "gross_profit": 40,
+     "revenue": 100
+    },
+    "last_year": {
+     "net_income": 8,
+     "operating_cash_flow": 12,
+     "total_assets": 100,
+     "long_term_debt": 25,
+     "current_assets": 30,
+     "current_liabilities": 15,
+     "shares": 10,
+     "gross_profit": 40,
+     "revenue": 100
+    }
+   },
+   "expected": {
+    "score": 6,
+    "reading": "in between",
+    "tests.profit": true,
+    "tests.cash_from_operations": true,
+    "tests.return_on_assets_rises": true,
+    "tests.cash_above_profit": true,
+    "tests.long_term_debt_falls": true,
+    "tests.current_ratio_rises": false
+   }
+  },
+  {
+   "id": "FIN-048",
+   "outcome": "FIN.J",
+   "rule": "analysis.return_breakdown",
+   "problem": "DuPont analysis and sustainable growth",
+   "inputs": {
+    "net_income": 10,
+    "revenue": 100,
+    "total_assets": 80,
+    "equity": 40,
+    "dividends": 4
+   },
+   "expected": {
+    "return_on_equity_percent": 25,
+    "net_margin_percent": 10,
+    "asset_turnover": 1.25,
+    "equity_multiplier": 2,
+    "retention_percent": 60,
+    "sustainable_growth_percent": 15,
+    "internal_growth_percent": 8.108108
+   }
+  },
+  {
+   "id": "FIN-049",
+   "outcome": "FIN.J",
+   "rule": "analysis.common_size",
+   "problem": "Common-size and trend analysis",
+   "inputs": {
+    "items": [
+     {
+      "name": "Sales",
+      "amount": 200
+     },
+     {
+      "name": "Cost",
+      "amount": 120
+     }
+    ],
+    "base": "Sales",
+    "previous": [
+     {
+      "name": "Sales",
+      "amount": 160
+     },
+     {
+      "name": "Cost",
+      "amount": 100
+     }
+    ]
+   },
+   "expected": {
+    "items.0.name": "Sales",
+    "items.0.percent_of_base": 100,
+    "items.0.change": 40,
+    "items.0.change_percent": 25,
+    "items.0.percent_of_base_before": 100,
+    "items.1.name": "Cost",
+    "items.1.percent_of_base": 60,
+    "items.1.change": 20
+   }
+  },
+  {
+   "id": "FIN-050",
+   "outcome": "FIN.J",
+   "rule": "forecast.smoothing",
+   "problem": "Moving average and exponential smoothing",
+   "inputs": {
+    "values": [
+     10,
+     12,
+     13,
+     12,
+     15
+    ],
+    "method": "trend",
+    "smoothing": 0.5,
+    "trend_smoothing": 0.3,
+    "ahead": 2
+   },
+   "expected": {
+    "forecast.0": 16.355375,
+    "forecast.1": 17.6995,
+    "fitted.0": null,
+    "fitted.1": null,
+    "fitted.2": 14,
+    "mean_absolute_error": 1.4575,
+    "mean_squared_error": 4.074335,
+    "bias": -1.4575
+   }
+  },
+  {
+   "id": "FIN-051",
+   "outcome": "FIN.J",
+   "rule": "forecast.seasonal",
+   "problem": "Seasonal decomposition and forecast",
+   "inputs": {
+    "values": [
+     10,
+     20,
+     30,
+     40,
+     12,
+     22,
+     32,
+     42,
+     14,
+     24,
+     34,
+     44
+    ],
+    "season_length": 4,
+    "model": "additive"
+   },
+   "expected": {
+    "seasonal_index.0": -14.25,
+    "seasonal_index.1": -4.75,
+    "seasonal_index.2": 4.75,
+    "seasonally_adjusted.0": 24.25,
+    "seasonally_adjusted.1": 24.75,
+    "seasonally_adjusted.2": 25.25,
+    "trend_at_start": 24.25,
+    "trend_per_period": 0.5
+   }
+  },
+  {
+   "id": "FIN-052",
+   "outcome": "FIN.A",
+   "rule": "tvm.solve",
+   "problem": "Time value of money: solve for any one part: must not give a number",
+   "inputs": {
+    "find": "periods",
+    "rate_percent": 1,
+    "present_value": 1000,
+    "payment": -5
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "FIN-053",
+   "outcome": "FIN.A",
+   "rule": "loan.early_payoff",
+   "problem": "Effect of extra loan payments: must not give a number",
+   "inputs": {
+    "balance": 1000,
+    "rate_percent": 24,
+    "payment": 20
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-054",
+   "outcome": "FIN.A",
+   "rule": "interest.day_count",
+   "problem": "Day count and interest between two dates: must not give a number",
+   "inputs": {
+    "start": "2025-01-01",
+    "end": "2025-02-01",
+    "amount": 100,
+    "rate_percent": 5
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "FIN-055",
+   "outcome": "FIN.A",
+   "rule": "interest.day_count",
+   "problem": "Day count and interest between two dates: must not give a number",
+   "inputs": {
+    "start": "2025-02-30",
+    "end": "2025-03-01"
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-056",
+   "outcome": "FIN.D",
+   "rule": "risk.volatility",
+   "problem": "Volatility from returns: sample, EWMA and GARCH: must not give a number",
+   "inputs": {
+    "returns_percent": [
+     1
+    ],
+    "method": "garch",
+    "omega": 1e-05,
+    "alpha": 0.5,
+    "beta": 0.6
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-057",
+   "outcome": "FIN.H",
+   "rule": "venture.exit_waterfall",
+   "problem": "Exit waterfall: liquidation preferences: must not give a number",
+   "inputs": {
+    "proceeds": 1,
+    "classes": [
+     {
+      "name": "a",
+      "invested": 1,
+      "shares": 1,
+      "rank": 1
+     },
+     {
+      "name": "a",
+      "invested": 1,
+      "shares": 1,
+      "rank": 1
+     }
+    ],
+    "common_shares": 1
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-058",
+   "outcome": "FIN.E",
+   "rule": "options.exotic",
+   "problem": "Exotic options: digital, gap, barrier, average and exchange: must not give a number",
+   "inputs": {
+    "kind": "down_and_out",
+    "spot": 80,
+    "strike": 100,
+    "years": 1,
+    "risk_free_percent": 5,
+    "volatility_percent": 20,
+    "barrier": 90
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-059",
+   "outcome": "FIN.F",
+   "rule": "portfolio.attribution",
+   "problem": "Performance attribution (Brinson): must not give a number",
+   "inputs": {
+    "sectors": [
+     {
+      "name": "a",
+      "portfolio_weight_percent": 60,
+      "benchmark_weight_percent": 50,
+      "portfolio_return_percent": 10,
+      "benchmark_return_percent": 8
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-060",
+   "outcome": "FIN.I",
+   "rule": "insurance.life_premium",
+   "problem": "Life cover and annuities from a mortality table: must not give a number",
+   "inputs": {
+    "yearly_death_percent": [
+     1,
+     2
+    ],
+    "interest_percent": 5,
+    "kind": "whole_life",
+    "sum_insured": 1
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-061",
+   "outcome": "FIN.I",
+   "rule": "insurance.claims_reserve",
+   "problem": "Claims reserve: chain ladder and Bornhuetter-Ferguson: must not give a number",
+   "inputs": {
+    "cumulative_claims": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-062",
+   "outcome": "FIN.B",
+   "rule": "bonds.on_date",
+   "problem": "Bond price and accrued interest on a date: must not give a number",
+   "inputs": {
+    "settlement": "2025-01-01",
+    "maturity": "2024-01-01",
+    "coupon_percent": 5,
+    "yield_percent": 5
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "FIN-063",
+   "outcome": "FIN.J",
+   "rule": "forecast.seasonal",
+   "problem": "Seasonal decomposition and forecast: must not give a number",
+   "inputs": {
+    "values": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "season_length": 4
+   },
+   "status": "needs_input"
+  }
+ ],
+ "routing": [
+  {
+   "query": "interest under actual/360 day count",
+   "expect": "interest.day_count"
+  },
+  {
+   "query": "treasury bill bank discount yield",
+   "expect": "interest.money_market"
+  },
+  {
+   "query": "settlement of a forward rate agreement",
+   "expect": "rates.forward_agreement"
+  },
+  {
+   "query": "growing annuity solve for payment",
+   "expect": "tvm.solve"
+  },
+  {
+   "query": "annual percentage rate with loan fees",
+   "expect": "loan.apr"
+  },
+  {
+   "query": "break-even months of refinancing a mortgage",
+   "expect": "loan.refinance"
+  },
+  {
+   "query": "extra payments to pay off loan early",
+   "expect": "loan.early_payoff"
+  },
+  {
+   "query": "mortgage affordability debt to income",
+   "expect": "loan.affordability"
+  },
+  {
+   "query": "debt avalanche or snowball",
+   "expect": "personal.debt_payoff"
+  },
+  {
+   "query": "retirement savings needed",
+   "expect": "personal.retirement"
+  },
+  {
+   "query": "lease or buy decision",
+   "expect": "appraisal.lease_or_buy"
+  },
+  {
+   "query": "clean price and accrued interest on settlement date",
+   "expect": "bonds.on_date"
+  },
+  {
+   "query": "z-spread of a bond",
+   "expect": "bonds.spread"
+  },
+  {
+   "query": "conversion premium of a convertible bond",
+   "expect": "bonds.convertible_analysis"
+  },
+  {
+   "query": "effective duration and dv01",
+   "expect": "bonds.rate_risk"
+  },
+  {
+   "query": "callable bond option-adjusted spread",
+   "expect": "bonds.embedded_option"
+  },
+  {
+   "query": "treasury inflation-protected bond",
+   "expect": "bonds.inflation_linked"
+  },
+  {
+   "query": "mortgage-backed security psa prepayment",
+   "expect": "mortgage_pool.cash_flows"
+  },
+  {
+   "query": "credit default swap spread from hazard rate",
+   "expect": "credit.default_swap"
+  },
+  {
+   "query": "merton model distance to default",
+   "expect": "credit.structural_model"
+  },
+  {
+   "query": "credit valuation adjustment cva",
+   "expect": "credit.counterparty"
+  },
+  {
+   "query": "garch volatility forecast",
+   "expect": "risk.volatility"
+  },
+  {
+   "query": "kupiec backtest of var exceptions",
+   "expect": "risk.model_test"
+  },
+  {
+   "query": "kelly criterion position size",
+   "expect": "risk.position_size"
+  },
+  {
+   "query": "raroc of a loan",
+   "expect": "risk.adjusted_return"
+  },
+  {
+   "query": "barrier option knock-out price",
+   "expect": "options.exotic"
+  },
+  {
+   "query": "value a swaption with black 76",
+   "expect": "options.rate_cap"
+  },
+  {
+   "query": "xirr of irregular cash flows",
+   "expect": "appraisal.dated_cash_flows"
+  },
+  {
+   "query": "money-weighted versus time-weighted return",
+   "expect": "portfolio.fund_return"
+  },
+  {
+   "query": "brinson performance attribution",
+   "expect": "portfolio.attribution"
+  },
+  {
+   "query": "sortino ratio and maximum drawdown",
+   "expect": "portfolio.downside"
+  },
+  {
+   "query": "rebalancing to target weights",
+   "expect": "portfolio.rebalance"
+  },
+  {
+   "query": "cap rate and net operating income of rental property",
+   "expect": "property.rental"
+  },
+  {
+   "query": "project finance sculpted debt",
+   "expect": "project_finance.debt_size"
+  },
+  {
+   "query": "cap table with safe note and option pool",
+   "expect": "venture.funding_round"
+  },
+  {
+   "query": "liquidation preference exit waterfall",
+   "expect": "venture.exit_waterfall"
+  },
+  {
+   "query": "venture capital method target return",
+   "expect": "venture.target_price"
+  },
+  {
+   "query": "saas churn and customer lifetime value",
+   "expect": "business.subscription_metrics"
+  },
+  {
+   "query": "chain ladder claims reserve",
+   "expect": "insurance.claims_reserve"
+  },
+  {
+   "query": "combined ratio of an insurer",
+   "expect": "insurance.underwriting_ratios"
+  },
+  {
+   "query": "whole life net single premium from mortality table",
+   "expect": "insurance.life_premium"
+  },
+  {
+   "query": "piotroski f-score",
+   "expect": "analysis.financial_strength"
+  },
+  {
+   "query": "dupont analysis",
+   "expect": "analysis.return_breakdown"
+  },
+  {
+   "query": "common-size income statement",
+   "expect": "analysis.common_size"
+  },
+  {
+   "query": "exponential smoothing forecast",
+   "expect": "forecast.smoothing"
+  },
+  {
+   "query": "seasonal index of quarterly sales",
+   "expect": "forecast.seasonal"
+  }
+ ],
+ "out_of_scope": []
+}

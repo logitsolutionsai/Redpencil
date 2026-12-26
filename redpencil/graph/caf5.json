@@ -1,0 +1,2764 @@
+{
+ "outcomes": {
+  "CAF-5.Aa1": {
+   "text": "Elements of cost",
+   "kind": "calculation"
+  },
+  "CAF-5.Aa2": {
+   "text": "Absorption, marginal and activity-based costing",
+   "kind": "calculation"
+  },
+  "CAF-5.Aa3": {
+   "text": "Over- and under-absorbed overheads",
+   "kind": "calculation"
+  },
+  "CAF-5.Aa4": {
+   "text": "Finished goods inventory in absorption costing",
+   "kind": "calculation"
+  },
+  "CAF-5.Aa5": {
+   "text": "Cost behaviour and drivers",
+   "kind": "calculation"
+  },
+  "CAF-5.Ab1": {
+   "text": "Raw material inventory",
+   "kind": "calculation"
+  },
+  "CAF-5.Ac1": {
+   "text": "Allocation and apportionment of overheads",
+   "kind": "calculation"
+  },
+  "CAF-5.Ac2": {
+   "text": "Predetermined overhead rates",
+   "kind": "calculation"
+  },
+  "CAF-5.Ad1": {
+   "text": "Labour productivity and efficiency",
+   "kind": "calculation"
+  },
+  "CAF-5.Ad2": {
+   "text": "Pay systems and incentive plans",
+   "kind": "calculation"
+  },
+  "CAF-5.Ad3": {
+   "text": "Learning curve",
+   "kind": "calculation"
+  },
+  "CAF-5.Ae1": {
+   "text": "Manufacturing accounts",
+   "kind": "calculation"
+  },
+  "CAF-5.Ba1": {
+   "text": "Process costing flow",
+   "kind": "calculation"
+  },
+  "CAF-5.Ba2": {
+   "text": "Normal and abnormal loss, abnormal gain and rework",
+   "kind": "calculation"
+  },
+  "CAF-5.Ba3": {
+   "text": "Work in process and finished goods in process costing",
+   "kind": "calculation"
+  },
+  "CAF-5.Ba4": {
+   "text": "Joint and by-products",
+   "kind": "calculation"
+  },
+  "CAF-5.Bb1": {
+   "text": "Target costing",
+   "kind": "calculation"
+  },
+  "CAF-5.Bc1": {
+   "text": "Standard rates",
+   "kind": "calculation"
+  },
+  "CAF-5.Bc2": {
+   "text": "Variances",
+   "kind": "calculation"
+  },
+  "CAF-5.Ca1": {
+   "text": "Cost-volume-profit",
+   "kind": "calculation"
+  },
+  "CAF-5.Cb1": {
+   "text": "Special orders",
+   "kind": "calculation"
+  },
+  "CAF-5.Cc1": {
+   "text": "Product mix, make or buy",
+   "kind": "calculation"
+  },
+  "CAF-5.Cd1": {
+   "text": "Further processing",
+   "kind": "calculation"
+  },
+  "CAF-5.Ce1": {
+   "text": "Shut down and discontinuation",
+   "kind": "calculation"
+  },
+  "CAF-5.Cf1": {
+   "text": "Economic order quantity",
+   "kind": "calculation"
+  },
+  "CAF-5.Cg1": {
+   "text": "Safety stock and reorder level",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "costing.overhead_absorption",
+   "title": "Overhead absorption rate and over- or under-absorption",
+   "kind": "calculation",
+   "description": "Predetermined rate, absorbed amount and difference from actual.",
+   "keywords": [
+    "predetermined overhead rate",
+    "overhead absorption rate",
+    "over-absorbed",
+    "under-absorbed",
+    "overapplied",
+    "underapplied",
+    "applied overhead",
+    "factory overhead rate"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Aa3",
+    "CAF-5.Ac2"
+   ],
+   "function": "costing:overhead_absorption",
+   "framework_sensitive": false,
+   "related": [
+    "costing.overhead_allocation",
+    "costing.absorption_marginal"
+   ],
+   "pitfalls": [
+    "The rate uses budgeted figures for both parts."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "budgeted_overhead",
+     "budgeted_activity"
+    ],
+    "properties": {
+     "budgeted_overhead": {
+      "type": "number",
+      "minimum": 0
+     },
+     "budgeted_activity": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Hours, units or cost used as the base"
+     },
+     "actual_activity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "actual_overhead": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cost_of_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "To share the difference"
+     },
+     "closing_inventory": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Work in process and finished goods holding this overhead"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.overhead_allocation",
+   "title": "Sharing overheads between departments",
+   "kind": "calculation",
+   "description": "Apportions overheads, then moves service departments' cost by the direct, step or reciprocal method.",
+   "keywords": [
+    "apportionment",
+    "apportion overheads",
+    "service department",
+    "production department",
+    "repeated distribution",
+    "simultaneous equations",
+    "step method",
+    "direct method allocation",
+    "reciprocal method",
+    "overhead allocation",
+    "primary apportionment"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ac1",
+    "CAF-5.Ac2"
+   ],
+   "function": "costing:overhead_allocation",
+   "framework_sensitive": false,
+   "related": [
+    "costing.overhead_absorption",
+    "costing.activity_based"
+   ],
+   "pitfalls": [
+    "Use the base that causes the cost: area for rent, staff for canteen, machine value for insurance."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "production_departments",
+     "service_departments",
+     "overheads",
+     "service_use",
+     "method"
+    ],
+    "properties": {
+     "production_departments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "service_departments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "overheads": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount",
+        "shares"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "shares": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+         },
+         "minProperties": 1,
+         "description": "Base for each department, such as floor area. For cost that belongs to one department give only that one"
+        }
+       }
+      }
+     },
+     "service_use": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minProperties": 1,
+       "description": "Work done for each other department"
+      },
+      "description": "For each service department"
+     },
+     "method": {
+      "enum": [
+       "direct",
+       "step",
+       "reciprocal"
+      ],
+      "description": "reciprocal covers repeated distribution and simultaneous equations"
+     },
+     "order": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Step method: which service department goes first"
+     },
+     "absorption_base": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Hours or units for each production department, to get rates"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.activity_based",
+   "title": "Activity-based costing",
+   "kind": "calculation",
+   "description": "Overhead cost of products by activities, compared with a single rate.",
+   "keywords": [
+    "activity-based costing",
+    "abc",
+    "cost driver",
+    "cost pool",
+    "set-ups",
+    "number of inspections"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Aa2",
+    "CAF-5.Aa5"
+   ],
+   "function": "costing:activity_based_costing",
+   "framework_sensitive": false,
+   "related": [
+    "costing.overhead_allocation"
+   ],
+   "pitfalls": [
+    "Use totals for all batches, not per batch."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "activities",
+     "products"
+    ],
+    "properties": {
+     "activities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "cost",
+        "drivers"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "drivers": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+         },
+         "minProperties": 1,
+         "description": "Driver count for each product"
+        }
+       }
+      }
+     },
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "units"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "units": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "direct_cost_per_unit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "volume_base": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Total labour or machine hours for each product, to compare with one rate"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.absorption_marginal",
+   "title": "Profit under absorption and marginal costing",
+   "kind": "calculation",
+   "description": "Both profits and their reconciliation through fixed cost in stock.",
+   "keywords": [
+    "absorption costing",
+    "marginal costing",
+    "variable costing",
+    "full costing",
+    "reconcile profits",
+    "fixed overhead in closing inventory",
+    "contribution statement"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Aa2",
+    "CAF-5.Aa4"
+   ],
+   "function": "costing:absorption_and_marginal",
+   "framework_sensitive": false,
+   "related": [
+    "costing.overhead_absorption",
+    "cvp.breakeven"
+   ],
+   "pitfalls": [
+    "If stock rises, absorption profit is higher. If it falls, marginal profit is higher."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "units_produced",
+     "units_sold",
+     "price",
+     "variable_production_cost",
+     "fixed_production_overhead"
+    ],
+    "properties": {
+     "units_produced": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "units_sold": {
+      "type": "number",
+      "minimum": 0
+     },
+     "price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "variable_production_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit"
+     },
+     "fixed_production_overhead": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total. The actual figure equals the budget unless a separate variance is given"
+     },
+     "normal_output": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Units used to set the rate"
+     },
+     "variable_selling_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit"
+     },
+     "other_fixed_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_fixed_cost_per_unit": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.high_low",
+   "title": "Splitting costs with the high-low method",
+   "kind": "calculation",
+   "description": "Fixed and variable parts from the highest and lowest activity.",
+   "keywords": [
+    "high-low method",
+    "high low",
+    "semi-variable cost",
+    "mixed cost",
+    "cost behaviour",
+    "cost estimation",
+    "stepped fixed cost"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Aa5"
+   ],
+   "function": "costing:high_low",
+   "framework_sensitive": false,
+   "related": [
+    "stats.regression"
+   ],
+   "pitfalls": [
+    "Pick the highest and lowest activity, not cost."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "observations"
+    ],
+    "properties": {
+     "observations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "activity",
+        "cost"
+       ],
+       "properties": {
+        "activity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "price_index": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "If prices changed"
+        }
+       }
+      }
+     },
+     "predict": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Activity to estimate cost for"
+     },
+     "fixed_cost_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "above_activity",
+       "extra_cost"
+      ],
+      "properties": {
+       "above_activity": {
+        "type": "number",
+        "minimum": 0
+       },
+       "extra_cost": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.incentive_pay",
+   "title": "Wage incentive plans",
+   "kind": "calculation",
+   "description": "Pay under time, piece, Halsey, Rowan and differential piece-rate plans.",
+   "keywords": [
+    "halsey",
+    "rowan",
+    "piece rate",
+    "differential piece rate",
+    "taylor",
+    "incentive wage",
+    "bonus scheme",
+    "time saved",
+    "premium bonus",
+    "guaranteed wage"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ad2"
+   ],
+   "function": "costing:incentive_pay",
+   "framework_sensitive": false,
+   "related": [
+    "costing.labour_ratios",
+    "costing.pay_systems"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "scheme",
+     "hours_worked",
+     "hourly_rate"
+    ],
+    "properties": {
+     "scheme": {
+      "enum": [
+       "time",
+       "piece",
+       "halsey",
+       "rowan",
+       "differential_piece"
+      ]
+     },
+     "hours_worked": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "hourly_rate": {
+      "type": "number",
+      "minimum": 0
+     },
+     "units_made": {
+      "type": "number",
+      "minimum": 0
+     },
+     "standard_hours_per_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "piece_rate": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit"
+     },
+     "guaranteed_day_wage": {
+      "type": "boolean",
+      "description": "Default true"
+     },
+     "share_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Halsey: worker's share of time saved, default 50"
+     },
+     "rate_bands": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from_efficiency_percent",
+        "percent_of_rate"
+       ],
+       "properties": {
+        "from_efficiency_percent": {
+         "type": "number",
+         "minimum": 0
+        },
+        "percent_of_rate": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.labour_ratios",
+   "title": "Labour efficiency, capacity and turnover",
+   "kind": "calculation",
+   "description": "Ratios to control labour.",
+   "keywords": [
+    "labour efficiency ratio",
+    "capacity ratio",
+    "production volume ratio",
+    "labour turnover",
+    "productivity",
+    "idle time"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ad1"
+   ],
+   "function": "costing:labour_ratios",
+   "framework_sensitive": false,
+   "related": [
+    "costing.incentive_pay",
+    "costing.labour_variances"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "actual_hours"
+    ],
+    "properties": {
+     "actual_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "standard_hours_of_output": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Units made x standard hours"
+     },
+     "budgeted_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "leavers_replaced": {
+      "type": "number",
+      "minimum": 0
+     },
+     "average_staff": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.learning_curve",
+   "title": "Learning curve",
+   "kind": "calculation",
+   "description": "Time and labour cost when workers get faster.",
+   "keywords": [
+    "learning curve",
+    "learning rate",
+    "80% learning",
+    "cumulative average time",
+    "experience curve"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ad3"
+   ],
+   "function": "costing:learning_curve",
+   "framework_sensitive": false,
+   "related": [],
+   "pitfalls": [
+    "For the next order, subtract the time of units already made."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "first_time",
+     "learning_rate_percent",
+     "total_units"
+    ],
+    "properties": {
+     "first_time": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "For the first unit or batch"
+     },
+     "learning_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "total_units": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Counted from the very first"
+     },
+     "units_already_made": {
+      "type": "number",
+      "minimum": 0
+     },
+     "steady_from_unit": {
+      "type": "number",
+      "minimum": 2,
+      "description": "Learning stops after this unit"
+     },
+     "rate_per_hour": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.manufacturing_account",
+   "title": "Manufacturing account",
+   "kind": "calculation",
+   "description": "Prime cost, factory cost, cost of goods manufactured and cost of sales.",
+   "keywords": [
+    "manufacturing account",
+    "cost of goods manufactured",
+    "prime cost",
+    "factory cost",
+    "conversion cost",
+    "cost of goods sold statement",
+    "schedule of cost of goods manufactured"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ae1",
+    "CAF-5.Aa1"
+   ],
+   "function": "costing:cost_of_goods_manufactured",
+   "framework_sensitive": false,
+   "related": [
+    "statements.profit_or_loss",
+    "costing.cost_elements"
+   ],
+   "pitfalls": [
+    "Selling and office costs do not belong here."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening_materials",
+     "purchases",
+     "closing_materials",
+     "direct_labour",
+     "production_overheads"
+    ],
+    "properties": {
+     "opening_materials": {
+      "type": "number",
+      "minimum": 0
+     },
+     "purchases": {
+      "type": "number",
+      "minimum": 0,
+      "description": "With freight in, less returns"
+     },
+     "closing_materials": {
+      "type": "number",
+      "minimum": 0
+     },
+     "direct_labour": {
+      "type": "number",
+      "minimum": 0
+     },
+     "direct_expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "production_overheads": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "scrap_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_work_in_progress": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_work_in_progress": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_finished_goods": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_finished_goods": {
+      "type": "number",
+      "minimum": 0
+     },
+     "sales": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.process",
+   "title": "Process costing",
+   "kind": "calculation",
+   "description": "Equivalent units, normal and abnormal loss, and work in process under FIFO or weighted average.",
+   "keywords": [
+    "process costing",
+    "equivalent units",
+    "normal loss",
+    "abnormal loss",
+    "abnormal gain",
+    "work in process",
+    "process account",
+    "weighted average process",
+    "degree of completion",
+    "scrap value of normal loss"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ba1",
+    "CAF-5.Ba2",
+    "CAF-5.Ba3"
+   ],
+   "function": "costing:process_costing",
+   "framework_sensitive": false,
+   "related": [
+    "costing.joint",
+    "costing.rework_spoilage"
+   ],
+   "pitfalls": [
+    "Work from an earlier process is a cost of its own, 100% complete.",
+    "If closing work has not reached the point where loss is found, it should bear none of the normal loss: that case needs care."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "units_started",
+     "costs_added",
+     "good_units"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "fifo",
+       "weighted_average"
+      ],
+      "description": "No difference without opening work in process"
+     },
+     "units_started": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "costs_added": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Such as material and conversion. A second material gets its own name"
+     },
+     "good_units": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Finished and moved on, with those from opening work"
+     },
+     "opening_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_completion": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Percent done for each cost"
+     },
+     "opening_costs": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Same names as costs_added"
+     },
+     "closing_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_completion": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "Percent done for each cost"
+     },
+     "normal_loss_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of units started"
+     },
+     "normal_loss_units": {
+      "type": "number",
+      "minimum": 0,
+      "description": "If given or if the base differs"
+     },
+     "scrap_value_per_unit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "loss_completion": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minProperties": 1,
+      "description": "If the loss is found before the end"
+     },
+     "scrap_reduces": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Cost that scrap money lowers. Default the first"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.joint",
+   "title": "Joint products and by-products",
+   "kind": "calculation",
+   "description": "Shares joint cost by units, sales value, net realisable value or equal margin.",
+   "keywords": [
+    "joint products",
+    "by-product",
+    "joint cost",
+    "split-off point",
+    "net realisable value method",
+    "joint cost allocation",
+    "physical units method"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ba4"
+   ],
+   "function": "costing:joint_costs",
+   "framework_sensitive": false,
+   "related": [
+    "decisions.further_processing"
+   ],
+   "pitfalls": [
+    "Use units made, not units sold."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "joint_cost",
+     "products"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "physical_units",
+       "sales_value_at_split_off",
+       "net_realisable_value",
+       "constant_gross_margin"
+      ]
+     },
+     "joint_cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "units"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "units": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "price_at_split_off": {
+         "type": "number",
+         "minimum": 0
+        },
+        "final_price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "After further work"
+        },
+        "further_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Total"
+        }
+       }
+      }
+     },
+     "by_product_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Net, taken off joint cost"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.target_cost",
+   "title": "Target costing",
+   "kind": "calculation",
+   "description": "Target cost and the gap to close.",
+   "keywords": [
+    "target costing",
+    "target cost",
+    "cost gap",
+    "value engineering"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bb1"
+   ],
+   "function": "costing:target_cost",
+   "framework_sensitive": false,
+   "related": [
+    "costing.activity_based"
+   ],
+   "pitfalls": [
+    "The market sets the price. Cost must follow."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "selling_price",
+     "required_margin_percent",
+     "current_cost"
+    ],
+    "properties": {
+     "selling_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "required_margin_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "current_cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "margin_on": {
+      "enum": [
+       "price",
+       "cost"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.material_variances",
+   "title": "Material variances",
+   "kind": "calculation",
+   "description": "Price, usage, mix and yield.",
+   "keywords": [
+    "material price variance",
+    "material usage variance",
+    "mix variance",
+    "yield variance",
+    "material quantity variance",
+    "direct material variance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc2",
+    "CAF-5.Bc1"
+   ],
+   "function": "costing:material_variances",
+   "framework_sensitive": false,
+   "related": [
+    "costing.labour_variances",
+    "costing.operating_statement",
+    "costing.standards"
+   ],
+   "pitfalls": [
+    "Always compare with the standard for actual output, not budgeted output."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "output_units",
+     "materials"
+    ],
+    "properties": {
+     "output_units": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Actual output"
+     },
+     "materials": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "standard_quantity_per_unit",
+        "standard_price",
+        "actual_quantity"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "standard_quantity_per_unit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "For one good unit, with normal loss"
+        },
+        "standard_price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual_quantity": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Used"
+        },
+        "purchased_quantity": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If the price variance is taken on purchase"
+        },
+        "actual_price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Instead of the actual price"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.labour_variances",
+   "title": "Labour variances",
+   "kind": "calculation",
+   "description": "Rate, efficiency, idle time, and mix and yield of grades.",
+   "keywords": [
+    "labour rate variance",
+    "labour efficiency variance",
+    "idle time variance",
+    "direct labor variance",
+    "labour mix"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc2",
+    "CAF-5.Bc1"
+   ],
+   "function": "costing:labour_variances",
+   "framework_sensitive": false,
+   "related": [
+    "costing.material_variances",
+    "costing.overhead_variances"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "output_units",
+     "grades"
+    ],
+    "properties": {
+     "output_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "grades": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "standard_hours_per_unit",
+        "standard_rate",
+        "hours_paid"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "standard_hours_per_unit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "standard_rate": {
+         "type": "number",
+         "minimum": 0
+        },
+        "hours_paid": {
+         "type": "number",
+         "minimum": 0,
+         "description": "With idle hours"
+        },
+        "idle_hours": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual_rate": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual_cost": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.overhead_variances",
+   "title": "Overhead variances",
+   "kind": "calculation",
+   "description": "Variable expenditure and efficiency; fixed expenditure, volume, capacity and efficiency.",
+   "keywords": [
+    "variable overhead expenditure variance",
+    "variable overhead efficiency variance",
+    "fixed overhead volume variance",
+    "capacity variance",
+    "overhead spending variance",
+    "fixed overhead expenditure variance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc2",
+    "CAF-5.Bc1"
+   ],
+   "function": "costing:overhead_variances",
+   "framework_sensitive": false,
+   "related": [
+    "costing.labour_variances",
+    "costing.operating_statement"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "output_units"
+    ],
+    "properties": {
+     "output_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "standard_hours_per_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "actual_hours": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Worked"
+     },
+     "variable_rate_per_hour": {
+      "type": "number",
+      "minimum": 0
+     },
+     "actual_variable_overhead": {
+      "type": "number",
+      "minimum": 0
+     },
+     "budgeted_fixed_overhead": {
+      "type": "number",
+      "minimum": 0
+     },
+     "budgeted_units": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "actual_fixed_overhead": {
+      "type": "number",
+      "minimum": 0
+     },
+     "costing": {
+      "enum": [
+       "absorption",
+       "marginal"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.sales_variances",
+   "title": "Sales variances",
+   "kind": "calculation",
+   "description": "Price, volume, mix and quantity.",
+   "keywords": [
+    "sales price variance",
+    "sales volume variance",
+    "sales mix variance",
+    "sales quantity variance",
+    "sales volume profit variance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc2"
+   ],
+   "function": "costing:sales_variances",
+   "framework_sensitive": false,
+   "related": [
+    "costing.operating_statement"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "budgeted_units",
+        "standard_price",
+        "standard_margin",
+        "actual_units",
+        "actual_price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "budgeted_units": {
+         "type": "number",
+         "minimum": 0
+        },
+        "standard_price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "standard_margin": {
+         "type": "number",
+         "description": "Standard profit per unit, or contribution under marginal costing"
+        },
+        "actual_units": {
+         "type": "number",
+         "minimum": 0
+        },
+        "actual_price": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "costing": {
+      "enum": [
+       "absorption",
+       "marginal"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.operating_statement",
+   "title": "Operating statement",
+   "kind": "calculation",
+   "description": "Reconciles budgeted profit with actual profit through the variances.",
+   "keywords": [
+    "operating statement",
+    "reconcile budgeted profit to actual profit",
+    "variance report",
+    "reconciliation of profit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc2"
+   ],
+   "function": "costing:operating_statement",
+   "framework_sensitive": false,
+   "related": [
+    "costing.sales_variances",
+    "costing.material_variances"
+   ],
+   "pitfalls": [
+    "Do not add both a total and its parts."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "budgeted_profit",
+     "sales_variances",
+     "cost_variances"
+    ],
+    "properties": {
+     "budgeted_profit": {
+      "type": "number",
+      "description": "Under marginal costing: budgeted profit, with contribution-based volume variance"
+     },
+     "sales_variances": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Favourable positive, adverse negative"
+     },
+     "cost_variances": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Favourable positive, adverse negative"
+     },
+     "actual_profit": {
+      "type": "number",
+      "description": "If known, to check"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "cvp.multi_product",
+   "title": "Break-even with several products",
+   "kind": "calculation",
+   "description": "Break-even sales, target profit and margin of safety for a sales mix.",
+   "keywords": [
+    "multi-product break-even",
+    "multi product breakeven",
+    "sales mix",
+    "contribution to sales ratio",
+    "c/s ratio",
+    "margin of safety",
+    "weighted average contribution"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ca1"
+   ],
+   "function": "costing:multi_product_breakeven",
+   "framework_sensitive": false,
+   "related": [
+    "cvp.breakeven"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products",
+     "fixed_costs"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "price",
+        "variable_cost",
+        "mix_units"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "variable_cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "mix_units": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Units in one set of the mix"
+        },
+        "budgeted_units": {
+         "type": "number",
+         "minimum": 0,
+         "description": "For the margin of safety"
+        }
+       }
+      }
+     },
+     "fixed_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "target_profit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before tax"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decisions.relevant_cost",
+   "title": "Special orders and relevant costs",
+   "kind": "calculation",
+   "description": "Lowest price for a one-off order, from relevant costs of materials, labour and other items.",
+   "keywords": [
+    "special order",
+    "relevant cost",
+    "incremental cost",
+    "one-off contract",
+    "minimum price",
+    "sunk cost",
+    "opportunity cost",
+    "accept or reject order",
+    "spare capacity"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cb1"
+   ],
+   "function": "costing:relevant_cost",
+   "framework_sensitive": false,
+   "related": [
+    "decisions.make_or_buy",
+    "decisions.limiting_factor"
+   ],
+   "pitfalls": [
+    "The price paid for stock in the past never matters."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "materials": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "required"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "required": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "in_stock": {
+         "type": "number",
+         "minimum": 0
+        },
+        "used_regularly": {
+         "type": "boolean"
+        },
+        "replacement_price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit today"
+        },
+        "resale_price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Net, per unit"
+        },
+        "saving_in_other_use": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "disposal_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit, if it would be thrown away"
+        }
+       }
+      }
+     },
+     "labour": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "hours"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "hours": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "idle_hours_available": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Already paid"
+        },
+        "hire_or_overtime_rate": {
+         "type": "number",
+         "minimum": 0
+        },
+        "contribution_lost_per_hour": {
+         "type": "number",
+         "minimum": 0,
+         "description": "After paying wages, if taken from other work"
+        },
+        "normal_rate": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "other": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount",
+        "changes_with_decision"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number"
+        },
+        "changes_with_decision": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "offered_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For the whole order"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decisions.limiting_factor",
+   "title": "Best product mix with one scarce resource",
+   "kind": "calculation",
+   "description": "Ranks products by contribution per unit of the scarce resource, with buying in as an option.",
+   "keywords": [
+    "limiting factor",
+    "scarce resource",
+    "product mix",
+    "optimum production plan",
+    "contribution per labour hour",
+    "shortage of machine hours",
+    "key factor",
+    "bottleneck"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cc1"
+   ],
+   "function": "costing:limiting_factor",
+   "framework_sensitive": false,
+   "related": [
+    "lp.two_variable",
+    "decisions.make_or_buy"
+   ],
+   "pitfalls": [
+    "The product with the highest unit contribution is not always the best."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products",
+     "available"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "price",
+        "variable_cost",
+        "resource_per_unit",
+        "demand"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "variable_cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "resource_per_unit": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "demand": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Most that can be sold"
+        },
+        "minimum_units": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Already promised"
+        },
+        "buy_in_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If it can be bought instead"
+        }
+       }
+      }
+     },
+     "available": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the scarce resource"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What is scarce"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decisions.make_or_buy",
+   "title": "Make or buy",
+   "kind": "calculation",
+   "description": "Compares the avoidable cost of making with buying.",
+   "keywords": [
+    "make or buy",
+    "outsourcing",
+    "buy in components",
+    "outside supplier",
+    "in-house production"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cc1"
+   ],
+   "function": "costing:make_or_buy",
+   "framework_sensitive": false,
+   "related": [
+    "decisions.limiting_factor"
+   ],
+   "pitfalls": [
+    "Leave out fixed costs that stay."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "units",
+        "variable_cost_to_make",
+        "buy_price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "units": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "variable_cost_to_make": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "buy_price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "avoidable_fixed_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Total saved by not making"
+        },
+        "contribution_from_freed_capacity": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decisions.further_processing",
+   "title": "Sell now or process further",
+   "kind": "calculation",
+   "description": "Extra income against extra cost after split-off.",
+   "keywords": [
+    "further processing",
+    "process further",
+    "sell at split-off",
+    "sell or process further"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cd1"
+   ],
+   "function": "costing:further_processing",
+   "framework_sensitive": false,
+   "related": [
+    "costing.joint"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "products"
+    ],
+    "properties": {
+     "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "units",
+        "price_now",
+        "price_after",
+        "further_cost"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "units": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "price_now": {
+         "type": "number",
+         "minimum": 0
+        },
+        "price_after": {
+         "type": "number",
+         "minimum": 0
+        },
+        "further_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Total"
+        },
+        "units_after": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If some are lost"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "decisions.shut_down",
+   "title": "Close or keep a product or branch",
+   "kind": "calculation",
+   "description": "Benefit of keeping compared with closing.",
+   "keywords": [
+    "shut down",
+    "discontinue product",
+    "drop a product line",
+    "close a department",
+    "temporary closure",
+    "discontinuation",
+    "close a branch"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ce1"
+   ],
+   "function": "costing:shut_down",
+   "framework_sensitive": false,
+   "related": [
+    "decisions.make_or_buy"
+   ],
+   "pitfalls": [
+    "A segment with a loss after shared costs may still help profit."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "contribution",
+     "avoidable_fixed_costs"
+    ],
+    "properties": {
+     "contribution": {
+      "type": "number",
+      "description": "Of the segment, per period"
+     },
+     "avoidable_fixed_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per period"
+     },
+     "closing_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Once, such as redundancy pay"
+     },
+     "sale_of_assets": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contribution_lost_elsewhere": {
+      "type": "number",
+      "minimum": 0,
+      "description": "If other products sell less"
+     },
+     "other_use_of_space": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Income per period"
+     },
+     "periods": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.order_quantity",
+   "title": "Economic order quantity",
+   "kind": "calculation",
+   "description": "Order size with the lowest cost, with bulk discounts or gradual production.",
+   "keywords": [
+    "economic order quantity",
+    "eoq",
+    "ordering cost",
+    "holding cost",
+    "carrying cost",
+    "bulk discount",
+    "quantity discount",
+    "economic batch quantity",
+    "production run",
+    "how much to order each time",
+    "storage cost and ordering cost"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cf1"
+   ],
+   "function": "costing:order_quantity",
+   "framework_sensitive": false,
+   "related": [
+    "inventory.reorder_levels"
+   ],
+   "pitfalls": [
+    "Demand and holding cost must be for the same period."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "annual_demand",
+     "cost_per_order"
+    ],
+    "properties": {
+     "annual_demand": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "cost_per_order": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Or set-up cost"
+     },
+     "holding_cost_per_unit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "A year"
+     },
+     "holding_cost_percent_of_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "unit_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Without discount"
+     },
+     "discounts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from_quantity",
+        "price"
+       ],
+       "properties": {
+        "from_quantity": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "production_per_year": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "If made gradually"
+     },
+     "safety_stock": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.reorder_levels",
+   "title": "Reorder, minimum and maximum stock levels",
+   "kind": "calculation",
+   "description": "Stock control levels.",
+   "keywords": [
+    "reorder level",
+    "re-order level",
+    "minimum stock",
+    "maximum stock level",
+    "buffer stock",
+    "lead time"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cg1"
+   ],
+   "function": "costing:reorder_levels",
+   "framework_sensitive": false,
+   "related": [
+    "inventory.order_quantity",
+    "inventory.safety_stock"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "maximum_use",
+     "maximum_lead_time"
+    ],
+    "properties": {
+     "maximum_use": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per day or week"
+     },
+     "maximum_lead_time": {
+      "type": "number",
+      "minimum": 0
+     },
+     "average_use": {
+      "type": "number",
+      "minimum": 0
+     },
+     "average_lead_time": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minimum_use": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minimum_lead_time": {
+      "type": "number",
+      "minimum": 0
+     },
+     "reorder_quantity": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.safety_stock",
+   "title": "Safety stock when demand is uncertain",
+   "kind": "calculation",
+   "description": "Safety stock with the lowest total of holding and stockout cost.",
+   "keywords": [
+    "safety stock",
+    "stockout cost",
+    "stock-out",
+    "demand during lead time",
+    "probability of stockout"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Cg1"
+   ],
+   "function": "costing:safety_stock",
+   "framework_sensitive": false,
+   "related": [
+    "inventory.reorder_levels"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "demand_in_lead_time",
+     "orders_per_year",
+     "stockout_cost_per_unit",
+     "holding_cost_per_unit"
+    ],
+    "properties": {
+     "demand_in_lead_time": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "demand",
+        "probability"
+       ],
+       "properties": {
+        "demand": {
+         "type": "number",
+         "minimum": 0
+        },
+        "probability": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       }
+      }
+     },
+     "orders_per_year": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "stockout_cost_per_unit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "holding_cost_per_unit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "A year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "costing.cost_elements",
+   "title": "Elements and classes of cost",
+   "kind": "concept",
+   "description": "Direct, indirect, product, period, fixed, variable and other classes.",
+   "keywords": [
+    "elements of cost",
+    "direct cost",
+    "indirect cost",
+    "classification of costs",
+    "prime cost",
+    "period cost",
+    "product cost",
+    "cost centre",
+    "cost unit",
+    "controllable cost",
+    "job costing"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Aa1"
+   ],
+   "related": [
+    "costing.manufacturing_account"
+   ],
+   "content": [
+    "Direct materials + direct labour + direct expenses = prime cost. Prime cost + production overhead = production cost. Add selling, office and finance costs for total cost.",
+    "Product costs sit in stock until sold. Period costs are expenses at once.",
+    "By behaviour: variable (total rises with output), fixed (total stays the same within a range), semi-variable, stepped.",
+    "For decisions: relevant, sunk, avoidable, opportunity and incremental costs.",
+    "Job costing collects cost for each job. Process costing averages cost over many equal units. Service costing uses units such as passenger-miles."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "costing.pay_systems",
+   "title": "Pay systems and labour control",
+   "kind": "concept",
+   "description": "Time, piece and bonus systems and how to control labour cost.",
+   "keywords": [
+    "remuneration systems",
+    "incentive wage plans",
+    "time rate versus piece rate",
+    "group bonus",
+    "labour cost control",
+    "labour turnover causes"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ad2",
+    "CAF-5.Ad1"
+   ],
+   "related": [
+    "costing.incentive_pay"
+   ],
+   "content": [
+    "Time pay suits work where quality matters or output cannot be measured. Piece pay rewards speed but may hurt quality.",
+    "Halsey pays part of the time saved, usually half. Rowan pays time wages x time saved / time allowed, so the bonus can never exceed the time wage. They are equal when half the time is saved.",
+    "Differential piece rates pay more per unit above a set efficiency. Group plans suit teamwork.",
+    "A good plan is simple, fair, has reachable targets, a guaranteed minimum, and rewards soon.",
+    "Productivity = output / input. Efficiency compares with a standard.",
+    "High staff turnover costs money for hiring, training and lost output. Common causes: pay, conditions, prospects."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "costing.rework_spoilage",
+   "title": "Rework, spoilage and scrap",
+   "kind": "concept",
+   "description": "How to charge the cost of bad units.",
+   "keywords": [
+    "rework",
+    "cost of rework",
+    "spoilage",
+    "defective units",
+    "scrap accounting",
+    "spoiled units"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Ba2"
+   ],
+   "related": [
+    "costing.process"
+   ],
+   "content": [
+    "Normal loss is expected: good units carry its cost, less money from scrap.",
+    "Abnormal loss is costed like good output and charged to profit, less scrap money. An abnormal gain is credited.",
+    "Rework that is normal is added to production overhead or, if one job causes it, to that job. Abnormal rework is an expense.",
+    "In process costing, add the extra material and conversion cost of normal rework to costs added in the period.",
+    "Loss found part way: cost it only up to that point."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "costing.standards",
+   "title": "Setting standards and reading variances",
+   "kind": "concept",
+   "description": "Types of standards, causes and links of variances.",
+   "keywords": [
+    "standard costing",
+    "ideal standard",
+    "attainable standard",
+    "causes of variances",
+    "standard cost card",
+    "controllable variance",
+    "interpret variances",
+    "planning and operational variances"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard management accounting"
+    }
+   ],
+   "syllabus": [
+    "CAF-5.Bc1",
+    "CAF-5.Bc2"
+   ],
+   "related": [
+    "costing.material_variances",
+    "costing.operating_statement"
+   ],
+   "content": [
+    "Standard cost = standard quantity x standard price for material, labour and overhead. Overhead rates use budgeted cost / budgeted activity.",
+    "Ideal standards allow no waste and can discourage. Attainable standards allow normal waste and are used most. Basic standards stay for years.",
+    "Links: cheap material may cause more waste and slower work. Skilled staff cost more but work faster.",
+    "Look into a variance if it is large, repeated, controllable and worth the cost of checking.",
+    "Standards that are out of date make wrong variances. Revise them."
+   ],
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "about": "Final case study: notes on method. The long problems are in datasets/cases.json.",
+ "cases": [],
+ "routing": [
+  {
+   "query": "strategic case study with several subjects, how to start",
+   "expect": "case.method"
+  },
+  {
+   "query": "which rules does buying a company touch across subjects",
+   "expect": "case.links"
+  },
+  {
+   "query": "weigh qualitative factors and recommend",
+   "expect": "case.judgement"
+  },
+  {
+   "query": "write an executive summary for the board",
+   "expect": "case.board_paper"
+  }
+ ],
+ "out_of_scope": []
+}

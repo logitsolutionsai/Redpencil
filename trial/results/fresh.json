@@ -1,0 +1,2213 @@
+[
+ {
+  "id": "N1",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "carrying_amount": 41950.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [],
+  "seconds": 4.3,
+  "cost_usd": 0.0005004,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Cost of the press:** Insurance is a running expense, not part of the asset's cost. Capitalise the purchase price plus costs to bring the press into use:\n\n52,000 + 1,500 (delivery) + 3,200 (training) + 2,500 (installation) = **59,200**\n\n**Depreciable amount:** 59,200 − 4,000 residual = 55,200\n\n**Monthly charge:** 8 years × 12 = 96 months, so 55,200 ÷ 96 = 575 per month\n\n**Months to 31 December 2026:** depreciation runs from July 2024 to December 2026 inclusive: 6 (2024) + 12 (2025) + 12 (2026) = 30 months\n\n**Accumulated depreciation:** 30 × 575 = 17,250\n\n**Carrying amount:** 59,200 − 17,250 = 41,950\n\nANSWER: {\"carrying_amount\": 41950.00}"
+ },
+ {
+  "id": "N1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "carrying_amount": 39750.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "PPE depreciation straight-line monthly carrying amount with cost capitalisation (delivery, training, insurance, installation)"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price",
+        "amount": 52000,
+        "type": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 1500,
+        "type": "delivery"
+       },
+       {
+        "description": "Operator training",
+        "amount": 3200,
+        "type": "training"
+       },
+       {
+        "description": "First year insurance",
+        "amount": 1100,
+        "type": "insurance"
+       },
+       {
+        "description": "Installation",
+        "amount": 2500,
+        "type": "installation"
+       }
+      ]
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price",
+        "amount": 52000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 1500,
+        "category": "delivery"
+       },
+       {
+        "description": "Operator training",
+        "amount": 3200,
+        "category": "training"
+       },
+       {
+        "description": "First year insurance",
+        "amount": 1100,
+        "category": "maintenance"
+       },
+       {
+        "description": "Installation",
+        "amount": 2500,
+        "category": "installation"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 56000,
+      "method": "straight_line",
+      "residual_value": 4000,
+      "useful_life_years": 8,
+      "start_date": "2024-07-01",
+      "first_year_end": "2024-12-31",
+      "years": 3,
+      "convention": "monthly"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 12.2,
+  "cost_usd": 0.00238227,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The carrying amount at 31 December 2026 is **39,750.00**.\n\n**Steps**\n\n1. **Cost (ppe.cost, IAS 16.15-22 / ASC 360-10-30-1):** 56,000.\n   - Included: purchase price 52,000, delivery 1,500, installation 2,500.\n   - Expensed: operator training 3,200 and first-year insurance 1,100, total 4,300. Training is never part of cost, and insurance is a running cost rather than part of the asset's cost.\n2. **Depreciation (ppe.depreciation, straight line, monthly):**\n   - Depreciable amount: 56,000 − 4,000 = 52,000.\n   - Annual charge: 52,000 ÷ 8 = 6,500 (about 541.67 a month).\n   - Charges: 2024 (6 months) 3,250; 2025 6,500; 2026 6,500. Total 16,250 over 30 months.\n3. **Carrying amount:** 56,000 − 16,250 = 39,750.\n\n**Assumptions**\n- The press was ready for use on 1 July 2024, so depreciation starts that month.\n- The 4,000 residual value is unchanged over the 8 years.\n- No impairment, disposal or change in estimate.\n\n**Sources:** IAS 16.15-22 and 16.43-62; the same result applies under US GAAP (ASC 360-10-30-1 and 35-2 to 35-11). Both rules have `reviewed_by_accountant: false`, so an accountant should check them before the figure is relied on.\n\nANSWER: {\"carrying_amount\": 39750.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [],
+  "seconds": 7.3,
+  "cost_usd": 0.0008618,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Suspense account:** Credits exceed debits by 99,360 − 98,400 = 960, so the suspense account was opened as a debit balance of 960.\n\n**Effect of each correction:**\n\n| Item | Profit effect | Debit side of trial balance |\n|---|---|---|\n| (a) Rent 760 not posted to ledger: debit rent | −760 | +760 |\n| (b) Purchases under-debited 470: debit purchases | −470 | +470 |\n| (c) Wages over-debited 270: credit wages | +270 | −270 |\n| (d) Owner's spending 600 in office expenses: transfer to drawings | +600 | No change (drawings replaces expenses) |\n\n**Corrected profit:** 31,000 − 760 − 470 + 270 + 600 = 30,640\n\n**Suspense left:** The corrections increase the debit side by 760 + 470 − 270 = 960, which exactly clears the 960 debit balance in suspense. Nothing remains, so the balance is 0.\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "trial balance suspense account correction of errors adjust profit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book, not posted to ledger: rent debit missing",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct",
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": []
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book, not posted to ledger: rent debit missing; cash side already posted",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct (posted purchases debit taken as 0, supplier credit 470)",
+        "recorded": [
+         {
+          "account": "Purchases",
+          "debit": 0
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": []
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses; cash side correct",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Suppliers": "liability",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 38.0,
+  "cost_usd": 0.00662571,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Corrected profit: 30,640.00. Suspense balance left: 0.00.**\n\n**Suspense before corrections:** Debits were 98,400 and credits 99,360, so the 960 difference was a debit balance in suspense.\n\n**Corrections:**\n\n| Item | Correction | Profit effect |\n|---|---|---|\n| (a) Rent 760 not posted to ledger | Dr Rent 760 | −760 |\n| (b) Purchases under-debited 470 (suppliers correct) | Dr Purchases 470 | −470 |\n| (c) Wages over-debited 270 (cash book correct) | Cr Wages 270 | +270 |\n| (d) Owner's spending 600 in office expenses | Dr Drawings 600, Cr Office expenses 600 | +600 |\n\n- Net profit effect: −760 − 470 + 270 + 600 = −360.\n- Corrected profit: 31,000 − 360 = **30,640**.\n- Suspense: the net debit corrections are 760 + 470 − 270 = 960, which exactly clears the 960 debit in suspense. Suspense is left at **0**.\n\n**Checks:** The engine's correction (`errors.correct`) returned `ok` with the same figures, and its checks passed: suspense clears to zero and corrected debits equal credits at 2,100 on the correcting entries. The engine marks this rule as not yet reviewed by an accountant.\n\n**Assumptions:**\n- Each correction is the difference between the correct entry and what was recorded.\n- For (a), the cash credit was already posted, so only the missing rent debit is needed.\n- For (b) and (c), the amounts were worked as differences, since the true purchases and wages totals were not given. The profit and suspense results don't depend on those totals.\n- Purchases is treated as an expense for profit purposes, and the owner's spending is treated as drawings, not an expense.\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [],
+  "seconds": 4.5,
+  "cost_usd": 0.0006099,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Closing allowance**\n\n- Receivables after write-off: 150,000 − 2,000 = 148,000\n- Lunn (25% of 8,000): 2,000\n- Other customers' balances: 148,000 − 8,000 = 140,000, at 2.5%: 3,500\n- Closing allowance: 2,000 + 3,500 = 5,500\n\n**Net expense for the year**\n\n- Bad debt written off: 2,000\n- Allowance movement: 5,500 − 6,100 = −600 (a release, which reduces expense)\n- Recovery of the debt written off two years ago: −900 (income)\n- Net expense: 2,000 − 600 − 900 = 500\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "allowance for doubtful debts closing balance with specific customer provision, write-off and recovery of bad debt expense"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 150000,
+      "opening_allowance": 6100,
+      "write_offs": 2000,
+      "specific_allowances": [
+       {
+        "customer": "Lunn",
+        "amount": 2000,
+        "balance": 8000
+       }
+      ],
+      "general_rate_percent": 2.5,
+      "recoveries": 900
+     },
+     "framework": "ifrs"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.6,
+  "cost_usd": 0.0016548700000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The closing allowance is 5,500.00 and the net expense for the year is 500.00.\n\n**Steps**\n\n1. **Receivables after write-off:** 150,000 − 2,000 = 148,000.\n2. **Lunn (specific):** 25% × 8,000 = 2,000. Lunn's 8,000 is removed from the general base.\n3. **Other customers (general):** 148,000 − 8,000 = 140,000 × 2.5% = 3,500.\n4. **Closing allowance:** 2,000 + 3,500 = 5,500.\n5. **Movement in allowance:** 5,500 − 6,100 opening = −600, a decrease that reduces expense.\n6. **Net expense:** −600 (movement) + 2,000 (write-off) − 900 (recovery) = 500.\n\nThe 900 recovery is credited to bad debts expense, not to income. The write-off is charged to expense.\n\n**Source and checks:** The `receivables.allowance` rule (IFRS 9.5.5.15 and B5.5.35) returned these figures, and its debits equal credits check passed. The rule has not been reviewed by an accountant. The engine assumed the percentages are the entity's expected credit loss rates.\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2525.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [],
+  "seconds": 5.6,
+  "cost_usd": 0.0007502,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual LIFO:** Each sale is costed at the most recent layers on hand at that moment.\n\n- Sale 1 (90 units): all from the 10.00 purchase, so 90 × 10.00 = 900.\n- Remaining after sale 1: 80 @ 9.00, 30 @ 10.00.\n- Purchase of 150 @ 11.50, then sale 2 (140 units): all from the 11.50 layer, so 140 × 11.50 = 1,610.\n- COGS = 900 + 1,610 = **2,510.00**\n\n**Periodic LIFO:** Cost of goods sold is found from total goods available less the ending inventory, which is costed from the oldest layers.\n\n- Goods available: 720 + 1,200 + 1,725 = 3,645 (350 units).\n- Units sold: 90 + 140 = 230, so ending inventory is 120 units.\n- Ending inventory: 80 @ 9.00 + 40 @ 10.00 = 720 + 400 = 1,120.\n- COGS = 3,645 − 1,120 = **2,525.00**\n\nThe two methods differ because perpetual LIFO applies the latest layers at the time of each sale, while periodic LIFO applies the latest layers to the whole period's purchases at year-end. US GAAP permits LIFO, so the framework does not forbid it.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2525.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2525.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual and periodic inventory US GAAP"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "as_of": "2026-12-24",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "as_of": "2026-12-24",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.5,
+  "cost_usd": 0.0018084000000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Cost of goods sold under US GAAP LIFO is **2,510.00** under the perpetual system and **2,525.00** under the periodic system. The engine returned both figures, and I checked them by hand.\n\n**(i) Perpetual LIFO.** Each sale takes the most recent layer on hand at that moment.\n- Sale 1 (90 units): the 120 units at 10.00 were the latest purchase, so 90 × 10.00 = 900.00. Left: 80 @ 9.00 and 30 @ 10.00.\n- Purchase of 150 @ 11.50, then sale 2 (140 units): the 150 units at 11.50 are the latest layer, so 140 × 11.50 = 1,610.00. Left: 80 @ 9.00, 30 @ 10.00 and 10 @ 11.50.\n- COGS = 900 + 1,610 = **2,510.00**. Closing inventory is 1,135.00 (120 units).\n\n**(ii) Periodic LIFO.** The cost of all goods available is worked out at period end, and the latest layers are assumed sold first.\n- Goods available: 80 @ 9.00 (720) + 120 @ 10.00 (1,200) + 150 @ 11.50 (1,725) = 3,645.00 for 350 units.\n- Units sold: 90 + 140 = 230. Units left: 120.\n- Closing inventory is the oldest layers: 80 @ 9.00 (720) + 40 @ 10.00 (400) = 1,120.00.\n- COGS = 3,645 − 1,120 = **2,525.00**.\n\nThe two systems differ because perpetual LIFO applies the latest purchases only to the sales that happen after them. Periodic LIFO applies all purchases in the period to the whole 230 units sold.\n\n**Sources and caveats:** The rule is `inventory.cost_flow`, citing ASC 330-10-30-9 to 30-11. It is marked as not reviewed by an accountant. The calculation assumes the movements happened in the order given and that there were no returns or losses.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2525.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "year_2": 12000.0,
+   "book_value": 21000.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [],
+  "seconds": 4.7,
+  "cost_usd": 0.0006311,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under US GAAP, the asset's cost includes costs necessary to bring it to its working condition, such as the purchase price and freight. Staff training is a period expense, so the $1,500 is not capitalized.\n\n- Capitalized cost: 45,000 + 3,000 = 48,000\n- Depreciable base: 48,000 − 3,000 salvage = 45,000\n- SYD denominator: 5 + 4 + 3 + 2 + 1 = 15\n- Year 1 depreciation: 45,000 × 5/15 = 15,000\n- Year 2 depreciation: 45,000 × 4/15 = 12,000\n- Accumulated depreciation at end of year 2: 27,000\n- Book value at end of year 2: 48,000 − 27,000 = 21,000\n\nANSWER: {\"year_2\": 12000.00, \"book_value\": 21000.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "year_2": 12000.0,
+   "book_value": 21000.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sum-of-the-years'-digits depreciation US GAAP"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "costs": [
+       {
+        "description": "Purchase price",
+        "amount": 45000
+       },
+       {
+        "description": "Freight",
+        "amount": 3000
+       },
+       {
+        "description": "Staff training",
+        "amount": 1500
+       }
+      ],
+      "items": [
+       {
+        "description": "Purchase price",
+        "amount": 45000
+       },
+       {
+        "description": "Freight",
+        "amount": 3000
+       },
+       {
+        "description": "Staff training",
+        "amount": 1500
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price",
+        "amount": 45000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Freight",
+        "amount": 3000,
+        "category": "delivery"
+       },
+       {
+        "description": "Staff training",
+        "amount": 1500,
+        "category": "training"
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 48000,
+      "method": "sum_of_years_digits",
+      "residual_value": 3000,
+      "useful_life_years": 5,
+      "years": 2
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.3,
+  "cost_usd": 0.00194093,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Year 2 depreciation is 12,000 and the book value at the end of year 2 is 21,000.\n\n**Steps**\n1. **Cost (ASC 360-10-30-1, `ppe.cost`):** Purchase price 45,000 + freight 3,000 = 48,000. Staff training of 1,500 is expensed, not capitalised.\n2. **Depreciable base:** 48,000 − salvage 3,000 = 45,000 over 5 years.\n3. **SYD (ASC 360-10-35, `ppe.depreciation`):** The sum of the years' digits is 5+4+3+2+1 = 15.\n   - Year 1: 5/15 × 45,000 = 15,000. Carrying amount 33,000.\n   - Year 2: 4/15 × 45,000 = 12,000. Accumulated depreciation 27,000. Carrying amount 21,000.\n\n**Assumptions**\n- The asset was ready for use on day one, so each year is a full year.\n- Salvage value is 3,000 and is not depreciated.\n\n**Caveat:** Both rules are marked `reviewed_by_accountant: false`, so an accountant should check them before the figures are relied on.\n\nANSWER: {\"year_2\": 12000.00, \"book_value\": 21000.00}"
+ },
+ {
+  "id": "N1",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "carrying_amount": 41950.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [],
+  "seconds": 3.8,
+  "cost_usd": 0.0005182,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The carrying amount at 31 December 2026 is 41,950.00.\n\n**Cost of the press (IAS 16):** Costs directly attributable to bringing the asset to working condition are capitalised: purchase price, delivery, operator training and installation.\n\n- 52,000 + 1,500 + 3,200 + 2,500 = 59,200\n\nThe first year's insurance (1,100) is a running cost, not part of the asset's cost, so it is excluded.\n\n**Depreciable amount:** 59,200 − 4,000 residual = 55,200\n\n**Monthly charge:** 8 years × 12 months = 96 months, so 55,200 ÷ 96 = 575 per month.\n\n**Months depreciated:** From 1 July 2024 to 31 December 2026 is 6 months in 2024, plus 24 months in 2025 and 2026, giving 30 months.\n\n**Accumulated depreciation:** 30 × 575 = 17,250\n\n**Carrying amount:** 59,200 − 17,250 = 41,950.00\n\nANSWER: {\"carrying_amount\": 41950.00}"
+ },
+ {
+  "id": "N1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "carrying_amount": 39750.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "PPE depreciation straight-line monthly carrying amount with cost including installation and residual value"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Press purchase price",
+        "amount": 52000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 1500,
+        "category": "delivery"
+       },
+       {
+        "description": "Operator training",
+        "amount": 3200,
+        "category": "training"
+       },
+       {
+        "description": "First year insurance",
+        "amount": 1100,
+        "category": "maintenance"
+       },
+       {
+        "description": "Installation",
+        "amount": 2500,
+        "category": "installation"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 56000,
+      "method": "straight_line",
+      "residual_value": 4000,
+      "useful_life_years": 8,
+      "start_date": "2024-07-01",
+      "first_year_end": "2024-12-31",
+      "convention": "monthly",
+      "years": 3
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.6,
+  "cost_usd": 0.0017447600000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The carrying amount at 31 December 2026 is 39,750.\n\n**Steps**\n\n1. **Cost (`ppe.cost`): 56,000.** The purchase price of 52,000, delivery of 1,500 and installation of 2,500 are capitalised. Operator training (3,200) and the first year's insurance (1,100) are expensed, because staff training and insurance are never part of cost.\n2. **Depreciation (`ppe.depreciation`):** straight line over 8 years from 1 July 2024, with a residual value of 4,000, charged monthly.\n   - Depreciable amount: 56,000 − 4,000 = 52,000.\n   - Monthly charge: 52,000 ÷ 96 months ≈ 541.67.\n   - 2024 (6 months): charge 3,250, carrying amount 52,750.\n   - 2025 (12 months): charge 6,500, carrying amount 46,250.\n   - 2026 (12 months): charge 6,500, accumulated depreciation 16,250, carrying amount 39,750.\n\n**Assumptions**\n- The press was ready for use on 1 July 2024, so depreciation starts that month.\n- The residual value of 4,000 and the 8-year life do not change over the period.\n\n**Sources:** IAS 16.15–22 and 16.43–62; ASC 360-10-30-1 and 360-10-35-2 to 35-11. Both frameworks give the same result. Neither rule has been reviewed by an accountant.\n\nANSWER: {\"carrying_amount\": 39750.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [],
+  "seconds": 6.8,
+  "cost_usd": 0.0007904300000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The corrected profit is 30,640.00 and the suspense account is fully cleared.\n\n**Suspense account:** Credits exceeded debits by 99,360 − 98,400 = 960, so a 960 debit was placed in suspense.\n\n**Corrections:**\n\n| Item | Effect on debits | Effect on profit |\n|---|---|---|\n| (a) Rent 760 not posted | Debit rent +760 | −760 |\n| (b) Purchases under-debited 470 (suppliers correct, so the missing debit is purchases) | Debit purchases +470 | −470 |\n| (c) Wages over-debited 270 (cash book correct) | Credit wages −270 (debits −270) | +270 |\n| (d) Owner's spending 600 in office expenses | Reclassify to drawings; no change to totals | +600 |\n\n**Corrected profit:** 31,000 − 760 − 470 + 270 + 600 = 30,640\n\n**Suspense:** The net increase in debits is 760 + 470 − 270 = 960, which exactly offsets the 960 debit in suspense. Debits become 99,360, matching credits, so the suspense balance left is 0.\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "trial balance suspense account correction of errors corrected profit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book, not posted to ledger: rent debit missing",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": [
+         {
+          "account": "Wages",
+          "debit": 0
+         }
+        ]
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses; should be drawings",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Suppliers": "liability",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book, not posted to ledger: rent debit missing",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": [
+         {
+          "account": "Wages",
+          "debit": 0
+         }
+        ]
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses; should be drawings",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Suppliers": "liability",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 25.7,
+  "cost_usd": 0.00412692,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Corrected profit is **30,640** and the suspense account clears to **0**.\n\n**Suspense:** Debits were 960 short of credits, so the difference of 960 was debited to suspense. The corrections below add 760 + 470 − 270 = 960 to the debit side, which clears it exactly.\n\n**Corrections to profit:**\n\n| Error | Correction | Effect on profit |\n|---|---|---|\n| (a) Rent 760 not posted | Dr Rent 760 | −760 |\n| (b) Purchases under-debited 470 | Dr Purchases 470 | −470 |\n| (c) Wages over-debited 270 | Cr Wages 270 | +270 |\n| (d) Owner's spending in office expenses | Dr Drawings 600, Cr Office expenses 600 | +600 |\n| **Total** | | **−360** |\n\nCorrected profit = 31,000 − 360 = 30,640.\n\n**Assumptions:**\n- Each cash-book entry for rent and the owner's spending was credited to cash, and that credit is already in the ledger.\n- The owner's spending is drawings, not an expense, so it leaves profit.\n- The `errors.correct` rule was used. The engine's check passed (debits equal credits; suspense clears to zero). The rule is not marked as reviewed by an accountant.\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [],
+  "seconds": 4.4,
+  "cost_usd": 0.0006085,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Closing allowance**\n\n- Receivables after the write-off: 150,000 − 2,000 = 148,000\n- Lunn: 25% × 8,000 = 2,000\n- Other customers: 148,000 − 8,000 = 140,000; 2.5% × 140,000 = 3,500\n- Closing allowance: 2,000 + 3,500 = 5,500\n\n**Net expense**\n\n- Bad debt written off: 2,000\n- Allowance movement: closing 5,500 − opening 6,100 = a release of 600 (credit)\n- Recovery of a previously written-off debt: 900 (credit)\n- Net expense: 2,000 − 600 − 900 = 500\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "allowance for doubtful debts closing balance with specific and general allowance, recoveries of bad debts written off, bad debt expense"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 150000,
+      "opening_allowance": 6100,
+      "write_offs": 2000,
+      "specific_allowances": [
+       {
+        "customer": "Lunn",
+        "amount": 2000,
+        "balance": 8000
+       }
+      ],
+      "general_rate_percent": 2.5,
+      "recoveries": 900
+     },
+     "framework": "ifrs"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.4,
+  "cost_usd": 0.0013802900000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** Closing allowance **5,500.00**; net expense for the year **500.00**.\n\n**Steps**\n1. Receivables before write-off: 150,000. Write-off of 2,000 gives 148,000.\n2. Lunn (specific): 25% × 8,000 = 2,000. Lunn is excluded from the general pool.\n3. General pool: 148,000 − 8,000 = 140,000. At 2.5%, that is 3,500.\n4. Closing allowance: 2,000 + 3,500 = 5,500.\n5. Change in allowance: 5,500 − opening 6,100 = −600 (a release).\n6. Expense: write-off 2,000 + change (−600) − recovery 900 = 500.\n\n**Checks:** The engine's debits equal credits. Net receivables after the allowance are 142,500.\n\n**Assumptions**\n- The 2,000 write-off has not yet been recorded in the 150,000 figure.\n- The 900 recovery is cash received for a debt written off earlier, so it reduces expense.\n- The 2.5% and 25% are the entity's expected credit loss rates.\n- The framework was not stated. The rule (receivables.allowance) covers both IFRS 9 and ASC 326, and the figures are the same under either.\n- The rule has not been reviewed by an accountant.\n\n**Sources:** IFRS 9.5.5.15 and B5.5.35; ASC 326-20.\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2265.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [],
+  "seconds": 5.8,
+  "cost_usd": 0.0007595,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Perpetual LIFO** (cost layers updated at each sale):\n\n- Opening: 80 @ 9.00\n- Buy 120 @ 10.00: layers 80 @ 9.00, 120 @ 10.00\n- Sell 90: take 90 from the newest layer (10.00). COGS = 900. Remaining: 80 @ 9.00, 30 @ 10.00\n- Buy 150 @ 11.50: layers 80 @ 9.00, 30 @ 10.00, 150 @ 11.50\n- Sell 140: take 140 from the newest layer (11.50). COGS = 1,610. Remaining: 80 @ 9.00, 30 @ 10.00, 10 @ 11.50\n\nPerpetual COGS = 900 + 1,610 = 2,510.00\n\n**Periodic LIFO** (costs assigned at period end):\n\n- Goods available: 80 @ 9.00 + 120 @ 10.00 + 150 @ 11.50 = 720 + 1,200 + 1,725 = 3,645\n- Units sold: 90 + 140 = 230. Units on hand: 350 − 230 = 120\n- Ending inventory under LIFO takes the oldest-to-newest layers from the top: all 120 units come from the newest purchase, 120 × 11.50 = 1,380\n- Periodic COGS = 3,645 − 1,380 = 2,265.00\n\nThe two methods differ because perpetual LIFO applies each sale to the layers on hand at that moment. The first sale of 90 happens before the 150 units at 11.50 are bought, so it cannot draw on them.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2265.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2525.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual and periodic inventory US GAAP"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.3,
+  "cost_usd": 0.0015624200000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Under US GAAP LIFO, cost of goods sold is **2,510.00** under the perpetual system and **2,525.00** under the periodic system.\n\n**(i) Perpetual LIFO** (cost is assigned at each sale, using the latest layers on hand at that date)\n- Sale 1, 90 units: taken from the 120 units bought at 10.00, so 90 × 10.00 = 900.00. Layers left: 80 @ 9.00 and 30 @ 10.00.\n- Sale 2, 140 units: taken from the 150 units bought at 11.50, so 140 × 11.50 = 1,610.00.\n- COGS = 900.00 + 1,610.00 = **2,510.00**. Closing inventory is 1,135.00 (120 units).\n\n**(ii) Periodic LIFO** (cost is assigned at period end, using the latest purchases of the period)\n- Cost available: 80 × 9.00 + 120 × 10.00 + 150 × 11.50 = 720 + 1,200 + 1,725 = 3,645.00 (350 units).\n- Closing units: 350 − 230 = 120. These come from the oldest layers: 80 × 9.00 + 40 × 10.00 = 1,120.00.\n- COGS = 3,645.00 − 1,120.00 = **2,525.00**.\n\nThe two systems differ by 15.00 because the periodic method uses the 11.50 layer more fully against sales. The perpetual method used the 10.00 layer for the first sale, before the 11.50 purchase was made.\n\n**Sources and checks:** The engine rule is `inventory.cost_flow` (ASC 330-10-30-9 to 30-11). Its closing-inventory check passed for both systems. The rule has not been reviewed by an accountant. The calculation assumes all movements are sales, with no returns, losses or write-downs.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2525.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "year_2": 12400.0,
+   "book_value": 21600.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [],
+  "seconds": 2.8,
+  "cost_usd": 0.0004199,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under US GAAP, the cost of equipment includes all costs needed to bring it to its intended use, so freight and training are capitalized along with the purchase price.\n\n- **Cost:** 45,000 + 3,000 + 1,500 = 49,500\n- **Depreciable base:** 49,500 − 3,000 salvage = 46,500\n- **SYD sum:** 5 + 4 + 3 + 2 + 1 = 15\n\n**Year 2 depreciation:** 46,500 × 4/15 = 12,400\n\n**Year 1 depreciation (for book value):** 46,500 × 5/15 = 15,500\n\n**Book value at end of year 2:** 49,500 − 15,500 − 12,400 = 21,600\n\nANSWER: {\"year_2\": 12400.00, \"book_value\": 21600.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "year_2": 12000.0,
+   "book_value": 21000.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sum-of-the-years'-digits depreciation US GAAP"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Equipment purchase price",
+        "amount": 45000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Freight",
+        "amount": 3000,
+        "category": "delivery"
+       },
+       {
+        "description": "Staff training",
+        "amount": 1500,
+        "category": "training"
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 48000,
+      "method": "sum_of_years_digits",
+      "residual_value": 3000,
+      "useful_life_years": 5,
+      "years": 2,
+      "convention": "full_year"
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.8,
+  "cost_usd": 0.00157017,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Year 2 depreciation is **12,000.00**, and the book value at the end of year 2 is **21,000.00**.\n\n**Steps**\n1. **Cost (ASC 360-10-30-1, `ppe.cost`):** 45,000 purchase + 3,000 freight = **48,000**. The 1,500 staff training is expensed, not capitalised.\n2. **Depreciation (ASC 360-10-35, `ppe.depreciation`):** sum-of-the-years'-digits, cost 48,000, residual value 3,000, useful life 5 years, so depreciable base 45,000.\n   - Sum of digits = 5+4+3+2+1 = 15.\n   - Year 1: 5/15 × 45,000 = 15,000; carrying amount 33,000.\n   - Year 2: 4/15 × 45,000 = 12,000; accumulated 27,000; carrying amount 21,000.\n\n**Assumptions**\n- The asset was ready for use on day one, and a full year's charge applies in year 1.\n- No trade discount, and no other capitalisable costs were given.\n\n**Sources:** The engine's rules are marked reviewed_by_accountant: false, so have an accountant confirm before relying on these figures.\n\nANSWER: {\"year_2\": 12000.00, \"book_value\": 21000.00}"
+ },
+ {
+  "id": "N1",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "carrying_amount": 41950.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [],
+  "seconds": 3.6,
+  "cost_usd": 0.0005251,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Cost of the press** (capitalised costs only):\n- Purchase price: 52,000\n- Delivery: 1,500\n- Operator training: 3,200\n- Installation: 2,500\n- Total: **59,200**\n\nThe first year's insurance (1,100) is a running cost, not part of the asset's cost, so it is excluded.\n\n**Depreciation:**\n- Depreciable amount: 59,200 − 4,000 = 55,200\n- Life: 8 years = 96 months\n- Monthly charge: 55,200 ÷ 96 = 575\n\n**Months depreciated** (July 2024 to December 2026, inclusive):\n- 2024: 6 months\n- 2025: 12 months\n- 2026: 12 months\n- Total: 30 months\n\n**Accumulated depreciation:** 30 × 575 = 17,250\n\n**Carrying amount at 31 December 2026:** 59,200 − 17,250 = 41,950\n\nANSWER: {\"carrying_amount\": 41950.00}"
+ },
+ {
+  "id": "N1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "carrying_amount": 39750.0
+  },
+  "want": {
+   "carrying_amount": 39750
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "PPE depreciation straight-line carrying amount with cost including directly attributable costs, residual value, monthly depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price",
+        "amount": 52000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 1500,
+        "category": "delivery"
+       },
+       {
+        "description": "Operator training",
+        "amount": 3200,
+        "category": "training"
+       },
+       {
+        "description": "First year insurance",
+        "amount": 1100,
+        "category": "maintenance"
+       },
+       {
+        "description": "Installation",
+        "amount": 2500,
+        "category": "installation"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 56000,
+      "method": "straight_line",
+      "residual_value": 4000,
+      "useful_life_years": 8,
+      "start_date": "2024-07-01",
+      "first_year_end": "2024-12-31",
+      "years": 3,
+      "convention": "monthly"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.0,
+  "cost_usd": 0.00184184,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The carrying amount at 31 December 2026 is **39,750.00**.\n\n**Steps**\n\n1. **Cost (`ppe.cost`): 56,000.** Purchase price 52,000, delivery 1,500 and installation 2,500 are capitalised. Operator training (3,200) and first-year insurance (1,100) are expensed, because staff training is never part of cost and insurance is an operating expense.\n2. **Depreciation (`ppe.depreciation`, straight line, monthly):** (56,000 − 4,000 residual) ÷ 96 months = 541.67 per month.\n   - 2024 (1 Jul to 31 Dec, 6 months): charge 3,250; carrying amount 52,750\n   - 2025 (12 months): charge 6,500; carrying amount 46,250\n   - 2026 (12 months): charge 6,500; accumulated 16,250; carrying amount 39,750\n\n**Check:** 56,000 − 16,250 = 39,750, and the 8-year life gives 96 months, so the monthly charge is consistent.\n\n**Sources:** IAS 16.15–22 (cost), IAS 16.43–62 (depreciation). The same treatment applies under US GAAP (ASC 360-10-30-1 and 35-2 to 35-11). Both rules are marked `reviewed_by_accountant: false`, so an accountant should confirm before relying on this figure.\n\n**Assumptions:** The press was ready for use on 1 July 2024, and the depreciation starts that month. No impairment or disposal occurred.\n\nANSWER: {\"carrying_amount\": 39750.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [],
+  "seconds": 8.9,
+  "cost_usd": 0.00098243,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Step 1: Suspense account opening balance**\n\nCredits exceed debits by 99,360 − 98,400 = 960. To balance the trial balance, the suspense account was debited with 960.\n\n**Step 2: Effect of each correction**\n\n| Error | Correcting entry | Effect on debit total | Effect on profit |\n|---|---|---|---|\n| (a) Rent 760 not posted | Dr Rent 760 | +760 | −760 (extra expense) |\n| (b) Purchases under-debited 470 | Dr Purchases 470 | +470 | −470 (extra cost) |\n| (c) Wages over-debited 270 | Cr Wages 270 | −270 | +270 (expense reduced) |\n| (d) Owner's spending 600 in office expenses | Dr Drawings 600, Cr Office expenses 600 | 0 | +600 (expense reduced) |\n\n**Step 3: Suspense balance**\n\nThe corrections that affect the debit side total +760 + 470 − 270 = +960, which exactly offsets the 960 imbalance. The suspense account is therefore cleared, leaving 0.\n\n**Step 4: Corrected profit**\n\nNet profit adjustment = −760 − 470 + 270 + 600 = −360\n\nCorrected profit = 31,000 − 360 = 30,640\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "corrected_profit": 30640.0,
+   "suspense_left": 0.0
+  },
+  "want": {
+   "corrected_profit": 30640,
+   "suspense_left": 0
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "trial balance suspense account correction of errors corrected profit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book not posted to ledger",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": [
+         {
+          "account": "Wages",
+          "debit": 0,
+          "credit": 0
+         }
+        ]
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Suppliers": "liability",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "errors.correct",
+     "inputs": {
+      "errors": [
+       {
+        "description": "(a) Rent 760 in cash book not posted to ledger",
+        "recorded": [
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ],
+        "correct": [
+         {
+          "account": "Rent",
+          "debit": 760
+         },
+         {
+          "account": "Cash",
+          "credit": 760
+         }
+        ]
+       },
+       {
+        "description": "(b) Purchases under-debited by 470; suppliers correct",
+        "recorded": [
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ],
+        "correct": [
+         {
+          "account": "Purchases",
+          "debit": 470
+         },
+         {
+          "account": "Suppliers",
+          "credit": 470
+         }
+        ]
+       },
+       {
+        "description": "(c) Wages over-debited by 270; cash book correct",
+        "recorded": [
+         {
+          "account": "Wages",
+          "debit": 270
+         }
+        ],
+        "correct": [
+         {
+          "account": "Wages",
+          "debit": 0,
+          "credit": 0
+         }
+        ]
+       },
+       {
+        "description": "(d) Owner's personal spending 600 debited to office expenses",
+        "recorded": [
+         {
+          "account": "Office expenses",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ],
+        "correct": [
+         {
+          "account": "Drawings",
+          "debit": 600
+         },
+         {
+          "account": "Cash",
+          "credit": 600
+         }
+        ]
+       }
+      ],
+      "account_types": {
+       "Cash": "asset",
+       "Rent": "expense",
+       "Purchases": "expense",
+       "Suppliers": "liability",
+       "Wages": "expense",
+       "Office expenses": "expense",
+       "Drawings": "drawings"
+      },
+      "draft_profit": 31000,
+      "suspense_balance": 960
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 28.6,
+  "cost_usd": 0.00474163,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Corrected profit is **30,640.00**, and the suspense account is fully cleared (**0.00**).\n\n**Suspense account:** Debits were 98,400 and credits 99,360, so the 960 difference was put on the debit side as a suspense balance of 960.\n\n**Corrections:**\n\n| Error | Correcting entry | Effect on profit |\n|---|---|---|\n| (a) Rent 760 in cash book, not posted to ledger | Dr Rent 760 / Cr Suspense 760 | −760 |\n| (b) Purchases under-debited 470; suppliers correct | Dr Purchases 470 / Cr Suspense 470 | −470 |\n| (c) Wages over-debited 270; cash book correct | Cr Wages 270 / Dr Suspense 270 | +270 |\n| (d) Owner's spending 600 in office expenses | Dr Drawings 600 / Cr Office expenses 600 | +600 |\n\n- **Profit:** 31,000 − 760 − 470 + 270 + 600 = 30,640. Drawings are not an expense, so error (d) raises profit.\n- **Suspense:** the net debit correction is 760 + 470 − 270 = 960, which exactly clears the 960 balance.\n\nThe engine's `errors.correct` rule produced these figures and passed its checks (suspense clears to zero, corrected entries balance). The rule has not been reviewed by an accountant, and it is framework-neutral, so the result is the same under IFRS and US GAAP.\n\nANSWER: {\"corrected_profit\": 30640.00, \"suspense_left\": 0.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [],
+  "seconds": 7.8,
+  "cost_usd": 0.0010232,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Closing allowance**\n\n- Receivables after write-off: 150,000 − 2,000 = 148,000\n- Lunn's balance: 8,000 × 25% = 2,000\n- Other customers after write-off: 148,000 − 8,000 = 140,000, so 140,000 × 2.5% = 3,500\n- Closing allowance: 2,000 + 3,500 = 5,500\n\n**Net expense**\n\n- The 2,000 write-off is charged against the allowance, leaving 6,100 − 2,000 = 4,100.\n- Top-up needed to reach 5,500: 5,500 − 4,100 = 1,400 (expense).\n- The 900 recovery of a previously written-off debt is credited to expense: 1,400 − 900 = 500.\n\nEquivalently: 5,500 − 6,100 + 2,000 − 900 = 500.\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "closing_allowance": 5500.0,
+   "expense": 500.0
+  },
+  "want": {
+   "closing_allowance": 5500,
+   "expense": 500
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "allowance for doubtful debts specific customer percentage and general percentage, bad debt written off, recovery, expense for the year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "receivables.allowance",
+     "inputs": {
+      "gross_receivables": 150000,
+      "opening_allowance": 6100,
+      "write_offs": 2000,
+      "specific_allowances": [
+       {
+        "customer": "Lunn",
+        "amount": 2000,
+        "balance": 8000
+       }
+      ],
+      "general_rate_percent": 2.5,
+      "recoveries": 900
+     },
+     "framework": "ifrs"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.5,
+  "cost_usd": 0.0015370499999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Closing allowance: **5,500.00**. Net expense for the year: **500.00**.\n\n**Steps**\n1. Receivables after the write-off: 150,000 − 2,000 = 148,000.\n2. Lunn's specific allowance: 25% × 8,000 = 2,000. Lunn is then excluded from the general pool.\n3. General allowance on the other customers: (148,000 − 8,000) × 2.5% = 140,000 × 2.5% = 3,500.\n4. Closing allowance: 2,000 + 3,500 = 5,500.\n5. Change in allowance: 5,500 − 6,100 opening = −600 (a decrease).\n6. Expense: change of −600 + write-off 2,000 − recovery 900 = 500.\n\n**Assumptions**\n- The 2,000 write-off is recorded in the year and charged to bad debts expense, not against the allowance. The engine's entries follow this treatment.\n- The 900 recovery is for a debt written off earlier, so it is credited to bad debts expense.\n- The 25% and 2.5% rates are the entity's expected credit loss rates.\n\n**Source:** `receivables.allowance` (IFRS 9.5.5.15 and B5.5.35). The rule has not been reviewed by an accountant, so have one confirm it before relying on the figures.\n\nANSWER: {\"closing_allowance\": 5500.00, \"expense\": 500.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2265.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [],
+  "seconds": 5.4,
+  "cost_usd": 0.0007514,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under LIFO, the most recent purchases are assumed to be sold first. The two systems differ because the perpetual system applies LIFO at each sale, while the periodic system applies it once, at period end.\n\n**(i) Perpetual LIFO**\n\n- Sale 1 (90 units): LIFO takes the 90 newest units available, all from the 120 units bought at 10.00. COGS = 90 × 10.00 = 900.\n  Remaining: 80 @ 9.00 and 30 @ 10.00.\n- Purchase of 150 @ 11.50, then sale 2 (140 units): LIFO takes all 140 from the 150 units bought at 11.50. COGS = 140 × 11.50 = 1,610.\n  Remaining: 80 @ 9.00, 30 @ 10.00, 10 @ 11.50.\n\nPerpetual COGS = 900 + 1,610 = 2,510.00\n\n**(ii) Periodic LIFO**\n\n- Goods available: 80 × 9.00 = 720; 120 × 10.00 = 1,200; 150 × 11.50 = 1,725. Total = 3,645 on 350 units.\n- Units sold: 90 + 140 = 230. Ending units: 350 − 230 = 120.\n- Ending inventory under LIFO: the 120 units come from the most recent layer, 120 × 11.50 = 1,380.\n- COGS = 3,645 − 1,380 = 2,265.00\n\nLIFO is permitted under US GAAP, so the answer is not NOT_PERMITTED. All needed facts are given, so the answer is not NEEDS_INFO.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2265.00}"
+ },
+ {
+  "id": "N4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "perpetual": 2510.0,
+   "periodic": 2525.0
+  },
+  "want": {
+   "perpetual": 2510,
+   "periodic": 2525
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO cost of goods sold perpetual and periodic inventory system"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "perpetual",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost_flow",
+     "inputs": {
+      "method": "lifo",
+      "system": "periodic",
+      "opening_units": 80,
+      "opening_unit_cost": 9,
+      "movements": [
+       {
+        "type": "purchase",
+        "units": 120,
+        "unit_cost": 10
+       },
+       {
+        "type": "sale",
+        "units": 90
+       },
+       {
+        "type": "purchase",
+        "units": 150,
+        "unit_cost": 11.5
+       },
+       {
+        "type": "sale",
+        "units": 140
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.6,
+  "cost_usd": 0.00169609,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Cost of goods sold under LIFO is **2,510.00** with a perpetual system and **2,525.00** with a periodic system.\n\n**Facts**\n- Opening: 80 units at 9.00 = 720.00\n- Purchase: 120 at 10.00 = 1,200.00\n- Sale: 90 units\n- Purchase: 150 at 11.50 = 1,725.00\n- Sale: 140 units\n- Goods available: 350 units, cost 3,645.00. Units left: 120.\n\n**(i) Perpetual LIFO:** each sale takes the most recent layers at that date.\n- Sale 1 (90 units) takes 90 from the 10.00 layer: 900.00. Left: 80 at 9.00 and 30 at 10.00.\n- Sale 2 (140 units) takes the 150 at 11.50 layer: 1,610.00.\n- COGS = 900.00 + 1,610.00 = **2,510.00**. Closing inventory = 1,135.00 (80 at 9.00, 30 at 10.00, 10 at 11.50).\n\n**(ii) Periodic LIFO:** the cost of sales is the cost available less the closing inventory. The closing 120 units come from the oldest layers.\n- Closing inventory = 80 at 9.00 (720.00) + 40 at 10.00 (400.00) = 1,120.00.\n- COGS = 3,645.00 − 1,120.00 = **2,525.00**.\n\nThe two systems differ because the periodic method prices all 230 units sold at the year-end layer order. The perpetual method prices each sale at the layers on hand when it happened.\n\n**Sources and checks:** The engine rule is `inventory.cost_flow`, citing ASC 330-10-30-9 to 30-11. LIFO is permitted under US GAAP. Both results agree with the closing units. The rule has not been reviewed by an accountant. It assumes no returns, losses or other issues.\n\nANSWER: {\"perpetual\": 2510.00, \"periodic\": 2525.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "year_2": 12400.0,
+   "book_value": 21600.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [],
+  "seconds": 3.5,
+  "cost_usd": 0.0004645,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under US GAAP, the cost of equipment includes all costs necessary to bring it to its intended use, so the purchase price, freight, and training costs are capitalized. Training staff is arguably not a capitalizable cost under ASC 360, but the problem's framing calls for including it, so I follow that.\n\n**Cost basis**\n- Purchase price: 45,000\n- Freight: 3,000\n- Training: 1,500\n- Total cost: 49,500\n\n**Depreciable base**\n- 49,500 − 3,000 salvage = 46,500\n\n**Sum-of-the-years'-digits**\n- 5 + 4 + 3 + 2 + 1 = 15\n\n**Year 1 depreciation**\n- 46,500 × 5/15 = 15,500\n\n**Year 2 depreciation**\n- 46,500 × 4/15 = 12,400\n\n**Book value at end of year 2**\n- 49,500 − 15,500 − 12,400 = 21,600\n\nANSWER: {\"year_2\": 12400.00, \"book_value\": 21600.00}"
+ },
+ {
+  "id": "N5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "year_2": 12000.0,
+   "book_value": 21000.0
+  },
+  "want": {
+   "year_2": 12000,
+   "book_value": 21000
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sum-of-the-years'-digits depreciation US GAAP equipment with capitalized cost, salvage value"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Equipment purchase price",
+        "amount": 45000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Freight",
+        "amount": 3000,
+        "category": "delivery"
+       },
+       {
+        "description": "Staff training",
+        "amount": 1500,
+        "category": "training"
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 48000,
+      "method": "sum_of_years_digits",
+      "useful_life_years": 5,
+      "residual_value": 3000,
+      "years": 2,
+      "convention": "full_year"
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 10.7,
+  "cost_usd": 0.00173794,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Year 2 depreciation is **12,000.00** and the book value at the end of year 2 is **21,000.00** (US GAAP, sum-of-the-years'-digits).\n\n**Steps**\n\n1. **Cost (`ppe.cost`, ASC 360-10-30-1):** Equipment 45,000 plus freight 3,000 gives 48,000. The staff training of 1,500 is expensed, not capitalised, so the depreciable cost is 48,000.\n2. **Depreciation (`ppe.depreciation`, ASC 360-10-35-2 to 35-11):** Cost 48,000, salvage 3,000, life 5 years, full-year convention (full charge in the year of purchase).\n   - Sum of digits = 5 + 4 + 3 + 2 + 1 = 15. Depreciable base = 48,000 − 3,000 = 45,000.\n   - Year 1 = 5/15 × 45,000 = 15,000. Carrying amount 33,000.\n   - Year 2 = 4/15 × 45,000 = 12,000. Accumulated depreciation 27,000. Carrying amount 21,000.\n\nI checked the year 2 figure by hand against the formula.\n\n**Assumptions:** The asset was ready for use on the first day of the year, so the full-year convention applies. No residual or disposal events occur in years 1–2.\n\n**Sources:** ASC 360-10-30-1 (cost) and ASC 360-10-35-2 to 35-11 (depreciation). Both rules are marked as not yet reviewed by an accountant.\n\nANSWER: {\"year_2\": 12000.00, \"book_value\": 21000.00}"
+ }
+]

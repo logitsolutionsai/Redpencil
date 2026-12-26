@@ -1,0 +1,1986 @@
+[
+ {
+  "id": "T11",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total": 30730.0,
+   "write_down_q": 250.0,
+   "reversal_r": 1530.0
+  },
+  "want": {
+   "total": 30730,
+   "write_down_q": 250,
+   "reversal_r": 1530
+  },
+  "calls": [],
+  "seconds": 5.9,
+  "cost_usd": 0.00063491,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**P:** NRV = 40 − 6 − (5% × 40) = 32. Cost is 32, so carry at the lower value: 400 × 32 = **12,800**.\n\n**Q:** NRV = 21 − 4 = 17. Cost is 18, so write down by 1 per unit: 250 × 1 = **250 write-down**. Carrying amount = 250 × 17 = **4,250**.\n\n**R:** Revised NRV = 104 − 2 = 102. The original cost is 110, so the revised carrying amount is the lower of 110 and 102, which is 102. The previous write-down carried the item at 85. The reversal is limited to the original write-down of (110 − 85) × 90 = 2,250, and to the amount needed to restore the item to 102. The reversal is (102 − 85) × 90 = **1,530**. Carrying amount = 90 × 102 = **9,180**.\n\n**S:** The finished product sells above cost, so the raw material is not written down (IAS 2.32). Carrying amount = 500 × 9 = **4,500**.\n\n**Total inventory** = 12,800 + 4,250 + 9,180 + 4,500 = **30,730**.\n\nANSWER: {\"total\": 30730.00, \"write_down_q\": 250.00, \"reversal_r\": 1530.00}"
+ },
+ {
+  "id": "T11",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total": 30730.0,
+   "write_down_q": 250.0,
+   "reversal_r": 1530.0
+  },
+  "want": {
+   "total": 30730,
+   "write_down_q": 250,
+   "reversal_r": 1530
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IAS 2 inventory lower of cost and net realisable value write-down and reversal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.valuation",
+     "inputs": {
+      "items": [
+       {
+        "name": "P",
+        "units": 400,
+        "unit_cost": 32,
+        "selling_price": 40,
+        "costs_to_complete": 6,
+        "costs_to_sell": 2
+       },
+       {
+        "name": "Q",
+        "units": 250,
+        "unit_cost": 18,
+        "selling_price": 21,
+        "costs_to_sell": 4
+       },
+       {
+        "name": "R",
+        "units": 90,
+        "unit_cost": 110,
+        "selling_price": 104,
+        "costs_to_sell": 2,
+        "prior_write_down": 2250
+       }
+      ],
+      "basis": "item"
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.2,
+  "cost_usd": 0.0024303099999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Total inventory value: 30,730.00**\n\nUnder IAS 2, inventory is carried at the lower of cost and net realisable value (NRV). I used the `inventory.valuation` rule for P, Q and R, and applied IAS 2.32 to S by hand.\n\n| Item | Cost | NRV calculation | NRV | Carrying amount |\n|---|---|---|---|---|\n| P | 400 × 32 = 12,800 | 40 − 6 − 2 (5% of 40) = 32 per unit | 32 | 12,800 (no write-down) |\n| Q | 250 × 18 = 4,500 | 21 − 4 = 17 per unit | 17 × 250 = 4,250 | 4,250 (write-down 250) |\n| R | 90 × 110 = 9,900 | 104 − 2 = 102 per unit | 102 × 90 = 9,180 | 9,180 (reversal 1,530) |\n| S | 500 kg × 9 = 4,500 | Not written down; the finished product sells above cost | n/a | 4,500 |\n\n- **Total:** 12,800 + 4,250 + 9,180 + 4,500 = **30,730.00**\n- **Write-down on Q (this year):** **250.00**\n- **Reversal on R:** The prior write-down left R at 85 × 90 = 7,650. IAS 2.33 allows a reversal up to the lower of original cost (110) and the new NRV (102), so the reversal is 9,180 − 7,650 = **1,530.00**. This is the amount that was reversed. The engine's combined output shows a net reversal of 1,280 (1,530 − 250). I've reported the two movements separately, as the rule's pitfall advises, rather than netting them.\n\nAssumptions:\n- Selling costs for P are 5% of the 40 selling price, which is 2 per unit.\n- S is excluded from the engine. Its replacement cost (7.50) is not a valid basis here, because the raw material is not written down when the finished product sells above cost (IAS 2.32). It stays at cost.\n- The R prior write-down is taken as 2,250 in total (90 × (110 − 85)).\n\nThe rule is marked `reviewed_by_accountant: false`, so have an accountant confirm before relying on it.\n\nANSWER: {\"total\": 30730.00, \"write_down_q\": 250.00, \"reversal_r\": 1530.00}"
+ },
+ {
+  "id": "T12",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total": 27900.0,
+   "write_down": 2100.0
+  },
+  "want": {
+   "total": 27900,
+   "write_down": 2100
+  },
+  "calls": [],
+  "seconds": 4.6,
+  "cost_usd": 0.000596,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Item 1** (LIFO, lower of cost or market):\n- Ceiling (NRV) = 90 − 9 = 81\n- Floor (NRV − normal profit) = 81 − 18 = 63\n- Replacement cost 60 is below the floor, so market = 63\n- Cost 70 > market 63, so carry at 63\n- Value = 300 × 63 = 18,900\n- Original cost = 300 × 70 = 21,000\n- Write-down = 2,100\n\n**Item 2:**\n- Ceiling (NRV) = 58 − 6 = 52\n- Floor = 52 − 9 = 43\n- Replacement cost 55 is above the ceiling, so market = 52\n- Cost 45 < market 52, so carry at cost\n- Value = 200 × 45 = 9,000\n- Write-down = 0\n\n**Totals:**\n- Total inventory value = 18,900 + 9,000 = 27,900\n- Total write-down = 2,100\n\nANSWER: {\"total\": 27900.00, \"write_down\": 2100.00}"
+ },
+ {
+  "id": "T12",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total": 27900.0,
+   "write_down": 2100.0
+  },
+  "want": {
+   "total": 27900,
+   "write_down": 2100
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "LIFO lower of cost or market item by item inventory write-down replacement cost ceiling floor"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.valuation",
+     "framework": "us_gaap",
+     "as_of": "2026-12-24",
+     "inputs": {
+      "items": [
+       {
+        "name": "Item 1",
+        "units": 300,
+        "unit_cost": 70,
+        "selling_price": 90,
+        "costs_to_sell": 9,
+        "normal_profit": 18,
+        "replacement_cost": 60
+       },
+       {
+        "name": "Item 2",
+        "units": 200,
+        "unit_cost": 45,
+        "selling_price": 58,
+        "costs_to_sell": 6,
+        "normal_profit": 9,
+        "replacement_cost": 55
+       }
+      ],
+      "basis": "item",
+      "cost_method": "lifo"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.7,
+  "cost_usd": 0.0017271,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The total inventory value is **27,900.00** and the write-down is **2,100.00**, all from Item 1.\n\n**Method:** Under US GAAP (ASC 330), LIFO inventory is measured at the lower of cost or market, applied item by item. Market is replacement cost, capped at net realisable value (NRV) and floored at NRV less normal profit.\n\n| | Item 1 | Item 2 |\n|---|---|---|\n| Cost (units × cost) | 300 × 70 = 21,000 | 200 × 45 = 9,000 |\n| NRV per unit (price − selling costs) | 90 − 9 = 81 | 58 − 6 = 52 |\n| Floor (NRV − normal profit) | 81 − 18 = 63 | 52 − 9 = 43 |\n| Replacement cost | 60, below the floor, so market = 63 | 55, above NRV, so market = 52 |\n| Ceiling for carrying amount | 63 × 300 = 18,900 | 52 × 200 = 10,400 |\n| Carrying amount (lower of cost and ceiling) | 18,900 | 9,000 |\n| Write-down | 2,100 | 0 |\n\n- Total carrying amount: 18,900 + 9,000 = 27,900.00. Before write-down it was 30,000.\n- Write-down: 2,100.00. The entry is Dr Cost of sales 2,100 and Cr Inventories 2,100.\n- Losses are not netted against gains. Item 2 is already at cost, so it has no write-down.\n\n**Assumptions:** The inventory's cost is the LIFO cost, and replacement cost is the market measure. There is no prior write-down.\n\n**Sources:** ASC 330-10-35-1A to 35-14 (US GAAP). The engine rule `inventory.valuation` has not been reviewed by an accountant, so have one confirm it before relying on it.\n\nANSWER: {\"total\": 27900.00, \"write_down\": 2100.00}"
+ },
+ {
+  "id": "T13",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "charge_2025": 18496.03,
+   "loss": 4820.04
+  },
+  "want": {
+   "charge_2025": 18000,
+   "loss": 4200
+  },
+  "calls": [],
+  "seconds": 8.3,
+  "cost_usd": 0.0010330399999999998,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The 2025 depreciation charge is **18,496.03** and the loss on disposal is **4,820.04**.\n\n**Cost and original depreciation**\n- Cost = 86,000 + 4,000 + 2,500 = 92,500\n- Depreciable amount = 92,500 − 6,000 = 86,500 over 84 months (7 years), so 1,029.76 per month.\n- Months charged to 31 Dec 2024 (March 2022 to December 2024, with a full month in March 2022) = 10 + 12 + 12 = 34 months.\n- Accumulated depreciation = 34 × 1,029.76 = 35,011.90.\n- Carrying amount at 1 Jan 2025 = 92,500 − 35,011.90 = 57,488.10.\n\n**Revised depreciation (from 1 Jan 2025)**\n- Remaining life = 3 years (36 months). Revised residual value = 2,000.\n- Revised monthly charge = (57,488.10 − 2,000) / 36 = 1,541.34.\n- 2025 charge = 12 × 1,541.34 = **18,496.03**.\n\n**Carrying amount at disposal (12 Oct 2026)**\n- Carrying amount at 1 Jan 2026 = 57,488.10 − 18,496.03 = 38,992.07.\n- 2026 charge: no depreciation in the disposal month, so January to September = 9 months × 1,541.34 = 13,872.02.\n- Carrying amount at disposal = 38,992.07 − 13,872.02 = 25,120.05. (Unrounded this is 25,120.04; the one-cent difference comes from rounding the intermediate figures.)\n\n**Loss on disposal**\n- Net proceeds = 21,000 − 700 = 20,300.\n- Loss = 25,120.04 − 20,300 = **4,820.04**.\n\nANSWER: {\"charge_2025\": 18496.03, \"loss\": 4820.04}"
+ },
+ {
+  "id": "T13",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "charge_2025": 18000.0,
+   "loss": 4200.0
+  },
+  "want": {
+   "charge_2025": 18000,
+   "loss": 4200
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "change in estimate of remaining useful life and residual value depreciation, then disposal gain or loss on machine"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.disposal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Machine purchase price",
+        "amount": 86000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Installation",
+        "amount": 4000,
+        "category": "installation"
+       },
+       {
+        "description": "Staff training",
+        "amount": 2500,
+        "category": "training"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 92500,
+      "method": "straight_line",
+      "useful_life_years": 7,
+      "residual_value": 6000,
+      "start_date": "2022-03-01",
+      "first_year_end": "2022-12-31",
+      "convention": "monthly",
+      "years": 3
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 90000,
+      "method": "straight_line",
+      "useful_life_years": 7,
+      "residual_value": 6000,
+      "start_date": "2022-03-01",
+      "first_year_end": "2022-12-31",
+      "convention": "monthly",
+      "years": 3,
+      "disposal_date": "2026-10-12"
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.revised_depreciation",
+     "inputs": {
+      "carrying_amount": 56000,
+      "remaining_life_years": 3,
+      "residual_value": 2000
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.disposal",
+     "inputs": {
+      "cost": 90000,
+      "accumulated_depreciation": 65500,
+      "proceeds": 21000,
+      "selling_costs": 700
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 17.7,
+  "cost_usd": 0.00363888,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The 2025 depreciation charge is **18,000.00** and the loss on disposal is **4,200.00**.\n\n**Steps**\n\n1. **Cost (ppe.cost):** 86,000 + 4,000 installation = 90,000. The 2,500 staff training is expensed, not capitalised.\n2. **Depreciation to 31 Dec 2024 (ppe.depreciation, monthly):** (90,000 − 6,000) / 84 months = 1,000 per month. March 2022 to December 2024 is 34 months, so accumulated depreciation is 34,000 and the carrying amount is 56,000.\n3. **Revised charge from 1 Jan 2025 (ppe.revised_depreciation):** (56,000 − 2,000 residual) / 3 years = 18,000 a year, or 1,500 a month. This is the 2025 charge.\n4. **Accumulated depreciation at disposal:** 2026 has 9 full months (January to September; none for October), so 9 × 1,500 = 13,500. Accumulated depreciation is 34,000 + 18,000 + 13,500 = 65,500, and the carrying amount is 24,500.\n5. **Disposal (ppe.disposal):** net proceeds are 21,000 − 700 = 20,300. Loss = 24,500 − 20,300 = 4,200.\n\n**Assumptions**\n- The revised estimate applies prospectively from 1 January 2025 and earlier years are not restated.\n- Monthly convention: a full month in the month of purchase and none in the month of disposal.\n- The engine's disposal-date check could not run because the schedule only covers three years. The 2026 figure was calculated by hand from the monthly rate.\n\n**Caveat:** Neither rule has been reviewed by an accountant.\n\nANSWER: {\"charge_2025\": 18000.00, \"loss\": 4200.00}"
+ },
+ {
+  "id": "T14",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "loss": 1700.0,
+   "depreciation_2025": 8560.0
+  },
+  "want": {
+   "loss": 1700,
+   "depreciation_2025": 8560
+  },
+  "calls": [],
+  "seconds": 5.4,
+  "cost_usd": 0.0006091800000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Van A (bought 1 Jan 2023 for 30,000)**\n\n- 2023: 20% × 30,000 = 6,000. Carrying amount 24,000.\n- 2024: 20% × 24,000 = 4,800. Carrying amount 19,200.\n- 2025: no charge in the year of disposal, so the carrying amount at disposal is 19,200.\n- Loss on disposal = 19,200 − 17,500 allowance = **1,700**\n\n**Van B (acquired August 2025)**\n\n- Cost = list price 42,000 + delivery 800 = 42,800. The 600 road tax is a running cost, so it is expensed and not capitalised.\n- 2025 charge (full year in year of purchase): 20% × 42,800 = 8,560.\n\n**Total depreciation charge for 2025:** Van A has no charge in its year of disposal, so the total is 8,560.\n\nANSWER: {\"loss\": 1700.00, \"depreciation_2025\": 8560.00}"
+ },
+ {
+  "id": "T14",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "loss": 1700.0,
+   "depreciation_2025": 8560.0
+  },
+  "want": {
+   "loss": 1700,
+   "depreciation_2025": 8560
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "reducing balance depreciation van disposal part-year trade-in allowance loss on disposal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.disposal",
+     "inputs": {
+      "cost": 30000,
+      "accumulated_depreciation": 10800,
+      "proceeds": 0,
+      "part_exchange_allowance": 17500
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "list_price": 42000,
+      "part_exchange_allowance": 17500,
+      "delivery": 800,
+      "road_tax": 600
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Van B list price (cash 24,500 + part-exchange allowance 17,500)",
+        "amount": 42000,
+        "capital": true
+       },
+       {
+        "description": "Delivery",
+        "amount": 800,
+        "capital": true
+       },
+       {
+        "description": "One year's road tax",
+        "amount": 600,
+        "capital": false
+       }
+      ]
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Van B list price (cash 24,500 + part-exchange allowance 17,500)",
+        "amount": 42000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 800,
+        "category": "delivery"
+       },
+       {
+        "description": "One year's road tax",
+        "amount": 600,
+        "category": "road_tax"
+       }
+      ]
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Van B list price (cash 24,500 + part-exchange allowance 17,500)",
+        "amount": 42000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Delivery",
+        "amount": 800,
+        "category": "delivery"
+       },
+       {
+        "description": "One year's road tax",
+        "amount": 600,
+        "category": "administration"
+       }
+      ]
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 42800,
+      "method": "reducing_balance",
+      "rate_percent": 20,
+      "years": 1,
+      "start_date": "2025-08-01",
+      "first_year_end": "2025-12-31",
+      "convention": "full_year"
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 30000,
+      "method": "reducing_balance",
+      "rate_percent": 20,
+      "years": 3,
+      "start_date": "2023-01-01",
+      "first_year_end": "2023-12-31",
+      "disposal_date": "2025-08-31",
+      "convention": "full_year"
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 21.3,
+  "cost_usd": 0.004089240000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Loss on van A: 1,700. Depreciation charge for 2025: 8,560.**\n\n**Van A loss**\n- Cost 30,000. Depreciation at 20% reducing balance, with a full year in the year of purchase:\n  - 2023: 6,000, carrying amount 24,000\n  - 2024: 20% of 24,000 = 4,800, carrying amount 19,200\n  - 2025: nil, because van A is disposed of in the year of disposal\n- Carrying amount at disposal: 19,200.\n- Part-exchange allowance received: 17,500.\n- Loss: 19,200 − 17,500 = 1,700.\n\n**Van B cost and 2025 depreciation**\n- Van B's cost is the list price of 42,000 (the 17,500 allowance plus 24,500 cash) plus 800 delivery = 42,800.\n- The 600 road tax is a running cost, so it is expensed and not capitalised.\n- 2025 charge: 20% × 42,800 = 8,560, a full year because van B was bought in the year.\n\n**Total 2025 depreciation:** van A 0 + van B 8,560 = 8,560.\n\n**Assumptions**\n- The 42,000 list price is the agreed price for van B, and the 17,500 allowance is part of it.\n- The engine's `ppe.disposal`, `ppe.depreciation` and `ppe.cost` rules give the same figures under IFRS and US GAAP, so the answer does not depend on the framework.\n- These rules are not yet reviewed by an accountant.\n\nANSWER: {\"loss\": 1700.00, \"depreciation_2025\": 8560.00}"
+ },
+ {
+  "id": "T15",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "unit_cost": 80.0,
+   "fire_loss": 1600.0,
+   "closing_inventory": 14400.0
+  },
+  "want": {
+   "unit_cost": 80,
+   "fire_loss": 1600,
+   "closing_inventory": 14400
+  },
+  "calls": [],
+  "seconds": 3.9,
+  "cost_usd": 0.00046290000000000003,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Cost per unit**\n\n| Item | Amount |\n|---|---|\n| Purchase price: 500 × 80 | 40,000 |\n| Less 15% trade discount (6,000) | (6,000) |\n| Import duty | 4,100 |\n| Freight inward and transit insurance | 1,900 |\n| **Cost of purchase (inventory cost)** | **40,000** |\n\nExcluded items:\n- Refundable sales tax (6,800) is recoverable from the tax authority, so it is not part of cost.\n- Storage of finished goods (700) is excluded under IAS 2, because storage costs are not necessary to bring the goods to their present location and condition.\n\nCost per unit = 40,000 ÷ 500 = **80.00**\n\n**Units destroyed by fire**\n\n20 × 80 = **1,600**\n\n**Closing inventory**\n\nUnits remaining = 500 − 20 − 300 = 180\n180 × 80 = **14,400**\n\nCheck: 1,600 + (300 × 80 = 24,000) + 14,400 = 40,000 ✓\n\nANSWER: {\"unit_cost\": 80.00, \"fire_loss\": 1600.00, \"closing_inventory\": 14400.00}"
+ },
+ {
+  "id": "T15",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "unit_cost": 80.0,
+   "fire_loss": 1600.0,
+   "closing_inventory": 14400.0
+  },
+  "want": {
+   "unit_cost": 80,
+   "fire_loss": 1600,
+   "closing_inventory": 14400
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "inventory cost of purchase trade discount import duty freight refundable sales tax storage costs per unit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "inventory.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price 500 units x 80",
+        "amount": 40000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Import duty",
+        "amount": 4100,
+        "category": "import_duty"
+       },
+       {
+        "description": "Freight in and transit insurance",
+        "amount": 1900,
+        "category": "transport_in"
+       },
+       {
+        "description": "Refundable sales tax",
+        "amount": 6800,
+        "category": "recoverable_tax"
+       },
+       {
+        "description": "Storage of finished goods before sale",
+        "amount": 700,
+        "category": "storage_after_production"
+       }
+      ],
+      "trade_discount": 6000
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__check",
+    "input": {
+     "kind": "total",
+     "data": {
+      "parts": [
+       24000,
+       1600,
+       14400
+      ],
+      "stated_total": 40000
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.0,
+  "cost_usd": 0.0022909700000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Results**\n- Cost per unit: **80.00**\n- Cost of the 20 units destroyed by fire: **1,600.00**\n- Closing inventory (180 units): **14,400.00**\n\n**Steps**\n1. Purchase price: 500 × 80 = 40,000. The 15% trade discount is 6,000, so the net price is 34,000.\n2. Capitalised costs: net price 34,000 + import duty 4,100 + freight and transit insurance 1,900 = **40,000**.\n3. Excluded:\n   - Refundable sales tax (6,800) is a recoverable tax, not a cost.\n   - Storage of finished goods (700) is expensed. Under both IFRS (IAS 2.16) and US GAAP, storage costs after production are not part of inventory cost.\n4. Unit cost = 40,000 ÷ 500 = 80.00.\n5. Units: 500 bought − 20 destroyed − 300 sold = 180 remaining.\n6. Fire loss = 20 × 80 = 1,600. Closing inventory = 180 × 80 = 14,400. Cost of sales = 300 × 80 = 24,000.\n7. Check: 24,000 + 1,600 + 14,400 = 40,000, which agrees with the cost of goods available.\n\n**Sources and caveats**\n- The engine rule `inventory.cost` (IAS 2.10–18; ASC 330-10-30-1 to 30-8) gives the same result under IFRS and US GAAP. The engine returned a cost of 40,000 and expensed 700 for storage.\n- The rule has not been reviewed by an accountant.\n- The fire loss is taken at cost, with no insurance recovery assumed. If insurance proceeds were received, the net loss would be different.\n- The per-unit division and the closing-inventory arithmetic were done by me, not by the engine, and the check above confirms they tie out.\n\nANSWER: {\"unit_cost\": 80.00, \"fire_loss\": 1600.00, \"closing_inventory\": 14400.00}"
+ },
+ {
+  "id": "T16",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 2.1,
+  "cost_usd": 0.00029529999999999997,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The depreciation charge can't be calculated because the problem doesn't give the machine's useful life. Straight-line depreciation spreads the depreciable amount (cost less residual value) over that life:\n\nDepreciable amount = 48,000 − 3,000 = 45,000\n\nAnnual charge = 45,000 ÷ useful life (years)\n\nWithout the useful life, the 2025 charge can't be determined.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T16",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "straight-line depreciation charge cost residual value useful life"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 48000,
+      "method": "straight_line",
+      "residual_value": 3000,
+      "start_date": "2025-01-01",
+      "years": 1
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "needs_input"
+   }
+  ],
+  "seconds": 7.5,
+  "cost_usd": 0.0010819,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The 2025 depreciation charge can't be calculated yet because the useful life of the machine is missing.\n\n**Facts given:**\n- Cost: 48,000\n- Residual value: 3,000\n- Purchased (ready for use): 1 January 2025\n- Method: straight line\n\n**Why it's blocked:** Straight-line depreciation is (cost − residual value) ÷ useful life. The `ppe.depreciation` rule returned `needs_input` and asked for `useful_life_years`. I didn't assume a useful life, since the answer depends entirely on it. For example, a 5-year life gives 9,000 a year, and a 4-year life gives 11,250.\n\n**What I need:** the machine's useful life in years. Once I have it, the charge for 2025 is (48,000 − 3,000) ÷ useful life, with a full year's charge because the machine was bought on 1 January.\n\nThe rule is not reviewed by an accountant (`reviewed: false`). The framework was not stated, but straight-line depreciation is permitted under both IFRS (IAS 16) and US GAAP (ASC 360), so the method isn't affected.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T17",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 3.9,
+  "cost_usd": 0.0005145,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The problem doesn't give the actual capital amounts, only that K's capital is twice J's. The interest allocation depends on those amounts, so the shares can't be determined.\n\nLet J's capital be x, so K's is 2x.\n\n- Interest to J: 8% × x = 0.08x\n- Interest to K: 8% × 2x = 0.16x\n- Total interest: 0.24x\n- Remaining profit to share equally: 60,000 − 0.24x, so each gets 30,000 − 0.12x\n\nTotals:\n- J: 0.08x + 30,000 − 0.12x = 30,000 − 0.04x\n- K: 0.16x + 30,000 − 0.12x = 30,000 + 0.04x\n\nBoth shares depend on x. For example, if J's capital were 100,000, J would get 29,600 and K 30,400. Without the capital amount, no single answer exists.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T17",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit appropriation interest on fixed capital then remaining profit shared equally"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 6.9,
+  "cost_usd": 0.00096252,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "I can't compute this yet. The problem gives K's capital as twice J's but not the actual amounts, and the interest depends on them.\n\nLet J's capital be x, so K's is 2x. Interest at 8% is 0.08x for J and 0.16x for K, which leaves 60,000 − 0.24x to share equally:\n\n- J's total = 0.08x + (60,000 − 0.24x)/2 = 30,000 − 0.04x\n- K's total = 0.16x + (60,000 − 0.24x)/2 = 30,000 + 0.04x\n\nBoth totals depend on x. For example, if x were 100,000, J would get 26,000 and K would get 34,000. With no capital figure, there is no single answer.\n\nI checked the `partnership.distribution` rule, which needs each partner's capital amount. It is marked unreviewed by an accountant. To finish, I need J's fixed capital (or K's). Once I have it, I can run the rule for the exact split.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T18",
+  "arm": "plain",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [],
+  "seconds": 1.9,
+  "cost_usd": 0.0002654,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "IAS 2 *Inventories* prohibits the LIFO cost formula, so an IFRS reporter cannot use it to value inventory. The question's method is not permitted under the framework.\n\nANSWER: NOT_PERMITTED"
+ },
+ {
+  "id": "T18",
+  "arm": "engine",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "inventory cost flow LIFO under IFRS closing inventory"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 6.0,
+  "cost_usd": 0.0008461599999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Under IFRS, LIFO is not permitted, so I can't give a closing inventory figure for this method.\n\nIAS 2 (paragraphs 23–27) allows only FIFO or weighted average cost for inventory that is not ordinarily interchangeable, and it prohibits LIFO. The engine's `inventory.cost_flow` rule confirms this: LIFO is allowed under US GAAP only (ASC 330). I did not run the calculation, because the framework forbids the method. The rule is marked `reviewed: false`, so no accountant has checked it. The IAS 2 prohibition is well established, though.\n\nFor reference, the permitted alternatives on the same facts are:\n- **Weighted average:** 200 units cost 1,000 + 1,300 = 2,300, so the average is 11.50 per unit. Closing inventory is 80 × 11.50 = 920.\n- **FIFO:** the 80 units left come from the second purchase at 13, so closing inventory is 80 × 13 = 1,040.\n\nThe question does not say which permitted method the company uses. I have not calculated either figure through the engine, so treat them as unverified.\n\nANSWER: NOT_PERMITTED"
+ },
+ {
+  "id": "T19",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "profit": 16200.0
+  },
+  "want": {
+   "profit": 16200
+  },
+  "calls": [],
+  "seconds": 2.9,
+  "cost_usd": 0.00039420000000000004,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Profit is the increase in net assets, adjusted for capital introduced and drawings:\n\n- Change in net assets: 71,900 − 62,400 = 9,500\n- Less capital introduced: 9,500 − 8,000 = 1,500\n- Add back drawings:\n  - Cash: 1,150 × 12 months = 13,800\n  - Goods for personal use: 900\n  - Total drawings: 14,700\n- Profit: 1,500 + 14,700 = 16,200\n\nANSWER: {\"profit\": 16200.00}"
+ },
+ {
+  "id": "T19",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "profit": 16200.0
+  },
+  "want": {
+   "profit": 16200
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sole trader profit from change in net assets with capital introduced and drawings"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "statements.financial_position",
+     "inputs": {
+      "non_current_assets": [],
+      "current_assets": {
+       "net_assets_at_year_end": 71900
+      },
+      "opening_capital": 62400,
+      "capital_introduced": 8000,
+      "profit": 16200,
+      "drawings": 14700
+     },
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.9,
+  "cost_usd": 0.00141024,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The profit for the year is **16,200**.\n\n**Working**\n\n1. Change in net assets: 71,900 − 62,400 = 9,500.\n2. Drawings: cash 1,150 × 12 months = 13,800, plus goods for personal use 900, gives 14,700.\n3. Closing net assets = opening + capital introduced + profit − drawings, so profit = closing − opening − capital introduced + drawings = 9,500 − 8,000 + 14,700 = **16,200**.\n\n**Verification:** I ran the `statements.financial_position` rule with profit 16,200. It returned closing capital of 71,900, which agrees with the year-end net assets, and the balance check passed. That rule takes profit as an input rather than solving for it, so the profit figure comes from the reconciliation above.\n\n**Assumptions**\n- \"Drew 1,150 in cash every month\" means 12 monthly drawings in the year.\n- The 900 of goods is a drawing at cost, and no other owner transactions occurred.\n- Net assets equal capital, since the owner has no other equity movements.\n\nThe rule is not reviewed by an accountant, so check the figure before relying on it.\n\nANSWER: {\"profit\": 16200.00}"
+ },
+ {
+  "id": "T20",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "net_sales": 6000.0,
+   "cash_received": 5880.0
+  },
+  "want": {
+   "net_sales": 6000,
+   "cash_received": 5880
+  },
+  "calls": [],
+  "seconds": 3.4,
+  "cost_usd": 0.0004525,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Working:**\n\n1. Trade discount: 12,000 × 25% = 3,000, so the invoice value is 12,000 − 3,000 = 9,000.\n2. Returns: one third of the goods come back, worth 9,000 ÷ 3 = 3,000.\n3. Net sales before settlement discount: 9,000 − 3,000 = 6,000.\n4. Remaining debt paid within 10 days: 6,000 (the returned goods are credited, so the customer owes only this amount).\n5. Settlement discount: 2% × 6,000 = 120.\n6. Cash received: 6,000 − 120 = 5,880.\n\nANSWER: {\"net_sales\": 6000.00, \"cash_received\": 5880.00}"
+ },
+ {
+  "id": "T20",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "net_sales": 6000.0,
+   "cash_received": 5880.0
+  },
+  "want": {
+   "net_sales": 6000,
+   "cash_received": 5880
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sales trade discount settlement discount sales returns net sales cash received"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 6.6,
+  "cost_usd": 0.0009113500000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The finance engine has no rule for trade discounts, returns or settlement discounts, so these figures are my own arithmetic and are **unverified**.\n\n**Steps**\n1. List price 12,000 less 25% trade discount: 12,000 × 0.75 = **9,000** (invoice value).\n2. Customer returns one third of the goods: 9,000 ÷ 3 = 3,000 returned.\n3. Net sales before settlement discount: 9,000 − 3,000 = **6,000**.\n4. Customer pays the remainder within 10 days, so the 2% settlement discount applies to 6,000: 6,000 × 2% = 120.\n5. Cash received: 6,000 − 120 = **5,880**.\n\n**Assumptions**\n- The trade discount and the return are both measured at the discounted price (9,000), not the list price.\n- The settlement discount is taken on the net amount outstanding after the return.\n\nANSWER: {\"net_sales\": 6000.00, \"cash_received\": 5880.00}"
+ },
+ {
+  "id": "T11",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total": 30730.0,
+   "write_down_q": 250.0,
+   "reversal_r": 1530.0
+  },
+  "want": {
+   "total": 30730,
+   "write_down_q": 250,
+   "reversal_r": 1530
+  },
+  "calls": [],
+  "seconds": 5.0,
+  "cost_usd": 0.00057991,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Basis:** IAS 2 requires inventory to be measured at the lower of cost and net realisable value (NRV). Raw materials are not written down when the finished product is expected to sell above cost.\n\n**P:** NRV = 40 − 6 − (5% × 40) = 32. Cost is 32, so carry at 32.\n400 × 32 = **12,800**\n\n**Q:** NRV = 21 − 4 = 17. Cost is 18, so write down to 17.\nCarrying amount = 250 × 17 = 4,250. Write-down = 250 × (18 − 17) = **250**\n\n**R:** NRV = 104 − 2 = 102. Previous carrying amount = 85.\nReversal is limited to the lower of revised NRV (102) and original cost (110), so the cap is 102, which is not binding.\nReversal = 90 × (102 − 85) = **1,530**\nCarrying amount = 90 × 102 = 9,180\n\n**S:** The finished product sells above cost, so the materials are not written down. Replacement cost is not a valid NRV for materials in this case. Carry at cost.\n500 × 9 = **4,500**\n\n**Total** = 12,800 + 4,250 + 9,180 + 4,500 = **30,730**\n\nANSWER: {\"total\": 30730.00, \"write_down_q\": 250.00, \"reversal_r\": 1530.00}"
+ },
+ {
+  "id": "T11",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total": 30730.0,
+   "write_down_q": 250.0,
+   "reversal_r": 1530.0
+  },
+  "want": {
+   "total": 30730,
+   "write_down_q": 250,
+   "reversal_r": 1530
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "IFRS inventory lower of cost and net realisable value write-down reversal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.valuation",
+     "framework": "ifrs",
+     "as_of": "2026-12-24",
+     "inputs": {
+      "items": [
+       {
+        "name": "P",
+        "units": 400,
+        "unit_cost": 32,
+        "selling_price": 40,
+        "costs_to_complete": 6,
+        "costs_to_sell": 2
+       },
+       {
+        "name": "Q",
+        "units": 250,
+        "unit_cost": 18,
+        "selling_price": 21,
+        "costs_to_sell": 4
+       },
+       {
+        "name": "R",
+        "units": 90,
+        "unit_cost": 110,
+        "selling_price": 104,
+        "costs_to_sell": 2,
+        "prior_write_down": 2250
+       }
+      ],
+      "basis": "item"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 14.2,
+  "cost_usd": 0.00217472,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result: total inventory 30,730.00 under IFRS. Q has a write-down of 250.00 this year, and R has a reversal of 1,530.00.**\n\n| Item | Cost | NRV per unit | Carrying amount | Movement |\n|---|---|---|---|---|\n| P (400 units) | 12,800 | 32 (40 − 6 − 2) | 12,800 | None |\n| Q (250 units) | 4,500 | 17 (21 − 4) | 4,250 | Write-down 250 |\n| R (90 units) | 9,900 | 102 (104 − 2) | 9,180 | Reversal 1,530 |\n| S (500 kg) | 4,500 | Not written down | 4,500 | None |\n| **Total** | | | **30,730** | |\n\n**Steps**\n- **P:** Selling costs are 5% of 40, which is 2 per unit. NRV is 32, equal to cost of 32, so no write-down.\n- **Q:** NRV is 17 against cost of 18, so the write-down is 1 × 250 = 250.\n- **R:** The prior write-down was (110 − 85) × 90 = 2,250, so the carrying amount before this year was 9,900 − 2,250 = 7,650. NRV is 102, which is below the original cost of 110, so the reversal is capped at NRV: 9,180 − 7,650 = 1,530. IFRS allows this reversal (IAS 2.33). The cap is not hit because 9,180 is under the original cost of 9,900.\n- **S:** Raw material is held at cost. The finished product sells above cost, so the material is not written down to replacement cost (IAS 2.32). Carrying amount is 500 × 9 = 4,500.\n\n**Notes**\n- The engine netted the Q write-down against the R reversal and reported a net reversal of 1,280. I have reported them separately, as the rule requires. The engine's total of 26,230 for P, Q and R, plus S at 4,500, gives 30,730.\n- I left S out of the engine because no selling price for the raw material was given. Its value is therefore my own calculation, based on IAS 2.32.\n- The rule `inventory.valuation` (IAS 2.9 and 2.28–33) is not reviewed by an accountant.\n\nANSWER: {\"total\": 30730.00, \"write_down_q\": 250.00, \"reversal_r\": 1530.00}"
+ },
+ {
+  "id": "T12",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "total": 27900.0,
+   "write_down": 2100.0
+  },
+  "want": {
+   "total": 27900,
+   "write_down": 2100
+  },
+  "calls": [],
+  "seconds": 4.2,
+  "cost_usd": 0.0006085,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Item 1 (300 units)**\n- Ceiling (NRV) = 90 − 9 = 81\n- Floor (NRV − normal profit) = 81 − 18 = 63\n- Market = replacement cost 60, limited to the range 63 to 81, so market = 63\n- LCM = min(cost 70, market 63) = 63\n- Write-down = (70 − 63) × 300 = 2,100\n- Carrying value = 63 × 300 = 18,900\n\n**Item 2 (200 units)**\n- Ceiling = 58 − 6 = 52\n- Floor = 52 − 9 = 43\n- Market = replacement cost 55, limited to the range 43 to 52, so market = 52\n- LCM = min(cost 45, market 52) = 45\n- Write-down = 0\n- Carrying value = 45 × 200 = 9,000\n\n**Totals**\n- Total inventory value = 18,900 + 9,000 = 27,900\n- Total write-down = 2,100\n\nANSWER: {\"total\": 27900.00, \"write_down\": 2100.00}"
+ },
+ {
+  "id": "T12",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "total": 27900.0,
+   "write_down": 2100.0
+  },
+  "want": {
+   "total": 27900,
+   "write_down": 2100
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "lower of cost or market inventory item by item LIFO US GAAP ceiling floor net realizable value normal profit"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.valuation",
+     "inputs": {
+      "items": [
+       {
+        "name": "Item 1",
+        "units": 300,
+        "unit_cost": 70,
+        "selling_price": 90,
+        "costs_to_sell": 9,
+        "normal_profit": 18,
+        "replacement_cost": 60
+       },
+       {
+        "name": "Item 2",
+        "units": 200,
+        "unit_cost": 45,
+        "selling_price": 58,
+        "costs_to_sell": 6,
+        "normal_profit": 9,
+        "replacement_cost": 55
+       }
+      ],
+      "basis": "item",
+      "cost_method": "lifo"
+     },
+     "framework": "us_gaap",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.1,
+  "cost_usd": 0.0012111000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "Total inventory value is **27,900** and the write-down is **2,100**.\n\n| Item | Cost (total) | NRV per unit | Market (replacement cost, capped at NRV, floored at NRV less normal profit) | Carrying amount | Write-down |\n|---|---|---|---|---|---|\n| 1 | 300 × 70 = 21,000 | 90 − 9 = 81 | 60 → floor 81 − 18 = 63 | 300 × 63 = 18,900 | 2,100 |\n| 2 | 200 × 45 = 9,000 | 58 − 6 = 52 | 55 → cap 52 (floor 43) | Lower of cost 45 and market 52 = 45 → 9,000 | 0 |\n\n- Carrying amount before write-down: 30,000. After: 27,900.\n- Journal entry: Dr Cost of sales 2,100 / Cr Inventories 2,100.\n- Item 1's write-down is not netted against Item 2, since the test is applied item by item.\n- Under US GAAP, the write-down cannot be reversed in a later period.\n\nThe finance engine (rule `inventory.valuation`, ASC 330-10-35-1A to 35-14) gave the same figures, and I checked them by hand. The rule has not been reviewed by an accountant, so have one confirm it before relying on it.\n\nANSWER: {\"total\": 27900.00, \"write_down\": 2100.00}"
+ },
+ {
+  "id": "T13",
+  "arm": "plain",
+  "correct": false,
+  "got": {
+   "charge_2025": 18496.03,
+   "loss": 4820.04
+  },
+  "want": {
+   "charge_2025": 18000,
+   "loss": 4200
+  },
+  "calls": [],
+  "seconds": 6.9,
+  "cost_usd": 0.0008950399999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The 2025 depreciation charge is **18,496.03** and the loss on disposal is **4,820.04**.\n\n**Cost and original depreciation**\n- Cost: 86,000 + 4,000 + 2,500 = 92,500\n- Depreciable amount: 92,500 − 6,000 = 86,500\n- Original life: 7 years = 84 months\n- Monthly charge: 86,500 / 84 = 1,029.76\n\n**Accumulated depreciation to 31 Dec 2024**\n- Months from March 2022 to December 2024 inclusive: 10 + 12 + 12 = 34\n- Accumulated: 34 × 1,029.76 = 35,011.90\n- Carrying amount at 1 Jan 2025: 92,500 − 35,011.90 = 57,488.10\n\n**Revised depreciation from 1 Jan 2025**\n- Revised depreciable amount: 57,488.10 − 2,000 = 55,488.10\n- Remaining life: 3 years = 36 months\n- Monthly charge: 55,488.10 / 36 = 1,541.34\n- 2025 charge: 12 × 1,541.34 = 18,496.03\n\n**Disposal on 12 October 2026**\n- Depreciation in 2026: January to September = 9 months (none in October, the disposal month)\n- 2026 charge: 9 × 1,541.34 = 13,872.02\n- Accumulated depreciation at disposal: 35,011.90 + 18,496.03 + 13,872.02 = 67,379.95\n- Carrying amount at disposal: 92,500 − 67,379.95 = 25,120.04\n- Net proceeds: 21,000 − 700 = 20,300\n- Loss on disposal: 25,120.04 − 20,300 = 4,820.04\n\nANSWER: {\"charge_2025\": 18496.03, \"loss\": 4820.04}"
+ },
+ {
+  "id": "T13",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "charge_2025": 18000.0,
+   "loss": 4200.0
+  },
+  "want": {
+   "charge_2025": 18000,
+   "loss": 4200
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "PPE straight-line depreciation revision of remaining life and residual value, monthly depreciation, disposal gain or loss"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.cost"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.revised_depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.disposal"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Machine purchase price",
+        "amount": 86000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Installation",
+        "amount": 4000,
+        "category": "installation"
+       },
+       {
+        "description": "Staff training",
+        "amount": 2500,
+        "category": "training"
+       }
+      ]
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 90000,
+      "method": "straight_line",
+      "residual_value": 6000,
+      "useful_life_years": 7,
+      "start_date": "2022-03-01",
+      "first_year_end": "2022-12-31",
+      "years": 5,
+      "disposal_date": "2026-10-12",
+      "convention": "monthly"
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.revised_depreciation",
+     "inputs": {
+      "carrying_amount": 56000,
+      "remaining_life_years": 3,
+      "residual_value": 2000
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.disposal",
+     "inputs": {
+      "cost": 90000,
+      "accumulated_depreciation": 65500,
+      "proceeds": 21000,
+      "selling_costs": 700
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 18.3,
+  "cost_usd": 0.00346676,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** The 2025 depreciation charge is 18,000.00 and the loss on disposal is 4,200.00.\n\n**Steps**\n\n1. **Cost (IAS 16.15-22):** 86,000 + 4,000 installation = 90,000. The 2,500 staff training is expensed, not capitalised.\n2. **Depreciation to 31 Dec 2024 (original estimates):** (90,000 − 6,000) / 7 = 12,000 a year, or 1,000 a month. Monthly charging from March 2022 gives 34 months to December 2024. Accumulated depreciation is 34,000 and the carrying amount is 56,000. The engine's schedule agrees for 2022–2024: 10,000 + 12,000 + 12,000.\n3. **Change of estimate (IAS 16.51, IAS 8.36), from 1 Jan 2025:** (56,000 − 2,000) / 3 = 18,000 a year, or 1,500 a month. Earlier years are not restated, so 2025 is 18,000.\n4. **2026 to disposal:** The machine was sold in October, so there is no charge for October. January to September is 9 months × 1,500 = 13,500.\n5. **Accumulated depreciation at disposal:** 34,000 + 18,000 + 13,500 = 65,500. Carrying amount = 90,000 − 65,500 = 24,500.\n6. **Loss:** Net proceeds = 21,000 − 700 selling costs = 20,300. Loss = 24,500 − 20,300 = 4,200.\n\n**Assumptions**\n- The framework is not stated. I used IFRS (IAS 16). US GAAP (ASC 360) gives the same answer for these facts.\n- Depreciation is charged from the month of purchase (March 2022), as the problem states.\n- The residual value of 2,000 is applied from 1 Jan 2025.\n\n**Sources:** IAS 16.15-22, 16.43-62, 16.51, 16.67-72; IAS 8.36. The engine rules (ppe.cost, ppe.depreciation, ppe.revised_depreciation, ppe.disposal) are marked reviewed_by_accountant: false, so an accountant should check them before the figures are relied on.\n\nANSWER: {\"charge_2025\": 18000.00, \"loss\": 4200.00}"
+ },
+ {
+  "id": "T14",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "loss": 1700.0,
+   "depreciation_2025": 8560.0
+  },
+  "want": {
+   "loss": 1700,
+   "depreciation_2025": 8560
+  },
+  "calls": [],
+  "seconds": 5.2,
+  "cost_usd": 0.00057228,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Van A (bought 1 January 2023 for 30,000)**\n\n- 2023 (full year, year of purchase): 20% × 30,000 = 6,000. Carrying amount at 31 Dec 2023 = 24,000.\n- 2024: 20% × 24,000 = 4,800. Carrying amount at 31 Dec 2024 = 19,200.\n- 2025: no charge, since the van is disposed of in the year. Carrying amount at disposal = 19,200.\n\nLoss on disposal = carrying amount − allowance = 19,200 − 17,500 = **1,700**\n\n**Van B (acquired August 2025)**\n\nCost = list price + delivery = 42,000 + 800 = 42,800. The one year's road tax of 600 is a running cost, not part of the cost of the van, so it is excluded.\n\n- 2025 (full year, year of purchase): 20% × 42,800 = **8,560**\n\nVan A has no charge in 2025, so the total depreciation charge for 2025 is 8,560.\n\nANSWER: {\"loss\": 1700.00, \"depreciation_2025\": 8560.00}"
+ },
+ {
+  "id": "T14",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "loss": 1700.0,
+   "depreciation_2025": 8560.0
+  },
+  "want": {
+   "loss": 1700,
+   "depreciation_2025": 8560
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "vehicle depreciation reducing balance part-exchange disposal loss full year charge in year of purchase"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.disposal",
+     "inputs": {
+      "cost": 30000,
+      "accumulated_depreciation": 10800,
+      "proceeds": 0,
+      "part_exchange_allowance": 17500
+     },
+     "framework": "ifrs",
+     "as_of": "2025-08-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 42800,
+      "method": "reducing_balance",
+      "rate": 0.2,
+      "full_year_in_year_of_purchase": true,
+      "years": [
+       {
+        "year": 2025,
+        "note": "purchase year, full charge"
+       }
+      ]
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "ppe.depreciation"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 42800,
+      "method": "reducing_balance",
+      "rate_percent": 20,
+      "years": 1,
+      "start_date": "2025-08-01",
+      "first_year_end": "2025-12-31",
+      "convention": "full_year"
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 15.3,
+  "cost_usd": 0.0025975699999999996,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Loss on van A: 1,700. Total depreciation charge for 2025: 8,560.**\n\n**Van A (bought 1 Jan 2023 for 30,000, 20% reducing balance, full year in year of purchase)**\n- 2023: 20% × 30,000 = 6,000. Carrying amount 24,000.\n- 2024: 20% × 24,000 = 4,800. Accumulated depreciation 10,800. Carrying amount 19,200.\n- 2025: no charge, because the van is disposed of in the year. Carrying amount at disposal is 19,200.\n- Allowance received: 17,500. Loss = 19,200 − 17,500 = **1,700**.\n\n**Van B (acquired August 2025)**\n- Cost = list price 42,000 + delivery 800 = **42,800**.\n- The 600 road tax is a running cost, not part of cost, so it is excluded.\n- 2025 charge (full year in year of purchase): 20% × 42,800 = **8,560**.\n\n**Total 2025 depreciation** = van A 0 + van B 8,560 = **8,560**.\n\nAssumptions:\n- The allowance equals van A's fair value, and the list price of van B is its fair value. Van B's cost is therefore 42,000 + 800.\n- The 2025 charge for van B is not time-apportioned, following the stated full-year convention.\n\nSources: `ppe.disposal` (IAS 16.67–72) and `ppe.depreciation` (IAS 16.43–62). The engine gave the same figures under the IFRS framework. The rules have not been reviewed by an accountant, so check them before relying on them.\n\nANSWER: {\"loss\": 1700.00, \"depreciation_2025\": 8560.00}"
+ },
+ {
+  "id": "T15",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "unit_cost": 80.0,
+   "fire_loss": 1600.0,
+   "closing_inventory": 14400.0
+  },
+  "want": {
+   "unit_cost": 80,
+   "fire_loss": 1600,
+   "closing_inventory": 14400
+  },
+  "calls": [],
+  "seconds": 4.4,
+  "cost_usd": 0.0004934,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Cost per unit: 80.00**\n\n- List price: 500 × 80 = 40,000\n- Less 15% trade discount: 40,000 × 0.85 = 34,000\n- Add import duty: 34,000 + 4,100 = 38,100\n- Add freight and transit insurance: 38,100 + 1,900 = 40,000\n- Exclude refundable sales tax (recoverable from the tax authority) and storage of finished goods (not a cost of bringing the inventory to its present location and condition, under IAS 2).\n\nCost per unit = 40,000 ÷ 500 = 80.00\n\n**Cost of units destroyed by fire:** 20 × 80 = 1,600.00\n\n**Closing inventory:** (500 − 20 − 300) = 180 units × 80 = 14,400.00\n\nCheck: 1,600 + 24,000 (cost of 300 units sold) + 14,400 = 40,000.\n\nANSWER: {\"unit_cost\": 80.00, \"fire_loss\": 1600.00, \"closing_inventory\": 14400.00}"
+ },
+ {
+  "id": "T15",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "unit_cost": 80.0,
+   "fire_loss": 1600.0,
+   "closing_inventory": 14400.0
+  },
+  "want": {
+   "unit_cost": 80,
+   "fire_loss": 1600,
+   "closing_inventory": 14400
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "inventory cost per unit purchase price trade discount import duty freight storage costs excluded refundable sales tax fire loss closing inventory"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "inventory.cost",
+     "inputs": {
+      "items": [
+       {
+        "description": "Purchase price 500 units x 80 list",
+        "amount": 40000,
+        "category": "purchase_price"
+       },
+       {
+        "description": "Import duty",
+        "amount": 4100,
+        "category": "import_duty"
+       },
+       {
+        "description": "Freight in and transit insurance",
+        "amount": 1900,
+        "category": "transport_in"
+       },
+       {
+        "description": "Refundable sales tax",
+        "amount": 6800,
+        "category": "recoverable_tax"
+       },
+       {
+        "description": "Storage of finished goods before sale",
+        "amount": 700,
+        "category": "storage_after_production"
+       }
+      ],
+      "trade_discount": 6000
+     },
+     "framework": "ifrs",
+     "as_of": "2026-12-24"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 11.0,
+  "cost_usd": 0.00153995,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** Unit cost is 80.00, the fire loss is 1,600.00, and closing inventory is 14,400.00.\n\n**Steps (IAS 2 / ASC 330, the engine's `inventory.cost` rule):**\n\n1. **Purchase price:** 500 × 80 = 40,000, less the 15% trade discount of 6,000, gives 34,000. Net purchase price is 34,000.\n2. **Capitalised costs:** import duty 4,100 and freight and transit insurance 1,900 are costs of bringing the goods to their location. Total cost = 34,000 + 4,100 + 1,900 = **40,000**.\n3. **Excluded:**\n   - Refundable sales tax of 6,800 is recoverable, so it is not a cost.\n   - Storage of finished goods of 700 is expensed, not capitalised, because it is incurred after production is complete.\n4. **Unit cost:** 40,000 / 500 = **80.00**.\n5. **Fire loss:** 20 units destroyed × 80 = **1,600.00**. Losses from fire are abnormal, so they are expensed.\n6. **Closing inventory:** 500 − 20 burned − 300 sold = 180 units × 80 = **14,400.00**.\n\n**Check:** Cost of sales 300 × 80 = 24,000. Cost of sales + fire loss + closing inventory = 24,000 + 1,600 + 14,400 = 40,000, which agrees with the capitalised cost.\n\n**Assumptions and sources:**\n- The problem does not name a framework. Both IFRS (IAS 2.10–18) and US GAAP (ASC 330-10-30) treat these items the same way here, so the answer does not change.\n- The units left are assumed to sell above cost, so no write-down to net realisable value is needed.\n- The rule has not been reviewed by an accountant (`reviewed_by_accountant: false`).\n\nANSWER: {\"unit_cost\": 80.00, \"fire_loss\": 1600.00, \"closing_inventory\": 14400.00}"
+ },
+ {
+  "id": "T16",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 1.9,
+  "cost_usd": 0.00024910000000000004,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The annual charge under straight-line depreciation is (cost − residual value) ÷ useful life. Here that is (48,000 − 3,000) ÷ useful life = 45,000 ÷ useful life. The problem doesn't state the useful life, so the 2025 charge can't be computed.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T16",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "straight-line depreciation charge for the year with cost and residual value"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "ppe.depreciation",
+     "inputs": {
+      "cost": 48000,
+      "method": "straight_line",
+      "residual_value": 3000,
+      "years": 1,
+      "start_date": "2025-01-01"
+     },
+     "framework": "ifrs",
+     "as_of": "2025-12-31"
+    },
+    "status": "needs_input"
+   }
+  ],
+  "seconds": 7.0,
+  "cost_usd": 0.00095053,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The 2025 charge can't be calculated because the useful life is missing. Straight-line depreciation spreads (cost − residual value) over the useful life, and the problem doesn't give one. The engine returned `needs_input` for `useful_life_years`.\n\nKnown facts:\n- Cost: 48,000\n- Residual value: 3,000\n- Depreciable amount: 45,000\n- Acquired and in use 1 January 2025, so 2025 is the first year.\n- Method: straight-line, which both IFRS (IAS 16) and US GAAP (ASC 360) permit, so the framework doesn't change the answer.\n\nOnce the useful life is known, the annual charge is 45,000 ÷ useful life in years. For example, a 5-year life would give 9,000. Send the useful life and I'll run the calculation.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T17",
+  "arm": "plain",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [],
+  "seconds": 3.2,
+  "cost_usd": 0.0004455,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "The problem can't be solved because the actual capital amounts are missing. We only know that K's capital is twice J's.\n\nLet J's capital be x, so K's capital is 2x.\n\n- Interest: J gets 0.08x and K gets 0.16x, for a total of 0.24x.\n- Residual profit: 60,000 − 0.24x, shared equally, so each gets 30,000 − 0.12x.\n- J's total: 0.08x + 30,000 − 0.12x = 30,000 − 0.04x\n- K's total: 0.16x + 30,000 − 0.12x = 30,000 + 0.04x\n\nBoth shares depend on x, which isn't given, so no unique numerical answer exists.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T17",
+  "arm": "engine",
+  "correct": true,
+  "got": "NEEDS_INFO",
+  "want": "NEEDS_INFO",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "partnership profit appropriation interest on fixed capital then profit sharing ratio"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 8.0,
+  "cost_usd": 0.0009105000000000001,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "I can't get a final figure yet because the problem doesn't give either partner's actual capital, only that K's is twice J's.\n\nThe interest on capital depends on the amount, so the split can't be fixed from the ratio alone. Let J's capital be x, so K's is 2x. Total interest is 8% × 3x = 0.24x. The engine's rule for this is `partnership.distribution`, which takes the capital balances as inputs, so I didn't run it without them.\n\nWith x unknown:\n- Residual profit after interest = 60,000 − 0.24x\n- J's total = 0.08x + ½(60,000 − 0.24x) = 30,000 − 0.04x\n- K's total = 0.16x + ½(60,000 − 0.24x) = 30,000 + 0.04x\n\nCheck: the two totals add to 60,000. For example, if J's capital were 100,000 (K's 200,000), J would get 26,000 and K would get 34,000. Please send the capital amounts and I'll run the calculation.\n\nFramework: the partnership appropriation is the same under IFRS and US GAAP, so the framework does not change the answer.\n\nANSWER: NEEDS_INFO"
+ },
+ {
+  "id": "T18",
+  "arm": "plain",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [],
+  "seconds": 2.1,
+  "cost_usd": 0.0003026,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Under IFRS, IAS 2 *Inventories* prohibits the LIFO cost formula. Inventory must be measured using FIFO or weighted average cost, so the company cannot report closing inventory using LIFO in its IFRS financial statements. (For reference, LIFO would have given closing inventory of 100 × 10 = 1,000, but that figure is not an IFRS-compliant measure.)\n\nANSWER: NOT_PERMITTED"
+ },
+ {
+  "id": "T18",
+  "arm": "engine",
+  "correct": true,
+  "got": "NOT_PERMITTED",
+  "want": "NOT_PERMITTED",
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "inventory cost flow LIFO under IFRS closing inventory"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 5.8,
+  "cost_usd": 0.00072379,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "LIFO is not permitted under IFRS, so this question has no closing inventory figure to report under IFRS.\n\nIAS 2 (paragraphs 23–27) allows only FIFO and weighted average cost for inventory. The finance engine's `inventory.cost_flow` rule also lists LIFO as US GAAP only (ASC 330). That rule has not been reviewed by an accountant, so check the IAS 2 point against the standard before relying on it.\n\nFor reference only, under US GAAP the LIFO figure would be: the 120 units sold come from the 100 units at 13 and 20 of the 100 units at 10, so closing inventory is 80 units at 10, or 800. I did not run the engine on that figure, so treat it as unverified.\n\nUnder IFRS, the company would need to switch to FIFO or weighted average. Those methods give different closing inventory amounts, and I did not calculate them.\n\nANSWER: NOT_PERMITTED"
+ },
+ {
+  "id": "T19",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "profit": 16200.0
+  },
+  "want": {
+   "profit": 16200
+  },
+  "calls": [],
+  "seconds": 2.8,
+  "cost_usd": 0.0003734,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "Profit = change in net assets − capital introduced + drawings.\n\n- Change in net assets: 71,900 − 62,400 = 9,500\n- Capital introduced: 8,000\n- Drawings: cash 1,150 × 12 months = 13,800, plus goods for personal use 900, total 14,700\n- Profit: 9,500 − 8,000 + 14,700 = 16,200\n\nANSWER: {\"profit\": 16200.00}"
+ },
+ {
+  "id": "T19",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "profit": 16200.0
+  },
+  "want": {
+   "profit": 16200
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sole trader profit from net assets capital introduced drawings no full records"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__check",
+    "input": {
+     "kind": "total",
+     "data": {
+      "parts": [
+       62400,
+       8000,
+       16200,
+       -14700
+      ],
+      "stated_total": 71900
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 9.1,
+  "cost_usd": 0.00119869,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The profit for the year is **16,200**.\n\n**Method: net assets reconciliation.** With no full records, profit is found from the change in capital:\n\nClosing capital = Opening capital + Capital introduced + Profit − Drawings\n\nRearranged: Profit = Closing − Opening − Capital introduced + Drawings\n\n1. Opening net assets: 62,400\n2. Closing net assets: 71,900\n3. Increase in net assets: 71,900 − 62,400 = 9,500\n4. Less capital introduced: 9,500 − 8,000 = 1,500\n5. Add back drawings, which reduced net assets:\n   - Cash drawings: 1,150 × 12 months = 13,800\n   - Goods for personal use: 900\n   - Total drawings: 14,700\n6. Profit = 1,500 + 14,700 = **16,200**\n\n**Check:** 62,400 + 8,000 + 16,200 − 14,700 = 71,900, which matches the closing figure. The `check` tool confirmed this.\n\n**Assumptions and sources:**\n- The 1,150 monthly drawings were taken in all 12 months of the year.\n- The goods for personal use were valued at cost (900), and that is the amount that reduced net assets.\n- The engine has no rule that solves for profit from net assets. The `statements.financial_position` rule takes profit as an input, so I did the reconciliation by hand. The `check` tool verified the arithmetic, but the method itself is not verified by a rule and no accountant has reviewed it.\n\nANSWER: {\"profit\": 16200.00}"
+ },
+ {
+  "id": "T20",
+  "arm": "plain",
+  "correct": true,
+  "got": {
+   "net_sales": 6000.0,
+   "cash_received": 5880.0
+  },
+  "want": {
+   "net_sales": 6000,
+   "cash_received": 5880
+  },
+  "calls": [],
+  "seconds": 2.9,
+  "cost_usd": 0.0003988,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [],
+   "mcp": []
+  },
+  "text": "**Working:**\n\n1. Invoice value after trade discount: 12,000 × (1 − 0.25) = 9,000\n2. Goods returned (one third): 9,000 ÷ 3 = 3,000 credited to the customer\n3. Net sales before settlement discount: 9,000 − 3,000 = 6,000\n4. Amount owed for the remaining goods: 6,000\n5. Settlement discount for paying within 10 days: 6,000 × 2% = 120\n6. Cash received: 6,000 − 120 = 5,880\n\nANSWER: {\"net_sales\": 6000.00, \"cash_received\": 5880.00}"
+ },
+ {
+  "id": "T20",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "net_sales": 6000.0,
+   "cash_received": 5880.0
+  },
+  "want": {
+   "net_sales": 6000,
+   "cash_received": 5880
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "sales trade discount settlement discount sales returns net sales cash received"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 6.9,
+  "cost_usd": 0.0008904,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The engine has no rule for sales discounts or returns. The closest match, the disposal-of-asset rule, doesn't apply. So these figures are my own arithmetic and are unverified.\n\n1. **List price less trade discount:** 12,000 × (1 − 25%) = 9,000 invoiced. The trade discount is deducted at the invoice, so it is not part of sales.\n2. **Goods returned:** one third of 9,000 = 3,000. The return is credited against the invoice.\n3. **Net sales before settlement discount:** 9,000 − 3,000 = 6,000.\n4. **Cash received:** the customer pays the remaining 6,000 within 10 days and takes the 2% settlement discount. Discount = 6,000 × 2% = 120. Cash = 6,000 − 120 = 5,880.\n\nAssumptions: the return is valued at the net invoice price (after trade discount), and the settlement discount applies to the net balance after the return. Under IFRS 15 / ASC 606 the settlement discount would be recorded as a reduction of revenue or as finance cost depending on policy, but the question asks only for net sales before it and the cash received.\n\nANSWER: {\"net_sales\": 6000.00, \"cash_received\": 5880.00}"
+ }
+]

@@ -1,0 +1,717 @@
+{
+ "about": "Problems in everyday words, to test how well find_rules does without the technical terms.",
+ "questions": [
+  {
+   "query": "A company is considering buying a machine costing 500,000 with a five year life; compute whether it should invest, tax is 25% and inflation 4%",
+   "expect": "appraisal.project"
+  },
+  {
+   "query": "The firm has only 2 million to spend this year, which of these five investments should it choose",
+   "expect": "appraisal.capital_rationing"
+  },
+  {
+   "query": "customers currently take 60 days to pay, management wants to offer 2% for payment in 10 days",
+   "expect": "working_capital.credit_policy"
+  },
+  {
+   "query": "A US importer owes 400,000 pounds in three months and wants to protect itself from exchange rate moves",
+   "expect": "hedging.currency"
+  },
+  {
+   "query": "compute the after-tax cost of a bond trading at 95 with 6 years left",
+   "expect": "finance.cost_of_debt"
+  },
+  {
+   "query": "The auditor found the client's inventory overstated by a material amount and management will not fix it, what report should be issued",
+   "expect": "audit.opinion"
+  },
+  {
+   "query": "How many invoices should the auditor test if tolerable deviation is 6% and expected is 1%",
+   "expect": "audit.control_sample_size"
+  },
+  {
+   "query": "The audit firm's partner owns shares in the client",
+   "expect": "audit.ethics"
+  },
+  {
+   "query": "Describe tests to verify completeness of trade payables",
+   "expect": "audit.procedures_position"
+  },
+  {
+   "query": "a fire destroyed the warehouse two weeks after the balance sheet date, how does the auditor respond",
+   "expect": "audit.subsequent_event"
+  },
+  {
+   "query": "Partner C is bankrupt and the firm is closing, how much do A and B get",
+   "expect": "law.partnership_settlement"
+  },
+  {
+   "query": "Seller refused to deliver the wheat and buyer purchased elsewhere at a higher price, what can buyer claim",
+   "expect": "law.contract_damages"
+  },
+  {
+   "query": "Can directors of a Delaware company declare a dividend of 5 million",
+   "expect": "law.dividend_limit"
+  },
+  {
+   "query": "16 year old bought a car and wants to return it",
+   "expect": "law.contract_validity"
+  },
+  {
+   "query": "bank deposit of 12,000 cash what must the bank report",
+   "expect": "law.aml"
+  },
+  {
+   "query": "decompose the table student(course, teacher, room) into third normal form",
+   "expect": "data.normal_form"
+  },
+  {
+   "query": "expected yearly cost of ransomware attack and is antivirus worth it",
+   "expect": "security.loss_expectancy"
+  },
+  {
+   "query": "explain infrastructure as a service",
+   "expect": "systems.cloud"
+  },
+  {
+   "query": "parent acquired 80% of subsidiary prepare consolidated balance sheet",
+   "expect": "group.consolidate"
+  },
+  {
+   "query": "record a five year office lease with annual payments of 10,000 under IFRS 16",
+   "expect": "leases.lessee"
+  },
+  {
+   "query": "material price variance and usage variance",
+   "expect": "costing.material_variances"
+  },
+  {
+   "query": "how many units of each product to make when machine hours are limited",
+   "expect": "decisions.limiting_factor"
+  },
+  {
+   "query": "married couple filing jointly with two children wages 120,000 how much federal tax in 2025",
+   "expect": "us_tax.individual_return"
+  },
+  {
+   "query": "depreciation deduction for a truck bought in 2025 under MACRS",
+   "expect": "us_tax.depreciation"
+  },
+  {
+   "query": "prepare statement of cash flows indirect method",
+   "expect": "statements.cash_flow"
+  },
+  {
+   "query": "stage of completion revenue on a bridge construction",
+   "expect": "revenue.over_time"
+  },
+  {
+   "query": "which beta should be used for a project in a different industry",
+   "expect": "finance.beta"
+  },
+  {
+   "query": "Rahim's debtors ledger shows bad debts, compute provision for doubtful debts",
+   "expect": "receivables.allowance"
+  },
+  {
+   "query": "weighted average number of shares after rights issue",
+   "expect": "eps.earnings_per_share"
+  },
+  {
+   "query": "should we make the component ourselves or purchase it",
+   "expect": "decisions.make_or_buy"
+  },
+  {
+   "query": "A shop buys 5,000 units a year, ordering costs 40 and storage 2 per unit; how large should each order be",
+   "expect": "inventory.order_quantity"
+  },
+  {
+   "query": "workers got faster with each batch, estimate hours for the next 8 units",
+   "expect": "costing.learning_curve"
+  },
+  {
+   "query": "fixed and variable cost split using the busiest and quietest months",
+   "expect": "costing.high_low"
+  },
+  {
+   "query": "Two products come out of one refinery process, how should the shared cost be split",
+   "expect": "costing.joint"
+  },
+  {
+   "query": "Should the loss making branch be closed",
+   "expect": "decisions.shut_down"
+  },
+  {
+   "query": "customer pays in two years for goods delivered today, how much revenue now",
+   "expect": "revenue.deferred_payment"
+  },
+  {
+   "query": "company is being sued and will probably lose 200,000",
+   "expect": "provisions.estimate"
+  },
+  {
+   "query": "oil rig must be removed in 20 years, account for the clean up cost",
+   "expect": "provisions.decommissioning"
+  },
+  {
+   "query": "bond that can be turned into shares, how is it recorded",
+   "expect": "instruments.convertible"
+  },
+  {
+   "query": "tax base differs from carrying amount of equipment",
+   "expect": "tax.deferred"
+  },
+  {
+   "query": "investor holds 30 percent and has significant influence",
+   "expect": "group.equity_method"
+  },
+  {
+   "query": "land value went up, record the increase",
+   "expect": "ppe.revaluation"
+  },
+  {
+   "query": "machine's recoverable amount fell below its book value",
+   "expect": "assets.impairment"
+  },
+  {
+   "query": "cattle and crops at fair value",
+   "expect": "assets.biological"
+  },
+  {
+   "query": "the freelancer earned 80,000 and wants to know social security and medicare tax",
+   "expect": "us_tax.self_employment_tax"
+  },
+  {
+   "query": "sold our main home at a gain of 400,000",
+   "expect": "us_tax.home_sale"
+  },
+  {
+   "query": "paid the income tax three months late what is the penalty",
+   "expect": "us_tax.late_penalties"
+  },
+  {
+   "query": "college tuition credit for my daughter",
+   "expect": "us_tax.education_credits"
+  },
+  {
+   "query": "corporation with taxable profit of 2 million how much federal tax",
+   "expect": "us_tax.corporation"
+  },
+  {
+   "query": "how much cash will we have at the end of each month next quarter",
+   "expect": "budget.cash"
+  },
+  {
+   "query": "two or three van replacement every how many years",
+   "expect": "appraisal.replacement_cycle"
+  },
+  {
+   "query": "supplier offers 3% off if we pay within ten days, is it worth taking",
+   "expect": "working_capital.early_payment"
+  },
+  {
+   "query": "required return for shareholders given beta of 1.3",
+   "expect": "finance.cost_of_equity"
+  },
+  {
+   "query": "borrow in six months and fear rates will rise",
+   "expect": "hedging.interest_rate"
+  },
+  {
+   "query": "industry rivalry and power of suppliers",
+   "expect": "strategy.five_forces"
+  },
+  {
+   "query": "the manager was offered a bribe, what should the accountant do",
+   "expect": "ethics.code"
+  },
+  {
+   "query": "client refuses to let the auditor write to its bank",
+   "expect": "audit.confirmations"
+  },
+  {
+   "query": "the company may not survive the next year, effect on the audit",
+   "expect": "audit.going_concern"
+  },
+  {
+   "query": "set the threshold for errors in planning the audit using 5% of profit",
+   "expect": "audit.materiality"
+  },
+  {
+   "query": "payroll clerk created fake employees",
+   "expect": "audit.fraud"
+  },
+  {
+   "query": "agent signed a deal without permission, is the company bound",
+   "expect": "law.agency"
+  },
+  {
+   "query": "contractor was paid by mistake must he return the money",
+   "expect": "law.quasi_contract"
+  },
+  {
+   "query": "who gets paid first when a company is liquidated",
+   "expect": "law.creditor_priority"
+  },
+  {
+   "query": "how many votes needed to approve the merger",
+   "expect": "law.shareholder_vote"
+  },
+  {
+   "query": "steps to set up a corporation",
+   "expect": "law.incorporation"
+  },
+  {
+   "query": "how accurate is the spam filter given false positives",
+   "expect": "data.model_quality"
+  },
+  {
+   "query": "backup strategy and how long can systems be down",
+   "expect": "systems.it_risk"
+  },
+  {
+   "query": "system is up 99.5 percent, how many hours lost a year",
+   "expect": "systems.availability"
+  },
+  {
+   "query": "hackers sent fake emails to staff, how to protect",
+   "expect": "security.management"
+  },
+  {
+   "query": "average, median and spread of these exam marks",
+   "expect": "stats.describe"
+  },
+  {
+   "query": "we owned 30% of a firm and now bought another 40%, how to book it",
+   "expect": "group.step_acquisition"
+  },
+  {
+   "query": "we sold most of our shares in the daughter company and keep 20%",
+   "expect": "group.loss_of_control"
+  },
+  {
+   "query": "our German subsidiary keeps books in euros, put it in our dollar accounts",
+   "expect": "fx.foreign_subsidiary"
+  },
+  {
+   "query": "prices double every year in this country, how do we adjust the accounts",
+   "expect": "hyperinflation.restate"
+  },
+  {
+   "query": "we plan to sell the factory next spring, how is it shown until then",
+   "expect": "assets.held_for_sale"
+  },
+  {
+   "query": "this group of shops earns less than its book value, spread the loss",
+   "expect": "assets.cash_generating_unit"
+  },
+  {
+   "query": "customer changed the order halfway through the job",
+   "expect": "revenue.contract_modification"
+  },
+  {
+   "query": "we sold our head office and rent it back from the buyer",
+   "expect": "leases.sale_and_leaseback"
+  },
+  {
+   "query": "we rent out part of the office that we rent ourselves",
+   "expect": "leases.sublease"
+  },
+  {
+   "query": "company promised staff a pension based on final pay, cost for the year",
+   "expect": "employee.defined_benefit"
+  },
+  {
+   "query": "managers got the right to buy shares after three years, yearly expense",
+   "expect": "share_payment.equity_settled"
+  },
+  {
+   "query": "bank changed the terms of our loan, is there a gain",
+   "expect": "instruments.debt_change"
+  },
+  {
+   "query": "how do we account for bitcoin we hold",
+   "expect": "digital_assets.accounting"
+  },
+  {
+   "query": "director bought and sold company shares within four months at a profit",
+   "expect": "securities.short_swing"
+  },
+  {
+   "query": "do we have to ask the government before buying our rival",
+   "expect": "competition.merger_notification"
+  },
+  {
+   "query": "how much of my savings is safe if the bank goes bust",
+   "expect": "banking.deposit_insurance"
+  },
+  {
+   "query": "creditors voted against the rescue plan of the bankrupt company",
+   "expect": "law.reorganisation_plan"
+  },
+  {
+   "query": "I own 7% of a listed company, whom do I have to tell",
+   "expect": "securities.ownership_report"
+  },
+  {
+   "query": "a big owner treats the small shareholders unfairly",
+   "expect": "law.minority_protection"
+  },
+  {
+   "query": "how much CO2 did our boilers, trucks and electricity cause",
+   "expect": "emissions.inventory"
+  },
+  {
+   "query": "are we on course to halve our emissions by 2030",
+   "expect": "emissions.targets"
+  },
+  {
+   "query": "cheapest way to cut emissions by 5000 tonnes",
+   "expect": "climate.abatement_cost"
+  },
+  {
+   "query": "what must we tell investors about climate risk",
+   "expect": "climate.core_content"
+  },
+  {
+   "query": "flood could hit the warehouse, expected yearly damage",
+   "expect": "climate.physical_risk"
+  },
+  {
+   "query": "number of accidents per hours worked",
+   "expect": "sustainability.workforce_metrics"
+  },
+  {
+   "query": "what is this company worth if it makes 5 million cash a year growing 3%",
+   "expect": "valuation.free_cash_flow"
+  },
+  {
+   "query": "similar companies trade at 8 times earnings, value ours",
+   "expect": "valuation.multiples"
+  },
+  {
+   "query": "price of a 10 year bond with 5% coupon when rates are 6%",
+   "expect": "bonds.value"
+  },
+  {
+   "query": "should we borrow more or issue shares, at what profit is it equal",
+   "expect": "capital_structure.indifference"
+  },
+  {
+   "query": "company offers one new share for every four at a lower price",
+   "expect": "equity.rights_issue"
+  },
+  {
+   "query": "managers want to buy the company with borrowed money, what return",
+   "expect": "mergers.leveraged_buyout"
+  },
+  {
+   "query": "what is the right to buy the share at 50 in six months worth",
+   "expect": "options.black_scholes"
+  },
+  {
+   "query": "we could wait two years before building the mine, what is waiting worth",
+   "expect": "options.real"
+  },
+  {
+   "query": "mix of two shares with the smallest risk",
+   "expect": "portfolio.best_mix"
+  },
+  {
+   "query": "fund made 12% with a lot of ups and downs, was the manager good",
+   "expect": "portfolio.performance"
+  },
+  {
+   "query": "most we could lose in a day with 99% certainty",
+   "expect": "risk.value_at_risk"
+  },
+  {
+   "query": "one firm pays fixed cheaply and the other floating, how can both save",
+   "expect": "swaps.gain"
+  },
+  {
+   "query": "building a plant abroad, foreign cash flows and exchange rates",
+   "expect": "appraisal.international"
+  },
+  {
+   "query": "how likely is this customer to go bankrupt from its balance sheet",
+   "expect": "credit.risk"
+  },
+  {
+   "query": "American living in Dubai, how much salary is free of US tax",
+   "expect": "us_tax.foreign_earned_income"
+  },
+  {
+   "query": "spent 120 days a year in the US for three years, am I resident for tax",
+   "expect": "us_tax.residency"
+  },
+  {
+   "query": "paid tax abroad on the same income, how much can I deduct from my US tax",
+   "expect": "us_tax.foreign_tax_credit"
+  },
+  {
+   "query": "should I run my business as an LLC, S corp or C corp to pay less tax",
+   "expect": "us_tax.choice_of_form"
+  },
+  {
+   "query": "swapped my rental building for another one, is it taxed",
+   "expect": "us_tax.like_kind_exchange"
+  },
+  {
+   "query": "sold land and the buyer pays over five years",
+   "expect": "us_tax.instalment_sale"
+  },
+  {
+   "query": "company buys back shares from one owner in a family firm",
+   "expect": "us_tax.redemption"
+  },
+  {
+   "query": "paid the IRS eight months late, how much interest",
+   "expect": "us_tax.interest"
+  },
+  {
+   "query": "online shop sells to all states, where must I collect sales tax",
+   "expect": "us_tax.nexus_test"
+  },
+  {
+   "query": "company sells in three states, how much income is taxed in each",
+   "expect": "us_tax.state_apportionment"
+  },
+  {
+   "query": "IRS wants to look at my 2021 return, is it too late",
+   "expect": "us_tax.limitation_dates"
+  },
+  {
+   "query": "when must a small shop start charging VAT",
+   "expect": "vat.registration_test"
+  },
+  {
+   "query": "parent sells to its foreign daughter company, what price is allowed",
+   "expect": "intl_tax.transfer_price"
+  },
+  {
+   "query": "do the answers of men and women differ, or is it chance",
+   "expect": "stats.chi_square"
+  },
+  {
+   "query": "which of our 12 subsidiaries must the auditors visit",
+   "expect": "audit.group_scope"
+  },
+  {
+   "query": "will the company still have cash next year if sales drop",
+   "expect": "audit.cash_headroom"
+  },
+  {
+   "query": "bookings made on Sunday night by the finance director",
+   "expect": "audit.journal_tests"
+  },
+  {
+   "query": "partner has audited the same client for seven years",
+   "expect": "audit.partner_rotation"
+  },
+  {
+   "query": "suspect spends far more than he earns",
+   "expect": "forensic.unexplained_income"
+  },
+  {
+   "query": "fire stopped the business for six months, how much profit did we lose",
+   "expect": "forensic.lost_profits"
+  },
+  {
+   "query": "client was hacked before year end, what does the auditor do",
+   "expect": "audit.cyber_risk"
+  },
+  {
+   "query": "stock was not counted last year because we were not the auditor yet",
+   "expect": "audit.first_year"
+  },
+  {
+   "query": "the annual report brags about growth that the accounts do not show",
+   "expect": "audit.other_information"
+  },
+  {
+   "query": "bank wants us to check only three things and report what we find",
+   "expect": "assurance.agreed_procedures"
+  },
+  {
+   "query": "audit manager was offered a job by the client",
+   "expect": "ethics.cases"
+  },
+  {
+   "query": "P holds 25% of S since 2021 and pays 900,000 for a further 45% today; compute the goodwill",
+   "expect": "group.step_acquisition"
+  },
+  {
+   "query": "the disposal of 60% out of our 90% interest was completed in June, calculate the gain in the group accounts",
+   "expect": "group.loss_of_control"
+  },
+  {
+   "query": "translate the results of a subsidiary whose currency is the pound at average and closing rates",
+   "expect": "fx.foreign_subsidiary"
+  },
+  {
+   "query": "an airline sells its jet to a leasing company and leases it for eight years",
+   "expect": "leases.sale_and_leaseback"
+  },
+  {
+   "query": "500 employees receive options, 10% are expected to resign before vesting, charge for each year",
+   "expect": "share_payment.equity_settled"
+  },
+  {
+   "query": "actuary's report shows plan assets and obligation, what goes to profit and what to OCI",
+   "expect": "employee.defined_benefit"
+  },
+  {
+   "query": "investment property fund: assets 50m, liabilities 2m, 1m units outstanding",
+   "expect": "funds.unit_value"
+  },
+  {
+   "query": "chief executive purchased shares in March and disposed of them in July",
+   "expect": "securities.short_swing"
+  },
+  {
+   "query": "deal worth 200 million between two manufacturers, is a filing with the FTC needed",
+   "expect": "competition.merger_notification"
+  },
+  {
+   "query": "couple has 600,000 in one bank account, is it covered by FDIC",
+   "expect": "banking.deposit_insurance"
+  },
+  {
+   "query": "lender class rejects the chapter 11 proposal, can the judge still approve it",
+   "expect": "law.reorganisation_plan"
+  },
+  {
+   "query": "diesel 50,000 gallons and 2 GWh electricity, tonnes of CO2e",
+   "expect": "emissions.inventory"
+  },
+  {
+   "query": "company pledged a 42% reduction by 2030 from 2020, current level is minus 15%",
+   "expect": "emissions.targets"
+  },
+  {
+   "query": "three measures to reduce emissions with different costs, which first",
+   "expect": "climate.abatement_cost"
+  },
+  {
+   "query": "injury rate for 1.2 million hours worked",
+   "expect": "sustainability.workforce_metrics"
+  },
+  {
+   "query": "forecast cash flows for five years, WACC 9%, terminal growth 2.5%, shares outstanding 10m",
+   "expect": "valuation.free_cash_flow"
+  },
+  {
+   "query": "peer group EV/EBITDA is 7.5, our EBITDA is 40m, net debt 60m",
+   "expect": "valuation.multiples"
+  },
+  {
+   "query": "private equity pays 500m with 60% debt, exits in year 5 at 800m, IRR",
+   "expect": "mergers.leveraged_buyout"
+  },
+  {
+   "query": "call option, stock 100, strike 105, volatility 25%, 3 months",
+   "expect": "options.black_scholes"
+  },
+  {
+   "query": "oil field licence can be developed any time in the next 5 years, value the flexibility",
+   "expect": "options.real"
+  },
+  {
+   "query": "two stocks with correlation 0.3, weights that minimise variance",
+   "expect": "portfolio.best_mix"
+  },
+  {
+   "query": "fund beta 1.2, return 14%, market 11%, compute alpha",
+   "expect": "portfolio.performance"
+  },
+  {
+   "query": "portfolio 10 million, daily volatility 1.5%, 95% ten-day loss",
+   "expect": "risk.value_at_risk"
+  },
+  {
+   "query": "A borrows at 5% fixed or SOFR+0.5, B at 7% or SOFR+1.5, design a swap",
+   "expect": "swaps.gain"
+  },
+  {
+   "query": "bond pays 4% semiannual, 7 years, yield 5%, modified duration",
+   "expect": "bonds.value"
+  },
+  {
+   "query": "EBIT level at which debt and equity plans give the same EPS",
+   "expect": "capital_structure.indifference"
+  },
+  {
+   "query": "1 for 5 rights issue at 4.00 when shares trade at 5.20",
+   "expect": "equity.rights_issue"
+  },
+  {
+   "query": "engineer from India on H-1B was in the US 100 days in 2023, 140 in 2024 and 150 in 2025",
+   "expect": "us_tax.residency"
+  },
+  {
+   "query": "teacher in Japan earns 95,000 dollars, is any of it taxable in the US",
+   "expect": "us_tax.foreign_earned_income"
+  },
+  {
+   "query": "exchange of an apartment house for a warehouse plus 50,000 cash",
+   "expect": "us_tax.like_kind_exchange"
+  },
+  {
+   "query": "farm sold for 1 million, 200,000 down and the rest over 4 years",
+   "expect": "us_tax.instalment_sale"
+  },
+  {
+   "query": "founder sells startup stock held 6 years for a 12 million gain",
+   "expect": "us_tax.small_business_stock"
+  },
+  {
+   "query": "seller has 250 orders worth 80,000 in Georgia and 120,000 in Texas",
+   "expect": "us_tax.nexus_test"
+  },
+  {
+   "query": "how long does the IRS have to audit if income was left out",
+   "expect": "us_tax.limitation_dates"
+  },
+  {
+   "query": "Irish subsidiary profit of a US parent, how much is taxed at home",
+   "expect": "us_tax.controlled_companies"
+  },
+  {
+   "query": "turnover passed 90,000 in the last 12 months, do we need a VAT number",
+   "expect": "vat.registration_test"
+  },
+  {
+   "query": "distributor margin of 2% when comparable firms earn 3 to 6%",
+   "expect": "intl_tax.transfer_price"
+  },
+  {
+   "query": "survey table of region by satisfaction, test independence at 5%",
+   "expect": "stats.chi_square"
+  },
+  {
+   "query": "payroll handled by ADP, what report should the auditor obtain",
+   "expect": "audit.service_organisation"
+  },
+  {
+   "query": "bank covenant forecast month by month, lowest cash point",
+   "expect": "audit.cash_headroom"
+  },
+  {
+   "query": "provision estimated at 2m but auditor's range is 2.5m to 3m",
+   "expect": "audit.estimate_range"
+  },
+  {
+   "query": "partner served 4 years as engagement partner and 3 as reviewer",
+   "expect": "audit.partner_rotation"
+  },
+  {
+   "query": "auditor's opinion on condensed accounts published in a newspaper",
+   "expect": "audit.summary"
+  },
+  {
+   "query": "accountant sued for negligence and may lose the CPA licence",
+   "expect": "ethics.misconduct"
+  }
+ ]
+}

@@ -1,0 +1,1981 @@
+{
+ "outcomes": {
+  "PRC-1.A1": {
+   "text": "Bookkeeping, users of financial statements and basic accounting concepts",
+   "kind": "concept"
+  },
+  "PRC-1.A2": {
+   "text": "Elements, capital and revenue items, rules of debit and credit",
+   "kind": "concept"
+  },
+  "PRC-1.A3": {
+   "text": "Record in books of prime entry and ledgers",
+   "kind": "calculation"
+  },
+  "PRC-1.B1": {
+   "text": "Bad and doubtful receivables",
+   "kind": "calculation"
+  },
+  "PRC-1.B2": {
+   "text": "Accruals and prepayments",
+   "kind": "calculation"
+  },
+  "PRC-1.B3": {
+   "text": "Impact of errors",
+   "kind": "calculation"
+  },
+  "PRC-1.B4": {
+   "text": "Bank reconciliation",
+   "kind": "calculation"
+  },
+  "PRC-1.B5": {
+   "text": "Trial balance after corrections and adjustments",
+   "kind": "calculation"
+  },
+  "PRC-1.C1": {
+   "text": "Distribute partnership profit",
+   "kind": "calculation"
+  },
+  "PRC-1.C2": {
+   "text": "Statement of profit or loss",
+   "kind": "calculation"
+  },
+  "PRC-1.C3": {
+   "text": "Statement of financial position",
+   "kind": "calculation"
+  },
+  "PRC-1.D1": {
+   "text": "Inventories",
+   "kind": "calculation"
+  },
+  "PRC-1.D2": {
+   "text": "Property, plant and equipment and depreciation",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "concepts.foundations",
+   "title": "Accounting concepts and users of financial statements",
+   "kind": "concept",
+   "description": "Who uses financial statements and the assumptions behind them.",
+   "keywords": [
+    "users",
+    "concept",
+    "going concern",
+    "accrual basis",
+    "matching",
+    "prudence",
+    "consistency",
+    "materiality",
+    "bookkeeping"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "Conceptual Framework (2018), chapters 1-3"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "FASB Concepts Statement No. 8"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.A1"
+   ],
+   "related": [
+    "concepts.elements"
+   ],
+   "content": [
+    "Bookkeeping records transactions. Accounting also classifies, summarises, reports and interprets them.",
+    "Primary users are present and potential investors, lenders and other creditors. Managers, employees, customers, tax authorities and the public also use the statements.",
+    "Going concern: assume the business will keep operating unless there is evidence it will not.",
+    "Accrual basis: record income and expenses when they are earned or incurred, not when cash moves.",
+    "Business entity: the owner's affairs are kept separate from the business.",
+    "Consistency: use the same methods from year to year unless a change gives better information.",
+    "Prudence: be careful under uncertainty, without deliberately understating or overstating. US GAAP does not list prudence as a quality.",
+    "Materiality: information matters if leaving it out or misstating it could change users' decisions."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "concepts.elements",
+   "title": "Elements, debit and credit, capital and revenue expenditure",
+   "kind": "concept",
+   "description": "The accounting equation, which side increases each account and whether to capitalise or expense.",
+   "keywords": [
+    "element",
+    "asset",
+    "liability",
+    "equity",
+    "income",
+    "expense",
+    "debit",
+    "credit",
+    "capital expenditure",
+    "revenue expenditure",
+    "accounting equation",
+    "prime entry",
+    "daybook",
+    "ledger",
+    "journal"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "Conceptual Framework (2018), chapter 4"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "FASB Concepts Statement No. 8, chapter 4"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.A2",
+    "PRC-1.A3"
+   ],
+   "related": [
+    "journal.post",
+    "ppe.cost"
+   ],
+   "content": [
+    "Assets = equity + liabilities.",
+    "Debits increase assets, expenses and drawings. Credits increase liabilities, equity and income.",
+    "Capital expenditure buys or improves a long-term asset and goes on the statement of financial position.",
+    "Revenue expenditure keeps the business running, such as repairs, and is an expense of the period.",
+    "Books of prime entry: sales, purchases and returns daybooks, cash book, petty cash book and the journal.",
+    "US GAAP splits income and expenses further, listing gains and losses as separate elements."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "journal.post",
+   "title": "Post journal entries and take out a trial balance",
+   "kind": "calculation",
+   "function": "bookkeeping:post_journal",
+   "description": "Posts entries to ledger accounts, nets each account and lists a trial balance. Each entry must balance.",
+   "keywords": [
+    "journal",
+    "ledger",
+    "post",
+    "record transaction",
+    "double entry",
+    "trial balance",
+    "debit",
+    "credit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Double-entry bookkeeping"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.A3"
+   ],
+   "related": [
+    "concepts.elements",
+    "trial_balance.adjust"
+   ],
+   "pitfalls": [
+    "Trade discounts are never recorded. Settlement discounts are.",
+    "Goods taken by the owner are drawings, not sales."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "entries"
+    ],
+    "properties": {
+     "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "lines"
+       ],
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "lines": {
+         "$ref": "#/$defs/lines"
+        }
+       }
+      }
+     },
+     "opening_balances": {
+      "$ref": "#/$defs/lines"
+     }
+    },
+    "$defs": {
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "account"
+       ],
+       "properties": {
+        "account": {
+         "type": "string",
+         "minLength": 1
+        },
+        "debit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "credit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "receivables.allowance",
+   "title": "Bad debts and allowance for doubtful receivables",
+   "kind": "calculation",
+   "function": "bookkeeping:receivables_allowance",
+   "description": "Write-offs, specific and general or aged allowances, the movement in the allowance and the expense for the year.",
+   "keywords": [
+    "bad debt",
+    "doubtful",
+    "irrecoverable",
+    "allowance",
+    "provision",
+    "receivable",
+    "debtor",
+    "write off",
+    "ageing",
+    "aging",
+    "credit loss"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS 9.5.5.15 and B5.5.35",
+     "valid_from": "2018-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 326-20",
+     "valid_from": "2020-01-01"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B1"
+   ],
+   "related": [
+    "trial_balance.adjust"
+   ],
+   "pitfalls": [
+    "Only the change in the allowance goes to expense, not the whole closing allowance.",
+    "Take specific allowances out before applying the general percentage.",
+    "Check whether write-offs are already deducted from receivables."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "gross_receivables",
+     "opening_allowance"
+    ],
+    "properties": {
+     "gross_receivables": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before the write-offs given below"
+     },
+     "opening_allowance": {
+      "type": "number",
+      "minimum": 0
+     },
+     "write_offs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not yet recorded"
+     },
+     "specific_allowances": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount"
+       ],
+       "properties": {
+        "customer": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "The allowance, not the balance"
+        },
+        "balance": {
+         "type": "number",
+         "minimum": 0,
+         "description": "The customer's whole balance, if the general rate should not apply to any of it"
+        }
+       }
+      }
+     },
+     "general_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "ageing": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Use instead of general_rate_percent",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "rate_percent"
+       ],
+       "properties": {
+        "band": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "recoveries": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash received for debts written off earlier"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "adjustments.accrual_prepayment",
+   "title": "Accruals and prepayments: amount for the year",
+   "kind": "calculation",
+   "function": "bookkeeping:accrual_prepayment",
+   "description": "Turns cash paid or received into the expense or income for the year using opening and closing accruals and prepayments.",
+   "keywords": [
+    "accrual",
+    "accrued",
+    "prepayment",
+    "prepaid",
+    "deferred income",
+    "unearned",
+    "outstanding expense",
+    "in advance",
+    "in arrears",
+    "owing"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1.27 (IAS 8.27 once IFRS 18 applies)"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "FASB Concepts Statement No. 8, chapter 4 (accrual accounting)"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B2"
+   ],
+   "related": [
+    "adjustments.time_apportion",
+    "trial_balance.adjust"
+   ],
+   "pitfalls": [
+    "Opening accruals reduce this year's expense. Opening prepayments increase it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "cash"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "expense",
+       "income"
+      ]
+     },
+     "cash": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash paid (expense) or received (income) in the year"
+     },
+     "opening_accrued": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_prepaid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Prepaid expense or deferred income"
+     },
+     "closing_accrued": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_prepaid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Prepaid expense or deferred income"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "adjustments.time_apportion",
+   "title": "Split an amount between financial years by time",
+   "kind": "calculation",
+   "function": "bookkeeping:time_apportion",
+   "description": "Splits rent, insurance, interest or a subscription into the parts before, in and after the financial year.",
+   "keywords": [
+    "insurance",
+    "rent",
+    "subscription",
+    "apportion",
+    "prepaid",
+    "prepayment",
+    "in advance",
+    "portion",
+    "accrued",
+    "period covered",
+    "months"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Accrual basis of accounting"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B2"
+   ],
+   "related": [
+    "adjustments.accrual_prepayment"
+   ],
+   "pitfalls": [
+    "Dates are inclusive: a year from 1 April ends on 31 March."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "amount",
+     "period_start",
+     "period_end",
+     "year_start",
+     "year_end"
+    ],
+    "properties": {
+     "amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "period_start": {
+      "type": "string",
+      "description": "YYYY-MM-DD, inclusive"
+     },
+     "period_end": {
+      "type": "string",
+      "description": "YYYY-MM-DD, inclusive"
+     },
+     "year_start": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+     },
+     "year_end": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "errors.correct",
+   "title": "Correct bookkeeping errors and clear suspense",
+   "kind": "calculation",
+   "function": "bookkeeping:correct_errors",
+   "description": "Compares what was recorded with the correct entry, then gives the correcting entry, the effect on profit and the suspense balance.",
+   "keywords": [
+    "error",
+    "suspense",
+    "rectification",
+    "correction",
+    "omission",
+    "commission",
+    "principle",
+    "reversal",
+    "transposition",
+    "misposted",
+    "draft profit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Double-entry bookkeeping"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B3"
+   ],
+   "related": [
+    "trial_balance.adjust"
+   ],
+   "pitfalls": [
+    "'correct' is the full double entry that should have been made, including the side that was right. Never list suspense: the engine works it out.",
+    "Leave 'recorded' out if nothing was recorded.",
+    "For one-sided errors, list only the side that was posted.",
+    "This corrects errors within the current year only."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "errors",
+     "account_types"
+    ],
+    "properties": {
+     "errors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "correct"
+       ],
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "recorded": {
+         "$ref": "#/$defs/lines"
+        },
+        "correct": {
+         "$ref": "#/$defs/lines"
+        }
+       }
+      }
+     },
+     "account_types": {
+      "type": "object",
+      "additionalProperties": {
+       "enum": [
+        "asset",
+        "liability",
+        "equity",
+        "income",
+        "expense",
+        "drawings"
+       ]
+      }
+     },
+     "draft_profit": {
+      "type": "number"
+     },
+     "suspense_balance": {
+      "type": "number",
+      "description": "Before corrections: debit positive, credit negative"
+     }
+    },
+    "$defs": {
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "account"
+       ],
+       "properties": {
+        "account": {
+         "type": "string",
+         "minLength": 1
+        },
+        "debit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "credit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bank.reconciliation",
+   "title": "Bank reconciliation statement",
+   "kind": "calculation",
+   "function": "bookkeeping:bank_reconciliation",
+   "description": "Adjusts the cash book and the bank statement until they agree, or finds whichever balance is missing.",
+   "keywords": [
+    "bank reconciliation",
+    "unpresented",
+    "outstanding cheque",
+    "check",
+    "deposit in transit",
+    "uncredited",
+    "lodgement",
+    "bank charges",
+    "overdraft",
+    "dishonoured",
+    "nsf",
+    "standing order",
+    "direct debit",
+    "cash book",
+    "bank statement"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Bank reconciliation practice"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B4"
+   ],
+   "related": [
+    "errors.correct"
+   ],
+   "pitfalls": [
+    "A debit balance on a bank statement is an overdraft.",
+    "Bank charges, direct debits and dishonoured cheques change the cash book. Timing differences and bank errors do not.",
+    "Correct a cash book error by the difference, not the full amount."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "cash_book_balance": {
+      "type": "number",
+      "description": "Overdraft negative"
+     },
+     "bank_statement_balance": {
+      "type": "number",
+      "description": "Overdraft negative"
+     },
+     "cash_book_adjustments": {
+      "type": "array",
+      "description": "Signed: charges negative, direct credits positive",
+      "items": {
+       "$ref": "#/$defs/signed"
+      }
+     },
+     "unpresented_cheques": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/positive"
+      }
+     },
+     "outstanding_deposits": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/positive"
+      }
+     },
+     "bank_errors": {
+      "type": "array",
+      "description": "Signed correction to the bank's balance",
+      "items": {
+       "$ref": "#/$defs/signed"
+      }
+     }
+    },
+    "$defs": {
+     "signed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "description",
+       "amount"
+      ],
+      "properties": {
+       "description": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      }
+     },
+     "positive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "amount"
+      ],
+      "properties": {
+       "description": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "trial_balance.adjust",
+   "title": "Adjusted trial balance",
+   "kind": "calculation",
+   "function": "bookkeeping:adjust_trial_balance",
+   "description": "Applies year-end adjustments to a trial balance and gives adjusted balances, profit, assets, liabilities and closing equity.",
+   "keywords": [
+    "adjusted trial balance",
+    "extended trial balance",
+    "year end adjustment",
+    "worksheet",
+    "final accounts",
+    "trial balance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Double-entry bookkeeping"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.B5",
+    "PRC-1.C2",
+    "PRC-1.C3"
+   ],
+   "related": [
+    "errors.correct",
+    "receivables.allowance",
+    "adjustments.accrual_prepayment",
+    "ppe.depreciation",
+    "statements.profit_or_loss",
+    "statements.financial_position"
+   ],
+   "pitfalls": [
+    "Closing inventory: debit Inventory (asset), credit Cost of sales (expense).",
+    "Opening inventory in the trial balance is an expense once moved to cost of sales.",
+    "Accumulated depreciation and allowances are type asset with a credit balance."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "accounts"
+    ],
+    "properties": {
+     "accounts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "account",
+        "type"
+       ],
+       "properties": {
+        "account": {
+         "type": "string",
+         "minLength": 1
+        },
+        "type": {
+         "$ref": "#/$defs/type"
+        },
+        "debit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "credit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "adjustments": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "lines"
+       ],
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "lines": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "account"
+          ],
+          "properties": {
+           "account": {
+            "type": "string",
+            "minLength": 1
+           },
+           "type": {
+            "$ref": "#/$defs/type"
+           },
+           "debit": {
+            "type": "number",
+            "minimum": 0
+           },
+           "credit": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "$defs": {
+     "type": {
+      "enum": [
+       "asset",
+       "liability",
+       "equity",
+       "income",
+       "expense",
+       "drawings"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "partnership.distribution",
+   "title": "Distribute partnership profit or loss",
+   "kind": "calculation",
+   "function": "bookkeeping:partnership_distribution",
+   "description": "Shares profit or loss after partners' salaries, interest on capital, interest on drawings and any guaranteed minimum.",
+   "keywords": [
+    "partnership",
+    "partner",
+    "profit sharing",
+    "appropriation",
+    "interest on capital",
+    "interest on drawings",
+    "guaranteed",
+    "ratio"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "The partnership agreement"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.C1",
+    "CAF-4.C2"
+   ],
+   "related": [
+    "statements.profit_or_loss"
+   ],
+   "pitfalls": [
+    "Interest on a partner's loan is an expense, deducted before the profit given here.",
+    "If the ratio or capital changed during the year, split the year and run this once per part.",
+    "Without an agreement, the default sharing rule comes from local partnership law."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "profit",
+     "partners"
+    ],
+    "properties": {
+     "profit": {
+      "type": "number",
+      "description": "Loss negative"
+     },
+     "interest_on_capital_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "partners": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "ratio"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "ratio": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "capital": {
+         "type": "number"
+        },
+        "salary": {
+         "type": "number",
+         "minimum": 0
+        },
+        "interest_on_drawings": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Amount, not rate"
+        }
+       }
+      }
+     },
+     "guarantee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "partner",
+       "minimum",
+       "basis"
+      ],
+      "properties": {
+       "partner": {
+        "type": "string"
+       },
+       "minimum": {
+        "type": "number",
+        "minimum": 0
+       },
+       "basis": {
+        "enum": [
+         "total",
+         "residual"
+        ],
+        "description": "Whether the minimum covers total income or only the profit share"
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "statements.profit_or_loss",
+   "title": "Statement of profit or loss",
+   "kind": "calculation",
+   "function": "bookkeeping:profit_or_loss",
+   "description": "Revenue, cost of sales, gross profit, operating profit and profit for the year.",
+   "keywords": [
+    "profit or loss",
+    "income statement",
+    "gross profit",
+    "cost of sales",
+    "cost of goods sold",
+    "cogs",
+    "net profit",
+    "trading account",
+    "operating profit"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1.81A-105, replaced by IFRS 18 for years starting 2027"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 220-10-45"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.C2"
+   ],
+   "related": [
+    "trial_balance.adjust",
+    "inventory.cost_flow",
+    "ppe.depreciation"
+   ],
+   "pitfalls": [
+    "Carriage inwards is part of cost of sales. Carriage outwards is an expense.",
+    "Drawings and capital are never in profit or loss."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sales"
+    ],
+    "properties": {
+     "sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "sales_returns": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cost_of_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Or give the figures below"
+     },
+     "opening_inventory": {
+      "type": "number",
+      "minimum": 0
+     },
+     "purchases": {
+      "type": "number",
+      "minimum": 0
+     },
+     "purchase_returns": {
+      "type": "number",
+      "minimum": 0
+     },
+     "carriage_inwards": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_inventory": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_income": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "expenses": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "finance_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax": {
+      "type": "number",
+      "description": "Already calculated. This engine does not compute tax."
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "statements.financial_position",
+   "title": "Statement of financial position",
+   "kind": "calculation",
+   "function": "bookkeeping:financial_position",
+   "description": "Assets, closing capital and liabilities, with a check that both sides agree.",
+   "keywords": [
+    "financial position",
+    "balance sheet",
+    "total assets",
+    "closing capital",
+    "current assets",
+    "current liabilities",
+    "net assets",
+    "drawings"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1.54-80A, replaced by IFRS 18 for years starting 2027"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 210-10-45"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.C3"
+   ],
+   "related": [
+    "trial_balance.adjust",
+    "statements.profit_or_loss",
+    "ppe.depreciation"
+   ],
+   "pitfalls": [
+    "A bank overdraft is a current liability.",
+    "Split loans into the part due within a year and the rest."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "non_current_assets",
+     "current_assets",
+     "opening_capital",
+     "profit"
+    ],
+    "properties": {
+     "non_current_assets": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "cost"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "accumulated_depreciation": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "current_assets": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "opening_capital": {
+      "type": "number"
+     },
+     "capital_introduced": {
+      "type": "number",
+      "minimum": 0
+     },
+     "profit": {
+      "type": "number",
+      "description": "Loss negative"
+     },
+     "drawings": {
+      "type": "number",
+      "minimum": 0
+     },
+     "non_current_liabilities": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "current_liabilities": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.cost",
+   "title": "Cost of purchased or produced inventory",
+   "kind": "calculation",
+   "function": "assets:inventory_cost",
+   "description": "Sorts costs into inventory cost, expense and recoverable tax.",
+   "keywords": [
+    "inventory cost",
+    "purchase cost",
+    "import duty",
+    "freight",
+    "abnormal waste",
+    "storage",
+    "stock cost"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 2.10-18",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 330-10-30-1 to 30-8",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D1"
+   ],
+   "related": [
+    "inventory.cost_flow",
+    "inventory.valuation"
+   ],
+   "pitfalls": [
+    "Fixed production overheads go in at normal capacity. Expense the unabsorbed part.",
+    "Recoverable sales tax is not a cost."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "description",
+        "amount",
+        "category"
+       ],
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "category": {
+         "enum": [
+          "purchase_price",
+          "import_duty",
+          "non_recoverable_tax",
+          "transport_in",
+          "handling",
+          "direct_labour",
+          "production_overhead",
+          "recoverable_tax",
+          "abnormal_waste",
+          "storage_after_production",
+          "administration",
+          "selling"
+         ]
+        }
+       }
+      }
+     },
+     "trade_discount": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.cost_flow",
+   "title": "Inventory cost flow: FIFO, weighted average, LIFO",
+   "kind": "calculation",
+   "function": "assets:inventory_cost_flow",
+   "description": "Cost of sales and closing inventory from purchases, sales, returns and stock losses. LIFO is allowed under US GAAP only.",
+   "keywords": [
+    "fifo",
+    "lifo",
+    "weighted average",
+    "avco",
+    "moving average",
+    "first in first out",
+    "last in first out",
+    "closing inventory",
+    "stock valuation",
+    "perpetual",
+    "periodic",
+    "cost of sales",
+    "issue"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": true,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 2.23-27",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 330-10-30-9 to 30-11",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D1",
+    "CAF-5.Ab1"
+   ],
+   "related": [
+    "inventory.cost",
+    "inventory.valuation",
+    "statements.profit_or_loss"
+   ],
+   "pitfalls": [
+    "List returns and stock losses as their own movements, in date order.",
+    "Perpetual and periodic systems give the same answer for FIFO but not for average or LIFO."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "movements"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "fifo",
+       "average",
+       "lifo"
+      ]
+     },
+     "system": {
+      "enum": [
+       "perpetual",
+       "periodic"
+      ]
+     },
+     "opening_units": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_unit_cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "movements": {
+      "type": "array",
+      "minItems": 1,
+      "description": "In date order",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "units"
+       ],
+       "properties": {
+        "date": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "purchase",
+          "sale",
+          "purchase_return",
+          "sale_return",
+          "loss"
+         ]
+        },
+        "units": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "unit_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "For purchases and purchase returns"
+        }
+       }
+      }
+     },
+     "selling_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Per unit, if gross profit is wanted"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "inventory.valuation",
+   "title": "Lower of cost and net realisable value",
+   "kind": "calculation",
+   "function": "assets:inventory_valuation",
+   "description": "Writes inventory down to net realisable value, or to market for US GAAP LIFO, and handles reversals.",
+   "keywords": [
+    "net realisable value",
+    "net realizable value",
+    "nrv",
+    "write down",
+    "lower of cost",
+    "damaged",
+    "obsolete",
+    "market",
+    "reversal",
+    "inventory valuation"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": true,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 2.9 and 2.28-33",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 330-10-35-1A to 35-14",
+     "valid_from": "2016-12-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D1"
+   ],
+   "related": [
+    "inventory.cost_flow"
+   ],
+   "pitfalls": [
+    "IFRS allows an earlier write-down to be reversed, up to original cost. US GAAP does not.",
+    "Do not net one item's gain against another's loss."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "units",
+        "unit_cost",
+        "selling_price"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "units": {
+         "type": "number",
+         "minimum": 0
+        },
+        "unit_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Original cost"
+        },
+        "selling_price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "costs_to_complete": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "costs_to_sell": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "replacement_cost": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "normal_profit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Per unit"
+        },
+        "prior_write_down": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Total for the item, from an earlier period"
+        }
+       }
+      }
+     },
+     "basis": {
+      "enum": [
+       "item",
+       "total"
+      ]
+     },
+     "cost_method": {
+      "enum": [
+       "fifo",
+       "average",
+       "lifo",
+       "retail"
+      ],
+      "description": "Needed under US GAAP"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "ppe.cost",
+   "title": "Initial cost of property, plant and equipment",
+   "kind": "calculation",
+   "function": "assets:ppe_cost",
+   "description": "Sorts spending on an asset into cost, expense and recoverable tax.",
+   "keywords": [
+    "capitalise",
+    "capitalize",
+    "initial cost",
+    "installation",
+    "machine cost",
+    "plant",
+    "equipment",
+    "property",
+    "capital expenditure",
+    "delivery",
+    "site preparation"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 16.15-22",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-30-1",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D2",
+    "PRC-1.A2"
+   ],
+   "related": [
+    "ppe.depreciation"
+   ],
+   "pitfalls": [
+    "Staff training is never part of the asset's cost."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "description",
+        "amount",
+        "category"
+       ],
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "category": {
+         "enum": [
+          "purchase_price",
+          "import_duty",
+          "non_recoverable_tax",
+          "delivery",
+          "site_preparation",
+          "installation",
+          "professional_fees",
+          "testing",
+          "dismantling_provision",
+          "recoverable_tax",
+          "training",
+          "administration",
+          "advertising",
+          "maintenance",
+          "relocation",
+          "initial_operating_loss"
+         ]
+        }
+       }
+      }
+     },
+     "trade_discount": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "ppe.depreciation",
+   "title": "Depreciation schedule",
+   "kind": "calculation",
+   "function": "assets:depreciation_schedule",
+   "description": "Yearly depreciation by straight line, reducing balance, double declining, sum of the years' digits or units of production, with part years and disposal.",
+   "keywords": [
+    "depreciation",
+    "straight line",
+    "reducing balance",
+    "declining balance",
+    "double declining",
+    "diminishing",
+    "sum of the years digits",
+    "units of production",
+    "useful life",
+    "residual value",
+    "salvage",
+    "carrying amount",
+    "book value"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 16.43-62",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-35-2 to 35-11",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D2"
+   ],
+   "related": [
+    "ppe.cost",
+    "ppe.revised_depreciation",
+    "ppe.disposal"
+   ],
+   "pitfalls": [
+    "If the problem lists several costs, run ppe.cost first. Staff training, maintenance, insurance and road tax are never part of cost.",
+    "Land is not normally depreciated.",
+    "Reducing balance applies the rate to carrying amount and stops at residual value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cost",
+     "method"
+    ],
+    "properties": {
+     "cost": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Capital items only. Use ppe.cost if several costs are listed"
+     },
+     "method": {
+      "enum": [
+       "straight_line",
+       "reducing_balance",
+       "double_declining",
+       "sum_of_years_digits",
+       "units_of_production"
+      ]
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Financial years to show"
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "useful_life_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "total_units": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "units_per_year": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "start_date": {
+      "type": "string",
+      "description": "When the asset was ready for use, YYYY-MM-DD"
+     },
+     "first_year_end": {
+      "type": "string",
+      "description": "End of the financial year containing start_date"
+     },
+     "disposal_date": {
+      "type": "string"
+     },
+     "convention": {
+      "enum": [
+       "monthly",
+       "daily",
+       "full_year"
+      ],
+      "description": "full_year: full charge in the year of purchase, none in the year of disposal"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "ppe.revised_depreciation",
+   "title": "Depreciation after a change of estimate",
+   "kind": "calculation",
+   "function": "assets:revised_depreciation",
+   "description": "New straight-line charge when useful life or residual value is revised.",
+   "keywords": [
+    "change in estimate",
+    "revised useful life",
+    "remaining life",
+    "revised residual",
+    "depreciation",
+    "reassess"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 16.51 and IAS 8.36",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 250-10-45-17",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D2"
+   ],
+   "related": [
+    "ppe.depreciation"
+   ],
+   "pitfalls": [
+    "Use the remaining life from the date of change, not the new total life."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "carrying_amount",
+     "remaining_life_years"
+    ],
+    "properties": {
+     "carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "remaining_life_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "ppe.disposal",
+   "title": "Gain or loss on disposal of an asset",
+   "kind": "calculation",
+   "function": "assets:ppe_disposal",
+   "description": "Compares net proceeds with carrying amount and gives the journal entry, including part exchange.",
+   "keywords": [
+    "disposal",
+    "sale of asset",
+    "sold machine",
+    "scrapped",
+    "part exchange",
+    "trade in",
+    "gain on disposal",
+    "loss on disposal"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "framework_sensitive": false,
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 16.67-72",
+     "valid_from": "2005-01-01"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-40-5",
+     "valid_from": "2009-09-15"
+    }
+   ],
+   "syllabus": [
+    "PRC-1.D2"
+   ],
+   "related": [
+    "ppe.depreciation"
+   ],
+   "pitfalls": [
+    "Bring depreciation up to the disposal date first."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cost",
+     "accumulated_depreciation",
+     "proceeds"
+    ],
+    "properties": {
+     "cost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "accumulated_depreciation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "proceeds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash. Zero if scrapped"
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "part_exchange_allowance": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  }
+ ]
+}

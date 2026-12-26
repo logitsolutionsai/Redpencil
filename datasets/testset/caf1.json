@@ -1,0 +1,1611 @@
+{
+ "about": "Hand-worked problems for CAF-1 (financial accounting and reporting), under IFRS and US GAAP.",
+ "cases": [
+  {
+   "id": "CAF-1-001",
+   "outcome": "CAF-1.A3",
+   "rule": "statements.company",
+   "problem": "Prepare a company's statements from its trial balance. Depreciation of 30,000 (administration) and tax of 18,000 are still to be recorded.",
+   "inputs": {
+    "accounts": [
+     {
+      "name": "Revenue",
+      "class": "revenue",
+      "credit": 500000
+     },
+     {
+      "name": "Cost of sales",
+      "class": "cost_of_sales",
+      "debit": 300000
+     },
+     {
+      "name": "Distribution",
+      "class": "distribution_costs",
+      "debit": 40000
+     },
+     {
+      "name": "Administration",
+      "class": "administrative_expenses",
+      "debit": 60000
+     },
+     {
+      "name": "Interest",
+      "class": "finance_costs",
+      "debit": 10000
+     },
+     {
+      "name": "Plant at cost",
+      "class": "non_current_asset",
+      "debit": 400000
+     },
+     {
+      "name": "Accumulated depreciation",
+      "class": "non_current_asset",
+      "credit": 100000
+     },
+     {
+      "name": "Inventory",
+      "class": "current_asset",
+      "debit": 50000
+     },
+     {
+      "name": "Receivables",
+      "class": "current_asset",
+      "debit": 80000
+     },
+     {
+      "name": "Cash",
+      "class": "current_asset",
+      "debit": 20000
+     },
+     {
+      "name": "Payables",
+      "class": "current_liability",
+      "credit": 45000
+     },
+     {
+      "name": "Loan",
+      "class": "non_current_liability",
+      "credit": 100000
+     },
+     {
+      "name": "Share capital",
+      "class": "share_capital",
+      "credit": 150000
+     },
+     {
+      "name": "Share premium",
+      "class": "share_premium",
+      "credit": 20000
+     },
+     {
+      "name": "Retained earnings",
+      "class": "opening_retained_earnings",
+      "credit": 65000
+     },
+     {
+      "name": "Dividends",
+      "class": "dividends",
+      "debit": 20000
+     },
+     {
+      "name": "Income tax",
+      "class": "income_tax"
+     },
+     {
+      "name": "Tax payable",
+      "class": "current_liability"
+     }
+    ],
+    "adjustments": [
+     {
+      "debit": "Administration",
+      "credit": "Accumulated depreciation",
+      "amount": 30000
+     },
+     {
+      "debit": "Income tax",
+      "credit": "Tax payable",
+      "amount": 18000
+     }
+    ]
+   },
+   "expected": {
+    "gross_profit": 200000,
+    "operating_profit": 70000,
+    "profit": 42000,
+    "total_assets": 420000,
+    "total_equity": 257000,
+    "equity.retained_earnings": 87000
+   }
+  },
+  {
+   "id": "CAF-1-002",
+   "outcome": "CAF-1.A3",
+   "rule": "statements.company",
+   "tag": "edge",
+   "problem": "A trial balance that does not agree.",
+   "inputs": {
+    "accounts": [
+     {
+      "name": "Revenue",
+      "class": "revenue",
+      "credit": 500000
+     },
+     {
+      "name": "Cost of sales",
+      "class": "cost_of_sales",
+      "debit": 300000
+     },
+     {
+      "name": "Distribution",
+      "class": "distribution_costs",
+      "debit": 40000
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-1-003",
+   "outcome": "CAF-1.B1",
+   "rule": "equity.changes",
+   "problem": "Shares of 10 each. An old error lowers retained earnings by 5,000. Then 2,000 shares are issued at 15, a 1 for 4 bonus issue is made from premium, profit is 25,000 and dividends are 8,000.",
+   "inputs": {
+    "opening": {
+     "share_capital": 100000,
+     "share_premium": 30000,
+     "retained_earnings": 80000
+    },
+    "share_nominal_value": 10,
+    "changes": [
+     {
+      "type": "prior_error",
+      "amount": -5000
+     },
+     {
+      "type": "share_issue",
+      "shares": 2000,
+      "price": 15
+     },
+     {
+      "type": "bonus_issue",
+      "new_shares": 1,
+      "for_every": 4
+     },
+     {
+      "type": "profit",
+      "amount": 25000
+     },
+     {
+      "type": "dividend",
+      "amount": 8000
+     }
+    ]
+   },
+   "expected": {
+    "closing.share_capital": 150000,
+    "closing.share_premium": 10000,
+    "closing.retained_earnings": 92000,
+    "closing.total": 252000,
+    "opening_restated.retained_earnings": 75000,
+    "shares_in_issue": 15000
+   }
+  },
+  {
+   "id": "CAF-1-004",
+   "outcome": "CAF-1.B1",
+   "rule": "equity.changes",
+   "tag": "edge",
+   "problem": "Bonus issue larger than the share premium.",
+   "inputs": {
+    "opening": {
+     "share_capital": 100000,
+     "share_premium": 30000,
+     "retained_earnings": 80000
+    },
+    "share_nominal_value": 10,
+    "changes": [
+     {
+      "type": "bonus_issue",
+      "shares": 5000
+     }
+    ]
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-005",
+   "outcome": "CAF-1.B1",
+   "rule": "equity.changes",
+   "tag": "edge",
+   "problem": "Share issue without the nominal value.",
+   "inputs": {
+    "opening": {
+     "share_capital": 100000,
+     "share_premium": 30000,
+     "retained_earnings": 80000
+    },
+    "changes": [
+     {
+      "type": "share_issue",
+      "shares": 100,
+      "price": 12
+     }
+    ]
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-1-006",
+   "outcome": "CAF-1.B2",
+   "rule": "equity.prior_period",
+   "problem": "Closing inventory of 2024 was overstated by 10,000. Tax 30%. Opening retained earnings of 2024 were 100,000.",
+   "inputs": {
+    "kind": "error",
+    "years": [
+     {
+      "year": "2024",
+      "profit_as_reported": 50000,
+      "correction_before_tax": -10000
+     },
+     {
+      "year": "2025",
+      "profit_as_reported": 60000,
+      "correction_before_tax": 10000
+     }
+    ],
+    "opening_retained_earnings": 100000,
+    "tax_rate_percent": 30
+   },
+   "expected": {
+    "years.0.profit_restated": 43000,
+    "years.1.profit_restated": 67000,
+    "adjustment_to_opening_retained_earnings_of_last_year": -7000,
+    "closing_retained_earnings_restated": 210000
+   }
+  },
+  {
+   "id": "CAF-1-007",
+   "outcome": "CAF-1.B2",
+   "rule": "equity.prior_period",
+   "tag": "edge",
+   "problem": "A machine's life is now thought to be 8 years, not 5. Restate last year?",
+   "inputs": {
+    "kind": "estimate_change",
+    "years": [
+     {
+      "year": "2024",
+      "profit_as_reported": 50000,
+      "correction_before_tax": -10000
+     },
+     {
+      "year": "2025",
+      "profit_as_reported": 60000,
+      "correction_before_tax": 10000
+     }
+    ],
+    "opening_retained_earnings": 100000
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-008",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "ifrs",
+   "problem": "Profit before tax 100 after interest of 12, depreciation 40, tax 30, dividends 35. Plant with a carrying amount of 15 was sold for 18. Balances are given.",
+   "inputs": {
+    "profit_before_tax": 100,
+    "opening": {
+     "inventories": 50,
+     "receivables": 60,
+     "payables": 40,
+     "tax_payable": 20,
+     "interest_payable": 2,
+     "property": 300,
+     "share_capital": 200,
+     "borrowings": 100,
+     "cash": 25
+    },
+    "closing": {
+     "inventories": 65,
+     "receivables": 55,
+     "payables": 48,
+     "tax_payable": 24,
+     "interest_payable": 3,
+     "property": 360,
+     "share_capital": 250,
+     "share_premium": 10,
+     "borrowings": 80,
+     "cash": 43
+    },
+    "finance_cost": 12,
+    "tax_expense": 30,
+    "dividends_declared": 35,
+    "property": {
+     "depreciation": 40,
+     "disposals_carrying_amount": 15,
+     "disposal_proceeds": 18
+    }
+   },
+   "expected": {
+    "cash_generated_from_operations": 147,
+    "tax_paid": 26,
+    "interest_paid": 11,
+    "net_operating": 110,
+    "purchase_of_property": 115,
+    "net_investing": -97,
+    "net_financing": 5,
+    "net_change_in_cash": 18
+   }
+  },
+  {
+   "id": "CAF-1-009",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "us_gaap",
+   "problem": "The same company under US GAAP.",
+   "inputs": {
+    "profit_before_tax": 100,
+    "opening": {
+     "inventories": 50,
+     "receivables": 60,
+     "payables": 40,
+     "tax_payable": 20,
+     "interest_payable": 2,
+     "property": 300,
+     "share_capital": 200,
+     "borrowings": 100,
+     "cash": 25
+    },
+    "closing": {
+     "inventories": 65,
+     "receivables": 55,
+     "payables": 48,
+     "tax_payable": 24,
+     "interest_payable": 3,
+     "property": 360,
+     "share_capital": 250,
+     "share_premium": 10,
+     "borrowings": 80,
+     "cash": 43
+    },
+    "finance_cost": 12,
+    "tax_expense": 30,
+    "dividends_declared": 35,
+    "property": {
+     "depreciation": 40,
+     "disposals_carrying_amount": 15,
+     "disposal_proceeds": 18
+    }
+   },
+   "expected": {
+    "net_operating": 110,
+    "net_investing": -97,
+    "net_financing": 5
+   }
+  },
+  {
+   "id": "CAF-1-010",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "ifrs",
+   "problem": "The same company in a year covered by IFRS 18: interest paid becomes financing.",
+   "inputs": {
+    "profit_before_tax": 100,
+    "opening": {
+     "inventories": 50,
+     "receivables": 60,
+     "payables": 40,
+     "tax_payable": 20,
+     "interest_payable": 2,
+     "property": 300,
+     "share_capital": 200,
+     "borrowings": 100,
+     "cash": 25
+    },
+    "closing": {
+     "inventories": 65,
+     "receivables": 55,
+     "payables": 48,
+     "tax_payable": 24,
+     "interest_payable": 3,
+     "property": 360,
+     "share_capital": 250,
+     "share_premium": 10,
+     "borrowings": 80,
+     "cash": 43
+    },
+    "finance_cost": 12,
+    "tax_expense": 30,
+    "dividends_declared": 35,
+    "property": {
+     "depreciation": 40,
+     "disposals_carrying_amount": 15,
+     "disposal_proceeds": 18
+    },
+    "ifrs_18_applied": true
+   },
+   "expected": {
+    "net_operating": 121,
+    "net_financing": -6,
+    "net_change_in_cash": 18
+   }
+  },
+  {
+   "id": "CAF-1-011",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Loss of 25. Cash fell from 10 to 5 and an overdraft of 20 appeared. IFRS deducts it from cash.",
+   "inputs": {
+    "profit_before_tax": -25,
+    "opening": {
+     "cash": 10
+    },
+    "closing": {
+     "cash": 5,
+     "overdraft": 20
+    }
+   },
+   "expected": {
+    "net_change_in_cash": -25,
+    "closing_cash": -15
+   }
+  },
+  {
+   "id": "CAF-1-012",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same under US GAAP: the overdraft is financing.",
+   "inputs": {
+    "profit_before_tax": -25,
+    "opening": {
+     "cash": 10
+    },
+    "closing": {
+     "cash": 5,
+     "overdraft": 20
+    }
+   },
+   "expected": {
+    "net_change_in_cash": -5,
+    "net_financing": 20
+   }
+  },
+  {
+   "id": "CAF-1-013",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Figures that do not explain the change in cash.",
+   "inputs": {
+    "profit_before_tax": 10,
+    "opening": {
+     "cash": 5
+    },
+    "closing": {
+     "cash": 50
+    }
+   },
+   "status": "check_failed"
+  },
+  {
+   "id": "CAF-1-014",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_flow",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "US GAAP with interest paid as financing.",
+   "inputs": {
+    "profit_before_tax": 100,
+    "opening": {
+     "inventories": 50,
+     "receivables": 60,
+     "payables": 40,
+     "tax_payable": 20,
+     "interest_payable": 2,
+     "property": 300,
+     "share_capital": 200,
+     "borrowings": 100,
+     "cash": 25
+    },
+    "closing": {
+     "inventories": 65,
+     "receivables": 55,
+     "payables": 48,
+     "tax_payable": 24,
+     "interest_payable": 3,
+     "property": 360,
+     "share_capital": 250,
+     "share_premium": 10,
+     "borrowings": 80,
+     "cash": 43
+    },
+    "finance_cost": 12,
+    "tax_expense": 30,
+    "dividends_declared": 35,
+    "property": {
+     "depreciation": 40,
+     "disposals_carrying_amount": 15,
+     "disposal_proceeds": 18
+    },
+    "interest_paid_in": "financing"
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-015",
+   "outcome": "CAF-1.B3",
+   "rule": "statements.cash_direct",
+   "problem": "Sales 500, cost of sales 300 with depreciation of 20, expenses 80 with 15 of depreciation and bad debts (bad debts 5), interest paid 10, tax paid 20.",
+   "inputs": {
+    "sales": 500,
+    "cost_of_sales": 300,
+    "non_cash_in_cost_of_sales": 20,
+    "bad_debts": 5,
+    "operating_expenses": 80,
+    "non_cash_in_expenses": 15,
+    "interest_paid": 10,
+    "tax_paid": 20,
+    "opening": {
+     "receivables": 60,
+     "inventories": 50,
+     "payables": 40,
+     "prepayments": 4,
+     "accruals": 5
+    },
+    "closing": {
+     "receivables": 55,
+     "inventories": 65,
+     "payables": 48,
+     "prepayments": 6,
+     "accruals": 3
+    }
+   },
+   "expected": {
+    "received_from_customers": 500,
+    "paid_to_suppliers": 287,
+    "paid_for_expenses": 69,
+    "cash_generated_from_operations": 144,
+    "net_operating": 114
+   }
+  },
+  {
+   "id": "CAF-1-016",
+   "outcome": "CAF-1.B4",
+   "rule": "analysis.ratios",
+   "problem": "Work out all ratios from a year's figures.",
+   "inputs": {
+    "current": {
+     "revenue": 1000,
+     "cost_of_sales": 600,
+     "operating_profit": 150,
+     "finance_cost": 30,
+     "profit_after_tax": 84,
+     "equity": 500,
+     "non_current_debt": 250,
+     "total_assets": 900,
+     "current_assets": 300,
+     "inventories": 100,
+     "receivables": 125,
+     "payables": 80,
+     "current_liabilities": 150,
+     "ordinary_shares": 200,
+     "share_price": 6.3,
+     "ordinary_dividends": 42
+    }
+   },
+   "expected": {
+    "ratios.gross_margin_percent": 40,
+    "ratios.return_on_capital_employed_percent": 20,
+    "ratios.return_on_equity_percent": 16.8,
+    "ratios.current_ratio": 2,
+    "ratios.quick_ratio": 1.333333,
+    "ratios.receivable_days": 45.625,
+    "ratios.gearing_percent": 33.333333,
+    "ratios.interest_cover_times": 5,
+    "ratios.earnings_per_share": 0.42,
+    "ratios.price_earnings": 15,
+    "ratios.dividend_cover_times": 2,
+    "ratios.cash_operating_cycle_days": 57.791667
+   }
+  },
+  {
+   "id": "CAF-1-017",
+   "outcome": "CAF-1.B4",
+   "rule": "analysis.ratios",
+   "problem": "Return on average equity: 500 now, 400 last year.",
+   "inputs": {
+    "current": {
+     "profit_after_tax": 84,
+     "equity": 500
+    },
+    "previous": {
+     "profit_after_tax": 60,
+     "equity": 400
+    },
+    "average_balances": true
+   },
+   "expected": {
+    "ratios.return_on_equity_percent": 18.666667,
+    "previous.return_on_equity_percent": 15
+   }
+  },
+  {
+   "id": "CAF-1-018",
+   "outcome": "CAF-1.B4",
+   "rule": "analysis.ratios",
+   "tag": "edge",
+   "problem": "No current liabilities.",
+   "inputs": {
+    "current": {
+     "current_assets": 100,
+     "current_liabilities": 0,
+     "equity": 50,
+     "non_current_debt": 50
+    }
+   },
+   "expected": {
+    "cannot_be_worked_out": [
+     "current_ratio"
+    ],
+    "ratios.gearing_percent": 50
+   }
+  },
+  {
+   "id": "CAF-1-019",
+   "outcome": "CAF-1.B4",
+   "rule": "analysis.ratios",
+   "tag": "edge",
+   "problem": "Only revenue is known.",
+   "inputs": {
+    "current": {
+     "revenue": 100
+    }
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-1-020",
+   "outcome": "CAF-1.A4",
+   "rule": "nonprofit.subscriptions",
+   "problem": "A club received 10,000. Arrears were 800 and are now 600. Paid in advance: 300 before, 500 now.",
+   "inputs": {
+    "received": 10000,
+    "opening_arrears": 800,
+    "closing_arrears": 600,
+    "opening_advance": 300,
+    "closing_advance": 500
+   },
+   "expected": {
+    "subscription_income": 9600
+   }
+  },
+  {
+   "id": "CAF-1-021",
+   "outcome": "CAF-1.A4",
+   "rule": "nonprofit.statements",
+   "problem": "Deferral method: 20,000 for training (12,000 spent), 15,000 for a van with a 5-year life, and an endowment of 100,000.",
+   "inputs": {
+    "opening_unrestricted": 50000,
+    "unrestricted_income": {
+     "Fees": 30000
+    },
+    "expenses": {
+     "Programmes": 28000,
+     "Running costs": 12000
+    },
+    "method": "deferral",
+    "contributions": [
+     {
+      "name": "Training",
+      "purpose": "expenses",
+      "received": 20000,
+      "spent": 12000
+     },
+     {
+      "name": "Van",
+      "purpose": "asset",
+      "received": 15000,
+      "asset_life_years": 5
+     },
+     {
+      "name": "Endowment",
+      "purpose": "endowment",
+      "received": 100000
+     }
+    ]
+   },
+   "expected": {
+    "contributions_recognised_as_income": 15000,
+    "surplus": 5000,
+    "deferred_contributions": 20000,
+    "total_net_assets": 155000
+   }
+  },
+  {
+   "id": "CAF-1-022",
+   "outcome": "CAF-1.A4",
+   "rule": "nonprofit.statements",
+   "problem": "US non-profit with the training gift and the endowment.",
+   "inputs": {
+    "opening_unrestricted": 50000,
+    "unrestricted_income": {
+     "Fees": 30000
+    },
+    "expenses": {
+     "Programmes": 28000,
+     "Running costs": 12000
+    },
+    "method": "us_gaap",
+    "contributions": [
+     {
+      "name": "Training",
+      "purpose": "expenses",
+      "received": 20000,
+      "spent": 12000
+     },
+     {
+      "name": "Endowment",
+      "purpose": "endowment",
+      "received": 100000
+     }
+    ]
+   },
+   "expected": {
+    "released_from_restriction": 12000,
+    "change_in_unrestricted": 2000,
+    "change_in_restricted": 108000,
+    "total_net_assets": 160000
+   }
+  },
+  {
+   "id": "CAF-1-023",
+   "outcome": "CAF-1.A4",
+   "rule": "nonprofit.statements",
+   "tag": "edge",
+   "problem": "More spent than was available.",
+   "inputs": {
+    "opening_unrestricted": 50000,
+    "unrestricted_income": {
+     "Fees": 30000
+    },
+    "expenses": {
+     "Programmes": 28000,
+     "Running costs": 12000
+    },
+    "method": "us_gaap",
+    "contributions": [
+     {
+      "name": "Books",
+      "purpose": "expenses",
+      "received": 100,
+      "spent": 200
+     }
+    ]
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-1-024",
+   "outcome": "CAF-1.C1",
+   "rule": "ppe.revaluation",
+   "framework": "ifrs",
+   "problem": "Machine of 100,000 with a 10-year life, revalued to 120,000 at the end of year 2. Extra depreciation is moved each year.",
+   "inputs": {
+    "cost": 100000,
+    "useful_life_years": 10,
+    "years": 3,
+    "events": [
+     {
+      "at_end_of_year": 2,
+      "value": 120000
+     }
+    ],
+    "transfer_excess_depreciation": true
+   },
+   "expected": {
+    "schedule.1.other_comprehensive_income": 40000,
+    "schedule.2.depreciation": 15000,
+    "schedule.2.transfer_to_retained_earnings": 5000,
+    "carrying_amount": 105000,
+    "revaluation_surplus": 35000
+   }
+  },
+  {
+   "id": "CAF-1-025",
+   "outcome": "CAF-1.C1",
+   "rule": "ppe.revaluation",
+   "framework": "ifrs",
+   "problem": "Revalued down to 60,000 after year 2, then up to 75,000 after year 4.",
+   "inputs": {
+    "cost": 100000,
+    "useful_life_years": 10,
+    "years": 4,
+    "events": [
+     {
+      "at_end_of_year": 2,
+      "value": 60000
+     },
+     {
+      "at_end_of_year": 4,
+      "value": 75000
+     }
+    ]
+   },
+   "expected": {
+    "schedule.1.profit_or_loss_from_revaluation": -20000,
+    "schedule.3.profit_or_loss_from_revaluation": 15000,
+    "schedule.3.other_comprehensive_income": 15000
+   }
+  },
+  {
+   "id": "CAF-1-026",
+   "outcome": "CAF-1.C1",
+   "rule": "ppe.revaluation",
+   "framework": "ifrs",
+   "problem": "Revalued up to 120,000 after year 2, then down to 40,000 after year 4.",
+   "inputs": {
+    "cost": 100000,
+    "useful_life_years": 10,
+    "years": 4,
+    "events": [
+     {
+      "at_end_of_year": 2,
+      "value": 120000
+     },
+     {
+      "at_end_of_year": 4,
+      "value": 40000
+     }
+    ]
+   },
+   "expected": {
+    "schedule.3.other_comprehensive_income": -40000,
+    "schedule.3.profit_or_loss_from_revaluation": -10000,
+    "revaluation_surplus": 0
+   }
+  },
+  {
+   "id": "CAF-1-027",
+   "outcome": "CAF-1.C3",
+   "rule": "ppe.revaluation",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Cost model: recoverable amount 48,000 after year 2 and 70,000 after year 4. The reversal is capped.",
+   "inputs": {
+    "cost": 100000,
+    "useful_life_years": 10,
+    "model": "cost",
+    "years": 4,
+    "events": [
+     {
+      "at_end_of_year": 2,
+      "value": 48000
+     },
+     {
+      "at_end_of_year": 4,
+      "value": 70000
+     }
+    ]
+   },
+   "expected": {
+    "schedule.1.profit_or_loss_from_revaluation": -32000,
+    "schedule.3.profit_or_loss_from_revaluation": 24000,
+    "carrying_amount": 60000
+   }
+  },
+  {
+   "id": "CAF-1-028",
+   "outcome": "CAF-1.C1",
+   "rule": "ppe.revaluation",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "Revaluation under US GAAP.",
+   "inputs": {
+    "cost": 100000,
+    "useful_life_years": 10,
+    "years": 3,
+    "events": [
+     {
+      "at_end_of_year": 2,
+      "value": 120000
+     }
+    ]
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-029",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "ifrs",
+   "problem": "Carrying amount 500,000, fair value less costs 380,000, value in use 410,000, surplus on this asset 30,000.",
+   "inputs": {
+    "carrying_amount": 500000,
+    "fair_value_less_costs": 380000,
+    "value_in_use": 410000,
+    "revaluation_surplus": 30000
+   },
+   "expected": {
+    "impairment_loss": 90000,
+    "to_revaluation_surplus": 30000,
+    "to_profit_or_loss": 60000,
+    "carrying_amount": 410000
+   }
+  },
+  {
+   "id": "CAF-1-030",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "ifrs",
+   "problem": "Carrying amount 1,000. Cash flows of 300 a year for 3 years at 10%.",
+   "inputs": {
+    "carrying_amount": 1000,
+    "cash_flows": [
+     300,
+     300,
+     300
+    ],
+    "discount_rate_percent": 10
+   },
+   "expected": {
+    "recoverable_amount": 746.06,
+    "impairment_loss": 253.94
+   }
+  },
+  {
+   "id": "CAF-1-031",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "US GAAP: carrying amount 500,000, total cash flows 520,000, fair value 380,000.",
+   "inputs": {
+    "carrying_amount": 500000,
+    "cash_flows": [
+     260000,
+     260000
+    ],
+    "fair_value_less_costs": 380000
+   },
+   "expected": {
+    "impairment_loss": 0
+   }
+  },
+  {
+   "id": "CAF-1-032",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "us_gaap",
+   "problem": "US GAAP: total cash flows are only 450,000.",
+   "inputs": {
+    "carrying_amount": 500000,
+    "cash_flows": [
+     225000,
+     225000
+    ],
+    "fair_value_less_costs": 380000
+   },
+   "expected": {
+    "impairment_loss": 120000
+   }
+  },
+  {
+   "id": "CAF-1-033",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "ifrs",
+   "problem": "Reversal: carrying amount 48,000, value in use 70,000, 60,000 without the past loss.",
+   "inputs": {
+    "carrying_amount": 48000,
+    "value_in_use": 70000,
+    "carrying_amount_without_impairment": 60000
+   },
+   "expected": {
+    "reversal": 12000,
+    "carrying_amount": 60000
+   }
+  },
+  {
+   "id": "CAF-1-034",
+   "outcome": "CAF-1.C3",
+   "rule": "assets.impairment",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same reversal under US GAAP.",
+   "inputs": {
+    "carrying_amount": 48000,
+    "cash_flows": [
+     70000
+    ],
+    "carrying_amount_without_impairment": 60000
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-035",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "ifrs",
+   "problem": "1,000,000 paid on 1 January and 600,000 on 1 July. A 10% loan of 1,000,000 for the project, general loans at 12% and 8%, and 5,000 of investment income.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 1000000
+     },
+     {
+      "date": "2025-07-01",
+      "amount": 600000
+     }
+    ],
+    "specific_loans": [
+     {
+      "amount": 1000000,
+      "rate_percent": 10
+     }
+    ],
+    "general_loans": [
+     {
+      "amount": 500000,
+      "rate_percent": 12
+     },
+     {
+      "amount": 1500000,
+      "rate_percent": 8
+     }
+    ],
+    "investment_income": 5000
+   },
+   "expected": {
+    "capitalised": 122000,
+    "general_rate_percent": 9,
+    "from_general_loans": 27000
+   }
+  },
+  {
+   "id": "CAF-1-036",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "us_gaap",
+   "problem": "The same under US GAAP, which does not deduct the investment income.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 1000000
+     },
+     {
+      "date": "2025-07-01",
+      "amount": 600000
+     }
+    ],
+    "specific_loans": [
+     {
+      "amount": 1000000,
+      "rate_percent": 10
+     }
+    ],
+    "general_loans": [
+     {
+      "amount": 500000,
+      "rate_percent": 12
+     },
+     {
+      "amount": 1500000,
+      "rate_percent": 8
+     }
+    ],
+    "investment_income": 5000
+   },
+   "expected": {
+    "capitalised": 127000
+   }
+  },
+  {
+   "id": "CAF-1-037",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "ifrs",
+   "problem": "The same, but work stopped from October to December.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 1000000
+     },
+     {
+      "date": "2025-07-01",
+      "amount": 600000
+     }
+    ],
+    "specific_loans": [
+     {
+      "amount": 1000000,
+      "rate_percent": 10
+     }
+    ],
+    "general_loans": [
+     {
+      "amount": 500000,
+      "rate_percent": 12
+     },
+     {
+      "amount": 1500000,
+      "rate_percent": 8
+     }
+    ],
+    "investment_income": 0,
+    "suspended": [
+     {
+      "from": "2025-10-01",
+      "to": "2025-12-31"
+     }
+    ]
+   },
+   "expected": {
+    "capitalised": 88500
+   }
+  },
+  {
+   "id": "CAF-1-038",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Spending of 10,000,000 with only a general loan of 100,000 at 10%: limited to interest paid.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 10000000
+     }
+    ],
+    "general_loans": [
+     {
+      "amount": 100000,
+      "rate_percent": 10
+     }
+    ]
+   },
+   "expected": {
+    "capitalised": 10000
+   }
+  },
+  {
+   "id": "CAF-1-039",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "ifrs",
+   "problem": "400,000 spent all year from a 1,000,000 loan at 10%. IFRS uses all the loan's interest.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 400000
+     }
+    ],
+    "specific_loans": [
+     {
+      "amount": 1000000,
+      "rate_percent": 10
+     }
+    ]
+   },
+   "expected": {
+    "capitalised": 100000
+   }
+  },
+  {
+   "id": "CAF-1-040",
+   "outcome": "CAF-1.C2",
+   "rule": "assets.borrowing_costs",
+   "framework": "us_gaap",
+   "problem": "The same under US GAAP: only interest on money spent.",
+   "inputs": {
+    "capitalisation_start": "2025-01-01",
+    "capitalisation_end": "2025-12-31",
+    "payments": [
+     {
+      "date": "2025-01-01",
+      "amount": 400000
+     }
+    ],
+    "specific_loans": [
+     {
+      "amount": 1000000,
+      "rate_percent": 10
+     }
+    ]
+   },
+   "expected": {
+    "capitalised": 40000
+   }
+  },
+  {
+   "id": "CAF-1-041",
+   "outcome": "CAF-1.C4",
+   "rule": "assets.investment_property",
+   "framework": "ifrs",
+   "problem": "Rented building at 500,000, now worth 540,000.",
+   "inputs": {
+    "event": "year_end",
+    "carrying_amount": 500000,
+    "fair_value": 540000
+   },
+   "expected": {
+    "to_profit_or_loss": 40000,
+    "carrying_amount": 540000
+   }
+  },
+  {
+   "id": "CAF-1-042",
+   "outcome": "CAF-1.C4",
+   "rule": "assets.investment_property",
+   "framework": "ifrs",
+   "problem": "Head office at 300,000 is let out when worth 420,000. It was written down by 50,000 through profit earlier.",
+   "inputs": {
+    "event": "transfer",
+    "transfer_from": "owner_occupied",
+    "transfer_to": "investment_property",
+    "carrying_amount": 300000,
+    "fair_value": 420000,
+    "earlier_loss_in_profit": 50000
+   },
+   "expected": {
+    "to_profit_or_loss": 50000,
+    "to_other_comprehensive_income": 70000
+   }
+  },
+  {
+   "id": "CAF-1-043",
+   "outcome": "CAF-1.C4",
+   "rule": "assets.investment_property",
+   "framework": "ifrs",
+   "problem": "Property for sale by a developer, at 200,000, is now rented out and worth 260,000.",
+   "inputs": {
+    "event": "transfer",
+    "transfer_from": "inventory",
+    "transfer_to": "investment_property",
+    "carrying_amount": 200000,
+    "fair_value": 260000
+   },
+   "expected": {
+    "to_profit_or_loss": 60000,
+    "to_other_comprehensive_income": 0
+   }
+  },
+  {
+   "id": "CAF-1-044",
+   "outcome": "CAF-1.C4",
+   "rule": "assets.investment_property",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Transfer without saying from what.",
+   "inputs": {
+    "event": "transfer",
+    "carrying_amount": 1,
+    "fair_value": 2
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-1-045",
+   "outcome": "CAF-1.C4",
+   "rule": "assets.investment_property",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "Fair value model under US GAAP.",
+   "inputs": {
+    "event": "year_end",
+    "carrying_amount": 500000,
+    "fair_value": 540000
+   },
+   "status": "not_permitted"
+  },
+  {
+   "id": "CAF-1-046",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.asset",
+   "problem": "Grant of 20,000 for a 100,000 machine with a 5-year life, as deferred income.",
+   "inputs": {
+    "asset_cost": 100000,
+    "grant": 20000,
+    "useful_life_years": 5,
+    "presentation": "deferred_income",
+    "years": 1
+   },
+   "expected": {
+    "schedule.0.depreciation": 20000,
+    "schedule.0.grant_income": 4000,
+    "schedule.0.net_charge": 16000,
+    "deferred_income": 16000
+   }
+  },
+  {
+   "id": "CAF-1-047",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.asset",
+   "tag": "edge",
+   "problem": "The whole grant is repaid at the end of year 2.",
+   "inputs": {
+    "asset_cost": 100000,
+    "grant": 20000,
+    "useful_life_years": 5,
+    "presentation": "deferred_income",
+    "years": 3,
+    "repaid_at_end_of_year": 2
+   },
+   "expected": {
+    "charge_on_repayment": 8000,
+    "deferred_income": 0,
+    "schedule.2.net_charge": 20000
+   }
+  },
+  {
+   "id": "CAF-1-048",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.asset",
+   "tag": "edge",
+   "problem": "The same, with the grant deducted from the asset.",
+   "inputs": {
+    "asset_cost": 100000,
+    "grant": 20000,
+    "useful_life_years": 5,
+    "presentation": "deduct_from_asset",
+    "years": 3,
+    "repaid_at_end_of_year": 2
+   },
+   "expected": {
+    "charge_on_repayment": 8000,
+    "schedule.1.carrying_amount": 60000,
+    "schedule.2.depreciation": 20000
+   }
+  },
+  {
+   "id": "CAF-1-049",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.income",
+   "problem": "Grant of 90,000 for costs of 20,000, 30,000 and 50,000 over three years.",
+   "inputs": {
+    "grant": 90000,
+    "costs_by_year": [
+     20000,
+     30000,
+     50000
+    ]
+   },
+   "expected": {
+    "schedule.0.income": 18000,
+    "schedule.1.income": 27000,
+    "schedule.2.income": 45000,
+    "schedule.2.deferred_income": 0
+   }
+  },
+  {
+   "id": "CAF-1-050",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.loan",
+   "framework": "ifrs",
+   "problem": "Government loan of 100,000 at 3% for 3 years when the market rate is 8%.",
+   "inputs": {
+    "amount": 100000,
+    "rate_percent": 3,
+    "market_rate_percent": 8,
+    "years": 3
+   },
+   "expected": {
+    "loan_fair_value": 87114.52,
+    "grant": 12885.48,
+    "schedule.0.interest_at_market_rate": 6969.16,
+    "schedule.2.balance": 0
+   }
+  },
+  {
+   "id": "CAF-1-051",
+   "outcome": "CAF-1.C5",
+   "rule": "grants.loan",
+   "framework": "ifrs",
+   "tag": "edge",
+   "problem": "Forgivable loan whose conditions will surely be met.",
+   "inputs": {
+    "amount": 50000,
+    "rate_percent": 0,
+    "market_rate_percent": 8,
+    "years": 3,
+    "forgivable": true
+   },
+   "expected": {
+    "grant": 50000
+   }
+  },
+  {
+   "id": "CAF-1-052",
+   "outcome": "CAF-1.C6",
+   "rule": "assets.biological",
+   "framework": "ifrs",
+   "problem": "Ten 2-year-old animals worth 100 each. One was bought for 108 in July and one was born.",
+   "inputs": {
+    "opening_value": 1000,
+    "purchases": 108,
+    "groups": [
+     {
+      "name": "3-year-olds",
+      "units": 10,
+      "fair_value_per_unit": 120,
+      "first_price": 100,
+      "closing_price_at_first_age": 105
+     },
+     {
+      "name": "Bought in July",
+      "units": 1,
+      "fair_value_per_unit": 120,
+      "first_price": 108,
+      "closing_price_at_first_age": 111
+     },
+     {
+      "name": "Born in July",
+      "units": 1,
+      "fair_value_per_unit": 80,
+      "first_price": 70,
+      "closing_price_at_first_age": 72,
+      "born_this_year": true
+     }
+    ]
+   },
+   "expected": {
+    "closing_value": 1400,
+    "gain": 292,
+    "gain_from_price": 55,
+    "gain_from_physical_change": 237
+   }
+  },
+  {
+   "id": "CAF-1-053",
+   "outcome": "CAF-1.C6",
+   "rule": "assets.biological",
+   "framework": "us_gaap",
+   "tag": "edge",
+   "problem": "The same herd under US GAAP.",
+   "inputs": {
+    "opening_value": 1000,
+    "purchases": 108,
+    "groups": [
+     {
+      "name": "3-year-olds",
+      "units": 10,
+      "fair_value_per_unit": 120,
+      "first_price": 100,
+      "closing_price_at_first_age": 105
+     },
+     {
+      "name": "Bought in July",
+      "units": 1,
+      "fair_value_per_unit": 120,
+      "first_price": 108,
+      "closing_price_at_first_age": 111
+     },
+     {
+      "name": "Born in July",
+      "units": 1,
+      "fair_value_per_unit": 80,
+      "first_price": 70,
+      "closing_price_at_first_age": 72,
+      "born_this_year": true
+     }
+    ]
+   },
+   "status": "not_permitted"
+  }
+ ],
+ "routing": [
+  {
+   "query": "prepare the statement of comprehensive income and financial position of a limited company from the trial balance",
+   "expect": "statements.company"
+  },
+  {
+   "query": "statement of changes in equity with a bonus issue and rights issue",
+   "expect": "equity.changes"
+  },
+  {
+   "query": "prior period error, restate profit",
+   "expect": "equity.prior_period"
+  },
+  {
+   "query": "statement of cash flows using the indirect method",
+   "expect": "statements.cash_flow"
+  },
+  {
+   "query": "cash received from customers direct method",
+   "expect": "statements.cash_direct"
+  },
+  {
+   "query": "calculate current ratio, roce and gearing",
+   "expect": "analysis.ratios"
+  },
+  {
+   "query": "club subscriptions in arrears and in advance",
+   "expect": "nonprofit.subscriptions"
+  },
+  {
+   "query": "donation restricted to a purpose in a not-for-profit",
+   "expect": "nonprofit.statements"
+  },
+  {
+   "query": "revaluation surplus on machinery and excess depreciation",
+   "expect": "ppe.revaluation"
+  },
+  {
+   "query": "impairment loss using value in use",
+   "expect": "assets.impairment"
+  },
+  {
+   "query": "capitalise interest on construction loan",
+   "expect": "assets.borrowing_costs"
+  },
+  {
+   "query": "owner-occupied building transferred to investment property",
+   "expect": "assets.investment_property"
+  },
+  {
+   "query": "government grant for a machine shown as deferred income",
+   "expect": "grants.asset"
+  },
+  {
+   "query": "grant to pay for training costs",
+   "expect": "grants.income"
+  },
+  {
+   "query": "interest-free loan from government",
+   "expect": "grants.loan"
+  },
+  {
+   "query": "fair value of dairy cows",
+   "expect": "assets.biological"
+  },
+  {
+   "query": "qualitative characteristics of useful information",
+   "expect": "framework.conceptual"
+  },
+  {
+   "query": "role of the ISSB and IFRS Interpretations Committee",
+   "expect": "framework.standard_setters"
+  },
+  {
+   "query": "is a change of depreciation method a change in accounting policy or estimate",
+   "expect": "accounting.policies_estimates_errors"
+  },
+  {
+   "query": "what does ifrs 18 change",
+   "expect": "statements.presentation"
+  },
+  {
+   "query": "fund accounting for npo",
+   "expect": "nonprofit.standards"
+  },
+  {
+   "query": "window dressing of accounts",
+   "expect": "analysis.interpretation"
+  }
+ ],
+ "out_of_scope": [
+  "incomplete records of a sole trader single entry"
+ ]
+}

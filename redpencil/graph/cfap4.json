@@ -1,0 +1,5315 @@
+{
+ "outcomes": {
+  "CFAP-4.A1": {
+   "text": "Value of a business",
+   "kind": "calculation"
+  },
+  "CFAP-4.A2": {
+   "text": "Mergers, acquisitions, demergers and spin-offs",
+   "kind": "calculation"
+  },
+  "CFAP-4.A3": {
+   "text": "Appraisal of new projects and strategies",
+   "kind": "calculation"
+  },
+  "CFAP-4.A4": {
+   "text": "Shareholder value: dividend and investment decisions",
+   "kind": "calculation"
+  },
+  "CFAP-4.A5": {
+   "text": "Value of debt",
+   "kind": "calculation"
+  },
+  "CFAP-4.B1": {
+   "text": "Sources of capital and capital structure",
+   "kind": "calculation"
+  },
+  "CFAP-4.B2": {
+   "text": "Capital budgeting and rationing",
+   "kind": "calculation"
+  },
+  "CFAP-4.B3": {
+   "text": "Portfolio selection",
+   "kind": "calculation"
+  },
+  "CFAP-4.C1a": {
+   "text": "Price and commodity risk",
+   "kind": "calculation"
+  },
+  "CFAP-4.C1b": {
+   "text": "Currency risk",
+   "kind": "calculation"
+  },
+  "CFAP-4.C1c": {
+   "text": "Interest rate risk",
+   "kind": "calculation"
+  },
+  "CFAP-4.C1d": {
+   "text": "Liquidity and credit risk",
+   "kind": "calculation"
+  },
+  "CFAP-4.C1e": {
+   "text": "Options",
+   "kind": "calculation"
+  },
+  "CFAP-4.C2": {
+   "text": "Effect of financial risks on the business",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "valuation.free_cash_flow",
+   "title": "Company value from free cash flow",
+   "kind": "calculation",
+   "description": "Discounted cash flow value of a company or of its equity, with growth or exit multiple at the end.",
+   "keywords": [
+    "dcf valuation",
+    "discounted cash flow",
+    "free cash flow to firm",
+    "fcff",
+    "free cash flow to equity",
+    "fcfe",
+    "terminal value",
+    "enterprise value",
+    "business valuation",
+    "equity value per share",
+    "value the company"
+   ],
+   "everyday": "what is the company worth, makes cash every year and grows, price to pay for a business",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1"
+   ],
+   "function": "valuation:free_cash_flow_value",
+   "framework_sensitive": false,
+   "related": [
+    "finance.wacc",
+    "valuation.multiples"
+   ],
+   "pitfalls": [
+    "Growth for ever should not be above the growth of the economy.",
+    "In the last forecast year investment should roughly match growth, or the end value is wrong."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "forecast",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "forecast": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [],
+       "properties": {
+        "free_cash_flow": {
+         "type": "number"
+        },
+        "operating_profit": {
+         "type": "number"
+        },
+        "depreciation": {
+         "type": "number",
+         "minimum": 0
+        },
+        "capital_spending": {
+         "type": "number",
+         "minimum": 0
+        },
+        "working_capital_increase": {
+         "type": "number"
+        },
+        "interest": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Only for equity value"
+        },
+        "net_new_debt": {
+         "type": "number",
+         "description": "Only for equity value"
+        }
+       }
+      },
+      "description": "Year by year"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "value_of": {
+      "enum": [
+       "company",
+       "equity"
+      ],
+      "description": "company: average cost of capital. equity: cash flow to owners at the cost of equity"
+     },
+     "terminal_growth_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "exit_multiple": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "exit_earnings": {
+      "type": "number",
+      "description": "Such as last year's EBITDA"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market value"
+     },
+     "cash": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_assets": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Not used in the business"
+     },
+     "preferred_and_minority": {
+      "type": "number",
+      "minimum": 0
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "mid_year": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.dividends",
+   "title": "Share value from dividends",
+   "kind": "calculation",
+   "description": "Dividend discount model with several growth stages.",
+   "keywords": [
+    "dividend discount model",
+    "ddm",
+    "two-stage growth",
+    "multistage dividend growth",
+    "value of a share",
+    "intrinsic value",
+    "non-constant growth",
+    "supernormal growth",
+    "holding value of shares"
+   ],
+   "everyday": "what is a share worth that pays a growing dividend",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1",
+    "CFAP-4.A4"
+   ],
+   "function": "valuation:dividend_value",
+   "framework_sensitive": false,
+   "related": [
+    "finance.cost_of_equity"
+   ],
+   "pitfalls": [
+    "If the last dividend is still to be paid, add it to the value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "required_return_percent"
+    ],
+    "properties": {
+     "required_return_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "last_dividend": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Just paid"
+     },
+     "dividends": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Known coming dividends, next year first"
+     },
+     "stages": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "years",
+        "growth_percent"
+       ],
+       "properties": {
+        "years": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 100
+        },
+        "growth_percent": {
+         "type": "number",
+         "exclusiveMinimum": -100,
+         "maximum": 1000
+        }
+       }
+      }
+     },
+     "final_growth_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000,
+      "description": "For ever after"
+     },
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Market price, for a verdict"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.multiples",
+   "title": "Value from market multiples",
+   "kind": "calculation",
+   "description": "Equity value from P/E, price to book, dividend yield and enterprise value multiples.",
+   "keywords": [
+    "price earnings valuation",
+    "p/e ratio method",
+    "comparable companies",
+    "ev/ebitda",
+    "dividend yield method",
+    "earnings yield",
+    "relative valuation",
+    "value an unlisted company",
+    "minority discount"
+   ],
+   "everyday": "similar companies trade at so many times earnings, compare with listed rivals to value ours",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1"
+   ],
+   "function": "valuation:multiples_value",
+   "framework_sensitive": false,
+   "related": [
+    "valuation.free_cash_flow",
+    "valuation.assets"
+   ],
+   "pitfalls": [
+    "Never apply an enterprise multiple to net profit, or a P/E to operating profit."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "figures",
+     "multiples"
+    ],
+    "properties": {
+     "figures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "profit_after_tax": {
+        "type": "number"
+       },
+       "net_assets": {
+        "type": "number"
+       },
+       "revenue": {
+        "type": "number",
+        "minimum": 0
+       },
+       "dividends": {
+        "type": "number",
+        "minimum": 0
+       },
+       "ebitda": {
+        "type": "number"
+       },
+       "ebit": {
+        "type": "number"
+       }
+      }
+     },
+     "multiples": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "price_earnings": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "price_to_book": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "price_to_sales": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "dividend_yield_percent": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "earnings_yield_percent": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ev_to_ebitda": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ev_to_ebit": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ev_to_sales": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash": {
+      "type": "number",
+      "minimum": 0
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "private_discount_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "control_premium_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "weights": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "By multiple, adding up to 100"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.assets",
+   "title": "Value from assets, with goodwill",
+   "kind": "calculation",
+   "description": "Net assets at book, replacement or realisable value, plus goodwill from extra profits.",
+   "keywords": [
+    "asset-based valuation",
+    "net asset value method",
+    "break-up value",
+    "realisable value",
+    "replacement cost valuation",
+    "super profit method",
+    "goodwill valuation",
+    "capitalisation of super profits",
+    "excess earnings"
+   ],
+   "everyday": "worth of the things the company owns less debts, extra for good name",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1"
+   ],
+   "function": "valuation:asset_value",
+   "framework_sensitive": false,
+   "related": [
+    "group.goodwill"
+   ],
+   "pitfalls": [
+    "Book value is a weak measure: use it only as a floor or for property and finance companies."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets",
+     "liabilities"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "book"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "book": {
+         "type": "number",
+         "minimum": 0
+        },
+        "replacement": {
+         "type": "number",
+         "minimum": 0
+        },
+        "realisable": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "liabilities": {
+      "type": "number",
+      "minimum": 0
+     },
+     "basis": {
+      "enum": [
+       "book",
+       "replacement",
+       "realisable"
+      ]
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "average_profit": {
+      "type": "number",
+      "description": "Normal yearly profit after tax"
+     },
+     "normal_return_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "profit_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "capitalisation_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate for the extra profits"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.economic_profit",
+   "title": "Economic value added and residual income",
+   "kind": "calculation",
+   "description": "Profit above the cost of capital each year, its present value and market value added.",
+   "keywords": [
+    "economic value added",
+    "eva",
+    "residual income",
+    "economic profit",
+    "market value added",
+    "mva",
+    "shareholder value analysis",
+    "abnormal earnings"
+   ],
+   "everyday": "does the company earn more than its money costs, value created",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1",
+    "CFAP-4.A4"
+   ],
+   "function": "valuation:economic_profit",
+   "framework_sensitive": false,
+   "related": [
+    "finance.wacc"
+   ],
+   "pitfalls": [
+    "Do not mix: operating profit with all capital, or net profit with equity."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "years",
+     "capital_cost_percent",
+     "opening_capital"
+    ],
+    "properties": {
+     "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "profit"
+       ],
+       "properties": {
+        "profit": {
+         "type": "number",
+         "description": "After tax. Before interest for the company view"
+        },
+        "paid_out": {
+         "type": "number"
+        },
+        "closing_capital": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "capital_cost_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "opening_capital": {
+      "type": "number",
+      "minimum": 0
+     },
+     "terminal_growth_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000,
+      "description": "Of the economic profit after the last year"
+     },
+     "market_value": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.sum_of_parts",
+   "title": "Sum of the parts, demerger and spin-off",
+   "kind": "calculation",
+   "description": "Adds up divisions, takes off head office, debt and costs, and compares with the market value.",
+   "keywords": [
+    "sum of the parts",
+    "demerger",
+    "spin-off",
+    "spin off",
+    "unbundling",
+    "divestment",
+    "sell-off",
+    "conglomerate discount",
+    "break-up of a group",
+    "spin out",
+    "carve-out"
+   ],
+   "everyday": "worth more if split up, value each division",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A2",
+    "CFAP-4.A1"
+   ],
+   "function": "valuation:sum_of_parts",
+   "framework_sensitive": false,
+   "related": [
+    "valuation.multiples",
+    "mergers.strategy"
+   ],
+   "pitfalls": [
+    "Use the multiple of each division's own industry."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "parts"
+    ],
+    "properties": {
+     "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number"
+        },
+        "profit": {
+         "type": "number"
+        },
+        "multiple": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "net_debt": {
+         "type": "number"
+        },
+        "owned_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "group_net_debt": {
+      "type": "number"
+     },
+     "head_office_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly, after tax"
+     },
+     "head_office_multiple": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "one_off_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Costs and tax of the split, lost shared benefits"
+     },
+     "market_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "mergers.deal",
+   "title": "Merger: value, premium and earnings per share",
+   "kind": "calculation",
+   "description": "Gain of both sides, share price after, exchange ratio limits and EPS effect for cash or share offers.",
+   "keywords": [
+    "merger gain",
+    "acquisition value",
+    "synergy",
+    "exchange ratio",
+    "share exchange",
+    "bid premium",
+    "post-merger eps",
+    "bootstrapping earnings",
+    "takeover offer evaluation",
+    "cash offer versus share offer"
+   ],
+   "everyday": "buy another company with shares or cash, premium paid, who gains from joining",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A2"
+   ],
+   "function": "valuation:merger",
+   "framework_sensitive": false,
+   "related": [
+    "group.goodwill",
+    "mergers.strategy"
+   ],
+   "pitfalls": [
+    "The real price of a share offer is known only after the synergy is in the share price.",
+    "A higher P/E of the buyer lifts EPS without any new value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "buyer",
+     "target"
+    ],
+    "properties": {
+     "buyer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "shares",
+       "share_price"
+      ],
+      "properties": {
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "share_price": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "profit": {
+        "type": "number"
+       }
+      }
+     },
+     "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "shares",
+       "share_price"
+      ],
+      "properties": {
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "share_price": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "profit": {
+        "type": "number"
+       }
+      }
+     },
+     "synergy_value": {
+      "type": "number",
+      "description": "Present value"
+     },
+     "cash_paid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total"
+     },
+     "new_shares": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total issued to the target's owners"
+     },
+     "synergy_profit": {
+      "type": "number",
+      "description": "Yearly, after tax"
+     },
+     "finance_cost_after_tax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly, on the cash paid"
+     },
+     "combined_price_earnings": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "mergers.leveraged_buyout",
+   "title": "Leveraged or management buyout",
+   "kind": "calculation",
+   "description": "Debt paydown from cash flow, equity at exit, money multiple and yearly return.",
+   "keywords": [
+    "lbo",
+    "leveraged buyout",
+    "management buyout",
+    "mbo",
+    "private equity return",
+    "money multiple",
+    "moic",
+    "exit value",
+    "debt paydown"
+   ],
+   "everyday": "managers or fund buy the company with borrowed money, sell it after five years",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A2",
+    "CFAP-4.B1"
+   ],
+   "function": "valuation:leveraged_buyout",
+   "framework_sensitive": false,
+   "related": [
+    "mergers.strategy"
+   ],
+   "pitfalls": [
+    "Most of the return comes from debt paydown, profit growth and a higher multiple. Show what each adds."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "debt",
+     "yearly_cash_before_interest",
+     "interest_rate_percent",
+     "exit_value"
+    ],
+    "properties": {
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Paid for the whole company"
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "At the start"
+     },
+     "yearly_cash_before_interest": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "number"
+      },
+      "description": "After tax, investment and working capital"
+     },
+     "interest_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "exit_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of the whole company"
+     },
+     "fees": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "sweep_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of free cash used to repay. Default: 100"
+     },
+     "management_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Their part of the equity"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.value",
+   "title": "Bond price, yield, duration and convexity",
+   "kind": "calculation",
+   "description": "Price from yield, or yield to maturity and to call from the price, with interest rate risk.",
+   "keywords": [
+    "bond price",
+    "bond valuation",
+    "yield to maturity",
+    "ytm",
+    "yield to call",
+    "current yield",
+    "duration",
+    "modified duration",
+    "convexity",
+    "value of debt",
+    "redemption yield",
+    "bond trading at discount",
+    "debenture value"
+   ],
+   "everyday": "price of a loan paper with yearly coupon, what does the bond yield, rates go up",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A5",
+    "CFAP-4.C1c"
+   ],
+   "function": "valuation:bond",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.yield_curve",
+    "finance.cost_of_debt"
+   ],
+   "pitfalls": [
+    "US bonds mostly pay twice a year, and yields are quoted as twice the half-year rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "coupon_percent",
+     "years"
+    ],
+    "properties": {
+     "coupon_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Yearly. 0 for a zero-coupon bond"
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Until repayment",
+      "maximum": 200
+     },
+     "face": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default: 100"
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     },
+     "yield_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "description": "Yearly, nominal"
+     },
+     "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "call_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "call_years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+     },
+     "issue_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Taken off the price to find the issuer's cost"
+     },
+     "redemption_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "If not the face value"
+     },
+     "yield_change_percent": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "description": "In points, such as 0.5"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "bonds.yield_curve",
+   "title": "Spot, forward and par rates",
+   "kind": "calculation",
+   "description": "Bootstraps spot rates from bond prices, finds forward rates and values a bond.",
+   "keywords": [
+    "yield curve",
+    "spot rates",
+    "forward rates",
+    "bootstrapping",
+    "term structure",
+    "par yield",
+    "zero-coupon rates",
+    "value a bond with spot rates"
+   ],
+   "everyday": "rates for one, two and three years, rate next year hidden in today's rates",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A5",
+    "CFAP-4.C1c"
+   ],
+   "function": "valuation:yield_curve",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.value"
+   ],
+   "pitfalls": [
+    "Forward rates are not pure forecasts: they hold a premium for time."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "bonds": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "years",
+        "coupon_percent",
+        "price"
+       ],
+       "properties": {
+        "years": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 100
+        },
+        "coupon_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000
+        },
+        "price": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "face": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "description": "One for each year 1, 2, 3 ..."
+     },
+     "spot_rates_percent": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": -100,
+       "maximum": 1000
+      },
+      "description": "Year 1, 2, 3 ..."
+     },
+     "value_bond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "years",
+       "coupon_percent"
+      ],
+      "properties": {
+       "years": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+       },
+       "coupon_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+       },
+       "face": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.adjusted_present_value",
+   "title": "Adjusted present value (APV)",
+   "kind": "calculation",
+   "description": "Base NPV as if all equity, plus tax saved on interest, cheap loans and issue costs.",
+   "keywords": [
+    "adjusted present value",
+    "apv",
+    "tax shield",
+    "subsidised loan",
+    "issue costs",
+    "ungeared discount rate",
+    "financing side effects"
+   ],
+   "everyday": "project worth with extra from cheap loan",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2"
+   ],
+   "function": "valuation:adjusted_present_value",
+   "framework_sensitive": false,
+   "related": [
+    "finance.beta",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "Use APV when the debt level of the company changes much. The average cost of capital would be wrong then."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows",
+     "ungeared_cost_percent",
+     "tax_rate_percent"
+    ],
+    "properties": {
+     "cash_flows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+       "type": "number"
+      },
+      "description": "After tax, before interest. Today first"
+     },
+     "ungeared_cost_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Cost of equity without debt"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "loans": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount",
+        "rate_percent",
+        "years"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000
+        },
+        "years": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 100
+        },
+        "repayment": {
+         "enum": [
+          "at_end",
+          "equal_parts",
+          "level_payment"
+         ]
+        },
+        "market_rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000,
+         "description": "If the loan is cheaper than the market"
+        },
+        "issue_cost_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "equity_issued": {
+      "type": "number",
+      "minimum": 0
+     },
+     "equity_cost_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Issue cost"
+     },
+     "cost_taxed": {
+      "type": "boolean",
+      "description": "Issue costs save tax at once"
+     },
+     "shield_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate for the tax savings. Default: market cost of debt"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.equity_return",
+   "title": "Return for owners of a geared project (equity IRR)",
+   "kind": "calculation",
+   "description": "Cash flows after debt service, equity IRR and debt service cover.",
+   "keywords": [
+    "equity irr",
+    "eirr",
+    "internal rate of return to equity",
+    "project finance",
+    "debt service coverage ratio",
+    "dscr",
+    "geared project return",
+    "sponsor return"
+   ],
+   "everyday": "what do the owners earn on their own money in the project",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2"
+   ],
+   "function": "valuation:equity_return",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.irr"
+   ],
+   "pitfalls": [
+    "A high equity IRR can come from debt alone. Compare NPV too."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash_flows_after_tax",
+     "debt",
+     "interest_rate_percent",
+     "debt_years"
+    ],
+    "properties": {
+     "cash_flows_after_tax": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+       "type": "number"
+      },
+      "description": "Before debt service. Today first"
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Drawn today"
+     },
+     "interest_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "debt_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "repayment": {
+      "enum": [
+       "equal_parts",
+       "level_payment",
+       "at_end"
+      ]
+     },
+     "required_return_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.measures",
+   "title": "MIRR, profitability index, payback and equal yearly value",
+   "kind": "calculation",
+   "description": "Compares projects with all common measures.",
+   "keywords": [
+    "modified internal rate of return",
+    "mirr",
+    "profitability index",
+    "discounted payback",
+    "equivalent annual annuity",
+    "compare projects with different lives",
+    "reinvestment rate"
+   ],
+   "everyday": "how soon is the money back, compare machines with different lives",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B2",
+    "CFAP-4.A3"
+   ],
+   "function": "valuation:investment_measures",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.npv",
+    "appraisal.irr"
+   ],
+   "pitfalls": [
+    "If the measures disagree for projects that exclude each other, follow NPV."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "projects",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "cash_flows"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "cash_flows": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 100,
+         "items": {
+          "type": "number"
+         },
+         "description": "Today first, then the end of each year. Money out is negative"
+        }
+       }
+      }
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "reinvestment_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "finance_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.sensitivity",
+   "title": "Sensitivity analysis of a project",
+   "kind": "calculation",
+   "description": "Change in each line, group of lines and the discount rate that brings the NPV to zero.",
+   "keywords": [
+    "sensitivity analysis",
+    "break-even change",
+    "how much can sales volume fall",
+    "most sensitive variable",
+    "margin of error in npv"
+   ],
+   "everyday": "how far can sales fall before the project loses money, which guess matters most",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2"
+   ],
+   "function": "valuation:sensitivity",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.risk",
+    "appraisal.project"
+   ],
+   "pitfalls": [
+    "Tax savings from depreciation are a line of their own with taxed false."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lines",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amounts"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amounts": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 100,
+         "items": {
+          "type": "number"
+         },
+         "description": "Today first. Costs negative"
+        },
+        "taxed": {
+         "type": "boolean",
+         "description": "Default: true. false for the investment itself"
+        },
+        "depends_on": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 10,
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "Drivers that move this line, such as volume"
+        }
+       }
+      }
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.risk",
+   "title": "Scenarios, expected NPV and chance of a loss",
+   "kind": "calculation",
+   "description": "Expected NPV, standard deviation, chance of a negative NPV and certainty equivalents.",
+   "keywords": [
+    "scenario analysis project",
+    "expected npv",
+    "standard deviation of npv",
+    "probability of negative npv",
+    "certainty equivalent",
+    "project risk analysis",
+    "decision tree project"
+   ],
+   "everyday": "good, normal and bad case, chance that the project loses money",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2",
+    "CFAP-4.C2"
+   ],
+   "function": "valuation:project_risk",
+   "framework_sensitive": false,
+   "related": [
+    "decision.expected_value",
+    "appraisal.sensitivity"
+   ],
+   "pitfalls": [
+    "Do not use a high discount rate and certainty equivalents together: that counts risk twice."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "initial_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "With years"
+     },
+     "years": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [],
+       "properties": {
+        "outcomes": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 50,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "cash",
+           "probability_percent"
+          ],
+          "properties": {
+           "cash": {
+            "type": "number"
+           },
+           "probability_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           }
+          }
+         }
+        },
+        "mean": {
+         "type": "number"
+        },
+        "standard_deviation": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "scenarios": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "probability_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "probability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "cash_flows": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 100,
+         "items": {
+          "type": "number"
+         },
+         "description": "Today first, then the end of each year. Money out is negative"
+        },
+        "npv": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "certainty_equivalents": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "years_linked": {
+      "type": "boolean",
+      "description": "Cash flows of the years move together"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.international",
+   "title": "Project in a foreign country",
+   "kind": "calculation",
+   "description": "NPV in home currency with exchange rate forecast, withholding tax, extra home tax and blocked funds.",
+   "keywords": [
+    "foreign project npv",
+    "international investment appraisal",
+    "overseas project",
+    "purchasing power parity project",
+    "remittance restrictions",
+    "blocked funds",
+    "foreign direct investment appraisal"
+   ],
+   "everyday": "build a plant abroad, foreign cash, exchange rate, foreign tax",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2",
+    "CFAP-4.C1b"
+   ],
+   "function": "valuation:international_project",
+   "framework_sensitive": false,
+   "related": [
+    "fx.forecast"
+   ],
+   "pitfalls": [
+    "Do not mix real and nominal figures, or a home rate with foreign cash flows.",
+    "US companies: profits of foreign subsidiaries have their own tax rules, see us_tax."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "foreign_cash_flows",
+     "spot_rate",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "foreign_cash_flows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+       "type": "number"
+      },
+      "description": "In foreign currency, after foreign tax. Today first"
+     },
+     "spot_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Home currency for one foreign unit"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Home currency"
+     },
+     "yearly_rates": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "Year 1, 2 ... if forecast"
+     },
+     "home_inflation_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "foreign_inflation_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "home_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "foreign_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "taxable_foreign_profits": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "type": "number"
+      },
+      "description": "Year 1, 2 ... for extra home tax"
+     },
+     "withholding_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "blocked_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of each year's cash that must stay until the end"
+     },
+     "home_cash_flows": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 61,
+      "items": {
+       "type": "number"
+      },
+      "description": "After home tax, today first: lost exports, royalties, fees"
+     },
+     "foreign_discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.capital_plan",
+   "title": "Capital rationing over several years",
+   "kind": "calculation",
+   "description": "Best mix of projects under a budget in each year, by linear programming, with the value of extra money.",
+   "keywords": [
+    "multi-period capital rationing",
+    "linear programming projects",
+    "budget each year",
+    "dual price of capital",
+    "shadow price of cash",
+    "capital rationing several periods"
+   ],
+   "everyday": "not enough money this year and next, which projects to pick",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B2"
+   ],
+   "function": "valuation:capital_plan",
+   "framework_sensitive": false,
+   "related": [
+    "appraisal.capital_rationing"
+   ],
+   "pitfalls": [
+    "Only one short year: use appraisal.capital_rationing."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "projects",
+     "budgets"
+    ],
+    "properties": {
+     "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "npv",
+        "outlays"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "npv": {
+         "type": "number"
+        },
+        "outlays": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 30,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each budget year. Money coming in is negative"
+        }
+       }
+      }
+     },
+     "budgets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "divisible": {
+      "type": "boolean",
+      "description": "Projects can be done in part. Default: true"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "capital_structure.modigliani_miller",
+   "title": "Modigliani and Miller: value, cost of capital and arbitrage",
+   "kind": "calculation",
+   "description": "Value with and without debt, cost of equity, average cost and gain from mispriced shares.",
+   "keywords": [
+    "modigliani miller",
+    "mm theory",
+    "value of geared company",
+    "vu vg",
+    "arbitrage gain",
+    "homemade leverage",
+    "tax shield perpetual debt",
+    "proposition ii",
+    "mispriced company"
+   ],
+   "everyday": "does debt change what a firm is worth",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B1"
+   ],
+   "function": "valuation:modigliani_miller",
+   "framework_sensitive": false,
+   "related": [
+    "finance.beta",
+    "capital_structure.theories"
+   ],
+   "pitfalls": [
+    "Without tax the value does not depend on debt at all."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "ungeared_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "ungeared_cost_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "operating_profit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Yearly, for ever"
+     },
+     "debt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Market value"
+     },
+     "debt_cost_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Before tax"
+     },
+     "geared_market_equity": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Market value of the shares of the company with debt"
+     },
+     "holding_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Of the investor in the dear company"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "capital_structure.best_level",
+   "title": "Best level of debt",
+   "kind": "calculation",
+   "description": "Average cost of capital and company value at each debt level.",
+   "keywords": [
+    "optimal capital structure",
+    "traditional theory of gearing",
+    "optimal gearing",
+    "debt level that minimises cost of capital",
+    "target gearing"
+   ],
+   "everyday": "how much should we borrow, cheapest mix of debt and shares",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B1"
+   ],
+   "function": "valuation:capital_structure",
+   "framework_sensitive": false,
+   "related": [
+    "finance.wacc",
+    "capital_structure.theories"
+   ],
+   "pitfalls": [
+    "Debt cost rises with the level: do not use one rate for all."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "levels"
+    ],
+    "properties": {
+     "levels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "debt_percent"
+       ],
+       "properties": {
+        "debt_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Debt of total market value"
+        },
+        "debt_cost_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000,
+         "description": "Before tax"
+        },
+        "equity_cost_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000
+        }
+       }
+      }
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "operating_profit": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "For ever, to show the value"
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "market_premium_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "asset_beta": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "capital_structure.indifference",
+   "title": "Operating profit at which two finance plans give the same EPS",
+   "kind": "calculation",
+   "description": "EBIT-EPS analysis of debt, preferred and share finance.",
+   "keywords": [
+    "ebit eps analysis",
+    "indifference point",
+    "financing plans compared",
+    "debt or equity financing earnings per share",
+    "break-even ebit"
+   ],
+   "everyday": "borrow or issue shares, profit where both are equal per share",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B1",
+    "CFAP-4.A4"
+   ],
+   "function": "valuation:earnings_indifference",
+   "framework_sensitive": false,
+   "related": [
+    "finance.leverage"
+   ],
+   "pitfalls": [
+    "Preferred dividends are paid after tax, so they weigh more than interest."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plan_a",
+     "plan_b"
+    ],
+    "properties": {
+     "plan_a": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "shares"
+      ],
+      "properties": {
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "interest": {
+        "type": "number",
+        "minimum": 0
+       },
+       "preferred_dividend": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "plan_b": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "shares"
+      ],
+      "properties": {
+       "shares": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "interest": {
+        "type": "number",
+        "minimum": 0
+       },
+       "preferred_dividend": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 99
+     },
+     "expected_operating_profit": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "equity.rights_issue",
+   "title": "Rights issue: price after, value of rights and wealth",
+   "kind": "calculation",
+   "description": "Theoretical ex-rights price, also yield-adjusted, value of a right and effect on a holder.",
+   "keywords": [
+    "rights issue",
+    "theoretical ex-rights price",
+    "terp",
+    "yield-adjusted ex-rights price",
+    "value of a right",
+    "renounce rights",
+    "maintain wealth",
+    "effect on holding",
+    "cum rights price"
+   ],
+   "everyday": "one new share for every four at a lower price, offer to present owners, price afterwards",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A4",
+    "CFAP-4.B1"
+   ],
+   "function": "valuation:rights_issue",
+   "framework_sensitive": false,
+   "related": [
+    "eps.earnings_per_share"
+   ],
+   "pitfalls": [
+    "Only an investor who does nothing loses."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price_before",
+     "held_for_rights",
+     "new_for_rights",
+     "issue_price"
+    ],
+    "properties": {
+     "price_before": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "With rights"
+     },
+     "held_for_rights": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "4 in '1 for 4'"
+     },
+     "new_for_rights": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "1 in '1 for 4'"
+     },
+     "issue_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "yield_on_new_money_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "yield_now_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Earned on existing money"
+     },
+     "shares_held": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "By the investor"
+     },
+     "shares_before": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Of the company"
+     },
+     "issue_costs": {
+      "type": "number",
+      "minimum": 0
+     },
+     "sell_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of the rights the investor sells"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "equity.payout",
+   "title": "Dividend, buyback or new shares",
+   "kind": "calculation",
+   "description": "Price, share count, earnings per share and holder's wealth under each way of payout.",
+   "keywords": [
+    "share buyback",
+    "stock repurchase",
+    "dividend versus buyback",
+    "scrip dividend",
+    "special dividend effect",
+    "share repurchase eps",
+    "payout decision"
+   ],
+   "everyday": "pay a dividend or buy back shares, extra cash to owners",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A4"
+   ],
+   "function": "valuation:payout_choice",
+   "framework_sensitive": false,
+   "related": [
+    "equity.dividend_theory",
+    "law.dividend_limit"
+   ],
+   "pitfalls": [
+    "Earnings per share rise after a buyback even if value does not."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cash",
+     "shares",
+     "share_price"
+    ],
+    "properties": {
+     "cash": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "share_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "profit_after_tax": {
+      "type": "number"
+     },
+     "shares_held": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "buyback_price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default: the market price"
+     },
+     "new_shares_for_each_100": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Share dividend instead of cash"
+     },
+     "dividend_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "gains_tax_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "tax_cost_per_share": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The holder's cost"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "equity.dividend_theory",
+   "title": "Dividend models of Walter, Gordon and Modigliani-Miller",
+   "kind": "calculation",
+   "description": "Share value and best payout under each theory.",
+   "keywords": [
+    "walter model",
+    "gordon model",
+    "dividend irrelevance",
+    "bird in the hand",
+    "dividend policy theory",
+    "optimal payout ratio",
+    "residual dividend"
+   ],
+   "everyday": "does paying dividends change the share price",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A4"
+   ],
+   "function": "valuation:dividend_theory",
+   "framework_sensitive": false,
+   "related": [
+    "equity.payout",
+    "equity.dividend_policy"
+   ],
+   "pitfalls": [
+    "Models ignore tax, signals and what owners like. See equity.dividend_policy."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "earnings_per_share",
+     "dividend_per_share",
+     "required_return_percent"
+    ],
+    "properties": {
+     "earnings_per_share": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "dividend_per_share": {
+      "type": "number",
+      "minimum": 0
+     },
+     "required_return_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "return_on_investment_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "model": {
+      "enum": [
+       "walter",
+       "gordon",
+       "modigliani_miller"
+      ]
+     },
+     "share_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shares": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "new_investment": {
+      "type": "number",
+      "minimum": 0
+     },
+     "profit": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.black_scholes",
+   "title": "Black-Scholes option price and Greeks",
+   "kind": "calculation",
+   "description": "European calls and puts on shares, currencies, indices and futures, implied volatility and delta hedge.",
+   "keywords": [
+    "black-scholes",
+    "black scholes merton",
+    "option pricing",
+    "call option value",
+    "put option value",
+    "implied volatility",
+    "delta hedge",
+    "greeks",
+    "put-call parity",
+    "gamma vega theta",
+    "currency option value"
+   ],
+   "everyday": "worth of the right to buy or sell a share later at a set price",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1e",
+    "CFAP-4.C1a"
+   ],
+   "function": "markets:black_scholes",
+   "framework_sensitive": false,
+   "related": [
+    "options.binomial",
+    "options.basics"
+   ],
+   "pitfalls": [
+    "Turn a yearly rate into a continuous one if the problem gives it: ln(1 + r).",
+    "Printed tables round N(d), so exam answers differ a little."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "spot",
+     "strike",
+     "years",
+     "risk_free_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "call",
+       "put"
+      ]
+     },
+     "spot": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Price now, or the futures price"
+     },
+     "strike": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "6 months = 0.5"
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 200,
+      "description": "Continuous yearly rate"
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200,
+      "description": "Dividend yield, or foreign interest rate for a currency"
+     },
+     "dividends": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "years"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "years": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      },
+      "description": "Known dividends"
+     },
+     "on_future": {
+      "type": "boolean"
+     },
+     "market_price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Option price, to find the volatility"
+     },
+     "contract_size": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Shares to protect, for the hedge"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.binomial",
+   "title": "Binomial tree option price",
+   "kind": "calculation",
+   "description": "European and American options step by step, with risk-neutral chance and hedge ratio.",
+   "keywords": [
+    "binomial model",
+    "binomial tree",
+    "risk-neutral probability",
+    "american put",
+    "early exercise",
+    "up and down factor",
+    "two-step tree",
+    "option delta replicating portfolio"
+   ],
+   "everyday": "share can go up or down each step, worth of the right",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1e"
+   ],
+   "function": "markets:binomial",
+   "framework_sensitive": false,
+   "related": [
+    "options.black_scholes"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "spot",
+     "strike",
+     "years",
+     "risk_free_percent",
+     "steps_count"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "call",
+       "put"
+      ]
+     },
+     "spot": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "strike": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 200
+     },
+     "steps_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "up_factor": {
+      "type": "number",
+      "exclusiveMinimum": 1
+     },
+     "down_factor": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+     },
+     "american": {
+      "type": "boolean"
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0
+     },
+     "simple_rate": {
+      "type": "boolean",
+      "description": "true if the rate is compounded yearly and not continuous"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.strategy",
+   "title": "Payoff of an option strategy",
+   "kind": "calculation",
+   "description": "Break-even prices, highest profit and largest loss of any mix of options and shares.",
+   "keywords": [
+    "straddle",
+    "strangle",
+    "bull spread",
+    "bear spread",
+    "butterfly",
+    "covered call",
+    "protective put",
+    "option payoff",
+    "option profit",
+    "break-even of options",
+    "straddle break-even",
+    "writer of an option"
+   ],
+   "everyday": "buy and sell several options together, when do I win or lose",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1e",
+    "CFAP-4.C1a"
+   ],
+   "function": "markets:option_strategy",
+   "framework_sensitive": false,
+   "related": [
+    "options.basics"
+   ],
+   "pitfalls": [
+    "All legs must be in the same number of units."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "legs"
+    ],
+    "properties": {
+     "legs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "side",
+        "type",
+        "price"
+       ],
+       "properties": {
+        "side": {
+         "enum": [
+          "buy",
+          "sell"
+         ]
+        },
+        "type": {
+         "enum": [
+          "call",
+          "put",
+          "share"
+         ]
+        },
+        "strike": {
+         "type": "number",
+         "minimum": 0
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Premium, or share price today"
+        },
+        "quantity": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Default: 1"
+        }
+       }
+      }
+     },
+     "prices": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "Prices at the end to show"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "options.real",
+   "title": "Real options: wait, expand or give up",
+   "kind": "calculation",
+   "description": "Value of flexibility in a project with Black-Scholes.",
+   "keywords": [
+    "real option",
+    "option to delay",
+    "option to expand",
+    "option to abandon",
+    "follow-on investment",
+    "flexibility value",
+    "strategic npv"
+   ],
+   "everyday": "wait before building, chance to expand or give up later, worth of waiting",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.C1e"
+   ],
+   "function": "markets:real_option",
+   "framework_sensitive": false,
+   "related": [
+    "options.black_scholes",
+    "appraisal.npv"
+   ],
+   "pitfalls": [
+    "An option has value only if someone will really use it in time."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "project_value",
+     "investment",
+     "years",
+     "risk_free_percent",
+     "volatility_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "delay",
+       "expand",
+       "abandon"
+      ]
+     },
+     "project_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Present value of the cash flows behind the choice"
+     },
+     "investment": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Cost of doing it, or money received when giving up"
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 200
+     },
+     "volatility_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "value_lost_each_year_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cost of waiting"
+     },
+     "npv_now": {
+      "type": "number",
+      "description": "NPV of the first project without the option"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.risk_return",
+   "title": "Risk and return of a portfolio",
+   "kind": "calculation",
+   "description": "Expected return, standard deviation, covariance and share of risk for any number of assets.",
+   "keywords": [
+    "portfolio return",
+    "portfolio standard deviation",
+    "portfolio risk",
+    "covariance",
+    "correlation",
+    "diversification",
+    "two asset portfolio",
+    "three asset portfolio",
+    "unsystematic risk"
+   ],
+   "everyday": "risk of holding two or three shares together",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B3"
+   ],
+   "function": "markets:portfolio_risk",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.best_mix",
+    "portfolio.theory"
+   ],
+   "pitfalls": [
+    "Correlation below 1 lowers the risk. At -1 two assets can cancel it fully."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "weight"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "return_percent": {
+         "type": "number",
+         "description": "Expected"
+        },
+        "deviation_percent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Standard deviation"
+        },
+        "weight": {
+         "type": "number",
+         "description": "Percent or amount"
+        }
+       }
+      }
+     },
+     "correlations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "first",
+        "second"
+       ],
+       "properties": {
+        "first": {
+         "type": "string",
+         "minLength": 1
+        },
+        "second": {
+         "type": "string",
+         "minLength": 1
+        },
+        "correlation": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        },
+        "covariance": {
+         "type": "number",
+         "description": "In percent squared"
+        }
+       }
+      },
+      "description": "For every pair of assets"
+     },
+     "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "probability_percent",
+        "returns_percent"
+       ],
+       "properties": {
+        "probability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "returns_percent": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 50,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each asset, in order"
+        }
+       }
+      },
+      "description": "Instead of returns, deviations and correlations"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.best_mix",
+   "title": "Lowest-risk and best portfolio",
+   "kind": "calculation",
+   "description": "Minimum variance portfolio, tangency portfolio and split with a risk-free asset.",
+   "keywords": [
+    "minimum variance portfolio",
+    "optimal portfolio",
+    "efficient frontier",
+    "tangency portfolio",
+    "capital market line",
+    "market portfolio weights",
+    "risk aversion",
+    "portfolio selection"
+   ],
+   "everyday": "mix of shares with the smallest risk, how much in each share",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B3"
+   ],
+   "function": "markets:best_portfolio",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.risk_return",
+    "portfolio.theory"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "assets"
+    ],
+    "properties": {
+     "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "return_percent": {
+         "type": "number",
+         "description": "Expected"
+        },
+        "deviation_percent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Standard deviation"
+        }
+       }
+      }
+     },
+     "correlations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "first",
+        "second"
+       ],
+       "properties": {
+        "first": {
+         "type": "string",
+         "minLength": 1
+        },
+        "second": {
+         "type": "string",
+         "minLength": 1
+        },
+        "correlation": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        },
+        "covariance": {
+         "type": "number",
+         "description": "In percent squared"
+        }
+       }
+      },
+      "description": "For every pair of assets"
+     },
+     "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "probability_percent",
+        "returns_percent"
+       ],
+       "properties": {
+        "probability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "returns_percent": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 50,
+         "items": {
+          "type": "number"
+         },
+         "description": "One for each asset, in order"
+        }
+       }
+      },
+      "description": "Instead of returns, deviations and correlations"
+     },
+     "risk_free_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "short_sales": {
+      "type": "boolean"
+     },
+     "risk_aversion": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "2 to 10, for return and variance as fractions"
+     },
+     "target_return_percent": {
+      "type": "number"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.performance",
+   "title": "Performance of a fund or portfolio",
+   "kind": "calculation",
+   "description": "Sharpe, Treynor, Jensen's alpha, M2, information ratio and time-weighted return.",
+   "keywords": [
+    "sharpe ratio",
+    "treynor ratio",
+    "jensen's alpha",
+    "information ratio",
+    "risk-adjusted return",
+    "fund performance",
+    "time-weighted return",
+    "tracking error"
+   ],
+   "everyday": "was the fund manager good, return for the risk taken, beat the market",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B3"
+   ],
+   "function": "markets:portfolio_performance",
+   "framework_sensitive": false,
+   "related": [
+    "finance.beta"
+   ],
+   "pitfalls": [
+    "Compare with peers over the same time."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "return_percent",
+     "risk_free_percent"
+    ],
+    "properties": {
+     "return_percent": {
+      "type": "number"
+     },
+     "risk_free_percent": {
+      "type": "number"
+     },
+     "deviation_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "beta": {
+      "type": "number"
+     },
+     "market_return_percent": {
+      "type": "number"
+     },
+     "market_deviation_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "benchmark_return_percent": {
+      "type": "number"
+     },
+     "tracking_error_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "periods": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 400,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "opening_value",
+        "closing_value"
+       ],
+       "properties": {
+        "opening_value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "added_at_start": {
+         "type": "number"
+        },
+        "closing_value": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.arbitrage_pricing",
+   "title": "Arbitrage pricing theory (APT)",
+   "kind": "calculation",
+   "description": "Required return from several factors, mispricing, and factor rewards from portfolios.",
+   "keywords": [
+    "arbitrage pricing theory",
+    "apt",
+    "multi-factor model",
+    "factor premium",
+    "factor sensitivity",
+    "fama french",
+    "several risk factors"
+   ],
+   "everyday": "return from several risk drivers",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B3",
+    "CFAP-4.A1"
+   ],
+   "function": "markets:arbitrage_pricing",
+   "framework_sensitive": false,
+   "related": [
+    "finance.cost_of_equity"
+   ],
+   "pitfalls": [
+    "A factor return is not its reward: take off the risk-free rate."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "risk_free_percent": {
+      "type": "number"
+     },
+     "factors": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "premium_percent": {
+         "type": "number",
+         "description": "Reward for one unit of sensitivity"
+        },
+        "return_percent": {
+         "type": "number",
+         "description": "Return of a portfolio with sensitivity 1 to this factor only"
+        }
+       }
+      }
+     },
+     "sensitivities": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Beta by factor name"
+     },
+     "forecast_return_percent": {
+      "type": "number"
+     },
+     "portfolios": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "return_percent",
+        "sensitivities"
+       ],
+       "properties": {
+        "return_percent": {
+         "type": "number"
+        },
+        "sensitivities": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "description": "Well-spread portfolios, to solve the rewards"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "swaps.gain",
+   "title": "Interest rate swap between two companies",
+   "kind": "calculation",
+   "description": "Gain from comparative advantage, its split, the bank's fee and the swap terms.",
+   "keywords": [
+    "interest rate swap",
+    "comparative advantage",
+    "plain vanilla swap",
+    "swap savings",
+    "fixed for floating",
+    "quality spread differential",
+    "swap design"
+   ],
+   "everyday": "one firm borrows fixed cheaply and the other floating, both save",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1c"
+   ],
+   "function": "markets:swap_gain",
+   "framework_sensitive": false,
+   "related": [
+    "swaps.value",
+    "hedging.rate_options"
+   ],
+   "pitfalls": [
+    "Sofr replaced dollar Libor. The base rate cancels out in the gain."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "first",
+     "second"
+    ],
+    "properties": {
+     "first": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "wants",
+       "fixed_percent",
+       "floating_margin_percent"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "wants": {
+        "enum": [
+         "fixed",
+         "floating"
+        ]
+       },
+       "fixed_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "description": "Fixed rate offered to it"
+       },
+       "floating_margin_percent": {
+        "type": "number",
+        "description": "Margin over the base rate offered to it"
+       }
+      }
+     },
+     "second": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "wants",
+       "fixed_percent",
+       "floating_margin_percent"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "wants": {
+        "enum": [
+         "fixed",
+         "floating"
+        ]
+       },
+       "fixed_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "description": "Fixed rate offered to it"
+       },
+       "floating_margin_percent": {
+        "type": "number",
+        "description": "Margin over the base rate offered to it"
+       }
+      }
+     },
+     "bank_fee_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total"
+     },
+     "first_gets_percent_of_gain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Default: 50"
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "swaps.value",
+   "title": "Value of an interest rate or currency swap",
+   "kind": "calculation",
+   "description": "Fair fixed rate from zero rates and market value of a running swap.",
+   "keywords": [
+    "swap valuation",
+    "value of a swap",
+    "currency swap",
+    "cross-currency swap",
+    "fair swap rate",
+    "par swap rate",
+    "mark to market of swap"
+   ],
+   "everyday": "worth today of an agreement to exchange interest payments",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1c",
+    "CFAP-4.C1b"
+   ],
+   "function": "markets:swap_value",
+   "framework_sensitive": false,
+   "related": [
+    "bonds.yield_curve",
+    "derivatives.forward"
+   ],
+   "pitfalls": [
+    "At the start a fair swap is worth nothing."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "notional",
+     "zero_rates_percent"
+    ],
+    "properties": {
+     "notional": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Home currency"
+     },
+     "zero_rates_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": -100,
+       "maximum": 1000
+      },
+      "description": "One for each payment date left, yearly rates"
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4
+      ]
+     },
+     "fixed_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Home fixed rate of the swap"
+     },
+     "side": {
+      "enum": [
+       "pay_fixed",
+       "receive_fixed"
+      ],
+      "description": "Currency swap: pay_fixed = pays home currency"
+     },
+     "next_floating_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Already set for the next payment"
+     },
+     "foreign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "notional",
+       "fixed_rate_percent",
+       "zero_rates_percent"
+      ],
+      "properties": {
+       "notional": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "fixed_rate_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+       },
+       "zero_rates_percent": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+         "type": "number",
+         "exclusiveMinimum": -100,
+         "maximum": 1000
+        }
+       }
+      }
+     },
+     "spot_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Home currency for one foreign unit"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hedging.rate_options",
+   "title": "Cap, floor, collar and swaption",
+   "kind": "calculation",
+   "description": "Net interest of a loan or deposit under rate options in every period.",
+   "keywords": [
+    "interest rate cap",
+    "interest rate floor",
+    "interest rate collar",
+    "swaption",
+    "zero-cost collar",
+    "payer swaption",
+    "maximum borrowing cost"
+   ],
+   "everyday": "pay at most a certain interest rate, protection with a lowest and highest rate",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1c",
+    "CFAP-4.C1e"
+   ],
+   "function": "markets:rate_option",
+   "framework_sensitive": false,
+   "related": [
+    "hedging.interest_rate",
+    "swaps.gain"
+   ],
+   "pitfalls": [
+    "One loan starting later: hedging.interest_rate compares FRA, futures and options."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "notional",
+     "market_rates_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "cap",
+       "floor",
+       "collar",
+       "payer_swaption"
+      ],
+      "description": "floor is for a lender, the others for a borrower"
+     },
+     "notional": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "market_rates_percent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "number",
+       "minimum": -50,
+       "maximum": 1000
+      },
+      "description": "Base rate of each period"
+     },
+     "strike_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Cap rate, floor rate of a lender, or swap rate of the swaption"
+     },
+     "floor_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Collar only"
+     },
+     "premium": {
+      "type": "number",
+      "description": "Total. Negative if received"
+     },
+     "payments_per_year": {
+      "enum": [
+       1,
+       2,
+       4,
+       12
+      ]
+     },
+     "margin_percent": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "futures.fair_price",
+   "title": "Fair forward and futures price",
+   "kind": "calculation",
+   "description": "Cost of carry for shares, commodities and currencies, and the profit if the market price is wrong.",
+   "keywords": [
+    "cost of carry",
+    "forward price",
+    "futures price",
+    "interest rate parity",
+    "covered interest arbitrage",
+    "commodity forward",
+    "contango",
+    "backwardation",
+    "convenience yield",
+    "forward exchange rate calculation"
+   ],
+   "everyday": "what should the price for later delivery be",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1a",
+    "CFAP-4.C1b"
+   ],
+   "function": "markets:forward_price",
+   "framework_sensitive": false,
+   "related": [
+    "derivatives.forward",
+    "hedging.currency"
+   ],
+   "pitfalls": [
+    "Money market rates under a year are usually simple: 3 months at 4% is 1%."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "spot",
+     "years",
+     "home_rate_percent"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "currency",
+       "security",
+       "commodity"
+      ]
+     },
+     "spot": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "home_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "foreign_rate_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "yield_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Dividend yield"
+     },
+     "storage_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly, of the price"
+     },
+     "convenience_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Benefit of holding the goods"
+     },
+     "income": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "years"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "years": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      },
+      "description": "Dividends or coupons"
+     },
+     "storage_cost": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "years"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "years": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "market_forward": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Units, for the arbitrage profit"
+     },
+     "compounding": {
+      "enum": [
+       "yearly",
+       "continuous",
+       "simple"
+      ]
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fx.forecast",
+   "title": "Exchange rate forecast from inflation and interest",
+   "kind": "calculation",
+   "description": "Purchasing power parity, international Fisher effect and real exchange rate.",
+   "keywords": [
+    "purchasing power parity",
+    "ppp",
+    "international fisher effect",
+    "expected spot rate",
+    "future exchange rate",
+    "real exchange rate",
+    "inflation differential"
+   ],
+   "everyday": "where will the exchange rate go, inflation differs between countries",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1b"
+   ],
+   "function": "markets:currency_forecast",
+   "framework_sensitive": false,
+   "related": [
+    "futures.fair_price"
+   ],
+   "pitfalls": [
+    "The currency with the higher inflation loses value."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "spot_rate",
+     "years"
+    ],
+    "properties": {
+     "spot_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Home currency for one foreign unit"
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "home_inflation_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "foreign_inflation_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "home_interest_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "foreign_interest_percent": {
+      "type": "number",
+      "exclusiveMinimum": -100,
+      "maximum": 1000
+     },
+     "actual_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "To find the real change"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "futures.hedge",
+   "title": "How many futures to hedge a position",
+   "kind": "calculation",
+   "description": "Contracts for a share portfolio (beta), a bond portfolio (duration), a commodity (best hedge ratio) or a simple hedge, and the result.",
+   "keywords": [
+    "stock index futures hedge",
+    "number of futures contracts",
+    "hedge ratio",
+    "optimal hedge ratio",
+    "beta hedge",
+    "commodity futures hedge",
+    "basis risk",
+    "protect portfolio with futures",
+    "hedge a bond portfolio",
+    "duration-based hedge ratio",
+    "treasury bond futures"
+   ],
+   "everyday": "protect shares or wheat against falling prices, how many contracts",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1a",
+    "CFAP-4.C1c"
+   ],
+   "function": "markets:futures_hedge",
+   "framework_sensitive": false,
+   "related": [
+    "futures.margin_account",
+    "risk.hedging_tools"
+   ],
+   "pitfalls": [
+    "Tailing for daily settlement is left out."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "position_value",
+     "futures_price",
+     "contract_size"
+    ],
+    "properties": {
+     "position_value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "futures_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "contract_size": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Money for each point, or units"
+     },
+     "position": {
+      "enum": [
+       "own",
+       "need"
+      ]
+     },
+     "beta": {
+      "type": "number"
+     },
+     "target_beta": {
+      "type": "number"
+     },
+     "correlation": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+     },
+     "spot_deviation": {
+      "type": "number",
+      "minimum": 0
+     },
+     "futures_deviation": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "hedge_ratio": {
+      "type": "number",
+      "minimum": 0
+     },
+     "duration": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of a bond portfolio, in years"
+     },
+     "futures_duration": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Of the bond delivered under the futures"
+     },
+     "target_duration": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default: 0"
+     },
+     "spot_at_end_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Value of the position at the end"
+     },
+     "futures_price_at_end": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "futures.margin_account",
+   "title": "Futures margin account",
+   "kind": "calculation",
+   "description": "Daily gains, margin calls and balance.",
+   "keywords": [
+    "margin call",
+    "initial margin",
+    "maintenance margin",
+    "variation margin",
+    "marking to market futures",
+    "daily settlement"
+   ],
+   "everyday": "daily gains and losses, broker asks for more money",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1a",
+    "CFAP-4.C1d"
+   ],
+   "function": "markets:margin_account",
+   "framework_sensitive": false,
+   "related": [
+    "futures.hedge"
+   ],
+   "pitfalls": [
+    "Margin calls need cash at once, even if the hedge works in the end."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "side",
+     "contracts",
+     "contract_size",
+     "price_at_start",
+     "settlement_prices",
+     "initial_margin",
+     "maintenance_margin"
+    ],
+    "properties": {
+     "side": {
+      "enum": [
+       "buy",
+       "sell"
+      ]
+     },
+     "contracts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     },
+     "contract_size": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "price_at_start": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "settlement_prices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "initial_margin": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For one contract"
+     },
+     "maintenance_margin": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For one contract"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "fx.netting",
+   "title": "Multilateral netting in a group",
+   "kind": "calculation",
+   "description": "Net position of each company and the few payments that remain.",
+   "keywords": [
+    "multilateral netting",
+    "bilateral netting",
+    "intercompany payments netting",
+    "group treasury netting",
+    "net off currency payments"
+   ],
+   "everyday": "group companies owe each other, fewer payments",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1b",
+    "CFAP-4.C1d"
+   ],
+   "function": "markets:netting",
+   "framework_sensitive": false,
+   "related": [
+    "hedging.currency"
+   ],
+   "pitfalls": [
+    "Use mid rates that all companies accept."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "payments",
+     "home_currency"
+    ],
+    "properties": {
+     "payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "payer",
+        "receiver",
+        "amount",
+        "currency"
+       ],
+       "properties": {
+        "payer": {
+         "type": "string",
+         "minLength": 1
+        },
+        "receiver": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "currency": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "rates": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "Home currency for one unit of each currency"
+     },
+     "home_currency": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "risk.value_at_risk",
+   "title": "Value at risk and expected shortfall",
+   "kind": "calculation",
+   "description": "Largest likely loss of a position or portfolio at a given confidence.",
+   "keywords": [
+    "value at risk",
+    "var",
+    "expected shortfall",
+    "market risk measure",
+    "99% confidence loss",
+    "historical simulation",
+    "parametric var"
+   ],
+   "everyday": "most we could lose in a day or week, almost certain",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1a",
+    "CFAP-4.C2"
+   ],
+   "function": "markets:value_at_risk",
+   "framework_sensitive": false,
+   "related": [
+    "portfolio.risk_return"
+   ],
+   "pitfalls": [
+    "VaR says nothing about how bad the worst days are. Add stress tests."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "confidence_percent"
+    ],
+    "properties": {
+     "confidence_percent": {
+      "type": "number",
+      "exclusiveMinimum": 50,
+      "exclusiveMaximum": 100
+     },
+     "value": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "mean_percent": {
+      "type": "number"
+     },
+     "deviation_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For one day, or a year with days_in_year"
+     },
+     "days": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default: 1"
+     },
+     "returns_percent": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+       "type": "number"
+      },
+      "description": "Past returns, historical method"
+     },
+     "positions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value",
+        "deviation_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number"
+        },
+        "deviation_percent": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "correlations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "first",
+        "second"
+       ],
+       "properties": {
+        "first": {
+         "type": "string",
+         "minLength": 1
+        },
+        "second": {
+         "type": "string",
+         "minLength": 1
+        },
+        "correlation": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        },
+        "covariance": {
+         "type": "number",
+         "description": "In percent squared"
+        }
+       }
+      },
+      "description": "For every pair of assets"
+     },
+     "days_in_year": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "250 or 252 if the deviation is yearly"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "credit.risk",
+   "title": "Credit loss and Altman Z-score",
+   "kind": "calculation",
+   "description": "Expected and unexpected loss of loans, fair spread and bankruptcy warning score.",
+   "keywords": [
+    "altman z-score",
+    "z score bankruptcy prediction",
+    "probability of default",
+    "loss given default",
+    "exposure at default",
+    "expected credit loss lending",
+    "credit spread",
+    "corporate failure prediction"
+   ],
+   "everyday": "how likely is the customer to go bankrupt, expected loss on loans, warning of failure",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1d",
+    "CFAP-4.C2"
+   ],
+   "function": "markets:credit_risk",
+   "framework_sensitive": false,
+   "related": [
+    "instruments.credit_loss",
+    "audit.going_concern"
+   ],
+   "pitfalls": [
+    "Accounting for loan losses is another matter: instruments.credit_loss."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "exposures": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "amount",
+        "default_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Exposure at default"
+        },
+        "default_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Yearly chance"
+        },
+        "loss_if_default_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "recovery_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "altman": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "working_capital",
+       "retained_earnings",
+       "operating_profit",
+       "equity",
+       "total_assets",
+       "total_liabilities"
+      ],
+      "properties": {
+       "working_capital": {
+        "type": "number"
+       },
+       "retained_earnings": {
+        "type": "number"
+       },
+       "operating_profit": {
+        "type": "number",
+        "description": "Before interest and tax"
+       },
+       "equity": {
+        "type": "number",
+        "description": "Market value if listed, else book value"
+       },
+       "total_assets": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "total_liabilities": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "sales": {
+        "type": "number",
+        "minimum": 0
+       },
+       "model": {
+        "enum": [
+         "listed_manufacturer",
+         "private_manufacturer",
+         "other_company"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "valuation.choice",
+   "title": "Which valuation method to use",
+   "kind": "concept",
+   "description": "Strengths and limits of each way to value a business.",
+   "keywords": [
+    "choose valuation method",
+    "limitations of valuation methods",
+    "why values differ",
+    "valuation report",
+    "minority or controlling stake",
+    "negotiation range"
+   ],
+   "everyday": "how should we value this business",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A1"
+   ],
+   "related": [
+    "valuation.free_cash_flow",
+    "valuation.multiples",
+    "valuation.assets"
+   ],
+   "content": [
+    "Controlling stake: discounted cash flow, with multiples as a check. Small stake: dividends. Asset-rich or failing company: assets. Young company: cash flow scenarios, or revenue multiples with care.",
+    "Asset value is the floor of the seller. Value with synergy is the ceiling of the buyer. The price falls between, by bargaining power.",
+    "Cash flow models depend on growth and discount rate. Always show a table of values for both.",
+    "Clean the profit first: one-off items, owner's pay at market level, rent for owned property, related party prices.",
+    "Match rate and cash flow: company with average cost, equity with cost of equity, nominal with nominal, after tax with after tax.",
+    "Add what the business does not need (spare land, cash). Take off debt, pensions, leases, minority interests.",
+    "Adjust for control (plus) and for lack of market or a small stake (minus).",
+    "Say who the value is for, on which date, and which facts were not checked."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "mergers.strategy",
+   "title": "Buying, merging and splitting companies",
+   "kind": "concept",
+   "description": "Reasons, steps, ways to pay, defences and why deals fail.",
+   "keywords": [
+    "reasons for mergers",
+    "synergy types",
+    "horizontal vertical conglomerate merger",
+    "why acquisitions fail",
+    "method of payment in acquisition",
+    "acquisition strategy",
+    "integration after merger",
+    "reasons for demerger"
+   ],
+   "everyday": "why buy another firm, what goes wrong",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A2"
+   ],
+   "related": [
+    "mergers.deal",
+    "valuation.sum_of_parts",
+    "law.mergers"
+   ],
+   "content": [
+    "Good reasons: cost savings, sales across customers, better managers, tax losses with limits, missing skills, quicker entry than building. Weak reasons: size, spreading risk (owners can do it themselves), lower tax alone.",
+    "Horizontal: same business. Vertical: supplier or customer. Conglomerate: no link.",
+    "Steps: strategy, search, value alone, value of synergy, price limit, due diligence, finance, approvals, integration plan before signing.",
+    "Cash: certain for the seller, taxed at once, buyer needs money. Shares: seller shares the risk and gain, control is diluted, no cash leaves. Mixed and earn-out payments bridge a gap in views on value.",
+    "Why deals fail: price too high, hope of synergy, poor integration, culture clash, key staff leave. Most of the gain goes to the seller.",
+    "Split a group when parts are worth more alone: clearer focus, better owners, less cross-support. Sell-off brings cash. Spin-off gives shares in the new company to the owners. Carve-out sells part to the public. Management buyout keeps the team.",
+    "Reverse takeover: a private company gets listed by joining a listed one."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "equity.dividend_policy",
+   "title": "Dividend policy in practice",
+   "kind": "concept",
+   "description": "Why payouts matter in real life and which policies exist.",
+   "keywords": [
+    "dividend policy",
+    "stable dividend",
+    "residual dividend policy",
+    "clientele effect",
+    "signalling dividend",
+    "factors affecting dividend",
+    "information content of dividends"
+   ],
+   "everyday": "how much profit to pay out, steady dividend",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A4"
+   ],
+   "related": [
+    "equity.payout",
+    "equity.dividend_theory"
+   ],
+   "content": [
+    "Theory (Modigliani and Miller): in a perfect market the payout does not matter, only the investments do.",
+    "In real markets: a cut signals trouble, some owners need income, others want growth, taxes differ, new shares cost money, cash in the hands of managers can be wasted.",
+    "Policies: steady growth (most listed companies), fixed part of profit (swings), residual (what is left after good projects), no dividend (young companies).",
+    "Limits: law (law.dividend_limit), loan covenants, cash, tax, plans and control.",
+    "Buybacks: flexible, no promise to repeat, raise EPS, useful if shares are cheap. Risk: buying at high prices or to lift bonuses.",
+    "Test of value: invest while projects earn more than the cost of capital, then pay out the rest."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bonds.debt_types",
+   "title": "Kinds of debt and what drives its price",
+   "kind": "concept",
+   "description": "Bonds, loans, hybrids, ratings, covenants and yield curve theories.",
+   "keywords": [
+    "types of bonds",
+    "callable bond",
+    "convertible bond features",
+    "credit rating",
+    "investment grade",
+    "covenants",
+    "zero-coupon",
+    "high-yield bonds",
+    "yield curve theories",
+    "expectations theory",
+    "liquidity preference",
+    "green bond",
+    "sukuk"
+   ],
+   "everyday": "kinds of loans and bonds, what makes them safe",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A5",
+    "CFAP-4.B1"
+   ],
+   "related": [
+    "bonds.value",
+    "bonds.yield_curve",
+    "instruments.convertible"
+   ],
+   "content": [
+    "Value = future payments discounted at the return that lenders want today. Rates up, price down, more so for long and low-coupon bonds.",
+    "Return wanted = base rate for the time + spread for default, low trading, tax and options.",
+    "Callable: lender wants more. Putable or convertible: less. Floating: price stays near face value. Zero-coupon: no payments until the end. Secured and senior debt costs less than subordinated.",
+    "Ratings: BBB- or Baa3 and better is investment grade. A downgrade raises the cost of all debt.",
+    "Covenants: limits on debt, dividends, asset sales; ratios such as interest cover. A breach lets lenders act.",
+    "Curve theories: expectations (forward rates show future rates), liquidity (long money costs more), segments (each group stays in its own part). A falling curve often comes before a recession.",
+    "Refinance when the saving after tax is worth more than call premium, costs and lost tax benefits."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "finance.raising_capital",
+   "title": "Choosing a source of finance",
+   "kind": "concept",
+   "description": "Pros and cons of shares, debt, leases, private equity, Islamic and public sources.",
+   "keywords": [
+    "raising capital",
+    "choose source of finance",
+    "venture capital",
+    "private equity",
+    "private placement",
+    "project finance structure",
+    "securitisation",
+    "islamic finance long term",
+    "bank loan or bond",
+    "public listing pros and cons",
+    "financing decision"
+   ],
+   "everyday": "where do we get money to grow, investor or bank",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B1"
+   ],
+   "related": [
+    "finance.sources",
+    "capital_structure.theories",
+    "securities.public_offering"
+   ],
+   "content": [
+    "Ask: how much, how long, cost after tax, control, security, speed, flexibility, effect on gearing and covenants, state of the markets.",
+    "Rights issue: keeps control in the same hands, cheap. Placing: quick, dilutes. Public offer: wide, dear. Listing gives liquidity and a price, but costs, reports and pressure.",
+    "Venture capital and private equity: money plus advice, want 20 to 35% a year, a board seat and an exit in 3 to 7 years.",
+    "Bank loan: quick, flexible, covenants. Bond: large, long, rating needed. Private placement: few lenders, less paper.",
+    "Lease: no large outlay, no other security, but on the balance sheet. Sale and leaseback frees cash.",
+    "Securitisation: sells cash flows such as receivables to a vehicle. Project finance: a separate company, lenders look only to the project (debt cover, contracts, insurance).",
+    "Hybrids: convertibles (low coupon now, shares later), warrants, preference shares, mezzanine.",
+    "Islamic finance: murabaha, ijara, musharaka, sukuk, no interest and real assets behind.",
+    "Match long assets with long money, and currency with currency."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "capital_structure.theories",
+   "title": "Theories of capital structure",
+   "kind": "concept",
+   "description": "Traditional view, Modigliani and Miller, trade-off, pecking order and agency.",
+   "keywords": [
+    "capital structure theory",
+    "traditional view gearing",
+    "trade-off theory",
+    "pecking order theory",
+    "agency costs of debt",
+    "financial distress costs",
+    "net income approach",
+    "factors deciding gearing"
+   ],
+   "everyday": "why do firms borrow",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B1"
+   ],
+   "related": [
+    "capital_structure.modigliani_miller",
+    "capital_structure.best_level"
+   ],
+   "content": [
+    "Traditional: a little debt lowers the average cost, too much raises it. There is a best point.",
+    "Modigliani and Miller without tax: value depends on the business, not on debt. Owners ask more as debt grows and this cancels the cheap debt.",
+    "With tax: interest saves tax, so more debt means more value, in theory up to 99%.",
+    "Trade-off: tax saving against the cost of trouble (lost customers, lawyers, fire sales, lost chances).",
+    "Pecking order: first own cash, then debt, then shares, because outsiders fear that managers issue shares when they are dear.",
+    "Agency: debt disciplines managers with much cash, but geared owners may take too much risk or skip good projects.",
+    "In practice look at: stable profit, assets to pledge, tax position, growth, control, rating, peers, and room for bad years.",
+    "Net income approach: costs of debt and equity stay the same, so more debt always helps. Net operating income approach: value never changes."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "appraisal.strategic",
+   "title": "Judging a strategic investment",
+   "kind": "concept",
+   "description": "Steps, common errors, non-money factors and review after the event.",
+   "keywords": [
+    "strategic investment appraisal",
+    "capital budgeting process",
+    "post-completion audit",
+    "relevant cash flows for project",
+    "errors in npv",
+    "project selection qualitative factors",
+    "assumptions of project appraisal"
+   ],
+   "everyday": "does the big investment fit our plans",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.A3",
+    "CFAP-4.B2"
+   ],
+   "related": [
+    "appraisal.project",
+    "appraisal.sensitivity",
+    "ethics.decision_models"
+   ],
+   "content": [
+    "Process: idea, fit with strategy, estimates, appraisal, approval, spending control, review.",
+    "Count only extra cash flows: no sunk costs, no head office share that would exist anyway. Count lost sales, working capital, tax, end value, clean-up.",
+    "Rate: for the risk of this project, not of the company. Use the beta of that industry, geared to the project's debt.",
+    "Inflation: money flows with a money rate, or real flows with a real rate.",
+    "Check with sensitivity, scenarios, simulation and break-even. Ask what must be true for the project to work.",
+    "Real options add value where one can wait, grow, switch or stop.",
+    "Not in the numbers: skills, supply, law, climate, staff, brand, ethics.",
+    "Biases: too much hope, love for own ideas, holding on because of money already spent. Use a base rate from past projects.",
+    "Review after a year or two: compare with the plan and learn."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "portfolio.theory",
+   "title": "Portfolio theory, CAPM and efficient markets",
+   "kind": "concept",
+   "description": "Diversification, efficient frontier, market line and forms of efficiency.",
+   "keywords": [
+    "modern portfolio theory",
+    "markowitz",
+    "systematic risk",
+    "unsystematic risk",
+    "efficient market hypothesis",
+    "weak semi-strong strong form",
+    "security market line explained",
+    "assumptions of capm",
+    "behavioural finance"
+   ],
+   "everyday": "do not put all eggs in one basket, can one beat the market",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.B3"
+   ],
+   "related": [
+    "portfolio.best_mix",
+    "finance.beta"
+   ],
+   "content": [
+    "Own risk of a company disappears in a wide portfolio (20 to 40 shares remove most of it). Market risk stays. Only market risk is rewarded.",
+    "Efficient frontier: portfolios with the highest return for each risk. With a risk-free asset everybody holds the same best mix and only changes the split.",
+    "Capital market line: total risk, for efficient mixes only. Security market line: beta, for every asset. Above the line = cheap, below = dear.",
+    "CAPM assumes: many investors with the same facts, no tax and costs, one period, borrowing at the risk-free rate. Tests find also size, value and momentum effects.",
+    "Arbitrage pricing uses several factors, needs fewer assumptions, but does not name the factors.",
+    "Efficient markets: weak (past prices are in the price), semi-strong (all public facts), strong (also inside facts). Evidence: mostly semi-strong for large markets, not strong.",
+    "Behavioural finance: overconfidence, herd, fear of loss, anchoring explain bubbles.",
+    "For a listed company with spread owners, buying other businesses just to spread risk adds no value."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "options.basics",
+   "title": "Options explained",
+   "kind": "concept",
+   "description": "Words, what drives the price, simple strategies and use as insurance.",
+   "keywords": [
+    "what is an option",
+    "in the money",
+    "intrinsic value time value",
+    "factors affecting option price",
+    "american and european option",
+    "exotic options",
+    "options for hedging",
+    "employee options value"
+   ],
+   "everyday": "right but no duty to buy, how options work",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1e"
+   ],
+   "related": [
+    "options.black_scholes",
+    "options.strategy"
+   ],
+   "content": [
+    "Call: right to buy. Put: right to sell. The buyer pays a premium and can lose only that. The seller keeps the premium and carries the risk.",
+    "European: use only at the end. American: any day. In the money: use would pay now.",
+    "Price = value if used now + value of time.",
+    "A call gains from: higher price, lower strike, more time, more volatility, higher interest, lower dividends. A put: the reverse for price, strike, interest and dividends.",
+    "Insurance: own shares plus put (floor). Income: own shares and sell a call (gives up the upside). Bet on a big move: buy call and put (straddle).",
+    "A share of a company with debt is like a call on its assets. That is why weak companies like risk.",
+    "Limits of Black-Scholes: steady volatility, no jumps, no costs. Traders correct with a volatility smile."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.currency_policy",
+   "title": "Managing currency risk",
+   "kind": "concept",
+   "description": "Kinds of currency risk, natural hedges, tools and policy.",
+   "keywords": [
+    "transaction translation and economic risk",
+    "transaction exposure",
+    "translation exposure",
+    "economic exposure",
+    "manage foreign exchange risk",
+    "natural hedge",
+    "leading and lagging",
+    "currency swap uses",
+    "currency swaption",
+    "treasury policy",
+    "invoice currency"
+   ],
+   "everyday": "foreign money moves against us, what can we do",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1b",
+    "CFAP-4.C2"
+   ],
+   "related": [
+    "hedging.currency",
+    "fx.netting",
+    "hedge_accounting.rules"
+   ],
+   "content": [
+    "Transaction risk: a known payment changes in value. Translation risk: figures of foreign subsidiaries, no cash. Economic risk: competitors from weak-currency countries, also for a company that never exports.",
+    "Inside tools: invoice in own currency, match costs and income, foreign loans against foreign assets, pay early or late, netting, price clauses.",
+    "Outside tools: forward (simple, binding), money market (cash today), futures (standard, margin), options (keep the gain, premium), swap (many years), swaption (right to a swap when a tender is not certain).",
+    "Compare all in home currency on the same date, then judge: is the payment certain, is cash needed, what does the premium buy?",
+    "Policy: aims, which part to hedge (for example 50 to 100% of the next 12 months), allowed tools and banks, limits, who signs, separate booking, reports. No bets.",
+    "Effect on business: margins, prices, competitiveness, loan covenants, dividends from abroad."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.interest_policy",
+   "title": "Managing interest rate risk",
+   "kind": "concept",
+   "description": "Gap and basis risk, fixed or floating, and the tools.",
+   "keywords": [
+    "interest rate risk management",
+    "gap exposure",
+    "basis risk interest",
+    "fixed or floating debt",
+    "swaption explained",
+    "duration matching",
+    "immunisation",
+    "repricing gap"
+   ],
+   "everyday": "rates may rise, what can we do about our loans",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1c",
+    "CFAP-4.C2"
+   ],
+   "related": [
+    "hedging.interest_rate",
+    "swaps.gain",
+    "bonds.value"
+   ],
+   "content": [
+    "Who suffers: floating borrowers when rates rise, fixed borrowers when rates fall, lenders the other way round. Banks: when loans and deposits change at different times (gap) or follow different base rates.",
+    "Inside: mix of fixed and floating, spread of end dates, netting cash across the group, smoothing.",
+    "FRA: fixes one period. Futures: same, standard, margin. Options, cap, floor, collar: protect and keep the good side. Swap: changes the kind of interest for years. Swaption: right to enter a swap.",
+    "Collar: buy a cap, pay for it by selling a floor. Zero-cost if both premiums match.",
+    "Bond holders: match duration of assets and debts, so that value moves cancel out.",
+    "Effect on business: interest cover, value of long projects, customers' demand, pension debt, house and car sales."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.liquidity_credit",
+   "title": "Liquidity and credit risk",
+   "kind": "concept",
+   "description": "Running out of cash and customers who do not pay.",
+   "keywords": [
+    "liquidity risk management",
+    "credit risk management",
+    "counterparty risk",
+    "refinancing risk",
+    "credit policy steps",
+    "credit default swap",
+    "liquidity coverage ratio",
+    "concentration risk",
+    "cash crisis"
+   ],
+   "everyday": "customers pay late, run short of money",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1d",
+    "CFAP-4.C2"
+   ],
+   "related": [
+    "credit.risk",
+    "working_capital.management",
+    "banking.capital"
+   ],
+   "content": [
+    "Liquidity risk: not enough cash when a payment is due, even with profits. Causes: fast growth, slow customers, short loans for long assets, margin calls, covenant breach.",
+    "Measures: rolling 13-week forecast, committed credit lines, spread of due dates and banks, reserve of liquid assets, stress test, plan for a crisis.",
+    "Banks: liquid assets for 30 days of outflow (liquidity coverage ratio) and stable funding for a year.",
+    "Credit risk: chance of default x loss if it happens x amount open. Add concentration in one customer, sector or country.",
+    "Tools: credit checks and limits, deposits, guarantees, letters of credit, retention of title, insurance, factoring, netting, collateral, credit default swaps.",
+    "Warning signs: late payment, new auditor, fast stock growth, falling score (credit.risk).",
+    "Wrong-way risk: the other side fails just when it owes you most.",
+    "Effect: higher interest, lost suppliers, fire sales, in the end insolvency."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "risk.commodity",
+   "title": "Commodity and price risk",
+   "kind": "concept",
+   "description": "Hedging raw materials, energy and share prices.",
+   "keywords": [
+    "commodity price risk",
+    "fuel hedging",
+    "hedge raw material price",
+    "futures versus forward contracts",
+    "commodity swap",
+    "contango meaning",
+    "price risk management",
+    "speculator hedger arbitrageur"
+   ],
+   "everyday": "price of oil, copper or wheat jumps",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Corporate finance theory"
+    }
+   ],
+   "syllabus": [
+    "CFAP-4.C1a",
+    "CFAP-4.C2"
+   ],
+   "related": [
+    "futures.hedge",
+    "futures.fair_price",
+    "hedge_accounting.rules"
+   ],
+   "content": [
+    "Producers fear falls and sell futures. Users fear rises and buy futures. The gain or loss on futures offsets the goods.",
+    "Forward: made to measure, private, settled at the end, other side can fail. Futures: standard, on an exchange, daily margin, easy to close.",
+    "Contango: futures above spot (storage, interest). Backwardation: below, when goods are scarce now. Rolling contracts then costs or earns money.",
+    "Basis = spot less futures. It shrinks to nil at the end. Risk stays if place, quality or date differ.",
+    "Swaps fix the price for years. Options set a limit. Contracts with customers can pass prices on.",
+    "Do not hedge more than you need. If rivals do not hedge, a hedge can also hurt when prices fall.",
+    "Players: hedgers cut risk, speculators take it, arbitrageurs remove price gaps."
+   ],
+   "reviewed": false
+  }
+ ]
+}

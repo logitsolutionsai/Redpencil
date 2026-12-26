@@ -1,0 +1,2496 @@
+{
+ "outcomes": {
+  "CAF-1.A1": {
+   "text": "Conceptual framework",
+   "kind": "concept"
+  },
+  "CAF-1.A2": {
+   "text": "Regulatory system: IFRS Foundation, IASB, interpretations, advisory council, ISSB",
+   "kind": "concept"
+  },
+  "CAF-1.A3": {
+   "text": "Company statement of financial position and of profit or loss",
+   "kind": "calculation"
+  },
+  "CAF-1.A4": {
+   "text": "Financial statements of non-profit organisations",
+   "kind": "calculation"
+  },
+  "CAF-1.B1": {
+   "text": "Statement of changes in equity",
+   "kind": "calculation"
+  },
+  "CAF-1.B2": {
+   "text": "Accounting policies, estimates and prior period errors",
+   "kind": "calculation"
+  },
+  "CAF-1.B3": {
+   "text": "Statement of cash flows",
+   "kind": "calculation"
+  },
+  "CAF-1.B4": {
+   "text": "Ratios, interpretation and window dressing",
+   "kind": "calculation"
+  },
+  "CAF-1.C1": {
+   "text": "Property, plant and equipment: revaluation, depreciation, impairment, disposal",
+   "kind": "calculation"
+  },
+  "CAF-1.C2": {
+   "text": "Borrowing costs",
+   "kind": "calculation"
+  },
+  "CAF-1.C3": {
+   "text": "Impairment and its reversal",
+   "kind": "calculation"
+  },
+  "CAF-1.C4": {
+   "text": "Investment property",
+   "kind": "calculation"
+  },
+  "CAF-1.C5": {
+   "text": "Government grants and loans",
+   "kind": "calculation"
+  },
+  "CAF-1.C6": {
+   "text": "Agriculture",
+   "kind": "calculation"
+  }
+ },
+ "nodes": [
+  {
+   "id": "statements.company",
+   "title": "Company financial statements from a trial balance",
+   "kind": "calculation",
+   "description": "Profit or loss, comprehensive income and financial position of a company, after year-end adjustments.",
+   "keywords": [
+    "company financial statements",
+    "trial balance to final accounts",
+    "statement of comprehensive income",
+    "prepare statement of financial position",
+    "limited company",
+    "share capital",
+    "retained earnings",
+    "other comprehensive income",
+    "final accounts"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1, replaced by IFRS 18 for years starting 2027"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 205 to 220"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A3"
+   ],
+   "function": "reporting:company_statements",
+   "framework_sensitive": false,
+   "related": [
+    "trial_balance.adjust",
+    "equity.changes",
+    "statements.cash_flow"
+   ],
+   "pitfalls": [
+    "Work out depreciation, allowances and tax with their own rules, then enter them as adjustments.",
+    "Split loans into the part due within a year and the rest.",
+    "IFRS 18 changes the subtotals shown, not total profit."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "accounts"
+    ],
+    "properties": {
+     "accounts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "class"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "class": {
+         "enum": [
+          "revenue",
+          "cost_of_sales",
+          "other_income",
+          "distribution_costs",
+          "administrative_expenses",
+          "other_expenses",
+          "finance_income",
+          "finance_costs",
+          "associate_profit",
+          "income_tax",
+          "discontinued_profit",
+          "other_comprehensive_income",
+          "non_current_asset",
+          "current_asset",
+          "share_capital",
+          "share_premium",
+          "reserves",
+          "opening_retained_earnings",
+          "treasury_shares",
+          "dividends",
+          "non_current_liability",
+          "current_liability"
+         ]
+        },
+        "debit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "credit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      },
+      "description": "The whole trial balance. Add accounts needed by adjustments with no balance"
+     },
+     "adjustments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "debit",
+        "credit",
+        "amount"
+       ],
+       "properties": {
+        "debit": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Account name"
+        },
+        "credit": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Account name"
+        },
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "equity.changes",
+   "title": "Statement of changes in equity",
+   "kind": "calculation",
+   "description": "Movements in share capital, premium, reserves and retained earnings, with share issues, bonus and rights issues.",
+   "keywords": [
+    "statement of changes in equity",
+    "bonus issue",
+    "rights issue",
+    "share issue",
+    "share premium",
+    "additional paid-in capital",
+    "stockholders equity",
+    "dividends declared",
+    "transfer to reserve",
+    "restated opening balance"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1.106, now IFRS 18"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 505"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B1"
+   ],
+   "function": "reporting:changes_in_equity",
+   "framework_sensitive": false,
+   "related": [
+    "equity.prior_period",
+    "statements.company"
+   ],
+   "pitfalls": [
+    "A rights issue is a share_issue at the rights price. A bonus issue brings in no cash.",
+    "Dividends declared after year end are not included.",
+    "Date order matters when a bonus issue follows a new issue."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening",
+     "changes"
+    ],
+    "properties": {
+     "opening": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "minProperties": 1,
+      "description": "Balance of each component, such as share_capital, share_premium, retained_earnings, revaluation_surplus. treasury_shares is negative"
+     },
+     "changes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "prior_error",
+          "policy_change",
+          "share_issue",
+          "bonus_issue",
+          "profit",
+          "other_comprehensive_income",
+          "dividend",
+          "transfer",
+          "treasury_shares_bought",
+          "other"
+         ]
+        },
+        "amount": {
+         "type": "number",
+         "description": "After tax. Negative lowers equity, except dividend and treasury_shares_bought which are positive"
+        },
+        "component": {
+         "type": "string",
+         "minLength": 1
+        },
+        "from_component": {
+         "type": "string",
+         "minLength": 1,
+         "description": "bonus_issue: default share_premium"
+        },
+        "shares": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "new_shares": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "With for_every, as in 1 for every 4"
+        },
+        "for_every": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        },
+        "issue_costs": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      },
+      "description": "In date order"
+     },
+     "share_nominal_value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Par value of one share"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "equity.prior_period",
+   "title": "Correcting earlier years: errors and changes of policy",
+   "kind": "calculation",
+   "description": "Restates past profits and opening retained earnings.",
+   "keywords": [
+    "prior period error",
+    "restatement",
+    "ias 8",
+    "change in accounting policy",
+    "retrospective",
+    "restated profit",
+    "correction of error",
+    "opening retained earnings adjusted"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 8"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 250"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B2"
+   ],
+   "function": "reporting:prior_period_correction",
+   "framework_sensitive": false,
+   "related": [
+    "accounting.policies_estimates_errors",
+    "equity.changes",
+    "ppe.revised_depreciation"
+   ],
+   "pitfalls": [
+    "An error in closing inventory reverses in the next year.",
+    "New estimates, such as asset lives, are never taken back to earlier years."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "years",
+     "opening_retained_earnings"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "error",
+       "policy_change",
+       "estimate_change"
+      ]
+     },
+     "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "year",
+        "profit_as_reported"
+       ],
+       "properties": {
+        "year": {
+         "type": "string",
+         "minLength": 1
+        },
+        "profit_as_reported": {
+         "type": "number",
+         "description": "After tax"
+        },
+        "correction_before_tax": {
+         "type": "number",
+         "description": "Positive raises profit"
+        },
+        "dividends": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      },
+      "description": "Oldest first"
+     },
+     "opening_retained_earnings": {
+      "type": "number",
+      "description": "As reported, at the start of the first year listed"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "correction_before_first_year": {
+      "type": "number",
+      "description": "Total effect before tax of all still earlier years"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "statements.cash_flow",
+   "title": "Statement of cash flows (indirect method)",
+   "kind": "calculation",
+   "description": "Operating, investing and financing cash flows from two balance sheets and the year's profit.",
+   "keywords": [
+    "cash flow statement",
+    "statement of cash flows",
+    "indirect method",
+    "ias 7",
+    "operating activities",
+    "investing activities",
+    "financing activities",
+    "cash generated from operations",
+    "tax paid",
+    "working capital changes"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 7, as changed by IFRS 18 for years starting 2027"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 230"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B3",
+    "CFAP-1.A1"
+   ],
+   "function": "reporting:cash_flow_statement",
+   "framework_sensitive": true,
+   "related": [
+    "statements.cash_direct",
+    "statements.company"
+   ],
+   "pitfalls": [
+    "status check_failed means a figure is missing or wrong: the cash flows do not explain the change in cash.",
+    "Bonus shares from share premium need no entry, because capital and premium move by the same amount.",
+    "The tax charge is not the tax paid."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "profit_before_tax",
+     "opening",
+     "closing"
+    ],
+    "properties": {
+     "profit_before_tax": {
+      "type": "number"
+     },
+     "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "inventories": {
+        "type": "number"
+       },
+       "receivables": {
+        "type": "number"
+       },
+       "prepayments": {
+        "type": "number"
+       },
+       "other_current_assets": {
+        "type": "number"
+       },
+       "payables": {
+        "type": "number"
+       },
+       "accruals": {
+        "type": "number"
+       },
+       "provisions": {
+        "type": "number"
+       },
+       "other_current_liabilities": {
+        "type": "number"
+       },
+       "tax_payable": {
+        "type": "number"
+       },
+       "deferred_tax": {
+        "type": "number"
+       },
+       "interest_payable": {
+        "type": "number"
+       },
+       "interest_receivable": {
+        "type": "number"
+       },
+       "dividends_payable": {
+        "type": "number"
+       },
+       "property": {
+        "type": "number"
+       },
+       "borrowings": {
+        "type": "number"
+       },
+       "lease_liabilities": {
+        "type": "number"
+       },
+       "share_capital": {
+        "type": "number"
+       },
+       "share_premium": {
+        "type": "number"
+       },
+       "cash": {
+        "type": "number"
+       },
+       "cash_equivalents": {
+        "type": "number"
+       },
+       "overdraft": {
+        "type": "number"
+       }
+      },
+      "description": "Net balances. Overdraft positive. Keep tax, interest and dividends out of payables. property is the total carrying amount, with intangibles if not separate"
+     },
+     "closing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "inventories": {
+        "type": "number"
+       },
+       "receivables": {
+        "type": "number"
+       },
+       "prepayments": {
+        "type": "number"
+       },
+       "other_current_assets": {
+        "type": "number"
+       },
+       "payables": {
+        "type": "number"
+       },
+       "accruals": {
+        "type": "number"
+       },
+       "provisions": {
+        "type": "number"
+       },
+       "other_current_liabilities": {
+        "type": "number"
+       },
+       "tax_payable": {
+        "type": "number"
+       },
+       "deferred_tax": {
+        "type": "number"
+       },
+       "interest_payable": {
+        "type": "number"
+       },
+       "interest_receivable": {
+        "type": "number"
+       },
+       "dividends_payable": {
+        "type": "number"
+       },
+       "property": {
+        "type": "number"
+       },
+       "borrowings": {
+        "type": "number"
+       },
+       "lease_liabilities": {
+        "type": "number"
+       },
+       "share_capital": {
+        "type": "number"
+       },
+       "share_premium": {
+        "type": "number"
+       },
+       "cash": {
+        "type": "number"
+       },
+       "cash_equivalents": {
+        "type": "number"
+       },
+       "overdraft": {
+        "type": "number"
+       }
+      },
+      "description": "Net balances. Overdraft positive. Keep tax, interest and dividends out of payables. property is the total carrying amount, with intangibles if not separate"
+     },
+     "other_non_cash": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Other items in profit without cash. Expenses positive, gains negative. Leave out depreciation, impairment, disposals and changes in working capital"
+     },
+     "finance_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Expense in profit or loss"
+     },
+     "investment_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Interest and dividends earned"
+     },
+     "tax_expense": {
+      "type": "number",
+      "description": "Current plus deferred"
+     },
+     "tax_in_other_comprehensive_income": {
+      "type": "number"
+     },
+     "dividends_declared": {
+      "type": "number",
+      "minimum": 0
+     },
+     "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "depreciation": {
+        "type": "number",
+        "minimum": 0,
+        "description": "With amortisation"
+       },
+       "impairment": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Charged to profit"
+       },
+       "revaluation_gain": {
+        "type": "number",
+        "description": "Net increase in carrying amount"
+       },
+       "disposals_carrying_amount": {
+        "type": "number",
+        "minimum": 0
+       },
+       "disposal_proceeds": {
+        "type": "number",
+        "minimum": 0
+       },
+       "additions_without_cash": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Other than leases"
+       }
+      }
+     },
+     "loans_repaid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "If known"
+     },
+     "shares_issued_without_cash": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Bonus shares taken from profits, or shares given for assets"
+     },
+     "borrowings_without_cash": {
+      "type": "number"
+     },
+     "new_leases": {
+      "type": "number",
+      "minimum": 0
+     },
+     "other_investing": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Inflow positive"
+     },
+     "other_financing": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Inflow positive"
+     },
+     "interest_paid_in": {
+      "enum": [
+       "operating",
+       "financing"
+      ]
+     },
+     "investment_income_in": {
+      "enum": [
+       "operating",
+       "investing"
+      ]
+     },
+     "ifrs_18_applied": {
+      "type": "boolean",
+      "description": "True for years starting on or after 1 January 2027"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "statements.cash_direct",
+   "title": "Operating cash flows (direct method)",
+   "kind": "calculation",
+   "description": "Cash from customers and to suppliers and staff.",
+   "keywords": [
+    "direct method",
+    "cash received from customers",
+    "cash paid to suppliers",
+    "cash paid for expenses"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 7.18"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 230-10-45"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B3"
+   ],
+   "function": "reporting:operating_cash_direct",
+   "framework_sensitive": false,
+   "related": [
+    "statements.cash_flow"
+   ],
+   "pitfalls": [
+    "Use receivables before the allowance if bad debts written off are given."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sales",
+     "opening",
+     "closing"
+    ],
+    "properties": {
+     "sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "receivables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "inventories": {
+        "type": "number",
+        "minimum": 0
+       },
+       "payables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "prepayments": {
+        "type": "number",
+        "minimum": 0
+       },
+       "accruals": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "closing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "receivables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "inventories": {
+        "type": "number",
+        "minimum": 0
+       },
+       "payables": {
+        "type": "number",
+        "minimum": 0
+       },
+       "prepayments": {
+        "type": "number",
+        "minimum": 0
+       },
+       "accruals": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "purchases": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cost_of_sales": {
+      "type": "number",
+      "minimum": 0
+     },
+     "bad_debts": {
+      "type": "number",
+      "minimum": 0
+     },
+     "discounts_allowed": {
+      "type": "number",
+      "minimum": 0
+     },
+     "discounts_received": {
+      "type": "number",
+      "minimum": 0
+     },
+     "non_cash_in_cost_of_sales": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Such as depreciation"
+     },
+     "operating_expenses": {
+      "type": "number",
+      "minimum": 0
+     },
+     "non_cash_in_expenses": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Depreciation, bad debts, losses"
+     },
+     "interest_paid": {
+      "type": "number",
+      "minimum": 0
+     },
+     "tax_paid": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "analysis.ratios",
+   "title": "Financial ratios",
+   "kind": "calculation",
+   "description": "Profitability, liquidity, efficiency, gearing and investor ratios, with comparison to last year or a benchmark.",
+   "keywords": [
+    "ratio analysis",
+    "financial ratios",
+    "gross margin",
+    "current ratio",
+    "quick ratio",
+    "acid test",
+    "return on capital employed",
+    "roce",
+    "return on equity",
+    "gearing",
+    "interest cover",
+    "receivable days",
+    "inventory days",
+    "inventory turnover",
+    "price earnings",
+    "dividend yield",
+    "cash operating cycle",
+    "liquidity",
+    "profitability"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard financial analysis"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B4",
+    "CFAP-1.A2"
+   ],
+   "function": "reporting:ratios",
+   "framework_sensitive": false,
+   "related": [
+    "analysis.interpretation",
+    "finance.leverage"
+   ],
+   "pitfalls": [
+    "Definitions differ. Check the one the problem uses, shown in the steps.",
+    "Say what the change means, not only the numbers."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "current"
+    ],
+    "properties": {
+     "current": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "revenue": {
+        "type": "number"
+       },
+       "credit_sales": {
+        "type": "number"
+       },
+       "cost_of_sales": {
+        "type": "number"
+       },
+       "gross_profit": {
+        "type": "number"
+       },
+       "operating_profit": {
+        "type": "number"
+       },
+       "finance_cost": {
+        "type": "number"
+       },
+       "profit_after_tax": {
+        "type": "number"
+       },
+       "preference_dividends": {
+        "type": "number"
+       },
+       "ordinary_dividends": {
+        "type": "number"
+       },
+       "total_assets": {
+        "type": "number"
+       },
+       "current_assets": {
+        "type": "number"
+       },
+       "inventories": {
+        "type": "number"
+       },
+       "receivables": {
+        "type": "number"
+       },
+       "cash": {
+        "type": "number"
+       },
+       "current_liabilities": {
+        "type": "number"
+       },
+       "payables": {
+        "type": "number"
+       },
+       "credit_purchases": {
+        "type": "number"
+       },
+       "non_current_debt": {
+        "type": "number"
+       },
+       "equity": {
+        "type": "number",
+        "description": "Total, with preference shares"
+       },
+       "preference_shares": {
+        "type": "number"
+       },
+       "ordinary_shares": {
+        "type": "number",
+        "description": "Number of shares"
+       },
+       "share_price": {
+        "type": "number"
+       },
+       "operating_cash_flow": {
+        "type": "number"
+       }
+      },
+      "description": "Give every figure the problem has. Only ratios that can be worked out are returned"
+     },
+     "previous": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "revenue": {
+        "type": "number"
+       },
+       "credit_sales": {
+        "type": "number"
+       },
+       "cost_of_sales": {
+        "type": "number"
+       },
+       "gross_profit": {
+        "type": "number"
+       },
+       "operating_profit": {
+        "type": "number"
+       },
+       "finance_cost": {
+        "type": "number"
+       },
+       "profit_after_tax": {
+        "type": "number"
+       },
+       "preference_dividends": {
+        "type": "number"
+       },
+       "ordinary_dividends": {
+        "type": "number"
+       },
+       "total_assets": {
+        "type": "number"
+       },
+       "current_assets": {
+        "type": "number"
+       },
+       "inventories": {
+        "type": "number"
+       },
+       "receivables": {
+        "type": "number"
+       },
+       "cash": {
+        "type": "number"
+       },
+       "current_liabilities": {
+        "type": "number"
+       },
+       "payables": {
+        "type": "number"
+       },
+       "credit_purchases": {
+        "type": "number"
+       },
+       "non_current_debt": {
+        "type": "number"
+       },
+       "equity": {
+        "type": "number",
+        "description": "Total, with preference shares"
+       },
+       "preference_shares": {
+        "type": "number"
+       },
+       "ordinary_shares": {
+        "type": "number",
+        "description": "Number of shares"
+       },
+       "share_price": {
+        "type": "number"
+       },
+       "operating_cash_flow": {
+        "type": "number"
+       }
+      }
+     },
+     "benchmark": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Industry figures, using this rule's ratio names"
+     },
+     "average_balances": {
+      "type": "boolean",
+      "description": "True to use average balances. Needs previous"
+     },
+     "days_in_year": {
+      "type": "number",
+      "enum": [
+       360,
+       365,
+       366
+      ],
+      "description": "Default 365"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "nonprofit.subscriptions",
+   "title": "Subscription income of a club or society",
+   "kind": "calculation",
+   "description": "Turns subscriptions received into income for the year.",
+   "keywords": [
+    "subscriptions",
+    "club accounts",
+    "society",
+    "receipts and payments",
+    "income and expenditure account",
+    "members subscriptions in arrears",
+    "subscriptions in advance"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Accrual accounting for clubs and societies"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A4"
+   ],
+   "function": "reporting:subscriptions",
+   "framework_sensitive": false,
+   "related": [
+    "nonprofit.statements"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "received"
+    ],
+    "properties": {
+     "received": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Cash in the year"
+     },
+     "opening_arrears": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_arrears": {
+      "type": "number",
+      "minimum": 0
+     },
+     "opening_advance": {
+      "type": "number",
+      "minimum": 0
+     },
+     "closing_advance": {
+      "type": "number",
+      "minimum": 0
+     },
+     "arrears_written_off": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Old arrears written off, charged as an expense"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "nonprofit.statements",
+   "title": "Non-profit statements with restricted contributions",
+   "kind": "calculation",
+   "description": "Surplus and net assets under the deferral, restricted fund or US method.",
+   "keywords": [
+    "non-profit",
+    "not-for-profit",
+    "npo",
+    "donation",
+    "restricted contribution",
+    "endowment",
+    "net assets with donor restrictions",
+    "deferral method",
+    "restricted fund",
+    "charity accounts",
+    "released from restriction",
+    "statement of activities"
+   ],
+   "frameworks": [
+    "universal",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ICAP Accounting Standard for Not for Profit Organizations"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 958"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A4"
+   ],
+   "function": "reporting:nonprofit_statements",
+   "framework_sensitive": false,
+   "related": [
+    "nonprofit.standards",
+    "nonprofit.subscriptions"
+   ],
+   "pitfalls": [
+    "Under the deferral method, a gift for an asset becomes income over the asset's life.",
+    "A promise with a condition still to be met is not income yet."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "opening_unrestricted",
+     "unrestricted_income",
+     "expenses"
+    ],
+    "properties": {
+     "method": {
+      "enum": [
+       "deferral",
+       "restricted_fund",
+       "us_gaap"
+      ],
+      "description": "US non-profits use us_gaap"
+     },
+     "opening_unrestricted": {
+      "type": "number"
+     },
+     "unrestricted_income": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "expenses": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      },
+      "description": "All expenses, with those paid from restricted money"
+     },
+     "contributions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "purpose"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "purpose": {
+         "enum": [
+          "expenses",
+          "asset",
+          "endowment"
+         ]
+        },
+        "opening_balance": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Still restricted or deferred at the start"
+        },
+        "received": {
+         "type": "number",
+         "minimum": 0
+        },
+        "spent": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Used for its purpose this year"
+        },
+        "asset_life_years": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Deferral method, for assets"
+        },
+        "amount_first_received": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Deferral method, if received in an earlier year"
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "ppe.revaluation",
+   "title": "Revaluation and impairment of an asset over its life",
+   "kind": "calculation",
+   "description": "Year by year depreciation, revaluation surplus, impairment and reversals.",
+   "keywords": [
+    "revaluation",
+    "revaluation surplus",
+    "revalued asset",
+    "revaluation model",
+    "excess depreciation",
+    "incremental depreciation",
+    "fair value of machinery",
+    "revaluation loss",
+    "reversal of impairment",
+    "cost model",
+    "land value went up",
+    "increase in property value"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 16.31-42 and IAS 36.109-119"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-35"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C1",
+    "CAF-1.C3"
+   ],
+   "function": "reporting:revaluation_model",
+   "framework_sensitive": true,
+   "related": [
+    "ppe.depreciation",
+    "assets.impairment",
+    "ppe.disposal"
+   ],
+   "pitfalls": [
+    "The whole class of assets must be revalued, not one item.",
+    "A surplus is never taken to profit, even on sale."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cost",
+     "useful_life_years",
+     "years",
+     "events"
+    ],
+    "properties": {
+     "cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "useful_life_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Years to show"
+     },
+     "events": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "at_end_of_year",
+        "value"
+       ],
+       "properties": {
+        "at_end_of_year": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Counted from purchase"
+        },
+        "value": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Fair value, or recoverable amount under the cost model"
+        },
+        "remaining_life_years": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "If it changed"
+        },
+        "residual_value": {
+         "type": "number",
+         "minimum": 0,
+         "description": "If it changed"
+        }
+       }
+      }
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "model": {
+      "enum": [
+       "revaluation",
+       "cost"
+      ],
+      "description": "Default revaluation. cost: value is the recoverable amount"
+     },
+     "transfer_excess_depreciation": {
+      "type": "boolean",
+      "description": "Move extra depreciation from surplus to retained earnings each year"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.impairment",
+   "title": "Impairment of one asset",
+   "kind": "calculation",
+   "description": "Impairment loss or reversal, by recoverable amount (IFRS) or by the two-step test (US GAAP).",
+   "keywords": [
+    "impairment",
+    "impairment loss",
+    "recoverable amount",
+    "value in use",
+    "fair value less costs of disposal",
+    "reversal of impairment",
+    "recoverability test",
+    "undiscounted cash flows",
+    "impaired machine"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 36"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360-10-35-15 to 35-49"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C3",
+    "CAF-1.C1",
+    "CFAP-1.C1a"
+   ],
+   "function": "reporting:impairment",
+   "framework_sensitive": true,
+   "related": [
+    "ppe.revaluation"
+   ],
+   "pitfalls": [
+    "Leave tax, financing and future improvements out of value in use.",
+    "A reversal can never take the asset above the amount it would have had."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "carrying_amount"
+    ],
+    "properties": {
+     "carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "fair_value_less_costs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "US GAAP: fair value for an asset in use, less selling costs only if held for sale"
+     },
+     "value_in_use": {
+      "type": "number",
+      "minimum": 0
+     },
+     "cash_flows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "number"
+      },
+      "description": "Future yearly net cash flows, first one in a year's time"
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Before tax"
+     },
+     "revaluation_surplus": {
+      "type": "number",
+      "minimum": 0,
+      "description": "For this asset"
+     },
+     "carrying_amount_without_impairment": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Needed for a reversal: what the asset would stand at today without past impairment"
+     },
+     "held_for_sale": {
+      "type": "boolean"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.borrowing_costs",
+   "title": "Borrowing costs added to an asset",
+   "kind": "calculation",
+   "description": "Interest to capitalise while building a long-term asset.",
+   "keywords": [
+    "borrowing costs",
+    "capitalise interest",
+    "capitalize interest",
+    "interest capitalization",
+    "qualifying asset",
+    "specific borrowing",
+    "general borrowings",
+    "capitalisation rate",
+    "weighted average accumulated expenditures",
+    "construction loan"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 23"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 835-20"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C2"
+   ],
+   "function": "reporting:borrowing_costs",
+   "framework_sensitive": true,
+   "related": [
+    "ppe.cost"
+   ],
+   "pitfalls": [
+    "Short or normal delays do not stop capitalisation.",
+    "Interest before the start and after completion is an expense."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "capitalisation_start",
+     "capitalisation_end",
+     "payments"
+    ],
+    "properties": {
+     "capitalisation_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "When spending, borrowing and work have all begun"
+     },
+     "capitalisation_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Ready for use, or the year end if earlier"
+     },
+     "payments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "date",
+        "amount"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "description": "Spending on the asset. Date earlier spending at the start"
+     },
+     "specific_loans": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "rate_percent"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "drawn": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "description": "Default: the start"
+        },
+        "repaid": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+       }
+      }
+     },
+     "general_loans": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "amount",
+        "rate_percent"
+       ],
+       "properties": {
+        "amount": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "rate_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "months": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 12,
+         "description": "Months outstanding in the year, default 12"
+        }
+       }
+      }
+     },
+     "suspended": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from",
+        "to"
+       ],
+       "properties": {
+        "from": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "to": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+       }
+      },
+      "description": "Long periods when work stopped"
+     },
+     "investment_income": {
+      "type": "number",
+      "minimum": 0,
+      "description": "From investing the specific loan for a while"
+     },
+     "count": {
+      "enum": [
+       "months",
+       "days"
+      ],
+      "description": "Default months"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.investment_property",
+   "title": "Investment property: yearly value, transfer or sale",
+   "kind": "calculation",
+   "description": "Gain or loss on property held for rent or growth.",
+   "keywords": [
+    "investment property",
+    "ias 40",
+    "rental building",
+    "fair value model",
+    "transfer to investment property",
+    "owner-occupied",
+    "property held for rent",
+    "change of use"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 40"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 360"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C4"
+   ],
+   "function": "reporting:investment_property",
+   "framework_sensitive": true,
+   "related": [
+    "ppe.revaluation"
+   ],
+   "pitfalls": [
+    "Property used by the company itself is IAS 16, not IAS 40.",
+    "Land held for a use not yet decided is investment property."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "event",
+     "carrying_amount",
+     "fair_value"
+    ],
+    "properties": {
+     "event": {
+      "enum": [
+       "year_end",
+       "transfer",
+       "disposal"
+      ]
+     },
+     "carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "fair_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Sale price for a disposal"
+     },
+     "model": {
+      "enum": [
+       "fair_value",
+       "cost"
+      ]
+     },
+     "transfer_from": {
+      "enum": [
+       "owner_occupied",
+       "inventory",
+       "investment_property"
+      ]
+     },
+     "transfer_to": {
+      "enum": [
+       "owner_occupied",
+       "inventory",
+       "investment_property"
+      ]
+     },
+     "revaluation_surplus": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Existing surplus on this property"
+     },
+     "earlier_loss_in_profit": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Impairment or revaluation loss charged earlier, limited to the amount that can be reversed"
+     },
+     "selling_costs": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "grants.asset",
+   "title": "Government grant for an asset",
+   "kind": "calculation",
+   "description": "Grant shown as deferred income or deducted from the asset, with any repayment.",
+   "keywords": [
+    "government grant",
+    "grant for machinery",
+    "deferred income",
+    "grant related to asset",
+    "repayment of grant",
+    "capital grant",
+    "ias 20"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 20"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 832-10, ASU 2025-10 (public companies from years after 15 December 2028, others a year later, early use allowed)"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C5"
+   ],
+   "function": "reporting:asset_grant",
+   "framework_sensitive": false,
+   "related": [
+    "grants.income",
+    "grants.loan"
+   ],
+   "pitfalls": [
+    "A repayment is a change of estimate, so earlier years stay as they are."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "asset_cost",
+     "grant",
+     "useful_life_years",
+     "presentation",
+     "years"
+    ],
+    "properties": {
+     "asset_cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "grant": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "useful_life_years": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "presentation": {
+      "enum": [
+       "deferred_income",
+       "deduct_from_asset"
+      ]
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "residual_value": {
+      "type": "number",
+      "minimum": 0
+     },
+     "repaid_at_end_of_year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "amount_repaid": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default: all of it"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "grants.income",
+   "title": "Government grant for expenses",
+   "kind": "calculation",
+   "description": "Spreads a grant over the costs it pays for.",
+   "keywords": [
+    "grant related to income",
+    "wage subsidy",
+    "grant for training costs",
+    "government grant for expenses",
+    "compensation for costs"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 20.12-22"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 832-10, ASU 2025-10"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C5"
+   ],
+   "function": "reporting:income_grant",
+   "framework_sensitive": false,
+   "related": [
+    "grants.asset"
+   ],
+   "pitfalls": [
+    "A grant for costs already incurred is income at once."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "grant",
+     "costs_by_year"
+    ],
+    "properties": {
+     "grant": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "costs_by_year": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "costs_already_incurred": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Before the grant became certain"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "grants.loan",
+   "title": "Government loan at a low rate or forgivable",
+   "kind": "calculation",
+   "description": "Splits a cheap loan into its fair value and a grant.",
+   "keywords": [
+    "government loan",
+    "below-market rate",
+    "subsidised loan",
+    "subsidized loan",
+    "forgivable loan",
+    "interest-free loan from government"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 20.10-10A and IFRS 9"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 470"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C5"
+   ],
+   "function": "reporting:government_loan",
+   "framework_sensitive": true,
+   "related": [
+    "grants.asset"
+   ],
+   "pitfalls": [],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "amount",
+     "rate_percent",
+     "market_rate_percent",
+     "years"
+    ],
+    "properties": {
+     "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Charged by the government"
+     },
+     "market_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "repayment": {
+      "enum": [
+       "at_end",
+       "equal_principal"
+      ]
+     },
+     "forgivable": {
+      "type": "boolean",
+      "description": "True if it is reasonably certain that it will be forgiven"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "assets.biological",
+   "title": "Farm animals, crops and other living assets",
+   "kind": "calculation",
+   "description": "Gain from growth and price changes at fair value less costs to sell.",
+   "keywords": [
+    "agriculture",
+    "biological assets",
+    "livestock",
+    "dairy cows",
+    "harvest",
+    "agricultural produce",
+    "ias 41",
+    "herd",
+    "bearer plants",
+    "crops"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 41"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 905"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.C6"
+   ],
+   "function": "reporting:biological_assets",
+   "framework_sensitive": true,
+   "related": [
+    "inventory.valuation"
+   ],
+   "pitfalls": [
+    "Milk, wool and fruit are produce: they do not reduce the herd.",
+    "Transport to market is part of finding fair value, not a cost to sell."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "opening_value",
+     "groups"
+    ],
+    "properties": {
+     "opening_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "At fair value less costs to sell"
+     },
+     "groups": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "units",
+        "fair_value_per_unit"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "units": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fair_value_per_unit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "costs_to_sell_per_unit": {
+         "type": "number",
+         "minimum": 0
+        },
+        "first_price": {
+         "type": "number",
+         "minimum": 0,
+         "description": "For this age at the start of the year, or when bought or born"
+        },
+        "closing_price_at_first_age": {
+         "type": "number",
+         "minimum": 0,
+         "description": "At year end, for the age it had then"
+        },
+        "born_this_year": {
+         "type": "boolean"
+        }
+       }
+      },
+      "description": "What is on hand at year end"
+     },
+     "purchases": {
+      "type": "number",
+      "minimum": 0,
+      "description": "At fair value less costs to sell"
+     },
+     "sales_carrying_amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "harvested": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Animals slaughtered or crops cut"
+     },
+     "deaths_carrying_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Leave out to include losses in the gain"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "framework.conceptual",
+   "title": "Conceptual framework for financial reporting",
+   "kind": "concept",
+   "description": "Purpose, useful qualities, elements, recognition and measurement.",
+   "keywords": [
+    "conceptual framework",
+    "qualitative characteristics",
+    "relevance",
+    "faithful representation",
+    "measurement bases",
+    "recognition",
+    "comparability",
+    "verifiability",
+    "elements of financial statements"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "Conceptual Framework (2018)"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "FASB Concepts Statement No. 8"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A1"
+   ],
+   "related": [
+    "concepts.elements",
+    "concepts.foundations"
+   ],
+   "content": [
+    "Purpose: give investors and lenders useful information for decisions on funding and on how managers have used resources.",
+    "Basic qualities: relevance (with materiality) and faithful representation (complete, neutral, free from error). Helpful qualities: comparability, verifiability, timeliness and being understandable.",
+    "Asset: a present economic resource controlled because of past events. Liability: a present duty to transfer one. Equity: what is left. Income and expenses: changes in these, other than with owners.",
+    "Recognise an item if that gives relevant and faithful information. Derecognise when control or the duty ends.",
+    "Measurement: historical cost, or current value (fair value, value in use, fulfilment value, current cost).",
+    "Capital maintenance: profit exists only after capital, in money or in operating capacity, is kept whole.",
+    "The framework is not a standard. If a standard says something else, the standard wins."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "framework.standard_setters",
+   "title": "Who sets accounting standards",
+   "kind": "concept",
+   "description": "The bodies behind IFRS and US GAAP.",
+   "keywords": [
+    "iasb",
+    "ifrs foundation",
+    "ifrs interpretations committee",
+    "ifric",
+    "issb",
+    "ifrs advisory council",
+    "regulatory system",
+    "standard setting",
+    "fasb",
+    "sec"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS Foundation Constitution"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "FASB Rules of Procedure"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A2"
+   ],
+   "related": [
+    "framework.conceptual"
+   ],
+   "content": [
+    "IFRS Foundation: the parent body. Its trustees appoint members, raise money and oversee the work, and answer to a Monitoring Board.",
+    "IASB: writes IFRS Accounting Standards after public discussion papers and exposure drafts.",
+    "IFRS Interpretations Committee: answers questions on unclear points and issues IFRICs, which the IASB approves.",
+    "IFRS Advisory Council: advises on priorities. ISSB: writes sustainability disclosure standards (IFRS S1 and S2).",
+    "Each country decides if and how to adopt IFRS.",
+    "In the US, the FASB writes GAAP (the Accounting Standards Codification) and the SEC enforces it for listed companies."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "accounting.policies_estimates_errors",
+   "title": "Policies, estimates and errors",
+   "kind": "concept",
+   "description": "How to tell them apart and treat each one.",
+   "keywords": [
+    "accounting policy",
+    "accounting estimate",
+    "ias 8",
+    "prospective",
+    "retrospective",
+    "change in estimate versus policy",
+    "impracticable",
+    "choose accounting policy"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 8"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 250"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B2"
+   ],
+   "related": [
+    "equity.prior_period",
+    "ppe.revised_depreciation"
+   ],
+   "content": [
+    "Policy: the principles and methods used, such as FIFO or average cost. Change it only if a standard requires it or it gives more useful information. Restate earlier years.",
+    "Estimate: an amount that is uncertain, such as an asset's life or bad debts. Change this and later years only.",
+    "Error: something left out or misstated although the facts were available, including fraud. Correct it in the first statements after it is found, by restating earlier years.",
+    "If you cannot tell policy from estimate, treat it as an estimate. Changing the depreciation method is a change of estimate.",
+    "If no standard fits, managers use judgement: first similar standards, then the framework.",
+    "When earlier years are restated, show the balance sheet at the start of the earliest year too. Explain the reason and amounts."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "statements.presentation",
+   "title": "How company statements are laid out",
+   "kind": "concept",
+   "description": "What a full set contains, current and non-current items, and the IFRS 18 changes.",
+   "keywords": [
+    "ifrs 18",
+    "ias 1",
+    "presentation of financial statements",
+    "current versus non-current",
+    "complete set of financial statements",
+    "by nature",
+    "by function",
+    "management-defined performance measures",
+    "offsetting"
+   ],
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IAS 1, replaced by IFRS 18 for years starting 2027"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 205 to 220"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A3"
+   ],
+   "related": [
+    "statements.company"
+   ],
+   "content": [
+    "A full set: financial position, profit or loss and other comprehensive income, changes in equity, cash flows, and notes, with last year's figures.",
+    "An item is current if it is expected to be used, sold or settled within the operating cycle or 12 months, is held for trading, or is cash. A liability is non-current only if there is a right at year end to put off payment for 12 months.",
+    "Expenses may be shown by nature (materials, staff, depreciation) or by function (cost of sales, administration).",
+    "Do not set off assets and liabilities, or income and expenses, unless a standard allows it.",
+    "IFRS 18 replaces IAS 1 for years starting on or after 1 January 2027. It sorts income and expenses into operating, investing and financing, adds two subtotals (operating profit, and profit before financing and income taxes) and asks for a note on management's own profit measures.",
+    "US GAAP lists liquid items first and usually shows expenses by function. The SEC sets formats for listed companies."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "nonprofit.standards",
+   "title": "Accounting for non-profit organisations",
+   "kind": "concept",
+   "description": "What makes them different and what statements they prepare.",
+   "keywords": [
+    "non-profit organisations",
+    "npo standard",
+    "fund accounting",
+    "charity reporting",
+    "functional expenses",
+    "difference between profit and non-profit"
+   ],
+   "frameworks": [
+    "universal",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ICAP Accounting Standard for Not for Profit Organizations"
+    },
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 958"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.A4"
+   ],
+   "related": [
+    "nonprofit.statements"
+   ],
+   "content": [
+    "They have no owners, so net assets replace equity and surplus replaces profit.",
+    "Statements: financial position, income and expenditure (or activities), changes in net assets, cash flows and notes.",
+    "Contributions may be free to use, restricted to a purpose, or endowments that must be kept.",
+    "The ICAP standard allows the deferral method (income is matched with the related cost) or the restricted fund method (separate funds).",
+    "US GAAP shows net assets with and without donor restrictions, and expenses both by nature and by function.",
+    "Donated goods and services are recorded at fair value when it can be measured and they would otherwise have been bought."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "analysis.interpretation",
+   "title": "Reading ratios and spotting window dressing",
+   "kind": "concept",
+   "description": "How to explain ratios, their limits and common ways to flatter them.",
+   "keywords": [
+    "window dressing",
+    "interpret ratios",
+    "limitations of ratio analysis",
+    "creative accounting",
+    "comment on performance",
+    "creative presentation",
+    "sale and buyback at year end"
+   ],
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Standard financial analysis"
+    }
+   ],
+   "syllabus": [
+    "CAF-1.B4",
+    "CFAP-1.A2"
+   ],
+   "related": [
+    "analysis.ratios"
+   ],
+   "content": [
+    "Compare with last year, with similar companies and with targets. Explain the likely cause and the effect, not only the direction.",
+    "Link ratios: a higher margin with lower turnover may mean higher prices and fewer sales. A long cash cycle often explains an overdraft.",
+    "Limits: different policies, inflation, seasonal year ends, one-off items, and old asset values. A revaluation lowers return on capital.",
+    "Window dressing means timing deals to flatter the year end: delaying purchases or payments, rushing out sales that are returned later, repaying a loan just before year end and borrowing again, leasing off the books, or selling assets with a deal to buy them back.",
+    "Signs: large deals near year end that reverse soon after, and cash flow much weaker than profit.",
+    "Deliberately misleading users breaks professional ethics even if each entry follows a rule."
+   ],
+   "reviewed": false
+  }
+ ]
+}

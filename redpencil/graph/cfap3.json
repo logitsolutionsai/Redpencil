@@ -1,0 +1,2681 @@
+{
+ "outcomes": {
+  "CFAP-3.A1": {
+   "text": "IFRS S1: aim, scope and key terms",
+   "kind": "concept"
+  },
+  "CFAP-3.A2": {
+   "text": "IFRS S1: fair presentation, materiality, entity and links",
+   "kind": "concept"
+  },
+  "CFAP-3.A3": {
+   "text": "IFRS S1: governance, strategy, risk, metrics and targets",
+   "kind": "calculation"
+  },
+  "CFAP-3.A4": {
+   "text": "IFRS S1: guidance, place, timing, comparatives and compliance",
+   "kind": "calculation"
+  },
+  "CFAP-3.A5": {
+   "text": "Judgements, uncertainty and errors",
+   "kind": "concept"
+  },
+  "CFAP-3.A6": {
+   "text": "Qualities of useful information",
+   "kind": "concept"
+  },
+  "CFAP-3.A7": {
+   "text": "Start dates and first-year reliefs",
+   "kind": "calculation"
+  },
+  "CFAP-3.A8": {
+   "text": "Local rules on sustainability reporting",
+   "kind": "concept"
+  },
+  "CFAP-3.B1": {
+   "text": "IFRS S2: core content on climate",
+   "kind": "calculation"
+  },
+  "CFAP-3.B2": {
+   "text": "Climate resilience and scenarios",
+   "kind": "calculation"
+  },
+  "CFAP-3.B3": {
+   "text": "Greenhouse gas emissions",
+   "kind": "calculation"
+  },
+  "CFAP-3.B4": {
+   "text": "Climate metrics and industry metrics",
+   "kind": "calculation"
+  },
+  "CFAP-3.B5": {
+   "text": "Climate targets",
+   "kind": "calculation"
+  },
+  "CFAP-3.B6": {
+   "text": "SASB Standards by industry",
+   "kind": "calculation"
+  },
+  "CFAP-3.B7": {
+   "text": "Carbon prices, credits and climate costs",
+   "kind": "calculation"
+  },
+  "CFAP-3.C1": {
+   "text": "Sustainability assurance (ISSA 5000)",
+   "kind": "calculation"
+  },
+  "CFAP-3.C2": {
+   "text": "Ethics of sustainability assurance (IESSA)",
+   "kind": "concept"
+  }
+ },
+ "nodes": [
+  {
+   "id": "emissions.inventory",
+   "title": "Greenhouse gas inventory",
+   "kind": "calculation",
+   "description": "Scope 1, 2 and 3 emissions in tonnes of CO2e, with location-based and market-based electricity.",
+   "keywords": [
+    "greenhouse gas emissions",
+    "ghg inventory",
+    "scope 1 emissions",
+    "scope 2 emissions",
+    "scope 3 emissions",
+    "carbon footprint calculation",
+    "co2e",
+    "emission factor",
+    "global warming potential",
+    "location-based",
+    "market-based",
+    "tonnes of carbon",
+    "emissions intensity",
+    "refrigerant leak"
+   ],
+   "everyday": "how much CO2 from boilers, trucks, electricity, flights, carbon footprint of the firm",
+   "frameworks": [
+    "ifrs",
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "GHG Protocol Corporate, Scope 2 and Scope 3 Standards; EPA GHG Emission Factors Hub 2025; IPCC assessment reports"
+    },
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.29(a), B19-B57"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B3"
+   ],
+   "function": "sustainability:ghg_emissions",
+   "framework_sensitive": false,
+   "related": [
+    "emissions.rules",
+    "emissions.targets"
+   ],
+   "pitfalls": [
+    "Scope 2 is bought power, steam, heat and cooling. Fuel burnt on site is scope 1.",
+    "IFRS S2 asks for location-based scope 2 and facts on contracts. The GHG Protocol asks for both figures.",
+    "Check the unit: therms, mmBtu, gallons, short tons, miles."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "activities"
+    ],
+    "properties": {
+     "activities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "scope",
+        "amount"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "scope": {
+         "enum": [
+          1,
+          2,
+          3
+         ]
+        },
+        "category": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 15,
+         "description": "Scope 3 only: 1 goods bought, 2 capital goods, 3 fuel and energy, 4 upstream transport, 5 waste, 6 travel, 7 commuting, 8 leased in, 9 downstream transport, 10 processing, 11 use, 12 end of life, 13 leased out, 14 franchises, 15 investments"
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0,
+         "description": "In the unit of the factor. Electricity: kWh"
+        },
+        "factor": {
+         "enum": [
+          "natural_gas_mmbtu",
+          "natural_gas_therm",
+          "natural_gas_scf",
+          "propane_gallon",
+          "lpg_gallon",
+          "fuel_oil_no_2_gallon",
+          "diesel_gallon",
+          "gasoline_gallon",
+          "jet_fuel_gallon",
+          "kerosene_gallon",
+          "residual_oil_gallon",
+          "anthracite_short_ton",
+          "bituminous_coal_short_ton",
+          "sub_bituminous_coal_short_ton",
+          "lignite_short_ton",
+          "coke_short_ton",
+          "steam_mmbtu",
+          "car_mile",
+          "light_truck_mile",
+          "truck_mile",
+          "truck_ton_mile",
+          "rail_ton_mile",
+          "ship_ton_mile",
+          "air_freight_ton_mile",
+          "flight_short_passenger_mile",
+          "flight_medium_passenger_mile",
+          "flight_long_passenger_mile",
+          "bus_passenger_mile",
+          "transit_rail_passenger_mile",
+          "commuter_rail_passenger_mile",
+          "intercity_rail_passenger_mile",
+          "r_404a_kg",
+          "r_407c_kg",
+          "r_410a_kg",
+          "r_134a_kg",
+          "sf6_kg"
+         ],
+         "description": "Stored EPA factor. The end of the name is the unit"
+        },
+        "grid_region": {
+         "enum": [
+          "AKGD",
+          "AKMS",
+          "AZNM",
+          "CAMX",
+          "ERCT",
+          "FRCC",
+          "HIMS",
+          "HIOA",
+          "MROE",
+          "MROW",
+          "NEWE",
+          "NWPP",
+          "NYCW",
+          "NYLI",
+          "NYUP",
+          "PRMS",
+          "RFCE",
+          "RFCM",
+          "RFCW",
+          "RMPA",
+          "SPNO",
+          "SPSO",
+          "SRMV",
+          "SRMW",
+          "SRSO",
+          "SRTV",
+          "SRVC",
+          "US"
+         ],
+         "description": "US electricity region (eGRID). US = average"
+        },
+        "kg_per_unit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Own factor in kg CO2e for one unit"
+        },
+        "gases_kg_per_unit": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+         },
+         "description": "kg of each gas for one unit: co2, ch4, ch4_fossil, n2o, sf6, nf3, cf4, c2f6, hfc_23, hfc_32, hfc_125, hfc_134a, hfc_143a. For a leak of pure gas use 1"
+        },
+        "contracts": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 50,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "amount",
+           "kg_per_unit"
+          ],
+          "properties": {
+           "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "kWh covered"
+           },
+           "kg_per_unit": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 for renewable certificates"
+           }
+          }
+         },
+         "description": "Scope 2: green contracts and certificates"
+        },
+        "residual_mix_kg_per_unit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Scope 2: for power without a contract. Default: the location factor"
+        },
+        "biogenic_co2_kg_per_unit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "From biomass, shown apart"
+        },
+        "ownership_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "controlled": {
+         "type": "boolean",
+         "description": "Default: true"
+        }
+       }
+      }
+     },
+     "gwp_set": {
+      "enum": [
+       "ar4",
+       "ar5",
+       "ar6"
+      ],
+      "description": "Default: ar6"
+     },
+     "approach": {
+      "enum": [
+       "operational_control",
+       "financial_control",
+       "equity_share"
+      ]
+     },
+     "revenue_millions": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "output_units": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "emissions.financed",
+   "title": "Financed emissions of a bank or investor",
+   "kind": "calculation",
+   "description": "Share of borrowers' and investees' emissions, data quality and carbon intensity of a portfolio.",
+   "keywords": [
+    "financed emissions",
+    "pcaf",
+    "attribution factor",
+    "evic",
+    "portfolio carbon footprint",
+    "category 15",
+    "weighted average carbon intensity",
+    "waci",
+    "bank loan emissions",
+    "data quality score"
+   ],
+   "everyday": "CO2 of the companies we lend to",
+   "frameworks": [
+    "ifrs",
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "PCAF Global GHG Accounting and Reporting Standard, Part A, third edition 2025"
+    },
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.B58-B63"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B3",
+    "CFAP-3.B4"
+   ],
+   "function": "sustainability:financed_emissions",
+   "framework_sensitive": false,
+   "related": [
+    "emissions.inventory"
+   ],
+   "pitfalls": [
+    "Enterprise value including cash = market value of shares + book value of debt + minority interests, cash not deducted."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "positions"
+    ],
+    "properties": {
+     "positions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "asset_class",
+        "outstanding",
+        "base_value",
+        "scope_1_and_2"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "asset_class": {
+         "enum": [
+          "listed_equity_or_bond",
+          "business_loan_or_private_equity",
+          "project_finance",
+          "commercial_property",
+          "mortgage",
+          "vehicle_loan",
+          "sovereign_debt"
+         ]
+        },
+        "outstanding": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Loan or investment today"
+        },
+        "base_value": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Listed: enterprise value including cash. Business loan, project: total equity and debt. Property and vehicle: value at the start. Country: GDP at purchasing power parity"
+        },
+        "scope_1_and_2": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Tonnes, whole company, building or country"
+        },
+        "scope_3": {
+         "type": "number",
+         "minimum": 0
+        },
+        "data_quality": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 5,
+         "description": "PCAF score: 1 best, 5 worst"
+        },
+        "revenue": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "In currency units"
+        },
+        "sector": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "portfolio_total": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "emissions.targets",
+   "title": "Progress against an emissions target",
+   "kind": "calculation",
+   "description": "Straight-line path, gap, cut still needed and recalculation of the base year.",
+   "keywords": [
+    "emissions target",
+    "net zero target",
+    "base year recalculation",
+    "science based target",
+    "reduction pathway",
+    "on track to 2030",
+    "absolute target",
+    "intensity target",
+    "sbti",
+    "progress towards climate target"
+   ],
+   "everyday": "on course to halve emissions by 2030, are we cutting fast enough",
+   "frameworks": [
+    "ifrs",
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.33-36"
+    },
+    {
+     "framework": "universal",
+     "ref": "GHG Protocol Corporate Standard, chapter 5"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B5"
+   ],
+   "function": "sustainability:target_progress",
+   "framework_sensitive": false,
+   "related": [
+    "emissions.inventory",
+    "climate.targets"
+   ],
+   "pitfalls": [
+    "Organic growth is no reason to recalculate the base year.",
+    "Science-based pathways and yearly rates change with each version of the SBTi standard, so take the rate from the version in use."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "base_year",
+     "base_emissions",
+     "target_year",
+     "target_reduction_percent",
+     "current_year",
+     "current_emissions"
+    ],
+    "properties": {
+     "base_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100
+     },
+     "base_emissions": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "target_year": {
+      "type": "integer",
+      "minimum": 1991,
+      "maximum": 2150
+     },
+     "target_reduction_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+     },
+     "current_year": {
+      "type": "integer",
+      "minimum": 1991,
+      "maximum": 2150
+     },
+     "current_emissions": {
+      "type": "number",
+      "minimum": 0
+     },
+     "structural_changes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "base_year_emissions"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "base_year_emissions": {
+         "type": "number",
+         "description": "Base-year emissions of what was bought (+) or sold (-)"
+        }
+       }
+      }
+     },
+     "recalculation_threshold_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Default: 5"
+     },
+     "base_output": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Intensity target: units made or revenue"
+     },
+     "current_output": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "needed_yearly_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Yearly cut in the chosen science-based pathway, percent of the base"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "emissions.obligation",
+   "title": "Emission allowances and the obligation to deliver them",
+   "kind": "calculation",
+   "description": "Liability for emissions under a cap-and-trade system, with credits held and the shortfall at market price.",
+   "keywords": [
+    "emission allowances",
+    "cap and trade accounting",
+    "emissions trading scheme",
+    "carbon allowances",
+    "environmental credits",
+    "topic 818",
+    "obligation to surrender allowances",
+    "ets liability"
+   ],
+   "everyday": "must hand in permits for CO2, not enough allowances",
+   "frameworks": [
+    "ifrs",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 818 (ASU 2026-02)"
+    },
+    {
+     "framework": "ifrs",
+     "ref": "IAS 37; IAS 20 (no specific standard)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B7"
+   ],
+   "function": "sustainability:emission_obligation",
+   "framework_sensitive": false,
+   "related": [
+    "carbon.credits",
+    "provisions.estimate"
+   ],
+   "pitfalls": [
+    "Buying credits to make a voluntary 'carbon neutral' claim creates no obligation of this kind."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "emissions"
+    ],
+    "properties": {
+     "emissions": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Units to be delivered for the period"
+     },
+     "credits_held": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "quantity",
+        "carrying_amount_each"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "carrying_amount_each": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Free allowances: 0"
+        }
+       }
+      },
+      "description": "Credits held for settlement, in the order of use"
+     },
+     "market_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On the reporting date"
+     },
+     "penalty_per_unit": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "climate.carbon_price_scenarios",
+   "title": "Cost of a carbon price under scenarios",
+   "kind": "calculation",
+   "description": "Yearly cost and present value of carbon prices in each scenario, after free allowances and price pass-through.",
+   "keywords": [
+    "carbon price scenario",
+    "transition risk",
+    "carbon tax impact",
+    "internal carbon price",
+    "climate scenario analysis",
+    "financial effect of climate change",
+    "net zero scenario"
+   ],
+   "everyday": "what if CO2 is taxed at a higher price",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.22, B1-B18"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B2",
+    "CFAP-3.B7"
+   ],
+   "function": "sustainability:carbon_cost_scenarios",
+   "framework_sensitive": false,
+   "related": [
+    "climate.resilience"
+   ],
+   "pitfalls": [
+    "Do not average the scenarios for resilience: show what happens in each."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "scenarios",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "emissions",
+        "prices"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "emissions": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 80,
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        },
+        "prices": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 80,
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        },
+        "free_allowances": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 80,
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        },
+        "probability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "pass_on_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part of the cost that customers bear"
+     },
+     "tax_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "climate.abatement_cost",
+   "title": "Cost of cutting emissions (abatement curve)",
+   "kind": "calculation",
+   "description": "Yearly cost for each tonne saved, ranking of measures and choice for a target or a carbon price.",
+   "keywords": [
+    "marginal abatement cost",
+    "macc",
+    "abatement curve",
+    "cost per tonne of carbon",
+    "decarbonisation options",
+    "cheapest way to cut emissions",
+    "carbon reduction project"
+   ],
+   "everyday": "cheapest way to cut emissions, cost per tonne saved",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "Marginal abatement cost method"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B5",
+    "CFAP-3.B7"
+   ],
+   "function": "sustainability:abatement_costs",
+   "framework_sensitive": false,
+   "related": [
+    "emissions.targets"
+   ],
+   "pitfalls": [
+    "Measures can overlap: cleaner power lowers the saving from less power use."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "measures",
+     "discount_rate_percent"
+    ],
+    "properties": {
+     "measures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "investment",
+        "years",
+        "tonnes_each_year"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "investment": {
+         "type": "number",
+         "minimum": 0
+        },
+        "years": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 100
+        },
+        "tonnes_each_year": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "yearly_cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "yearly_saving": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "tonnes_wanted": {
+      "type": "number",
+      "minimum": 0
+     },
+     "carbon_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Used if no target is given"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "climate.physical_risk",
+   "title": "Expected loss from physical climate risk",
+   "kind": "calculation",
+   "description": "Yearly expected damage at each site, growing chance, insurance and present value.",
+   "keywords": [
+    "physical risk",
+    "flood risk loss",
+    "climate damage expected loss",
+    "extreme weather",
+    "storm damage",
+    "assets at risk",
+    "vulnerable to physical risks"
+   ],
+   "everyday": "flood, storm, heat or fire could damage the warehouse, expected damage",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.29(c), 22"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B2",
+    "CFAP-3.B4"
+   ],
+   "function": "sustainability:physical_risk_loss",
+   "framework_sensitive": false,
+   "related": [
+    "climate.resilience",
+    "assets.impairment"
+   ],
+   "pitfalls": [
+    "Slow changes such as heat and sea level also lower the value and life of assets: see assets.impairment."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sites",
+     "years"
+    ],
+    "properties": {
+     "sites": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "value",
+        "yearly_probability_percent",
+        "damage_percent"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "value": {
+         "type": "number",
+         "minimum": 0
+        },
+        "yearly_probability_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "A 1-in-100-year flood is 1"
+        },
+        "damage_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "Of the value"
+        },
+        "lost_profit": {
+         "type": "number",
+         "minimum": 0,
+         "description": "For each event"
+        },
+        "insured_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "probability_multiplier_at_end": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Such as 2 if the chance doubles by the last year"
+        }
+       }
+      }
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+     },
+     "discount_rate_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.workforce_metrics",
+   "title": "Safety and workforce measures",
+   "kind": "calculation",
+   "description": "Injury rates, staff turnover, pay gap, pay ratio and training.",
+   "keywords": [
+    "trir",
+    "total recordable incident rate",
+    "lost time injury frequency",
+    "ltifr",
+    "injury rate",
+    "safety statistics",
+    "staff turnover rate",
+    "gender pay gap",
+    "ceo pay ratio",
+    "social metrics"
+   ],
+   "everyday": "accidents at work, injuries, women in management, staff leaving, pay gap",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "OSHA incidence rate; SASB Standards; GRI 401-405"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A3",
+    "CFAP-3.B6"
+   ],
+   "function": "sustainability:workforce_metrics",
+   "framework_sensitive": false,
+   "related": [
+    "sasb.overview"
+   ],
+   "pitfalls": [
+    "Say whether contractors are included."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "hours_worked": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "recordable_injuries": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lost_time_injuries": {
+      "type": "number",
+      "minimum": 0
+     },
+     "lost_days": {
+      "type": "number",
+      "minimum": 0
+     },
+     "deaths": {
+      "type": "number",
+      "minimum": 0
+     },
+     "average_staff": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "leavers": {
+      "type": "number",
+      "minimum": 0
+     },
+     "leavers_by_choice": {
+      "type": "number",
+      "minimum": 0
+     },
+     "pay_men": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Average or median hourly pay"
+     },
+     "pay_women": {
+      "type": "number",
+      "minimum": 0
+     },
+     "women": {
+      "type": "number",
+      "minimum": 0
+     },
+     "staff_total": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "highest_pay": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "median_pay": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "trained_hours": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.operating_metrics",
+   "title": "Energy, water, waste and industry measures",
+   "kind": "calculation",
+   "description": "Renewable share, water stress, recycling, data centre efficiency, power cuts, fleet economy and carbon in reserves.",
+   "keywords": [
+    "renewable energy percent",
+    "water stress",
+    "waste recycled",
+    "power usage effectiveness",
+    "pue",
+    "saidi",
+    "saifi",
+    "caidi",
+    "fleet fuel economy",
+    "corporate average fuel economy",
+    "energy intensity",
+    "water consumption",
+    "sasb metric calculation"
+   ],
+   "everyday": "water used, waste recycled, energy used per product",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards, in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B4",
+    "CFAP-3.B6"
+   ],
+   "function": "sustainability:operating_metrics",
+   "framework_sensitive": false,
+   "related": [
+    "sasb.overview"
+   ],
+   "pitfalls": [
+    "Use one definition and one unit in every year."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "energy_gj": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "1 MWh = 3.6 GJ"
+     },
+     "renewable_energy_gj": {
+      "type": "number",
+      "minimum": 0
+     },
+     "grid_energy_gj": {
+      "type": "number",
+      "minimum": 0
+     },
+     "output_units": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "water_withdrawn": {
+      "type": "number",
+      "minimum": 0
+     },
+     "water_returned": {
+      "type": "number",
+      "minimum": 0
+     },
+     "water_from_stressed_areas": {
+      "type": "number",
+      "minimum": 0
+     },
+     "waste_total": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "waste_recycled": {
+      "type": "number",
+      "minimum": 0
+     },
+     "hazardous_waste": {
+      "type": "number",
+      "minimum": 0
+     },
+     "data_centre_energy": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "data_centre_computer_energy": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "customers": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "customer_minutes_lost": {
+      "type": "number",
+      "minimum": 0
+     },
+     "customer_interruptions": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "vehicle_sales": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "sold"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "sold": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "miles_per_gallon": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "grams_co2_per_km": {
+         "type": "number",
+         "minimum": 0
+        },
+        "zero_emission": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "reserves": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "quantity",
+        "tonnes_co2_per_unit"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "tonnes_co2_per_unit": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.disclosure_check",
+   "title": "Gap check against IFRS S1 and S2",
+   "kind": "calculation",
+   "description": "Lists what a sustainability report still lacks, with first-year reliefs.",
+   "keywords": [
+    "gap analysis ifrs s1 s2",
+    "disclosure checklist sustainability",
+    "missing disclosures",
+    "readiness assessment",
+    "what must a sustainability report contain",
+    "ifrs s2 checklist"
+   ],
+   "everyday": "what is missing in our green report",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1 and IFRS S2"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A3",
+    "CFAP-3.A4",
+    "CFAP-3.A7",
+    "CFAP-3.B1"
+   ],
+   "function": "sustainability:disclosure_gaps",
+   "framework_sensitive": false,
+   "related": [
+    "sustainability.core_content",
+    "sustainability.first_year"
+   ],
+   "pitfalls": [
+    "Read the report first and tick an item only if the text really answers it."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "provided"
+    ],
+    "properties": {
+     "provided": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 60,
+      "items": {
+       "enum": [
+        "s1_entity",
+        "s1_risks_identified",
+        "s1_governance",
+        "s1_strategy",
+        "s1_risk_management",
+        "s1_metrics",
+        "s1_connected",
+        "s1_comparatives",
+        "s1_judgements",
+        "s1_uncertainty",
+        "s1_errors",
+        "s1_statement",
+        "s2_governance",
+        "s2_risks",
+        "s2_business_model",
+        "s2_transition_plan",
+        "s2_financial_effects",
+        "s2_resilience",
+        "s2_risk_management",
+        "s2_scope_1_2",
+        "s2_scope_3",
+        "s2_exposed_assets",
+        "s2_capital",
+        "s2_carbon_price",
+        "s2_pay",
+        "s2_industry_metrics",
+        "s2_targets",
+        "s2_financed_emissions"
+       ]
+      },
+      "description": "Items found in the report"
+     },
+     "first_year": {
+      "type": "boolean"
+     },
+     "climate_only_in_first_year": {
+      "type": "boolean"
+     },
+     "has_borrowed_or_invested_for_others": {
+      "type": "boolean",
+      "description": "Bank, insurer or asset manager"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.assurance_conclusion",
+   "title": "Conclusion of a sustainability assurance report",
+   "kind": "calculation",
+   "description": "Materiality for each disclosure and the type of conclusion.",
+   "keywords": [
+    "assurance conclusion sustainability",
+    "limited assurance report",
+    "modified conclusion",
+    "qualified conclusion emissions",
+    "materiality for emissions",
+    "misstatement in ghg statement"
+   ],
+   "everyday": "auditor's words on the green report",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISSA 5000; ISAE 3000 (Revised)"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.C1"
+   ],
+   "function": "sustainability:assurance_conclusion",
+   "framework_sensitive": false,
+   "related": [
+    "audit.sustainability_assurance",
+    "sustainability.assurance_work"
+   ],
+   "pitfalls": [
+    "Limited assurance means less work, not lower materiality."
+   ],
+   "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "level",
+     "topics"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       "limited",
+       "reasonable"
+      ]
+     },
+     "topics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "misstatement": {
+         "type": "number",
+         "description": "Not corrected"
+        },
+        "materiality": {
+         "type": "number",
+         "minimum": 0
+        },
+        "materiality_percent": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "evidence_missing": {
+         "type": "boolean",
+         "description": "Evidence could not be obtained"
+        }
+       }
+      }
+     },
+     "pervasive": {
+      "type": "boolean",
+      "description": "Auditor's judgement: affects the report as a whole"
+     }
+    }
+   },
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.s1_basics",
+   "title": "IFRS S1: aim, scope and terms",
+   "kind": "concept",
+   "description": "What IFRS S1 is for, who can use it and its main words.",
+   "keywords": [
+    "ifrs s1 objective",
+    "sustainability-related financial information",
+    "primary users",
+    "scope of ifrs s1",
+    "value chain definition",
+    "sustainability risks and opportunities",
+    "enterprise prospects"
+   ],
+   "everyday": "new standard for reporting on people and planet",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1.1-10, B1-B12"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A1"
+   ],
+   "related": [
+    "sustainability.materiality",
+    "sustainability.esg"
+   ],
+   "content": [
+    "Aim: tell investors and lenders about sustainability risks and opportunities that could reasonably affect the company's cash flows, access to finance or cost of capital over the short, medium or long term.",
+    "It works with any accounting framework, not only IFRS Accounting Standards. It is written for companies that aim at profit.",
+    "Risks come from what the company depends on and what it affects: nature, people, relations along the value chain.",
+    "Value chain: everything from design and suppliers to use and end of life, plus finance and rules around the business.",
+    "Matters that could not reasonably affect prospects are outside, even if they matter to society. GRI and the EU's ESRS go further.",
+    "Method: information that is reasonable, supportable and available at the reporting date without undue cost or effort."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.materiality",
+   "title": "Fair presentation, materiality, entity and links",
+   "kind": "concept",
+   "description": "The four conceptual foundations of IFRS S1.",
+   "keywords": [
+    "sustainability materiality",
+    "single materiality",
+    "double materiality",
+    "connected information",
+    "reporting entity sustainability",
+    "fair presentation sustainability",
+    "material information investors"
+   ],
+   "everyday": "which green topics matter to investors",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1.11-24, B13-B44"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A2"
+   ],
+   "related": [
+    "sustainability.s1_basics",
+    "audit.materiality_concepts"
+   ],
+   "content": [
+    "Fair presentation: complete, neutral and accurate picture of all relevant risks and opportunities, with extra facts if the standards are not enough.",
+    "Material: leaving it out, misstating or hiding it could reasonably influence decisions of investors and lenders. Judge it for each fact, each year, by size and nature. No fixed percent exists.",
+    "For uncertain future events weigh the possible effect and the likelihood. A rare event with huge effect can be material.",
+    "Double materiality (EU) adds the company's effects on people and nature. IFRS S1 looks at the effect on the company.",
+    "Same reporting entity as the accounts: for a group, parent and subsidiaries. Associates and the value chain enter through the risks.",
+    "Links: show how topics connect, and tie them to the accounts. Use the same data, assumptions and currency, and explain differences.",
+    "Do not hide material facts in long text. Do not add things up if that hides differences. A law may forbid a fact, and then say so. A commercially secret opportunity may be left out, a risk may not."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.core_content",
+   "title": "The four parts: governance, strategy, risk, metrics",
+   "kind": "concept",
+   "description": "What to disclose in each core part of IFRS S1.",
+   "keywords": [
+    "core content ifrs s1",
+    "governance strategy risk management metrics and targets",
+    "tcfd",
+    "four pillars of sustainability reporting",
+    "sustainability strategy disclosure"
+   ],
+   "everyday": "who is in charge of climate matters, plans and risks to tell",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1.25-53"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A3"
+   ],
+   "related": [
+    "sustainability.disclosure_check",
+    "climate.core_content"
+   ],
+   "content": [
+    "Governance: which board body oversees the topics, its duties in writing, skills, how and how often it is told, how it treats trade-offs, targets and pay, and what managers do.",
+    "Strategy: the risks and opportunities with time horizons; effects on the business model and value chain; plans and trade-offs; effects on position, profit and cash now and later, as one number or a range; resilience.",
+    "Words may replace numbers if the effect cannot be separated, is too uncertain, or the company lacks the skill. Then say why, and name the lines of the accounts affected.",
+    "Risk management: how risks and opportunities are found, scored, ranked and watched, and how this fits the general risk process.",
+    "Metrics: those required by a standard, plus those the company uses itself. For own metrics: definition, source, method, limits, and whether checked by others.",
+    "Targets: metric, goal, period, base, milestones, progress, and changes with reasons.",
+    "This follows the TCFD, whose work the ISSB took over."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.general_requirements",
+   "title": "Guidance, place, timing and compliance statement",
+   "kind": "concept",
+   "description": "General requirements of IFRS S1.",
+   "keywords": [
+    "sources of guidance ifrs s1",
+    "location of sustainability disclosures",
+    "timing of sustainability report",
+    "statement of compliance issb",
+    "comparatives sustainability",
+    "when to publish sustainability report"
+   ],
+   "everyday": "where and when to publish the green report",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1.54-73"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A4"
+   ],
+   "related": [
+    "sustainability.disclosure_check",
+    "sasb.overview"
+   ],
+   "content": [
+    "Finding risks: use IFRS S2 for climate, and look at the topics in the SASB Standards. The company may also look at the CDSB guides, other standard setters and what peers do.",
+    "Choosing facts when no ISSB standard covers the topic: look at SASB metrics first, then CDSB, GRI and the EU's ESRS if they serve investors.",
+    "Name the standards and the industries used.",
+    "Place: in the general purpose financial report, such as the management report. A link to another paper is fine if it is out on the same terms and at the same time.",
+    "Timing: same day and same period as the accounts. Later events that matter are disclosed, as in accounting.",
+    "Comparatives: last year's figures for all amounts. If a better estimate exists, show the changed figure and explain, unless it cannot be done.",
+    "Statement of compliance: clear and without reservation, only if every requirement is met. Using a relief does not block it."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.judgement_errors",
+   "title": "Judgements, uncertainty and errors in sustainability reports",
+   "kind": "concept",
+   "description": "How to explain estimates and correct mistakes.",
+   "keywords": [
+    "measurement uncertainty sustainability",
+    "sustainability judgements",
+    "prior period error sustainability report",
+    "restate emissions",
+    "correct error in sustainability report",
+    "estimates in scope 3"
+   ],
+   "everyday": "mistake in last year's green report",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1.74-86"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A5"
+   ],
+   "related": [
+    "accounting.policies_estimates_errors"
+   ],
+   "content": [
+    "Judgements: which risks were found, which guidance was used, what is material, whether an event in the value chain asks for a new look.",
+    "Uncertain figures: name them, say what they depend on, the range, and assumptions. Estimates are fine if they are described clearly.",
+    "Error in an earlier year: correct the comparatives, unless it cannot be done, and explain the nature and the change. A new estimate from new facts is not an error.",
+    "Emissions: explain a new method, factor or boundary, and restate the base year when the change is big (emissions.targets).",
+    "Keep data, factors, versions and approvals on file. Reviewers and assurers will ask."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.information_quality",
+   "title": "Quality of sustainability information",
+   "kind": "concept",
+   "description": "Relevant, faithful, comparable, checkable, timely and clear.",
+   "keywords": [
+    "qualitative characteristics sustainability",
+    "faithful representation sustainability",
+    "comparability verifiability timeliness understandability",
+    "balanced reporting"
+   ],
+   "everyday": "good and fair green information",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1 appendix D"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A6"
+   ],
+   "related": [
+    "framework.conceptual"
+   ],
+   "content": [
+    "Needed first: relevant (can change a decision) and faithful (complete, neutral, accurate).",
+    "Better still if comparable, verifiable, timely and understandable.",
+    "Neutral: do not stress good news, do not net bad against good, keep goals apart from results.",
+    "Accurate does not mean exact. It means that facts are free from material error, estimates are named as such, and claims about the future rest on facts.",
+    "Verifiable: show inputs and methods. Clear: no vague words such as 'green' without a measure.",
+    "Same ideas as in the framework for accounts, see framework.conceptual."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.first_year",
+   "title": "Start dates and first-year reliefs",
+   "kind": "concept",
+   "description": "When IFRS S1 and S2 apply and what may wait.",
+   "keywords": [
+    "effective date ifrs s1",
+    "transition relief",
+    "climate-first",
+    "first year of sustainability reporting",
+    "scope 3 relief",
+    "when does ifrs s2 apply"
+   ],
+   "everyday": "first green report, what can we leave out",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1 appendix E; IFRS S2 appendix C"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A7"
+   ],
+   "related": [
+    "sustainability.disclosure_check",
+    "emissions.rules"
+   ],
+   "content": [
+    "The standards start with years beginning on or after 1 January 2024, but only a country's law makes them compulsory. Early use needs both together.",
+    "First year: no comparatives. The company may report on climate only (then the other topics start in year two, without comparatives for them).",
+    "First year: may publish later than the accounts, with the half-year report, or within nine months.",
+    "IFRS S2 first year: no scope 3 emissions, and another measuring method than the GHG Protocol if it was used before.",
+    "Changes to IFRS S2 of December 2025 start on 1 January 2027, early use allowed: category 15 may stop at financed emissions, other warming values if a regulator asks, and more freedom in industry codes.",
+    "Plan: gap check, data owners, controls, first inventory, trial run, assurance."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.local_laws",
+   "title": "Sustainability reporting laws",
+   "kind": "concept",
+   "description": "United States, California, European Union and other countries.",
+   "keywords": [
+    "csrd",
+    "esrs",
+    "california climate disclosure",
+    "sb 253",
+    "sb 261",
+    "sec climate rule",
+    "issb adoption by country",
+    "uk srs",
+    "who must report on sustainability",
+    "omnibus"
+   ],
+   "everyday": "must we publish climate data in california or europe",
+   "frameworks": [
+    "ifrs",
+    "us_law"
+   ],
+   "sources": [
+    {
+     "framework": "us_law",
+     "ref": "California Health and Safety Code 38532 and 38533; SEC release 33-11421 (proposed)"
+    },
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S1 and S2 as adopted locally"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.A8"
+   ],
+   "related": [
+    "sustainability.first_year",
+    "sustainability.esg"
+   ],
+   "content": [
+    "United States: the SEC's climate rule of 2024 never took effect. In May 2026 the SEC proposed to withdraw it, not final by December 2026. General rules still ask for material risks, climate included.",
+    "California SB 253: companies doing business there with revenue above $1 billion report scope 1 and 2. The first date was 10 November 2026. A federal appeals court on 9 November 2026 found scope 3 and all of SB 261 (climate risk reports, revenue above $500 million) likely against the constitution, so they are not enforced for now.",
+    "European Union: after the 2026 change (Directive 2026/470) only companies with more than 1,000 staff and more than 450 million euro turnover, first for 2027. Shorter ESRS apply from 2027. Limited assurance is required.",
+    "Many countries bring in the ISSB Standards by steps, among them the UK, Australia, Canada, Japan, Singapore, Brazil, Nigeria and Pakistan. Dates and reliefs differ.",
+    "A US group can fall under the EU, California and other rules at once. Map each company, then collect data once.",
+    "Dates move often. Check the regulator before you answer."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "climate.core_content",
+   "title": "IFRS S2: climate risks and what to disclose",
+   "kind": "concept",
+   "description": "Physical and transition risks and the four parts for climate.",
+   "keywords": [
+    "ifrs s2 requirements",
+    "physical risk and transition risk",
+    "acute and chronic risk",
+    "climate-related opportunities",
+    "transition plan",
+    "climate governance",
+    "climate financial effects"
+   ],
+   "everyday": "tell investors about climate risk and chances",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.1-25"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B1"
+   ],
+   "related": [
+    "climate.resilience",
+    "climate.metrics",
+    "sustainability.core_content"
+   ],
+   "content": [
+    "Physical risks: acute (storm, flood, fire) and chronic (heat, sea level, less water). Transition risks: law and carbon price, technology, market, reputation.",
+    "Opportunities: saving resources, new energy, new products, new markets, stronger operations.",
+    "Governance and risk parts as in IFRS S1. Do not repeat them if they are one process.",
+    "Strategy: where the risks sit, changes in the business model, transition plan with its assumptions, resources and past progress.",
+    "Financial effects: this year's figures, lines with a big risk of change next year, and expected direction later.",
+    "Link to the accounts: useful lives, impairment, provisions, fair values and going concern should use the same climate assumptions."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "climate.resilience",
+   "title": "Climate resilience and scenario analysis",
+   "kind": "concept",
+   "description": "How to test the strategy against different climate futures.",
+   "keywords": [
+    "climate scenario analysis",
+    "climate resilience",
+    "1.5 degree scenario",
+    "ngfs scenarios",
+    "iea net zero",
+    "stress test climate",
+    "resilience assessment"
+   ],
+   "everyday": "would our business survive a much warmer world",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.22, B1-B18"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B2"
+   ],
+   "related": [
+    "climate.carbon_price_scenarios",
+    "climate.physical_risk"
+   ],
+   "content": [
+    "Resilience: can the strategy and business model cope with climate change? Say what would change, what is uncertain, and how free the company is to adapt money, assets and plans.",
+    "Scenario analysis is required, in a form that fits the exposure and skills: from words to full models.",
+    "Use at least one future in line with the latest climate agreement and one with high warming, so that both transition and physical risks are tested.",
+    "Disclose: scenarios and sources, time horizons, parts of the business covered, main assumptions (policy, energy use, technology, local weather) and when it was done.",
+    "Steps: pick the main drivers, choose public scenarios (IEA, NGFS, IPCC), turn them into prices, volumes and damage, run the numbers, decide actions.",
+    "Redo the analysis at least with each strategy cycle, and look at resilience every year."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "emissions.rules",
+   "title": "Rules for measuring greenhouse gases",
+   "kind": "concept",
+   "description": "Boundaries, scopes, factors and IFRS S2 details.",
+   "keywords": [
+    "ghg protocol rules",
+    "organisational boundary",
+    "operational control",
+    "scope 3 categories",
+    "measurement approach emissions",
+    "scope 2 guidance",
+    "primary data",
+    "emissions boundary",
+    "double counting emissions"
+   ],
+   "everyday": "which gases and sites to count",
+   "frameworks": [
+    "ifrs",
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.29(a), B19-B63"
+    },
+    {
+     "framework": "universal",
+     "ref": "GHG Protocol Corporate Standard; Scope 3 Standard"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B3"
+   ],
+   "related": [
+    "emissions.inventory",
+    "emissions.financed"
+   ],
+   "content": [
+    "Seven gases: carbon dioxide, methane, nitrous oxide, HFCs, PFCs, sulphur hexafluoride and nitrogen trifluoride, turned into CO2e with 100-year values of the latest IPCC report.",
+    "Boundary: equity share, financial control or operational control. IFRS S2 wants the accounting group apart from associates, joint ventures and others.",
+    "Scope 1 direct, scope 2 bought energy, scope 3 the 15 categories of the value chain. Show each as a gross figure, without credits.",
+    "Scope 2: location-based uses the grid average, market-based the contracts. A certificate counts only once and for the right market and year. Stricter hourly matching has been proposed by the GHG Protocol but is not final.",
+    "Scope 3: first look at all 15, then measure the ones that matter. Order of quality: direct measurement, supplier data, activity data, spending data.",
+    "Banks, insurers and asset managers add financed emissions.",
+    "Amount = activity x factor x warming value. Take factors that fit place, year and technology.",
+    "Data from partners with another year end may be used if it is the newest, the same length, and big events are disclosed."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "climate.metrics",
+   "title": "Climate metrics for every industry",
+   "kind": "concept",
+   "description": "The seven cross-industry metrics and industry metrics of IFRS S2.",
+   "keywords": [
+    "cross-industry metrics",
+    "climate metrics",
+    "internal carbon price disclosure",
+    "assets vulnerable to transition risk",
+    "capital deployment climate",
+    "remuneration linked to climate",
+    "industry-based metrics"
+   ],
+   "everyday": "climate numbers to publish",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.27-32"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B4"
+   ],
+   "related": [
+    "emissions.inventory",
+    "sasb.overview"
+   ],
+   "content": [
+    "1 Greenhouse gases, scopes 1 to 3. 2 Amount and percent of assets or business open to transition risk. 3 The same for physical risk. 4 The same for opportunities.",
+    "5 Money spent on climate risks and opportunities. 6 Internal carbon price and how it is used. 7 Percent of leaders' pay tied to climate.",
+    "Add industry metrics. The guide to IFRS S2, taken from the SASB Standards, helps to choose them. It must be looked at, but its metrics are not compulsory.",
+    "'Open to risk' has no fixed definition: say how it was judged, for example coal plants, or sites in flood zones.",
+    "Tie the amounts to the accounts where possible."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "climate.targets",
+   "title": "Setting and reporting climate targets",
+   "kind": "concept",
+   "description": "What to say about targets, net zero and carbon credits.",
+   "keywords": [
+    "climate target disclosure",
+    "net zero claim",
+    "gross and net target",
+    "science-based targets initiative",
+    "carbon neutral claim",
+    "interim target",
+    "sectoral decarbonisation"
+   ],
+   "everyday": "promise to be net zero, how to set the goal",
+   "frameworks": [
+    "ifrs"
+   ],
+   "sources": [
+    {
+     "framework": "ifrs",
+     "ref": "IFRS S2.33-37, B66-B71"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B5"
+   ],
+   "related": [
+    "emissions.targets",
+    "carbon.credits"
+   ],
+   "content": [
+    "Disclose: metric, aim, part of the company covered, period, base, milestones, absolute or intensity, and which climate agreement shaped it.",
+    "Say whether a third party checked it, how it is reviewed, and the progress with reasons.",
+    "Emissions targets: which gases and scopes, gross or net, and whether a sector method was used. A net target must come with its gross target.",
+    "Planned carbon credits: how much depends on them, the scheme, type (nature or technology, avoided or removed) and quality such as how long the carbon stays stored.",
+    "Good targets cut own emissions first, cover near and long term, and have a budget. The SBTi published version 2 of its net-zero standard in 2026, the only route for new targets from February 2028.",
+    "'Carbon neutral' based on credits alone is a common greenwashing case. Some countries restrict such claims."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carbon.credits",
+   "title": "Carbon markets and credits",
+   "kind": "concept",
+   "description": "Allowances, voluntary credits, internal prices and their accounting.",
+   "keywords": [
+    "carbon credits",
+    "carbon offset",
+    "voluntary carbon market",
+    "compliance market",
+    "eu ets",
+    "cbam",
+    "carbon border tax",
+    "renewable energy certificates",
+    "internal carbon price",
+    "removal credits"
+   ],
+   "everyday": "buy offsets, plant trees to balance flights",
+   "frameworks": [
+    "ifrs",
+    "universal",
+    "us_gaap"
+   ],
+   "sources": [
+    {
+     "framework": "us_gaap",
+     "ref": "ASC 818"
+    },
+    {
+     "framework": "ifrs",
+     "ref": "IAS 38, IAS 2, IAS 37"
+    },
+    {
+     "framework": "universal",
+     "ref": "EU Regulation 2023/956; ICVCM core carbon principles"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B7"
+   ],
+   "related": [
+    "emissions.obligation",
+    "climate.carbon_price_scenarios"
+   ],
+   "content": [
+    "Allowance: right to emit one tonne in a cap-and-trade system, such as the EU ETS, California or RGGI. Carbon credit: one tonne avoided or removed by a project, mostly bought by choice.",
+    "Quality: real, extra (would not have happened anyway), lasting, measured, counted once, no harm.",
+    "EU border charge (CBAM): importers of steel, aluminium, cement, fertiliser, hydrogen and power pay for the carbon inside from 2026.",
+    "US accounting: new Topic 818. Credits kept for settlement stay at cost without impairment. Others are tested for impairment, and some may be at fair value. Credits for voluntary use are expensed when bought.",
+    "IFRS: no own standard. Practice treats them as intangible assets, or as inventory for traders. The policy must be disclosed.",
+    "Internal price: shadow price in project appraisal, or a real fee between departments."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.overview",
+   "title": "SASB Standards: how to use them",
+   "kind": "concept",
+   "description": "Industry standards of the ISSB, how to choose and apply them.",
+   "keywords": [
+    "sasb standards",
+    "industry standards sustainability",
+    "sics industry",
+    "sasb topics",
+    "industry-based disclosure",
+    "which sasb standard applies"
+   ],
+   "everyday": "industry topics for green reports",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards; SASB Standards Application Guidance"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6",
+    "CFAP-3.B4"
+   ],
+   "related": [
+    "sustainability.general_requirements"
+   ],
+   "content": [
+    "77 industry standards in 11 sectors, each with topics, metrics, methods and activity measures. The ISSB owns them now.",
+    "Under IFRS S1 a company must look at them when it searches for risks and metrics, but may decide that a topic does not fit, and then explain which it used.",
+    "Choose the industry by the main business, not by the stock exchange code. A mixed group may need several.",
+    "Steps: pick the industry, test each topic for materiality, collect the metrics as defined, give the activity measures (such as units made) so that others can scale them, explain changes.",
+    "The ISSB proposed large changes in July 2025 (nine industries, many of them mining and energy) and in March 2026 (farm products, meat and dairy, electric power). They were not final by December 2026, so check which version applies.",
+    "Stored industries: apparel, e-commerce, oil and gas, iron and steel, banks, farm products, biotech and pharma, electric utilities, chemicals, professional services, telecom, automobiles."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.apparel",
+   "title": "SASB topics: apparel, accessories and footwear",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "apparel sustainability",
+    "clothing supply chain",
+    "footwear industry metrics",
+    "textile sasb",
+    "garment factories audit"
+   ],
+   "everyday": "clothes and shoe maker",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Chemicals in products: how the company meets restricted substance rules and checks risks.",
+    "Supply chain environment: percent of first-tier and other factories that meet wastewater limits or finished an environmental review.",
+    "Supply chain labour: percent of factories audited against a code of conduct, by whom, rate of serious breaches and of corrections, main health and safety risks.",
+    "Raw materials: risks for cotton, leather, wool and others, and percent certified by a third party.",
+    "Activity: number of first-tier and other suppliers. Watch forced labour rules, such as the US ban on goods from Xinjiang."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.ecommerce",
+   "title": "SASB topics: e-commerce",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "e-commerce sustainability",
+    "online retailer metrics",
+    "data privacy metrics",
+    "packaging and delivery footprint",
+    "marketplace sasb"
+   ],
+   "everyday": "online shop green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Computer centres: energy used, percent grid and renewable, water used and in stressed areas, and how this shapes the choice of sites (power usage effectiveness).",
+    "Privacy and advertising: number of users whose data serves a second purpose, policy on targeted ads.",
+    "Data security: approach to risks, number of breaches, percent with personal data, users affected.",
+    "Staff: engagement, turnover by choice and not, diversity, dependence on work visas.",
+    "Packaging and delivery: emissions of product shipping and plans to cut them.",
+    "Activity: user activity, computing capacity, shipments."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.oil_gas",
+   "title": "SASB topics: oil and gas exploration and production",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "oil and gas sustainability",
+    "upstream sasb",
+    "methane emissions",
+    "flaring",
+    "reserves climate risk",
+    "spills",
+    "exploration and production metrics"
+   ],
+   "everyday": "oil company green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Scope 1 emissions: total, percent methane, percent under limits, split into flaring, burning, process, venting and leaks, with a reduction plan.",
+    "Air: nitrogen and sulphur oxides, vapours, dust. Water: fresh water used, water stress, produced water, chemicals in fracturing.",
+    "Nature: spills by volume and in the Arctic or near sensitive coasts, reserves in or near protected land.",
+    "People: reserves in conflict zones or on indigenous land, delays from community disputes.",
+    "Safety: injury and near-miss rates, training hours, serious process accidents.",
+    "Reserves and spending: how reserves react to carbon price scenarios, CO2 held in proved reserves, money for renewables.",
+    "Ethics: reserves in the most corrupt countries. Activity: output, number of sites."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.iron_steel",
+   "title": "SASB topics: iron and steel",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "steel industry sustainability",
+    "blast furnace emissions",
+    "electric arc furnace",
+    "iron and steel producers metrics"
+   ],
+   "everyday": "steel mill green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Scope 1 emissions, percent under limits, and plan. Steel is heavy in carbon because coal is used to win the iron.",
+    "Air: carbon monoxide, nitrogen and sulphur oxides, dust, manganese, lead, volatile compounds.",
+    "Energy: total, percent grid and renewable. Fuel: coal, gas and renewable share.",
+    "Water used, percent recycled, stressed areas. Waste: amount, percent hazardous and recycled.",
+    "Safety: injury, death and near-miss rates for staff and contractors.",
+    "Supply chain: risks in buying iron ore and coking coal.",
+    "Activity: raw steel made, split between basic oxygen and electric arc furnaces. The split explains most of the difference in emissions."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.banks",
+   "title": "SASB topics: commercial banks",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "bank sustainability metrics",
+    "commercial banks sasb",
+    "financial inclusion",
+    "esg in credit analysis",
+    "bank data breaches"
+   ],
+   "everyday": "bank green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Data security: breaches, percent with personal data, account holders affected, approach.",
+    "Inclusion: number and amount of loans to small firms and communities, overdue part of them, free accounts for people without a bank, financial education.",
+    "Lending: how environmental, social and governance factors enter credit decisions. Financed emissions under IFRS S2 (emissions.financed).",
+    "Ethics: losses from lawsuits on fraud, insider trading, market abuse and laundering, and the whistleblower policy.",
+    "System risk: score as a systemically important bank and use of stress tests.",
+    "Activity: number and value of accounts and loans by type."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.agriculture",
+   "title": "SASB topics: agricultural products",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "agricultural products sustainability",
+    "crop sourcing",
+    "farm products sasb",
+    "food safety audit",
+    "palm oil deforestation"
+   ],
+   "everyday": "farm and food crops green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Emissions: scope 1, plan, and fuel of the fleet. Energy: total, grid and renewable.",
+    "Water: used, stressed areas, breaches of permits.",
+    "Food safety: result of recognised audits, percent of products from certified suppliers, recalls.",
+    "Safety: injury, death and near-miss rates for permanent and seasonal workers.",
+    "Supply chain: percent certified for social and environmental standards, supplier audits, handling of contract growers.",
+    "Crops: approach to modified crops, climate risks of main crops, percent bought from stressed areas.",
+    "Activity: output by crop, number of plants, land farmed. The ISSB proposed changes in March 2026."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.pharma",
+   "title": "SASB topics: biotechnology and pharmaceuticals",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "pharmaceutical sustainability",
+    "clinical trial safety",
+    "drug pricing access",
+    "counterfeit drugs",
+    "biotech sasb"
+   ],
+   "everyday": "medicine maker green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Trials: how quality and patient safety are managed, inspections with findings, losses from lawsuits on trials in developing countries.",
+    "Access: actions for priority diseases and countries, products on the WHO approved list.",
+    "Prices: average list and net price change, and the largest change of a single product.",
+    "Drug safety: products in safety alerts, deaths reported, recalls, take-back, enforcement on manufacturing quality.",
+    "Fake drugs: ways to trace products and warn buyers, raids and charges.",
+    "Marketing: lawsuits for false claims and off-label promotion policy. Ethics: dealings with doctors.",
+    "Staff: hiring and keeping scientists, turnover. Supply chain: percent of sites in audit programmes.",
+    "Activity: patients treated, drugs in the portfolio and in research."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.electric_utilities",
+   "title": "SASB topics: electric utilities and power generators",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "electric utility sustainability",
+    "power company metrics",
+    "grid reliability",
+    "coal ash",
+    "utility emissions",
+    "power generation sasb"
+   ],
+   "everyday": "power station green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Emissions: scope 1, percent under limits and reporting rules, emissions from power delivered, plan. Air: oxides, dust, lead, mercury, and percent near towns.",
+    "Water: used, stressed areas, permit breaches. Coal ash: amount, percent recycled, storage sites by danger class.",
+    "Prices: average rate for homes, shops and industry, disconnections and reconnections, factors outside control.",
+    "Safety: injury rates. Nuclear: number of units by safety result.",
+    "Customers' savings: demand cut by efficiency programmes, share of smart grid.",
+    "Reliability: SAIDI, SAIFI and CAIDI with major events, and breaches of security standards.",
+    "Activity: customers, power delivered, length of lines, power made by source, power bought. The ISSB proposed changes in March 2026."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.chemicals",
+   "title": "SASB topics: chemicals",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "chemical industry sustainability",
+    "process safety",
+    "hazardous waste chemical company",
+    "chemicals sasb",
+    "product stewardship"
+   ],
+   "everyday": "chemical plant green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Emissions: scope 1, percent under limits, plan. Air: oxides, vapours, hazardous pollutants.",
+    "Energy: total, grid, renewable, own power. Water: used, stressed areas, permit breaches.",
+    "Hazardous waste: amount and percent recycled. Community: how concerns near plants are handled.",
+    "Safety: injury and death rates, long-term health risks. Process safety: number, rate and severity of incidents, transport incidents.",
+    "Products: sales of products that save resources in use, percent with high-hazard substances and how many were assessed, plan for safer ones.",
+    "Modified crops: percent of sales. Law: position on new rules.",
+    "Activity: output by segment."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.professional_services",
+   "title": "SASB topics: professional and commercial services",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "professional services sustainability",
+    "consulting firm metrics",
+    "accounting firm esg",
+    "workforce diversity metrics",
+    "professional integrity"
+   ],
+   "everyday": "consulting firm green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Data security: approach to risks, policy on client data, breaches, percent with client secrets, clients affected.",
+    "Staff: diversity by level, turnover by choice and not, engagement score.",
+    "Professional integrity: how it is ensured, and losses from lawsuits on it. For audit firms: independence, conflicts and quality.",
+    "Activity: staff full-time, part-time and contract, hours worked, percent billable.",
+    "Emissions are small, mostly travel and offices, yet clients ask for them."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.telecom",
+   "title": "SASB topics: telecommunication services",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "telecom sustainability",
+    "network outage metrics",
+    "e-waste phones",
+    "telecommunication sasb",
+    "net neutrality disclosure"
+   ],
+   "everyday": "phone company green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Energy: total, percent grid and renewable.",
+    "Privacy: policy on ads, customers whose data has a second use, legal losses, government requests for data and percent answered.",
+    "Security: breaches, customers affected, approach.",
+    "Old devices: amount taken back, percent reused, recycled and dumped.",
+    "Competition: lawsuits, average speeds with and without preferred content, position on open internet.",
+    "Network: average length and number of cuts, and plan to keep service running in a disaster.",
+    "Activity: mobile, fixed and broadband customers, traffic."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sasb.automobiles",
+   "title": "SASB topics: automobiles",
+   "kind": "concept",
+   "description": "Main sustainability topics and measures of this industry.",
+   "keywords": [
+    "car maker sustainability",
+    "automobile sasb",
+    "vehicle safety recalls",
+    "fleet emissions",
+    "electric vehicle sales percent",
+    "battery materials sourcing"
+   ],
+   "everyday": "car maker green topics",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "SASB Standards (ISSB), in outline"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.B6"
+   ],
+   "related": [
+    "sasb.overview",
+    "sustainability.operating_metrics"
+   ],
+   "content": [
+    "Safety: percent of models with the top crash rating, defect complaints and percent examined, cars recalled.",
+    "Labour: percent under union contracts, strikes and lost days.",
+    "Use of the cars: sales-weighted fuel economy or emissions by region, number of zero-emission, hybrid and plug-in cars, plan to manage the change.",
+    "Critical materials: risks for cobalt, lithium, rare earths.",
+    "Waste: amount from production, percent recycled, weight of old cars recovered, percent of car weight that can be recycled.",
+    "Activity: cars made and sold. Most emissions sit in scope 3 category 11, use of sold products."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.assurance_work",
+   "title": "Doing a sustainability assurance engagement",
+   "kind": "concept",
+   "description": "Steps, limited against reasonable work and the report under ISSA 5000.",
+   "keywords": [
+    "issa 5000 procedures",
+    "limited vs reasonable assurance",
+    "sustainability assurance report contents",
+    "assurance on forward-looking information",
+    "evidence for scope 3",
+    "assurance practitioner"
+   ],
+   "everyday": "check a green report, steps",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "ISSA 5000; AICPA AT-C 105, 205 and 210"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.C1"
+   ],
+   "related": [
+    "sustainability.assurance_conclusion",
+    "audit.sustainability_assurance"
+   ],
+   "content": [
+    "Accept only if roles are clear, the criteria fit and are public, evidence will exist, and the scope is not chosen to mislead.",
+    "Criteria: framework (IFRS S1 and S2, ESRS, GRI) and the company's own methods. Test whether they are relevant, complete, reliable, neutral and clear.",
+    "Materiality: judge words, set amounts for numbers, topic by topic. The company's own materiality process is also looked at.",
+    "Limited: enquiry, analysis, walk through, follow up where a material error seems likely. Reasonable: assess risks for each statement, test controls and details, visit sites.",
+    "Estimates and future statements: test method, assumptions and data. You do not confirm that the future will happen.",
+    "Value chain data: see what the company could reasonably get, compare with averages, use other practitioners or experts and check their work.",
+    "Fraud and greenwashing: pressure from targets, pay and finance terms. Stay sceptical about good news only.",
+    "Report: title, level, what was covered, criteria, limits, duties of both sides, quality and ethics, summary of work (longer for limited), conclusion, date and signature.",
+    "It applies to periods beginning on or after 15 December 2026, earlier if wished. In the US, AICPA attestation standards (AT-C 105, 205, 210) apply when no other rule is chosen."
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sustainability.assurance_ethics",
+   "title": "Ethics and independence in sustainability assurance",
+   "kind": "concept",
+   "description": "The IESBA's sustainability standards for all assurance providers.",
+   "keywords": [
+    "iessa",
+    "sustainability ethics",
+    "independence sustainability assurance",
+    "ethics for sustainability practitioners",
+    "external expert ethics",
+    "self-review sustainability"
+   ],
+   "everyday": "may the auditor also write the green report",
+   "frameworks": [
+    "universal"
+   ],
+   "sources": [
+    {
+     "framework": "universal",
+     "ref": "IESBA Code, Part 5 (IESSA) and section 390/5390"
+    }
+   ],
+   "syllabus": [
+    "CFAP-3.C2"
+   ],
+   "related": [
+    "audit.ethics",
+    "ethics.code"
+   ],
+   "content": [
+    "The five principles apply to everyone who gives sustainability assurance, accountant or not: integrity, objectivity, competence and care, confidentiality, professional behaviour.",
+    "Independence as strict as for an audit, when the report follows a general framework and is required by law or public.",
+    "Not allowed for public interest clients if it creates self-review: building the data system, writing the report, choosing the figures, setting targets for the company.",
+    "Same firm audits and assures: count fees together, watch dependence, and rotate partners.",
+    "Outside experts: check competence, ability and objectivity. If they fail, their work cannot be used.",
+    "Pressure to use softer words, to skip bad topics or to accept old data is a threat. Talk to those charged with governance, and step down if it stays.",
+    "Part 5 of the Code starts for periods beginning on or after 15 December 2026, and its rules on work in the value chain in July 2028. Preparers have rules against misleading green claims too."
+   ],
+   "reviewed": false
+  }
+ ]
+}

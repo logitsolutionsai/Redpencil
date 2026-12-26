@@ -1,0 +1,1704 @@
+{
+ "about": "Hand-worked problems for CAF-5 (management accounting).",
+ "cases": [
+  {
+   "id": "CAF-5-001",
+   "outcome": "CAF-5.Aa3",
+   "rule": "costing.overhead_absorption",
+   "problem": "Budget: 100,000 for 20,000 hours. Actual: 21,000 hours and 108,000. Cost of sales 80,000, closing stock 20,000.",
+   "inputs": {
+    "budgeted_overhead": 100000,
+    "budgeted_activity": 20000,
+    "actual_activity": 21000,
+    "actual_overhead": 108000,
+    "cost_of_sales": 80000,
+    "closing_inventory": 20000
+   },
+   "expected": {
+    "rate": 5,
+    "absorbed": 105000,
+    "under_absorbed": 3000,
+    "adjust_cost_of_sales": 2400,
+    "adjust_inventory": 600
+   }
+  },
+  {
+   "id": "CAF-5-002",
+   "outcome": "CAF-5.Ac2",
+   "rule": "costing.overhead_absorption",
+   "tag": "edge",
+   "problem": "Zero budgeted activity.",
+   "inputs": {
+    "budgeted_overhead": 100,
+    "budgeted_activity": 0
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-5-003",
+   "outcome": "CAF-5.Ac1",
+   "rule": "costing.overhead_allocation",
+   "problem": "Two production and two service departments that also serve each other.",
+   "inputs": {
+    "production_departments": [
+     "P1",
+     "P2"
+    ],
+    "service_departments": [
+     "S1",
+     "S2"
+    ],
+    "overheads": [
+     {
+      "name": "Allocated",
+      "amount": 92500,
+      "shares": {
+       "P1": 50000,
+       "P2": 30000,
+       "S1": 9500,
+       "S2": 3000
+      }
+     }
+    ],
+    "service_use": {
+     "S1": {
+      "P1": 50,
+      "P2": 30,
+      "S2": 20
+     },
+     "S2": {
+      "P1": 60,
+      "P2": 30,
+      "S1": 10
+     }
+    },
+    "method": "reciprocal",
+    "absorption_base": {
+     "P1": 5800,
+     "P2": 3450
+    }
+   },
+   "expected": {
+    "production_departments.P1": 58000,
+    "production_departments.P2": 34500,
+    "absorption_rates.P1": 10,
+    "absorption_rates.P2": 10
+   }
+  },
+  {
+   "id": "CAF-5-004",
+   "outcome": "CAF-5.Ac1",
+   "rule": "costing.overhead_allocation",
+   "problem": "The same by the direct method.",
+   "inputs": {
+    "production_departments": [
+     "P1",
+     "P2"
+    ],
+    "service_departments": [
+     "S1",
+     "S2"
+    ],
+    "overheads": [
+     {
+      "name": "Allocated",
+      "amount": 92500,
+      "shares": {
+       "P1": 50000,
+       "P2": 30000,
+       "S1": 9500,
+       "S2": 3000
+      }
+     }
+    ],
+    "service_use": {
+     "S1": {
+      "P1": 50,
+      "P2": 30,
+      "S2": 20
+     },
+     "S2": {
+      "P1": 60,
+      "P2": 30,
+      "S1": 10
+     }
+    },
+    "method": "direct"
+   },
+   "expected": {
+    "production_departments.P1": 57937.5,
+    "production_departments.P2": 34562.5
+   }
+  },
+  {
+   "id": "CAF-5-005",
+   "outcome": "CAF-5.Ac1",
+   "rule": "costing.overhead_allocation",
+   "problem": "The same by the step method, S1 first.",
+   "inputs": {
+    "production_departments": [
+     "P1",
+     "P2"
+    ],
+    "service_departments": [
+     "S1",
+     "S2"
+    ],
+    "overheads": [
+     {
+      "name": "Allocated",
+      "amount": 92500,
+      "shares": {
+       "P1": 50000,
+       "P2": 30000,
+       "S1": 9500,
+       "S2": 3000
+      }
+     }
+    ],
+    "service_use": {
+     "S1": {
+      "P1": 50,
+      "P2": 30,
+      "S2": 20
+     },
+     "S2": {
+      "P1": 60,
+      "P2": 30,
+      "S1": 10
+     }
+    },
+    "method": "step",
+    "order": [
+     "S1",
+     "S2"
+    ]
+   },
+   "expected": {
+    "production_departments.P1": 58016.67,
+    "production_departments.P2": 34483.33
+   }
+  },
+  {
+   "id": "CAF-5-006",
+   "outcome": "CAF-5.Ac1",
+   "rule": "costing.overhead_allocation",
+   "tag": "edge",
+   "problem": "Two service departments that serve only each other.",
+   "inputs": {
+    "production_departments": [
+     "P1",
+     "P2"
+    ],
+    "service_departments": [
+     "S1",
+     "S2"
+    ],
+    "overheads": [
+     {
+      "name": "Allocated",
+      "amount": 92500,
+      "shares": {
+       "P1": 50000,
+       "P2": 30000,
+       "S1": 9500,
+       "S2": 3000
+      }
+     }
+    ],
+    "service_use": {
+     "S1": {
+      "S2": 1
+     },
+     "S2": {
+      "S1": 1
+     }
+    },
+    "method": "reciprocal"
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CAF-5-007",
+   "outcome": "CAF-5.Aa2",
+   "rule": "costing.activity_based",
+   "problem": "Set-ups 20,000 (A 10, B 30), inspections 10,000 (A 5, B 15). A: 1,000 units, B: 500 units. Labour hours 3,000 and 1,000.",
+   "inputs": {
+    "activities": [
+     {
+      "name": "Set-ups",
+      "cost": 20000,
+      "drivers": {
+       "A": 10,
+       "B": 30
+      }
+     },
+     {
+      "name": "Inspections",
+      "cost": 10000,
+      "drivers": {
+       "A": 5,
+       "B": 15
+      }
+     }
+    ],
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "direct_cost_per_unit": 20
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "direct_cost_per_unit": 30
+     }
+    ],
+    "volume_base": {
+     "A": 3000,
+     "B": 1000
+    }
+   },
+   "expected": {
+    "products.0.cost_per_unit": 27.5,
+    "products.1.cost_per_unit": 75,
+    "products.0.traditional_cost_per_unit": 42.5,
+    "products.1.traditional_cost_per_unit": 45
+   }
+  },
+  {
+   "id": "CAF-5-008",
+   "outcome": "CAF-5.Aa2",
+   "rule": "costing.absorption_marginal",
+   "problem": "Made 10,000 and sold 8,000 at 50. Variable cost 20 and selling 5 a unit. Fixed production cost 100,000, other fixed 30,000.",
+   "inputs": {
+    "units_produced": 10000,
+    "units_sold": 8000,
+    "price": 50,
+    "variable_production_cost": 20,
+    "fixed_production_overhead": 100000,
+    "variable_selling_cost": 5,
+    "other_fixed_costs": 30000
+   },
+   "expected": {
+    "marginal_costing_profit": 70000,
+    "absorption_costing_profit": 90000,
+    "closing_inventory_absorption": 60000
+   }
+  },
+  {
+   "id": "CAF-5-009",
+   "outcome": "CAF-5.Aa4",
+   "rule": "costing.absorption_marginal",
+   "tag": "edge",
+   "problem": "Stock falls: 2,000 opening units with fixed cost of 9 each, 12,000 sold.",
+   "inputs": {
+    "units_produced": 10000,
+    "units_sold": 12000,
+    "price": 50,
+    "variable_production_cost": 20,
+    "fixed_production_overhead": 100000,
+    "variable_selling_cost": 5,
+    "other_fixed_costs": 30000,
+    "opening_units": 2000,
+    "opening_fixed_cost_per_unit": 9
+   },
+   "expected": {
+    "marginal_costing_profit": 170000,
+    "absorption_costing_profit": 152000
+   }
+  },
+  {
+   "id": "CAF-5-010",
+   "outcome": "CAF-5.Aa4",
+   "rule": "costing.absorption_marginal",
+   "tag": "edge",
+   "problem": "More sold than available.",
+   "inputs": {
+    "units_produced": 10000,
+    "units_sold": 11000,
+    "price": 50,
+    "variable_production_cost": 20,
+    "fixed_production_overhead": 100000,
+    "variable_selling_cost": 5,
+    "other_fixed_costs": 30000
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-5-011",
+   "outcome": "CAF-5.Aa5",
+   "rule": "costing.high_low",
+   "problem": "Costs of 15,000 at 1,000 units and 27,000 at 3,000. Estimate 2,500 units.",
+   "inputs": {
+    "observations": [
+     {
+      "activity": 1000,
+      "cost": 15000
+     },
+     {
+      "activity": 2000,
+      "cost": 22000
+     },
+     {
+      "activity": 3000,
+      "cost": 27000
+     }
+    ],
+    "predict": 2500
+   },
+   "expected": {
+    "variable_cost_per_unit": 6,
+    "fixed_cost": 9000,
+    "predicted_cost": 24000
+   }
+  },
+  {
+   "id": "CAF-5-012",
+   "outcome": "CAF-5.Aa5",
+   "rule": "costing.high_low",
+   "tag": "edge",
+   "problem": "The same, but fixed costs rise by 2,000 above 2,500 units.",
+   "inputs": {
+    "observations": [
+     {
+      "activity": 1000,
+      "cost": 15000
+     },
+     {
+      "activity": 2000,
+      "cost": 22000
+     },
+     {
+      "activity": 3000,
+      "cost": 27000
+     }
+    ],
+    "predict": 3000,
+    "fixed_cost_step": {
+     "above_activity": 2500,
+     "extra_cost": 2000
+    }
+   },
+   "expected": {
+    "variable_cost_per_unit": 5,
+    "fixed_cost": 10000,
+    "predicted_cost": 27000
+   }
+  },
+  {
+   "id": "CAF-5-013",
+   "outcome": "CAF-5.Ad2",
+   "rule": "costing.incentive_pay",
+   "problem": "100 units in 8 hours. 10 hours allowed, 20 an hour, Halsey plan.",
+   "inputs": {
+    "hours_worked": 8,
+    "hourly_rate": 20,
+    "units_made": 100,
+    "standard_hours_per_unit": 0.1,
+    "scheme": "halsey"
+   },
+   "expected": {
+    "bonus": 20,
+    "total_pay": 180,
+    "labour_cost_per_unit": 1.8
+   }
+  },
+  {
+   "id": "CAF-5-014",
+   "outcome": "CAF-5.Ad2",
+   "rule": "costing.incentive_pay",
+   "problem": "The same under Rowan.",
+   "inputs": {
+    "hours_worked": 8,
+    "hourly_rate": 20,
+    "units_made": 100,
+    "standard_hours_per_unit": 0.1,
+    "scheme": "rowan"
+   },
+   "expected": {
+    "bonus": 32,
+    "total_pay": 192
+   }
+  },
+  {
+   "id": "CAF-5-015",
+   "outcome": "CAF-5.Ad2",
+   "rule": "costing.incentive_pay",
+   "problem": "Differential piece rate of 1.50, with 120% of it from an efficiency of 100%.",
+   "inputs": {
+    "hours_worked": 8,
+    "hourly_rate": 20,
+    "units_made": 100,
+    "standard_hours_per_unit": 0.1,
+    "scheme": "differential_piece",
+    "piece_rate": 1.5,
+    "rate_bands": [
+     {
+      "from_efficiency_percent": 0,
+      "percent_of_rate": 80
+     },
+     {
+      "from_efficiency_percent": 100,
+      "percent_of_rate": 120
+     }
+    ]
+   },
+   "expected": {
+    "total_pay": 180
+   }
+  },
+  {
+   "id": "CAF-5-016",
+   "outcome": "CAF-5.Ad2",
+   "rule": "costing.incentive_pay",
+   "tag": "edge",
+   "problem": "Piece rate of 1: less than the guaranteed wage.",
+   "inputs": {
+    "hours_worked": 8,
+    "hourly_rate": 20,
+    "units_made": 100,
+    "standard_hours_per_unit": 0.1,
+    "scheme": "piece",
+    "piece_rate": 1
+   },
+   "expected": {
+    "total_pay": 160
+   }
+  },
+  {
+   "id": "CAF-5-017",
+   "outcome": "CAF-5.Ad2",
+   "rule": "costing.incentive_pay",
+   "tag": "edge",
+   "problem": "Halsey without the time allowed.",
+   "inputs": {
+    "scheme": "halsey",
+    "hours_worked": 8,
+    "hourly_rate": 20
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-5-018",
+   "outcome": "CAF-5.Ad1",
+   "rule": "costing.labour_ratios",
+   "problem": "Budget 1,000 hours, worked 800, output worth 880 standard hours. 12 of 200 staff replaced.",
+   "inputs": {
+    "actual_hours": 800,
+    "standard_hours_of_output": 880,
+    "budgeted_hours": 1000,
+    "leavers_replaced": 12,
+    "average_staff": 200
+   },
+   "expected": {
+    "efficiency_percent": 110,
+    "capacity_percent": 80,
+    "production_volume_percent": 88,
+    "labour_turnover_percent": 6
+   }
+  },
+  {
+   "id": "CAF-5-019",
+   "outcome": "CAF-5.Ad3",
+   "rule": "costing.learning_curve",
+   "problem": "First unit takes 100 hours, 80% learning. Two units are made. Time for the next two at 10 an hour?",
+   "inputs": {
+    "first_time": 100,
+    "learning_rate_percent": 80,
+    "total_units": 4,
+    "units_already_made": 2,
+    "rate_per_hour": 10
+   },
+   "expected": {
+    "average_time": 64,
+    "total_time": 256,
+    "time_for_these_units": 96,
+    "labour_cost": 960
+   }
+  },
+  {
+   "id": "CAF-5-020",
+   "outcome": "CAF-5.Ad3",
+   "rule": "costing.learning_curve",
+   "tag": "edge",
+   "problem": "A 100% rate means no learning.",
+   "inputs": {
+    "first_time": 10,
+    "learning_rate_percent": 100,
+    "total_units": 5
+   },
+   "expected": {
+    "total_time": 50
+   }
+  },
+  {
+   "id": "CAF-5-021",
+   "outcome": "CAF-5.Ae1",
+   "rule": "costing.manufacturing_account",
+   "problem": "Materials 10 + 100 - 15, labour 50, direct expenses 5, overheads 45, work in process 8 to 13, finished goods 20 to 25, sales 300.",
+   "inputs": {
+    "opening_materials": 10,
+    "purchases": 100,
+    "closing_materials": 15,
+    "direct_labour": 50,
+    "direct_expenses": 5,
+    "production_overheads": {
+     "Rent": 30,
+     "Power": 15
+    },
+    "opening_work_in_progress": 8,
+    "closing_work_in_progress": 13,
+    "opening_finished_goods": 20,
+    "closing_finished_goods": 25,
+    "sales": 300
+   },
+   "expected": {
+    "prime_cost": 150,
+    "factory_cost": 195,
+    "cost_of_goods_manufactured": 190,
+    "cost_of_sales": 185,
+    "gross_profit": 115
+   }
+  },
+  {
+   "id": "CAF-5-022",
+   "outcome": "CAF-5.Ba2",
+   "rule": "costing.process",
+   "problem": "1,000 units started, cost 9,200, normal loss 10% sold at 2 a unit. 850 good units.",
+   "inputs": {
+    "method": "weighted_average",
+    "units_started": 1000,
+    "costs_added": {
+     "material": 5000,
+     "conversion": 4200
+    },
+    "normal_loss_percent": 10,
+    "scrap_value_per_unit": 2,
+    "good_units": 850
+   },
+   "expected": {
+    "total_cost_per_equivalent_unit": 10,
+    "cost_of_good_output": 8500,
+    "abnormal_loss_units": 50,
+    "abnormal_cost": 500,
+    "abnormal_loss_net_charge_to_profit": 400
+   }
+  },
+  {
+   "id": "CAF-5-023",
+   "outcome": "CAF-5.Ba2",
+   "rule": "costing.process",
+   "tag": "edge",
+   "problem": "The same with 920 good units: an abnormal gain.",
+   "inputs": {
+    "method": "weighted_average",
+    "units_started": 1000,
+    "costs_added": {
+     "material": 5000,
+     "conversion": 4200
+    },
+    "normal_loss_percent": 10,
+    "scrap_value_per_unit": 2,
+    "good_units": 920
+   },
+   "expected": {
+    "cost_of_good_output": 9200,
+    "abnormal_gain_units": 20,
+    "abnormal_cost": -200,
+    "abnormal_loss_net_charge_to_profit": -160
+   }
+  },
+  {
+   "id": "CAF-5-024",
+   "outcome": "CAF-5.Ba3",
+   "rule": "costing.process",
+   "problem": "Opening work of 200 units (40% converted), 1,000 started, 900 finished, 300 left (60% converted). FIFO.",
+   "inputs": {
+    "units_started": 1000,
+    "costs_added": {
+     "material": 5000,
+     "conversion": 9400
+    },
+    "good_units": 900,
+    "opening_units": 200,
+    "opening_completion": {
+     "material": 100,
+     "conversion": 40
+    },
+    "opening_costs": {
+     "material": 900,
+     "conversion": 400
+    },
+    "closing_units": 300,
+    "closing_completion": {
+     "material": 100,
+     "conversion": 60
+    },
+    "method": "fifo"
+   },
+   "expected": {
+    "cost_per_equivalent_unit.material": 5,
+    "cost_per_equivalent_unit.conversion": 9.4,
+    "closing_work_in_progress": 3192,
+    "cost_of_good_output": 12508
+   }
+  },
+  {
+   "id": "CAF-5-025",
+   "outcome": "CAF-5.Ba1",
+   "rule": "costing.process",
+   "problem": "The same with weighted average.",
+   "inputs": {
+    "units_started": 1000,
+    "costs_added": {
+     "material": 5000,
+     "conversion": 9400
+    },
+    "good_units": 900,
+    "opening_units": 200,
+    "opening_completion": {
+     "material": 100,
+     "conversion": 40
+    },
+    "opening_costs": {
+     "material": 900,
+     "conversion": 400
+    },
+    "closing_units": 300,
+    "closing_completion": {
+     "material": 100,
+     "conversion": 60
+    },
+    "method": "weighted_average"
+   },
+   "expected": {
+    "closing_work_in_progress": 3108.33,
+    "cost_of_good_output": 12591.67
+   }
+  },
+  {
+   "id": "CAF-5-026",
+   "outcome": "CAF-5.Ba1",
+   "rule": "costing.process",
+   "tag": "edge",
+   "problem": "More units out than in.",
+   "inputs": {
+    "method": "weighted_average",
+    "units_started": 1000,
+    "costs_added": {
+     "material": 5000,
+     "conversion": 4200
+    },
+    "normal_loss_percent": 10,
+    "scrap_value_per_unit": 2,
+    "good_units": 1100
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-5-027",
+   "outcome": "CAF-5.Ba4",
+   "rule": "costing.joint",
+   "problem": "Joint cost 12,000 shared by units: A 1,000, B 500.",
+   "inputs": {
+    "joint_cost": 12000,
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "price_at_split_off": 10,
+      "final_price": 14,
+      "further_cost": 2000
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "price_at_split_off": 20,
+      "final_price": 36,
+      "further_cost": 2000
+     }
+    ],
+    "method": "physical_units"
+   },
+   "expected": {
+    "products.0.joint_cost": 8000,
+    "products.1.joint_cost": 4000
+   }
+  },
+  {
+   "id": "CAF-5-028",
+   "outcome": "CAF-5.Ba4",
+   "rule": "costing.joint",
+   "problem": "By sales value at split-off.",
+   "inputs": {
+    "joint_cost": 12000,
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "price_at_split_off": 10,
+      "final_price": 14,
+      "further_cost": 2000
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "price_at_split_off": 20,
+      "final_price": 36,
+      "further_cost": 2000
+     }
+    ],
+    "method": "sales_value_at_split_off"
+   },
+   "expected": {
+    "products.0.joint_cost": 6000,
+    "products.1.joint_cost": 6000
+   }
+  },
+  {
+   "id": "CAF-5-029",
+   "outcome": "CAF-5.Ba4",
+   "rule": "costing.joint",
+   "problem": "By net realisable value.",
+   "inputs": {
+    "joint_cost": 12000,
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "price_at_split_off": 10,
+      "final_price": 14,
+      "further_cost": 2000
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "price_at_split_off": 20,
+      "final_price": 36,
+      "further_cost": 2000
+     }
+    ],
+    "method": "net_realisable_value"
+   },
+   "expected": {
+    "products.0.joint_cost": 5142.86,
+    "products.1.joint_cost": 6857.14
+   }
+  },
+  {
+   "id": "CAF-5-030",
+   "outcome": "CAF-5.Ba4",
+   "rule": "costing.joint",
+   "problem": "With the same margin on both.",
+   "inputs": {
+    "joint_cost": 12000,
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "price_at_split_off": 10,
+      "final_price": 14,
+      "further_cost": 2000
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "price_at_split_off": 20,
+      "final_price": 36,
+      "further_cost": 2000
+     }
+    ],
+    "method": "constant_gross_margin"
+   },
+   "expected": {
+    "products.0.joint_cost": 5000,
+    "products.1.joint_cost": 7000
+   }
+  },
+  {
+   "id": "CAF-5-031",
+   "outcome": "CAF-5.Ba4",
+   "rule": "costing.joint",
+   "tag": "edge",
+   "problem": "By units, after by-product income of 1,000.",
+   "inputs": {
+    "joint_cost": 12000,
+    "products": [
+     {
+      "name": "A",
+      "units": 1000,
+      "price_at_split_off": 10,
+      "final_price": 14,
+      "further_cost": 2000
+     },
+     {
+      "name": "B",
+      "units": 500,
+      "price_at_split_off": 20,
+      "final_price": 36,
+      "further_cost": 2000
+     }
+    ],
+    "method": "physical_units",
+    "by_product_income": 1000
+   },
+   "expected": {
+    "products.0.joint_cost": 7333.33,
+    "products.1.joint_cost": 3666.67
+   }
+  },
+  {
+   "id": "CAF-5-032",
+   "outcome": "CAF-5.Bb1",
+   "rule": "costing.target_cost",
+   "problem": "Market price 100, margin 25% of price, current cost 82.",
+   "inputs": {
+    "selling_price": 100,
+    "required_margin_percent": 25,
+    "current_cost": 82
+   },
+   "expected": {
+    "target_cost": 75,
+    "cost_gap": 7
+   }
+  },
+  {
+   "id": "CAF-5-033",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.material_variances",
+   "problem": "Standard 2 kg at 5. Made 100 units, used 220 kg, bought 250 kg at 4.80.",
+   "inputs": {
+    "output_units": 100,
+    "materials": [
+     {
+      "name": "X",
+      "standard_quantity_per_unit": 2,
+      "standard_price": 5,
+      "actual_quantity": 220,
+      "purchased_quantity": 250,
+      "actual_price": 4.8
+     }
+    ]
+   },
+   "expected": {
+    "price.signed": 50,
+    "price.type": "favourable",
+    "usage.signed": -100,
+    "usage.type": "adverse"
+   }
+  },
+  {
+   "id": "CAF-5-034",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.material_variances",
+   "problem": "Two materials: A 3 kg at 4, B 2 kg at 6. 100 units used A 330 kg at 4 and B 190 kg at 6.50.",
+   "inputs": {
+    "output_units": 100,
+    "materials": [
+     {
+      "name": "A",
+      "standard_quantity_per_unit": 3,
+      "standard_price": 4,
+      "actual_quantity": 330,
+      "actual_price": 4
+     },
+     {
+      "name": "B",
+      "standard_quantity_per_unit": 2,
+      "standard_price": 6,
+      "actual_quantity": 190,
+      "actual_price": 6.5
+     }
+    ]
+   },
+   "expected": {
+    "price.signed": -95,
+    "usage.signed": -60,
+    "mix.signed": 36,
+    "yield.signed": -96,
+    "total.signed": -155
+   }
+  },
+  {
+   "id": "CAF-5-035",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.labour_variances",
+   "problem": "Standard 2 hours at 10. 100 units took 215 paid hours at 10.20, 10 of them idle.",
+   "inputs": {
+    "output_units": 100,
+    "grades": [
+     {
+      "name": "Workers",
+      "standard_hours_per_unit": 2,
+      "standard_rate": 10,
+      "hours_paid": 215,
+      "idle_hours": 10,
+      "actual_rate": 10.2
+     }
+    ]
+   },
+   "expected": {
+    "rate.signed": -43,
+    "efficiency.signed": -50,
+    "idle_time.signed": -100,
+    "total.signed": -193
+   }
+  },
+  {
+   "id": "CAF-5-036",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.overhead_variances",
+   "problem": "Budget 1,000 units of 2 hours, fixed overhead 10,000. Actual 1,050 units, 2,150 hours, fixed 10,400, variable 6,600 (standard 3 an hour).",
+   "inputs": {
+    "output_units": 1050,
+    "standard_hours_per_unit": 2,
+    "actual_hours": 2150,
+    "variable_rate_per_hour": 3,
+    "actual_variable_overhead": 6600,
+    "budgeted_fixed_overhead": 10000,
+    "budgeted_units": 1000,
+    "actual_fixed_overhead": 10400
+   },
+   "expected": {
+    "variable_expenditure.signed": -150,
+    "variable_efficiency.signed": -150,
+    "fixed_expenditure.signed": -400,
+    "fixed_volume.signed": 500,
+    "fixed_capacity.signed": 750,
+    "fixed_efficiency.signed": -250,
+    "total.signed": -200
+   }
+  },
+  {
+   "id": "CAF-5-037",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.overhead_variances",
+   "tag": "edge",
+   "problem": "The same under marginal costing.",
+   "inputs": {
+    "output_units": 1050,
+    "standard_hours_per_unit": 2,
+    "actual_hours": 2150,
+    "variable_rate_per_hour": 3,
+    "actual_variable_overhead": 6600,
+    "budgeted_fixed_overhead": 10000,
+    "budgeted_units": 1000,
+    "actual_fixed_overhead": 10400,
+    "costing": "marginal"
+   },
+   "expected": {
+    "total.signed": -700
+   }
+  },
+  {
+   "id": "CAF-5-038",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.sales_variances",
+   "problem": "Budget 100 units at 20 with profit of 5. Sold 120 at 19.",
+   "inputs": {
+    "products": [
+     {
+      "name": "A",
+      "budgeted_units": 100,
+      "standard_price": 20,
+      "standard_margin": 5,
+      "actual_units": 120,
+      "actual_price": 19
+     }
+    ]
+   },
+   "expected": {
+    "price.signed": -120,
+    "volume.signed": 100
+   }
+  },
+  {
+   "id": "CAF-5-039",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.sales_variances",
+   "problem": "A and B: 100 each budgeted, margins 5 and 10. Sold 150 and 90 at standard prices.",
+   "inputs": {
+    "products": [
+     {
+      "name": "A",
+      "budgeted_units": 100,
+      "standard_price": 20,
+      "standard_margin": 5,
+      "actual_units": 150,
+      "actual_price": 20
+     },
+     {
+      "name": "B",
+      "budgeted_units": 100,
+      "standard_price": 30,
+      "standard_margin": 10,
+      "actual_units": 90,
+      "actual_price": 30
+     }
+    ]
+   },
+   "expected": {
+    "volume.signed": 150,
+    "mix.signed": -150,
+    "quantity.signed": 300
+   }
+  },
+  {
+   "id": "CAF-5-040",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.operating_statement",
+   "problem": "Budgeted profit 10,000, sales variances -120 and +100, cost variances +200 and -400.",
+   "inputs": {
+    "budgeted_profit": 10000,
+    "sales_variances": {
+     "Price": -120,
+     "Volume": 100
+    },
+    "cost_variances": {
+     "Material": 200,
+     "Labour": -400
+    },
+    "actual_profit": 9780
+   },
+   "expected": {
+    "profit_after_sales_variances": 9980,
+    "actual_profit": 9780,
+    "total_adverse": 520
+   }
+  },
+  {
+   "id": "CAF-5-041",
+   "outcome": "CAF-5.Bc2",
+   "rule": "costing.operating_statement",
+   "tag": "edge",
+   "problem": "The variances do not explain the actual profit.",
+   "inputs": {
+    "budgeted_profit": 10000,
+    "sales_variances": {},
+    "cost_variances": {
+     "Material": 200
+    },
+    "actual_profit": 9000
+   },
+   "status": "check_failed"
+  },
+  {
+   "id": "CAF-5-042",
+   "outcome": "CAF-5.Ca1",
+   "rule": "cvp.multi_product",
+   "problem": "A sells at 10 (cost 6) and B at 20 (cost 10), two A for each B. Fixed costs 36,000. Budget 5,000 A and 2,500 B.",
+   "inputs": {
+    "fixed_costs": 36000,
+    "products": [
+     {
+      "name": "A",
+      "price": 10,
+      "variable_cost": 6,
+      "mix_units": 2,
+      "budgeted_units": 5000
+     },
+     {
+      "name": "B",
+      "price": 20,
+      "variable_cost": 10,
+      "mix_units": 1,
+      "budgeted_units": 2500
+     }
+    ]
+   },
+   "expected": {
+    "sales_value_needed": 80000,
+    "units.A": 4000,
+    "units.B": 2000,
+    "margin_of_safety_percent": 20
+   }
+  },
+  {
+   "id": "CAF-5-043",
+   "outcome": "CAF-5.Ca1",
+   "rule": "cvp.multi_product",
+   "tag": "edge",
+   "problem": "Products sold below variable cost.",
+   "inputs": {
+    "fixed_costs": 100,
+    "products": [
+     {
+      "name": "A",
+      "price": 5,
+      "variable_cost": 6,
+      "mix_units": 1
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CAF-5-044",
+   "outcome": "CAF-5.Cb1",
+   "rule": "decisions.relevant_cost",
+   "problem": "One-off order: M 100 kg (60 in stock, regular use, 5 to replace), N 50 kg from stock (sells at 3, saves 4 elsewhere), 10 kg of waste that costs 2 a kg to dump, 100 hours of labour (40 idle, overtime 15, or 8 of lost contribution on top of wages of 10), a tool for 300 and depreciation of 500. Price offered 2,000.",
+   "inputs": {
+    "materials": [
+     {
+      "name": "M",
+      "required": 100,
+      "in_stock": 60,
+      "used_regularly": true,
+      "replacement_price": 5
+     },
+     {
+      "name": "N",
+      "required": 50,
+      "in_stock": 80,
+      "resale_price": 3,
+      "saving_in_other_use": 4
+     },
+     {
+      "name": "Waste",
+      "required": 10,
+      "in_stock": 10,
+      "disposal_cost": 2
+     }
+    ],
+    "labour": [
+     {
+      "name": "Skilled",
+      "hours": 100,
+      "idle_hours_available": 40,
+      "hire_or_overtime_rate": 15,
+      "contribution_lost_per_hour": 8,
+      "normal_rate": 10
+     }
+    ],
+    "other": [
+     {
+      "name": "Tool",
+      "amount": 300,
+      "changes_with_decision": true
+     },
+     {
+      "name": "Depreciation",
+      "amount": 500,
+      "changes_with_decision": false
+     }
+    ],
+    "offered_price": 2000
+   },
+   "expected": {
+    "relevant_cost": 1880,
+    "gain": 120,
+    "accept": true
+   }
+  },
+  {
+   "id": "CAF-5-045",
+   "outcome": "CAF-5.Cc1",
+   "rule": "decisions.limiting_factor",
+   "problem": "700 machine hours. A: contribution 20 in 4 hours, B: 18 in 2, C: 12 in 3. Demand 100, 200, 100.",
+   "inputs": {
+    "available": 700,
+    "products": [
+     {
+      "name": "A",
+      "price": 50,
+      "variable_cost": 30,
+      "resource_per_unit": 4,
+      "demand": 100
+     },
+     {
+      "name": "B",
+      "price": 40,
+      "variable_cost": 22,
+      "resource_per_unit": 2,
+      "demand": 200
+     },
+     {
+      "name": "C",
+      "price": 30,
+      "variable_cost": 18,
+      "resource_per_unit": 3,
+      "demand": 100
+     }
+    ]
+   },
+   "expected": {
+    "plan.0.make": 75,
+    "plan.1.make": 200,
+    "plan.2.make": 0,
+    "contribution": 5100
+   }
+  },
+  {
+   "id": "CAF-5-046",
+   "outcome": "CAF-5.Cc1",
+   "rule": "decisions.limiting_factor",
+   "problem": "400 hours. X can be bought for 16 and Y for 20.",
+   "inputs": {
+    "available": 400,
+    "products": [
+     {
+      "name": "X",
+      "price": 30,
+      "variable_cost": 10,
+      "resource_per_unit": 2,
+      "demand": 100,
+      "buy_in_cost": 16
+     },
+     {
+      "name": "Y",
+      "price": 35,
+      "variable_cost": 12,
+      "resource_per_unit": 4,
+      "demand": 100,
+      "buy_in_cost": 20
+     }
+    ]
+   },
+   "expected": {
+    "plan.0.make": 100,
+    "plan.1.make": 50,
+    "plan.1.buy": 50,
+    "contribution": 3900
+   }
+  },
+  {
+   "id": "CAF-5-047",
+   "outcome": "CAF-5.Cc1",
+   "rule": "decisions.limiting_factor",
+   "tag": "edge",
+   "problem": "Orders already promised need more hours than there are.",
+   "inputs": {
+    "available": 10,
+    "products": [
+     {
+      "name": "A",
+      "price": 50,
+      "variable_cost": 30,
+      "resource_per_unit": 4,
+      "demand": 100,
+      "minimum_units": 5
+     }
+    ]
+   },
+   "status": "no_solution"
+  },
+  {
+   "id": "CAF-5-048",
+   "outcome": "CAF-5.Cc1",
+   "rule": "decisions.make_or_buy",
+   "problem": "1,000 units: 8 variable plus 1,500 of fixed cost that would be saved, or buy at 9.",
+   "inputs": {
+    "items": [
+     {
+      "name": "Part",
+      "units": 1000,
+      "variable_cost_to_make": 8,
+      "buy_price": 9,
+      "avoidable_fixed_cost": 1500
+     }
+    ]
+   },
+   "expected": {
+    "items.0.decision": "buy",
+    "items.0.saving": 500
+   }
+  },
+  {
+   "id": "CAF-5-049",
+   "outcome": "CAF-5.Cd1",
+   "rule": "decisions.further_processing",
+   "problem": "A: 100 units, 5 now or 8 later for 250. B: 100 units, 10 now or 11 later for 150.",
+   "inputs": {
+    "products": [
+     {
+      "name": "A",
+      "units": 100,
+      "price_now": 5,
+      "price_after": 8,
+      "further_cost": 250
+     },
+     {
+      "name": "B",
+      "units": 100,
+      "price_now": 10,
+      "price_after": 11,
+      "further_cost": 150
+     }
+    ]
+   },
+   "expected": {
+    "products.0.process_further": true,
+    "products.1.gain": -50,
+    "gain_from_best_plan": 50
+   }
+  },
+  {
+   "id": "CAF-5-050",
+   "outcome": "CAF-5.Ce1",
+   "rule": "decisions.shut_down",
+   "problem": "A department with contribution of 50,000 shows a loss after 80,000 of fixed cost, but only 30,000 would be saved by closing.",
+   "inputs": {
+    "contribution": 50000,
+    "avoidable_fixed_costs": 30000
+   },
+   "expected": {
+    "decision": "keep open",
+    "difference": 20000
+   }
+  },
+  {
+   "id": "CAF-5-051",
+   "outcome": "CAF-5.Ce1",
+   "rule": "decisions.shut_down",
+   "problem": "Contribution 50, avoidable cost 60, closing cost 3.",
+   "inputs": {
+    "contribution": 50,
+    "avoidable_fixed_costs": 60,
+    "closing_costs": 3
+   },
+   "expected": {
+    "decision": "close",
+    "difference": 7
+   }
+  },
+  {
+   "id": "CAF-5-052",
+   "outcome": "CAF-5.Cf1",
+   "rule": "inventory.order_quantity",
+   "problem": "Demand 10,000 a year, 50 for each order, 4 a year to hold one unit.",
+   "inputs": {
+    "annual_demand": 10000,
+    "cost_per_order": 50,
+    "holding_cost_per_unit": 4
+   },
+   "expected": {
+    "order_quantity": 500,
+    "orders_per_year": 20,
+    "total_cost": 2000
+   }
+  },
+  {
+   "id": "CAF-5-053",
+   "outcome": "CAF-5.Cf1",
+   "rule": "inventory.order_quantity",
+   "problem": "Holding costs 20% of the price of 10. From 2,000 units the price is 9.80.",
+   "inputs": {
+    "annual_demand": 10000,
+    "cost_per_order": 50,
+    "holding_cost_percent_of_price": 20,
+    "unit_price": 10,
+    "discounts": [
+     {
+      "from_quantity": 2000,
+      "price": 9.8
+     }
+    ]
+   },
+   "expected": {
+    "order_quantity": 2000,
+    "total_cost": 100210,
+    "options.0.total": 101414.21
+   }
+  },
+  {
+   "id": "CAF-5-054",
+   "outcome": "CAF-5.Cf1",
+   "rule": "inventory.order_quantity",
+   "problem": "The first problem, but made in-house at 40,000 a year.",
+   "inputs": {
+    "annual_demand": 10000,
+    "cost_per_order": 50,
+    "holding_cost_per_unit": 4,
+    "production_per_year": 40000
+   },
+   "expected": {
+    "order_quantity": 577.350269
+   }
+  },
+  {
+   "id": "CAF-5-055",
+   "outcome": "CAF-5.Cf1",
+   "rule": "inventory.order_quantity",
+   "tag": "edge",
+   "problem": "Holding cost not given.",
+   "inputs": {
+    "annual_demand": 10000,
+    "cost_per_order": 50
+   },
+   "status": "needs_input"
+  },
+  {
+   "id": "CAF-5-056",
+   "outcome": "CAF-5.Cg1",
+   "rule": "inventory.reorder_levels",
+   "problem": "Use 50 to 100 a week (average 75), lead time 4 to 6 weeks (average 5), order 400.",
+   "inputs": {
+    "maximum_use": 100,
+    "maximum_lead_time": 6,
+    "average_use": 75,
+    "average_lead_time": 5,
+    "minimum_use": 50,
+    "minimum_lead_time": 4,
+    "reorder_quantity": 400
+   },
+   "expected": {
+    "reorder_level": 600,
+    "minimum_level": 225,
+    "maximum_level": 800,
+    "average_stock": 425
+   }
+  },
+  {
+   "id": "CAF-5-057",
+   "outcome": "CAF-5.Cg1",
+   "rule": "inventory.safety_stock",
+   "problem": "Demand in the lead time: 80 (20%), 100 (50%), 120 (20%), 140 (10%). 10 orders a year, 2 lost for each unit short, 5 to hold a unit.",
+   "inputs": {
+    "demand_in_lead_time": [
+     {
+      "demand": 80,
+      "probability": 0.2
+     },
+     {
+      "demand": 100,
+      "probability": 0.5
+     },
+     {
+      "demand": 120,
+      "probability": 0.2
+     },
+     {
+      "demand": 140,
+      "probability": 0.1
+     }
+    ],
+    "orders_per_year": 10,
+    "stockout_cost_per_unit": 2,
+    "holding_cost_per_unit": 5
+   },
+   "expected": {
+    "safety_stock": 16,
+    "reorder_level": 120,
+    "total_cost": 120
+   }
+  },
+  {
+   "id": "CAF-5-058",
+   "outcome": "CAF-5.Cg1",
+   "rule": "inventory.safety_stock",
+   "tag": "edge",
+   "problem": "Probabilities that do not add up to 1.",
+   "inputs": {
+    "demand_in_lead_time": [
+     {
+      "demand": 80,
+      "probability": 0.2
+     }
+    ],
+    "orders_per_year": 10,
+    "stockout_cost_per_unit": 2,
+    "holding_cost_per_unit": 5
+   },
+   "status": "invalid_input"
+  },
+  {
+   "id": "CAF-5-059",
+   "outcome": "CAF-5.Aa1",
+   "rule": "costing.manufacturing_account",
+   "problem": "Materials used 500 (no stocks), labour 300, direct royalties 50, overheads 250. Find prime, conversion and factory cost.",
+   "inputs": {
+    "opening_materials": 0,
+    "purchases": 500,
+    "closing_materials": 0,
+    "direct_labour": 300,
+    "direct_expenses": 50,
+    "production_overheads": {
+     "All": 250
+    }
+   },
+   "expected": {
+    "prime_cost": 850,
+    "conversion_cost": 550,
+    "factory_cost": 1100
+   }
+  },
+  {
+   "id": "CAF-5-060",
+   "outcome": "CAF-5.Ab1",
+   "rule": "inventory.cost_flow",
+   "framework": "ifrs",
+   "problem": "Material bought: 100 kg at 10, then 100 kg at 12. 150 kg issued. FIFO.",
+   "inputs": {
+    "method": "fifo",
+    "movements": [
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 10
+     },
+     {
+      "type": "purchase",
+      "units": 100,
+      "unit_cost": 12
+     },
+     {
+      "type": "sale",
+      "units": 150
+     }
+    ]
+   },
+   "expected": {
+    "cost_of_sales": 1600,
+    "closing_inventory": 600
+   }
+  },
+  {
+   "id": "CAF-5-061",
+   "outcome": "CAF-5.Bc1",
+   "rule": "costing.material_variances",
+   "tag": "edge",
+   "problem": "Actual figures equal the standard card: 3 kg at 4 for each of 10 units.",
+   "inputs": {
+    "output_units": 10,
+    "materials": [
+     {
+      "name": "X",
+      "standard_quantity_per_unit": 3,
+      "standard_price": 4,
+      "actual_quantity": 30,
+      "actual_cost": 120
+     }
+    ]
+   },
+   "expected": {
+    "price.type": "none",
+    "usage.signed": 0,
+    "total.signed": 0
+   }
+  }
+ ],
+ "routing": [
+  {
+   "query": "predetermined overhead rate and under-absorbed overhead",
+   "expect": "costing.overhead_absorption"
+  },
+  {
+   "query": "apportion service department costs by repeated distribution",
+   "expect": "costing.overhead_allocation"
+  },
+  {
+   "query": "activity-based costing with cost drivers",
+   "expect": "costing.activity_based"
+  },
+  {
+   "query": "reconcile absorption costing profit with marginal costing profit",
+   "expect": "costing.absorption_marginal"
+  },
+  {
+   "query": "high-low method for semi-variable costs",
+   "expect": "costing.high_low"
+  },
+  {
+   "query": "halsey and rowan bonus",
+   "expect": "costing.incentive_pay"
+  },
+  {
+   "query": "labour efficiency ratio and capacity ratio",
+   "expect": "costing.labour_ratios"
+  },
+  {
+   "query": "80% learning curve",
+   "expect": "costing.learning_curve"
+  },
+  {
+   "query": "prepare a manufacturing account",
+   "expect": "costing.manufacturing_account"
+  },
+  {
+   "query": "equivalent units with abnormal loss",
+   "expect": "costing.process"
+  },
+  {
+   "query": "share joint cost by net realisable value method",
+   "expect": "costing.joint"
+  },
+  {
+   "query": "target cost gap",
+   "expect": "costing.target_cost"
+  },
+  {
+   "query": "material price and usage variance",
+   "expect": "costing.material_variances"
+  },
+  {
+   "query": "labour rate variance and idle time",
+   "expect": "costing.labour_variances"
+  },
+  {
+   "query": "fixed overhead volume variance",
+   "expect": "costing.overhead_variances"
+  },
+  {
+   "query": "sales mix variance",
+   "expect": "costing.sales_variances"
+  },
+  {
+   "query": "operating statement reconciling budgeted profit to actual profit",
+   "expect": "costing.operating_statement"
+  },
+  {
+   "query": "break-even for a sales mix of three products",
+   "expect": "cvp.multi_product"
+  },
+  {
+   "query": "minimum price for a special order",
+   "expect": "decisions.relevant_cost"
+  },
+  {
+   "query": "optimum production plan with limited machine hours",
+   "expect": "decisions.limiting_factor"
+  },
+  {
+   "query": "make or buy a component",
+   "expect": "decisions.make_or_buy"
+  },
+  {
+   "query": "sell at split-off or process further",
+   "expect": "decisions.further_processing"
+  },
+  {
+   "query": "should we discontinue product line",
+   "expect": "decisions.shut_down"
+  },
+  {
+   "query": "eoq with quantity discount",
+   "expect": "inventory.order_quantity"
+  },
+  {
+   "query": "reorder level and maximum stock level",
+   "expect": "inventory.reorder_levels"
+  },
+  {
+   "query": "safety stock with stockout cost",
+   "expect": "inventory.safety_stock"
+  },
+  {
+   "query": "classification of costs into direct and indirect",
+   "expect": "costing.cost_elements"
+  },
+  {
+   "query": "time rate versus piece rate remuneration systems",
+   "expect": "costing.pay_systems"
+  },
+  {
+   "query": "cost of rework",
+   "expect": "costing.rework_spoilage"
+  },
+  {
+   "query": "possible causes of variances",
+   "expect": "costing.standards"
+  }
+ ],
+ "out_of_scope": []
+}

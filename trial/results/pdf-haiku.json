@@ -1,0 +1,980 @@
+[
+ {
+  "id": "D1",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "wacc": 8.63,
+   "equity_value": 1440.38,
+   "goodwill": 480.0,
+   "eps": 2.1
+  },
+  "want": {
+   "wacc": 8.63,
+   "equity_value": 1440.38,
+   "goodwill": 480,
+   "eps": 2.1
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case1.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "WACC weighted average cost of capital with CAPM cost of equity"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "business combination goodwill with non-controlling interest at proportionate share of net assets"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "DCF firm value growing perpetuity after explicit forecast free cash flows"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "pro forma earnings per share after acquisition financed by debt"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "finance.cost_of_equity"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "finance.cost_of_debt"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "finance.cost_of_equity",
+     "inputs": {
+      "method": "capm",
+      "risk_free_percent": 4,
+      "beta": 1.2,
+      "market_premium_percent": 5
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "finance.wacc",
+     "inputs": {
+      "sources": [
+       {
+        "name": "equity",
+        "market_value": 750,
+        "cost_percent_after_tax": 10
+       },
+       {
+        "name": "debt",
+        "market_value": 250,
+        "cost_percent_after_tax": 4.5
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "valuation.free_cash_flow",
+     "inputs": {
+      "forecast": [
+       {
+        "free_cash_flow": 100
+       },
+       {
+        "free_cash_flow": 110
+       },
+       {
+        "free_cash_flow": 120
+       }
+      ],
+      "discount_rate_percent": 8.625,
+      "value_of": "company",
+      "terminal_growth_percent": 2,
+      "debt": 300,
+      "cash": 20
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "group.goodwill",
+     "inputs": {
+      "net_assets_fair_value": 900,
+      "ownership_percent": 80,
+      "cash_paid": 1200,
+      "nci_method": "proportionate"
+     }
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "assurance.pro_forma_profit",
+     "inputs": {
+      "company_profit": 1000,
+      "acquired_profit": 120,
+      "company_shares": 500,
+      "tax_rate_percent": 25,
+      "adjustments": [
+       {
+        "name": "extra depreciation",
+        "amount": -24,
+        "taxed": true
+       },
+       {
+        "name": "interest on loan 1200 at 6%",
+        "amount": -72,
+        "taxed": true
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "group.goodwill",
+     "framework": "ifrs",
+     "inputs": {
+      "net_assets_fair_value": 900,
+      "ownership_percent": 80,
+      "cash_paid": 1200,
+      "nci_method": "proportionate"
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 26.9,
+  "cost_usd": 0.005598529999999999,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The price looks too high. On the DCF value, 80% of the target is worth about 1,152.31, but the buyer pays 1,200, an overpayment of about 47.69.\n\n**Results (IFRS, as the NCI option at share of net assets is an IFRS choice)**\n\n- **WACC: 8.625%**, shown as 8.63 in the answer line.\n- **Equity value of the whole target: 1,440.38**\n- **Goodwill: 480.00**\n- **Pro forma EPS: 2.096**, shown as 2.10 in the answer line. Before the deal it was 2.00, so EPS rises about 4.8%.\n\n**Steps**\n\n1. **Cost of equity (CAPM):** 4% + 1.2 × 5% = 10%.\n2. **WACC:** weights are equity 750 and debt 250, so V = 1,000. WACC = 75% × 10% + 25% × 4.5% = 8.625%. The 4.5% is already after tax, as the problem states.\n3. **Equity value:** the DCF of the 100, 110 and 120 cash flows at 8.625%, with 2% growth after year 3, gives a company value of 1,720.38. Subtracting debt of 300 and adding cash of 20 gives equity of 1,440.38. The end value is about 84% of the total, so the answer is sensitive to the growth and discount rate assumptions.\n4. **Goodwill:** consideration 1,200 + NCI at 20% of net assets (20% × 900 = 180) − net assets 900 = 480.\n5. **Pro forma EPS:** profit 1,000 + target's share 120 − extra depreciation 24 after tax (18) − loan interest 72 after tax (54) = 1,048. Shares stay at 500, so 1,048 / 500 = 2.096.\n\n**Accounts after the deal:** the group recognises the 480 of goodwill, a 180 non-controlling interest in equity, and the 1,200 cash outflow funded by the 6% loan. The buyer's profit and EPS change as in step 5.\n\n**Sources and caveats:** the rules are `finance.cost_of_equity`, `finance.wacc`, `valuation.free_cash_flow`, `group.goodwill` (IFRS 3.32–34) and `assurance.pro_forma_profit`. None has been reviewed by an accountant. The goodwill rule needs the framework stated. Under US GAAP, NCI must be at fair value, so the proportionate method would not be allowed there.\n\nANSWER: {\"wacc\": 8.63, \"equity_value\": 1440.38, \"goodwill\": 480.00, \"eps\": 2.10}"
+ },
+ {
+  "id": "D2",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "current_tax": 106050.0,
+   "net_deferred_tax_asset": 1050.0,
+   "basic_eps": 3.16,
+   "qualified": 1.0
+  },
+  "want": {
+   "current_tax": 106050,
+   "net_deferred_tax_asset": 1050,
+   "basic_eps": 3.16,
+   "qualified": 1
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case2.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "US MACRS tax depreciation 5-year property half-year convention"
+    }
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "basic earnings per share weighted average shares issued during the year"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "deferred tax asset and liability from temporary differences warranty liability"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "us_tax.depreciation",
+     "inputs": {
+      "cost": 100000,
+      "asset_class": "5_year",
+      "placed_in_service": "2025-03-01",
+      "convention": "half_year",
+      "bonus": false
+     },
+     "as_of": "2025-12-31",
+     "framework": "us_gaap"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tax.deferred",
+     "inputs": {
+      "items": [
+       {
+        "name": "Warranty liability",
+        "kind": "liability",
+        "carrying_amount": 15000,
+        "tax_base": 0
+       },
+       {
+        "name": "Machine (net book value)",
+        "kind": "asset",
+        "carrying_amount": 90000,
+        "tax_base": 80000
+       }
+      ],
+      "tax_rate_percent": 21,
+      "current_tax": 106050
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "eps.earnings_per_share",
+     "inputs": {
+      "profit": 395000,
+      "opening_shares": 100000,
+      "year_start": "2025-01-01",
+      "year_end": "2025-12-31",
+      "share_events": [
+       {
+        "date": "2025-07-01",
+        "type": "issue",
+        "shares": 50000
+       }
+      ]
+     },
+     "framework": "us_gaap",
+     "as_of": "2025-12-31"
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 21.7,
+  "cost_usd": 0.00420329,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The engine's results give current tax of 106,050, a net deferred tax asset of 1,050, basic EPS of 3.16, and a qualified opinion.\n\n**Facts (case2.pdf, page 1)**\n- Book profit before tax: 500,000, after 10,000 book depreciation and a 15,000 warranty expense that is not yet deductible.\n- Machine: 100,000 bought March 2025, 5-year class, no bonus or section 179.\n- Shares: 100,000 at the start of the year, plus 50,000 issued 1 July.\n- Auditor: warranty liability understated by 30,000; management refuses to adjust.\n- Tax rate 21%. Materiality 5% of profit before tax = 25,000. Error not pervasive.\n\n**1. Tax depreciation (`us_tax.depreciation`)**\nMACRS 5-year, half-year convention: 2025 deduction = 20,000 (book 10,000). Tax base of the machine at year end = 80,000; book NBV = 90,000.\n\n**2. Current tax**\nTaxable income = 500,000 + 15,000 (warranty not deductible) + 10,000 (book depreciation added back) − 20,000 (tax depreciation) = 505,000.\nCurrent tax = 505,000 × 21% = **106,050**.\n\n**3. Deferred tax (`tax.deferred`)**\n- Warranty liability: deductible difference 15,000 × 21% = 3,150 DTA.\n- Machine: taxable difference 10,000 × 21% = 2,100 DTL.\n- Net deferred tax asset = **1,050**.\n- Tax expense = 106,050 − 1,050 = 105,000 (21% of book profit).\n\n**4. Basic EPS (`eps.earnings_per_share`)**\n- Net income = 500,000 − 105,000 = 395,000.\n- Weighted shares = 100,000 + 50,000 × 6/12 = 125,000.\n- Basic EPS = 395,000 / 125,000 = **3.16**.\n\n**5. Audit opinion**\nThe 30,000 understatement is above materiality (25,000). Management will not correct it, and the error is not pervasive, so the opinion is **qualified** (1).\n\n**Assumptions and caveats**\n- The tax figures use the recorded books. I did not adjust for the auditor's 30,000, which would add its own deferred tax effect.\n- Half-year convention is assumed, since no mid-quarter test is given. The engine found the mid-quarter convention does not apply.\n- The 21% rate is the one given in the problem.\n- These rules are not reviewed by an accountant.\n\nSources: IRC 168 and 179 (Publication 946) for the depreciation; ASC 740 for the deferred tax; ASC 260 for EPS.\n\nANSWER: {\"current_tax\": 106050.00, \"net_deferred_tax_asset\": 1050.00, \"basic_eps\": 3.16, \"qualified\": 1.00}"
+ },
+ {
+  "id": "D3",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "z_score": -0.56,
+   "lowest_headroom": 35.0,
+   "impairment_loss": 83.71,
+   "fittings_loss": 26.9
+  },
+  "want": {
+   "z_score": -0.56,
+   "lowest_headroom": 35,
+   "impairment_loss": 83.71,
+   "fittings_loss": 26.9
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case3.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "Altman Z-score non-manufacturing model"
+    }
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "impairment of cash-generating unit value in use allocation goodwill first"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "liquidity headroom cash plus committed bank facility cash flow forecast"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "credit.risk",
+     "inputs": {
+      "altman": {
+       "working_capital": -50,
+       "retained_earnings": -100,
+       "operating_profit": 20,
+       "equity": 60,
+       "total_assets": 800,
+       "total_liabilities": 740,
+       "model": "other_company"
+      }
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.cash_headroom",
+     "inputs": {
+      "opening_cash": 40,
+      "months": [
+       {
+        "receipts": 100,
+        "payments": 130
+       },
+       {
+        "receipts": 100,
+        "payments": 125
+       },
+       {
+        "receipts": 110,
+        "payments": 120
+       },
+       {
+        "receipts": 180,
+        "payments": 120
+       }
+      ],
+      "credit_line": 60
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "present value of annuity of equal yearly cash flows value in use discounted"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tvm.annuity",
+     "inputs": {
+      "payment": 60,
+      "rate_percent": 12,
+      "periods": 5,
+      "find": "present_value"
+     }
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tvm.annuity",
+     "inputs": {
+      "payment": 60,
+      "rate_percent_per_period": 12,
+      "periods": 5,
+      "timing": "end",
+      "find": "present_value"
+     }
+    },
+    "status": "invalid_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "tvm.annuity",
+     "inputs": {
+      "payment": 60,
+      "rate_percent_per_period": 12,
+      "periods": 5,
+      "timing": "end"
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "assets.cash_generating_unit",
+     "inputs": {
+      "assets": [
+       {
+        "name": "goodwill",
+        "kind": "goodwill",
+        "carrying_amount": 40
+       },
+       {
+        "name": "fittings",
+        "kind": "asset",
+        "carrying_amount": 160
+       },
+       {
+        "name": "right-of-use assets",
+        "kind": "asset",
+        "carrying_amount": 100
+       }
+      ],
+      "recoverable_amount": 216.29
+     }
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "assets.cash_generating_unit",
+     "framework": "ifrs",
+     "inputs": {
+      "assets": [
+       {
+        "name": "goodwill",
+        "kind": "goodwill",
+        "carrying_amount": 40
+       },
+       {
+        "name": "fittings",
+        "kind": "asset",
+        "carrying_amount": 160
+       },
+       {
+        "name": "right-of-use assets",
+        "kind": "asset",
+        "carrying_amount": 100
+       }
+      ],
+      "recoverable_amount": 216.29
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 24.7,
+  "cost_usd": 0.00509882,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "**Result:** Z-score −0.56 (distress zone), lowest headroom 35 (month 3), impairment loss 83.71, of which 26.90 falls on the fittings.\n\n**1. Z-score (non-manufacturer model, no constant)**\n- Ratios: working capital/assets = −50/800 = −0.0625; retained earnings/assets = −100/800 = −0.125; operating profit/assets = 20/800 = 0.025; equity/liabilities = 60/740 = 0.081081.\n- Z = 6.56(−0.0625) + 3.26(−0.125) + 6.72(0.025) + 1.05(0.081081) = **−0.564365**, so −0.56.\n- Rule: `credit.risk`. Book equity is used because the company is unlisted.\n\n**2. Lowest headroom (cash plus 60 bank line, months 1–4)**\n- Opening cash 40 plus the 60 line gives 100 available. Net flows are −30, −25, −10 and +60.\n- Headroom by month: 70, 45, 35, 95. The lowest is **35 in month 3**.\n- Rule: `audit.cash_headroom`. The line ends in month 5, so it is counted through month 4 only, which is the whole forecast.\n\n**3. Impairment (IFRS, IAS 36)**\n- Carrying amount of the shops' unit: goodwill 40 + fittings 160 + right-of-use assets 100 = 300.\n- Recoverable amount is value in use: 60 a year for 5 years at 12%, end-of-year payments, PV factor 3.604776, giving **216.29**. Rule: `tvm.annuity`.\n- Impairment = 300 − 216.29 = **83.71**.\n- Allocation: goodwill takes its full 40 first. The remaining 43.71 is shared by carrying amount across fittings (160) and right-of-use assets (100): fittings 26.90 and right-of-use assets 16.81.\n- Rule: `assets.cash_generating_unit`.\n\n**Assumptions and caveats**\n- The 12% rate and the 60-a-year cash flows are taken as given. I did not test the value in use further.\n- The write-down is not recorded because management refuses it. The figures above are what the impairment test requires. Management's refusal is a misstatement issue, and the going-concern doubt is a disclosure point.\n- The engine rules are not reviewed by an accountant.\n- The fittings figure is 26.90 before rounding of the 216.29 recoverable amount (exact PV is 216.2866).\n\nANSWER: {\"z_score\": -0.56, \"lowest_headroom\": 35.00, \"impairment_loss\": 83.71, \"fittings_loss\": 26.90}"
+ },
+ {
+  "id": "D4",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "forward": 1090000.0,
+   "money_market": 1089268.29,
+   "fair_value": 19804.85
+  },
+  "want": {
+   "forward": 1090000,
+   "money_market": 1089268.29,
+   "fair_value": 19804.85
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case4.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "forward contract fair value at year end discounted, money market hedge foreign currency receivable"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "hedging.currency",
+     "inputs": {
+      "direction": "receipt",
+      "amount": 1000000,
+      "months": 6,
+      "spot_rate": 1.1,
+      "forward_rate": 1.09,
+      "money_market": {
+       "foreign_borrowing_rate_percent": 5,
+       "home_deposit_rate_percent": 3
+      }
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "derivatives.forward"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "derivatives.forward",
+     "inputs": {
+      "direction": "sell",
+      "amount": 1000000,
+      "contract_rate": 1.09,
+      "dates": [
+       {
+        "date": "year end",
+        "forward_rate": 1.07,
+        "years_left": 0.25,
+        "discount_rate_percent": 4
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 15.4,
+  "cost_usd": 0.0023767,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The forward gives the most dollars, at $1,090,000.00. The money market hedge gives $1,089,268.29, so the forward is the better hedge by $731.71. At year end the forward is an asset worth $19,804.85.\n\n**Steps**\n\n1. **Forward:** EUR 1,000,000 × 1.09 = $1,090,000.00.\n2. **Money market hedge:** Borrow the euro amount today so that it grows to EUR 1,000,000 at 5% simple for six months. That is EUR 1,000,000 / 1.025 = EUR 975,609.76. Convert at spot 1.10 to get $1,073,170.73. Deposit the dollars at 3% simple for six months: $1,073,170.73 × 1.015 = $1,089,268.29.\n3. **Fair value of the forward at year end:** The exporter sold EUR at 1.09 and the three-month forward is now 1.07. The gain is EUR 1,000,000 × (1.09 − 1.07) = $20,000, discounted three months at 4% compounded yearly: $20,000 / 1.04^0.25 = $19,804.85.\n\n**Assumptions**\n\n- The forward is a perfect hedge, so the fair value is the amount the forward is worth at year end and not the full contract amount.\n- Interest is simple for the money market leg, as the problem states.\n- The forward rate at year end is the rate for the same settlement date, three months out.\n\n**Sources:** `hedging.currency` (universal corporate finance) and `derivatives.forward` (IFRS 9 / ASC 815). Neither rule has been reviewed by an accountant.\n\nANSWER: {\"forward\": 1090000.00, \"money_market\": 1089268.29, \"fair_value\": 19804.85}"
+ },
+ {
+  "id": "D5",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "goodwill": 1050.0,
+   "nci": 575.0,
+   "retained_earnings": 3375.0,
+   "total_assets": 11750.0,
+   "materiality": 117.5
+  },
+  "want": {
+   "goodwill": 1050,
+   "nci": 575,
+   "retained_earnings": 3375,
+   "total_assets": 11750,
+   "materiality": 117.5
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case5.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "consolidation goodwill non-controlling interest fair value uplift unrealised profit in inventory"
+    }
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "audit materiality percentage of total assets overall materiality"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "group.consolidate",
+     "inputs": {
+      "parent": {
+       "assets": {
+        "Property": 6000,
+        "Investment in subsidiary": 2400,
+        "Inventory": 1000,
+        "Cash": 600
+       },
+       "liabilities": {
+        "Loans": 3000
+       },
+       "equity": {
+        "share_capital": 4000,
+        "retained_earnings": 3000
+       }
+      },
+      "subsidiary": {
+       "assets": {
+        "Property": 2000,
+        "Inventory": 800,
+        "Cash": 200
+       },
+       "liabilities": {
+        "Loans": 800
+       },
+       "equity": {
+        "share_capital": 1000,
+        "retained_earnings": 1200
+       }
+      },
+      "ownership_percent": 75,
+      "equity_at_acquisition": {
+       "share_capital": 1000,
+       "retained_earnings": 600
+      },
+      "investment_line": "Investment in subsidiary",
+      "consideration": 2400,
+      "nci_method": "proportionate",
+      "fair_value_adjustments": [
+       {
+        "line": "Property",
+        "amount": 200,
+        "used_since": 40
+       }
+      ],
+      "unrealised_profits": [
+       {
+        "line": "Inventory",
+        "amount": 60,
+        "seller": "subsidiary"
+       }
+      ]
+     }
+    },
+    "status": "needs_input"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "group.consolidate",
+     "framework": "ifrs",
+     "as_of": "2026-12-26",
+     "inputs": {
+      "parent": {
+       "assets": {
+        "Property": 6000,
+        "Investment in subsidiary": 2400,
+        "Inventory": 1000,
+        "Cash": 600
+       },
+       "liabilities": {
+        "Loans": 3000
+       },
+       "equity": {
+        "share_capital": 4000,
+        "retained_earnings": 3000
+       }
+      },
+      "subsidiary": {
+       "assets": {
+        "Property": 2000,
+        "Inventory": 800,
+        "Cash": 200
+       },
+       "liabilities": {
+        "Loans": 800
+       },
+       "equity": {
+        "share_capital": 1000,
+        "retained_earnings": 1200
+       }
+      },
+      "ownership_percent": 75,
+      "equity_at_acquisition": {
+       "share_capital": 1000,
+       "retained_earnings": 600
+      },
+      "investment_line": "Investment in subsidiary",
+      "consideration": 2400,
+      "nci_method": "proportionate",
+      "fair_value_adjustments": [
+       {
+        "line": "Property",
+        "amount": 200,
+        "used_since": 40
+       }
+      ],
+      "unrealised_profits": [
+       {
+        "line": "Inventory",
+        "amount": 60,
+        "seller": "subsidiary"
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "audit.materiality",
+     "inputs": {
+      "benchmark": "total_assets",
+      "amount": 11750,
+      "percent": 1
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 20.1,
+  "cost_usd": 0.0037715600000000006,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The group balance sheet under IFRS gives goodwill 1,050, non-controlling interest 575, group retained earnings 3,375, total assets 11,750, and overall materiality 117.50.\n\n**Method**\n\nI used the engine's one-subsidiary consolidation rule (`group.consolidate`, IFRS 10 and IFRS 3) and then its audit materiality rule (`audit.materiality`, ISA 320).\n\n**Inputs from the case**\n- Parent: property 6,000, investment 2,400, inventory 1,000, cash 600, loans 3,000, share capital 4,000, retained earnings 3,000.\n- Subsidiary: property 2,000, inventory 800, cash 200, loans 800, share capital 1,000, retained earnings 1,200.\n- Ownership 75%. Consideration 2,400. Subsidiary equity at acquisition: share capital 1,000, retained earnings 600.\n- Property fair value uplift 200 at acquisition, of which 40 has been used up, leaving 160.\n- Unrealised profit of 60 in the subsidiary's inventory (the subsidiary sold to the parent).\n- Non-controlling interest measured at its share of net assets (proportionate method).\n\n**Results**\n- Goodwill: net assets at acquisition 1,600 + 200 fair value uplift = 1,800. Goodwill = 2,400 + 450 NCI share − 1,800 = 1,050.\n- Subsidiary profit since acquisition: 1,200 − 600 − 40 (uplift used) − 60 (unrealised profit) = 500.\n- Non-controlling interest: 450 + 25% × 500 = 575.\n- Group retained earnings: 3,000 + 75% × 500 = 3,375.\n- Total assets: property 8,160 + inventory 1,740 + cash 800 + goodwill 1,050 = 11,750. The balance sheet balances: equity 7,950 + loans 3,800 = 11,750.\n- Materiality: 1% × 11,750 = 117.50. Performance materiality is 88.13 and clearly trivial is 5.88.\n\n**Assumptions**\n- Control exists, and the 2,400 investment is the full consideration.\n- No impairment of goodwill, and no intercompany loan balances. The case does not say the loans are between the companies, so I treated them as external.\n- Tax on the fair value adjustments and the unrealised profit is ignored.\n- The 60 unrealised profit is removed in full from the group's inventory and charged to the group's retained earnings, as the engine's steps show. The engine also gives the whole 60 to the subsidiary's share of profit, so the non-controlling interest bears 25% of it.\n- The materiality percentages are common practice, not set by the standard, so the auditor must justify them.\n\n**Note on the two uncorrected overstatements (70 and 60)**\nEach is below 117.50 on its own, but together they total 130, which is above it. The auditor should judge them in aggregate, not one at a time. I did not calculate this judgement with the engine.\n\n**Accountant review:** neither rule has been reviewed by an accountant, so the figures should be checked before anyone relies on them.\n\nANSWER: {\"goodwill\": 1050.00, \"nci\": 575.00, \"retained_earnings\": 3375.00, \"total_assets\": 11750.00, \"materiality\": 117.50}"
+ },
+ {
+  "id": "D6",
+  "arm": "engine",
+  "correct": true,
+  "got": {
+   "tonnes": 531.14,
+   "npv": -1577.76,
+   "carbon_value": 78414.42
+  },
+  "want": {
+   "tonnes": 531.14,
+   "npv": -1577.76,
+   "carbon_value": 78414.42
+  },
+  "calls": [
+   {
+    "tool": "mcp__finance-engine__read_document",
+    "input": {
+     "path": "case6.pdf"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "carbon emissions factor tonnes CO2e from fuel consumption"
+    }
+   },
+   {
+    "tool": "mcp__finance-engine__find_rules",
+    "input": {
+     "query": "net present value of investment with carbon price cash flows"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__get_rule",
+    "input": {
+     "rule_id": "climate.carbon_price_scenarios"
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "emissions.inventory",
+     "inputs": {
+      "activities": [
+       {
+        "name": "Gas heating",
+        "scope": 1,
+        "amount": 100000,
+        "kg_per_unit": 5.31143
+       }
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "appraisal.npv",
+     "inputs": {
+      "rate_percent": 10,
+      "cash_flows": [
+       -300000,
+       120000,
+       120000,
+       120000
+      ]
+     }
+    },
+    "status": "ok"
+   },
+   {
+    "tool": "mcp__finance-engine__calculate",
+    "input": {
+     "rule_id": "climate.carbon_price_scenarios",
+     "inputs": {
+      "scenarios": [
+       {
+        "name": "Carbon price path",
+        "emissions": [
+         531.143,
+         531.143,
+         531.143
+        ],
+        "prices": [
+         50,
+         60,
+         70
+        ],
+        "free_allowances": [
+         0,
+         0,
+         0
+        ],
+        "probability_percent": 100
+       }
+      ],
+      "discount_rate_percent": 10,
+      "pass_on_percent": 0,
+      "tax_rate_percent": 0
+     }
+    },
+    "status": "ok"
+   }
+  ],
+  "seconds": 16.7,
+  "cost_usd": 0.0031368200000000002,
+  "failed": null,
+  "setup": {
+   "model": "claude-haiku-5-5",
+   "tools": [
+    "mcp__finance-engine__calculate",
+    "mcp__finance-engine__check",
+    "mcp__finance-engine__find_rules",
+    "mcp__finance-engine__get_rule",
+    "mcp__finance-engine__list_rules",
+    "mcp__finance-engine__read_document"
+   ],
+   "mcp": [
+    {
+     "name": "finance-engine",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ]
+  },
+  "text": "The project is worth doing once the carbon price is counted, but not on its own. Without the carbon price the NPV is −1,577.76.\n\n**Steps**\n\n1. **Tonnes saved per year:** 100,000 therms × 5.31143 kg CO2e per therm = 531,143 kg = **531.143 tonnes** (`emissions.inventory`, scope 1).\n2. **NPV without carbon price** (`appraisal.npv`, 10%, cash flows −300,000 at year 0, then 120,000 at years 1–3):\n   - PV of savings: 109,090.91 + 99,173.55 + 90,157.78 = 298,422.24\n   - NPV = 298,422.24 − 300,000 = **−1,577.76**\n3. **PV of carbon cost saved** (`climate.carbon_price_scenarios`, 531.143 t each year, prices 50/60/70, 10% discount, no free allowances, no pass-on, no tax):\n   - Yearly saving: 26,557.15 / 31,868.58 / 37,180.01\n   - PV = **78,414.42**\n\n**Combined view:** NPV with carbon ≈ −1,577.76 + 78,414.42 = 76,836.66. This is my own addition, not an engine output.\n\n**Assumptions**\n- The 120,000 a year is already after tax, so no further tax is applied to the carbon saving.\n- Cash flows fall at year ends, as the problem states.\n- Emissions use the 5.31143 kg/therm factor given in the problem. The engine's scope 1 treatment applies (AR6, 100-year GWP).\n- The framework is not stated. The rules used are general finance theory and a climate-scenario rule (IFRS S2). The engine marks none of them as reviewed by an accountant.\n\nANSWER: {\"tonnes\": 531.14, \"npv\": -1577.76, \"carbon_value\": 78414.42}"
+ }
+]

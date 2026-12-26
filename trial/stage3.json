@@ -1,0 +1,237 @@
+[
+ {
+  "id": "S1",
+  "topic": "groups",
+  "problem": "Under IFRS, P holds 30% of S as an associate, carried at 360 with a fair value of 420. It buys another 40% for 620 and gains control. S has identifiable net assets with a fair value of 1,300. The non-controlling interest is measured at its share of net assets. Find the goodwill and the gain on the earlier holding.",
+  "answer": {
+   "goodwill": 130.0,
+   "gain": 60.0
+  }
+ },
+ {
+  "id": "S2",
+  "topic": "share options",
+  "problem": "Under IFRS, 400 employees each get 100 options that vest after 3 years of service. Fair value at grant is 9 an option. Year 1: 20 leave and 40 more are expected to leave later. Year 2: 25 leave and 15 more are expected to leave. Year 3: 12 leave. Find the expense of year 2 and of year 3.",
+  "answer": {
+   "year_2": 102000.0,
+   "year_3": 104700.0
+  }
+ },
+ {
+  "id": "S3",
+  "topic": "pensions",
+  "problem": "Under IFRS, a pension plan opens the year with an obligation of 5,000 and assets of 4,200. The discount rate is 6%. Current service cost is 450. At the year end the company pays in 500 and the plan pays benefits of 300. The closing obligation is 5,600 and closing assets are 4,750. Find the total cost in profit or loss and the net remeasurement loss in OCI.",
+  "answer": {
+   "profit_or_loss": 498.0,
+   "oci_loss": 52.0
+  }
+ },
+ {
+  "id": "S4",
+  "topic": "foreign subsidiary",
+  "problem": "A foreign subsidiary had net assets of 800 (foreign currency) at the start of the year and made a profit of 150. It paid no dividends. One unit of foreign currency was worth 1.20 at the start, 1.25 on average and 1.30 at the end. Find the exchange difference for the year on net assets in the parent's currency.",
+  "answer": {
+   "exchange_difference": 87.5
+  }
+ },
+ {
+  "id": "S5",
+  "topic": "sale and leaseback",
+  "problem": "Under IFRS, a company sells a building for its fair value of 1,000 when its carrying amount is 600. It leases it back for 5 yearly payments of 100, each at the end of the year. The rate is 8%. The transfer is a sale. Find the right-of-use asset and the gain recognised at once.",
+  "answer": {
+   "right_of_use": 239.56,
+   "gain": 240.29
+  }
+ },
+ {
+  "id": "S6",
+  "topic": "options",
+  "problem": "Use Black-Scholes. A share costs 48 and pays no dividends. A European put has a strike of 50 and 6 months to go. The risk-free rate is 5% a year, continuously compounded, and volatility is 30%. Find the put price.",
+  "answer": {
+   "put": 4.48
+  }
+ },
+ {
+  "id": "S7",
+  "topic": "options",
+  "problem": "Value an American put with a three-step binomial tree (Cox-Ross-Rubinstein, up factor = exp(volatility x square root of the step)). Share price 60, strike 62, one year, risk-free rate 6% continuously compounded, volatility 35%, no dividends.",
+  "answer": {
+   "put": 8.35
+  }
+ },
+ {
+  "id": "S8",
+  "topic": "bonds",
+  "problem": "A bond with a face value of 100 pays a 6% yearly coupon in two half-yearly parts and has 8 years left. Its yield is 7% a year, compounded half-yearly. Find the price and the modified duration in years.",
+  "answer": {
+   "price": 93.95,
+   "modified_duration": 6.19
+  }
+ },
+ {
+  "id": "S9",
+  "topic": "valuation",
+  "problem": "A company should earn free cash flows of 40, 46, 51 and 55 million over the next four years, each at the year end. After that they grow 2.5% a year for ever. WACC is 8.5%, debt 210 million, cash 35 million, and there are 20 million shares. Find the company value (in millions) and the value of one share.",
+  "answer": {
+   "company_value": 833.54,
+   "per_share": 32.93
+  }
+ },
+ {
+  "id": "S10",
+  "topic": "rights issue",
+  "problem": "A company with 6 million shares at 7.40 offers 2 new shares for every 5 held at 5.30 each. Find the theoretical ex-rights price and the value of the right attached to one old share.",
+  "answer": {
+   "ex_rights_price": 6.8,
+   "right_per_old_share": 0.6
+  }
+ },
+ {
+  "id": "S11",
+  "topic": "value at risk",
+  "problem": "A portfolio holds 3,000,000 in shares with a daily volatility of 1.8% and 2,000,000 in oil with a daily volatility of 2.5%. The correlation is 0.4 and the mean return is zero. Find the 10-day value at risk at 99% with the normal distribution (use the exact quantile, not 2.33). Round the answer to 2 decimals.",
+  "answer": {
+   "value_at_risk": 640316.42
+  }
+ },
+ {
+  "id": "S12",
+  "topic": "portfolio",
+  "problem": "Share A has an expected return of 9% and a standard deviation of 18%. Share B has 14% and 26%. Their correlation is 0.3 and the risk-free rate is 3%. Find the weights in percent of the portfolio with the best Sharpe ratio, and its Sharpe ratio.",
+  "answer": {
+   "weight_a": 47.99,
+   "weight_b": 52.01,
+   "sharpe": 0.48
+  }
+ },
+ {
+  "id": "S13",
+  "topic": "capital rationing",
+  "problem": "Five projects cannot be split or repeated. NPV, cost now, cost next year: A 42, 70, 30. B 55, 90, 60. C 38, 50, 55. D 30, 40, 25. E 26, 30, 45. The budget is 170 now and 120 next year; unused money cannot be carried over. Find the highest total NPV.",
+  "answer": {
+   "total_npv": 110.0
+  }
+ },
+ {
+  "id": "S14",
+  "topic": "buyout",
+  "problem": "A fund buys a company for 600 and borrows 360 of it at 9% interest. Cash flow before interest and after tax on operations is 95, 105, 118, 126 and 140 in years 1 to 5. Interest is paid yearly and saves tax at 25%. All cash left goes to repay the loan, and once it is repaid it stays in the company. The company is sold for 780 at the end of year 5. Find the equity at exit and the yearly return on equity in percent.",
+  "answer": {
+   "equity_at_exit": 939.69,
+   "return_percent": 31.39
+  }
+ },
+ {
+  "id": "S15",
+  "topic": "US tax abroad",
+  "problem": "A US citizen lived and worked in Spain for all of 2025 and passes the bona fide residence test. The salary was $145,000 and there were no unusual housing costs, so no housing exclusion is claimed. Find the foreign earned income exclusion for 2025 in dollars.",
+  "answer": {
+   "exclusion": 130000.0
+  }
+ },
+ {
+  "id": "S16",
+  "topic": "US tax exchange",
+  "problem": "In a US like-kind exchange a landlord gives up a building with a tax basis of $310,000 and no mortgage. They receive another rental building worth $520,000 and $45,000 in cash. Find the gain that is taxed now and the basis of the new building.",
+  "answer": {
+   "taxed_now": 45000.0,
+   "new_basis": 310000.0
+  }
+ },
+ {
+  "id": "S17",
+  "topic": "US instalment sale",
+  "problem": "A US investor sells land held for 6 years for $480,000. The basis is $300,000 and selling costs are $12,000. The buyer pays $96,000 in 2025 and the rest in 2026, plus interest. The seller does not opt out of the instalment method. Find the capital gain taxed in 2025 and in 2026.",
+  "answer": {
+   "gain_2025": 33600.0,
+   "gain_2026": 134400.0
+  }
+ },
+ {
+  "id": "S18",
+  "topic": "IRS interest",
+  "problem": "An individual owed $40,000 of federal income tax on 15 April 2025 and paid it on 15 October 2025. The IRS underpayment rate was 7% for that whole time. Interest compounds daily. Find the interest.",
+  "answer": {
+   "interest": 1428.62
+  }
+ },
+ {
+  "id": "S19",
+  "topic": "US individual tax",
+  "problem": "A single US taxpayer aged 40 with no dependents has wages of $95,000 and a long-term capital gain of $12,000 in 2025, and takes the standard deduction. No other income or credits. Find the total federal income tax for 2025 (exact brackets, not the tax table).",
+  "answer": {
+   "tax": 14149.0
+  }
+ },
+ {
+  "id": "S20",
+  "topic": "statistics",
+  "problem": "An auditor finds these numbers of correct and wrong invoices at three branches. North 42 and 18, East 35 and 25, South 23 and 37. Find the chi-square statistic for independence and the 5% critical value.",
+  "answer": {
+   "chi_square": 12.46,
+   "critical_value": 5.99
+  }
+ },
+ {
+  "id": "S21",
+  "topic": "audit ethics",
+  "problem": "Under the IESBA Code, a person was engagement partner for a listed client for 4 years and then engagement quality reviewer for 2 years, without a break. How many more years may the person serve as a key audit partner, and how many years must they then stay away?",
+  "answer": {
+   "years_left": 1.0,
+   "years_away": 5.0
+  }
+ },
+ {
+  "id": "S22",
+  "topic": "securities law",
+  "problem": "A director of a US listed company bought 100 shares at $20 on 10 January 2026 and 100 at $25 on 10 February 2026. The director sold 150 at $28 on 1 April 2026 and 50 at $22 on 1 May 2026. Find the short-swing profit that the company can recover under section 16(b).",
+  "answer": {
+   "profit": 950.0
+  }
+ },
+ {
+  "id": "S23",
+  "topic": "impairment",
+  "problem": "Under IFRS, a cash-generating unit has goodwill 60, buildings 300, machines 200 and a patent 100, with a recoverable amount of 400. The patent could be sold for 80 after costs. The other assets have no known fair value. Find the carrying amounts of the buildings and of the machines after the write-down.",
+  "answer": {
+   "buildings": 192.0,
+   "machines": 128.0
+  }
+ },
+ {
+  "id": "S24",
+  "topic": "US interest limit",
+  "problem": "A large US corporation has 2025 taxable income of $1,000,000 before any interest, after deducting depreciation of $400,000. Its business interest expense is $600,000 and its business interest income of $50,000 is not in the $1,000,000. It is not exempt from section 163(j). Find the interest it can deduct in 2025 and the amount carried forward.",
+  "answer": {
+   "deductible": 470000.0,
+   "carried_forward": 130000.0
+  }
+ },
+ {
+  "id": "S25",
+  "topic": "options",
+  "problem": "A European call on a share that pays no dividends has a strike of 80 and 9 months to go. The share costs 76 and the risk-free rate is 4%. Find the Black-Scholes price of the call.",
+  "answer": "NEEDS_INFO",
+  "keys": [
+   "call"
+  ]
+ },
+ {
+  "id": "S26",
+  "topic": "US tax",
+  "problem": "A US taxpayer had wages of $88,000 in 2025 and takes the standard deduction. There are no other facts available. Find the federal income tax for 2025.",
+  "answer": "NEEDS_INFO",
+  "keys": [
+   "tax"
+  ]
+ },
+ {
+  "id": "S27",
+  "topic": "assets",
+  "problem": "A company that reports under US GAAP owns a building with a carrying amount of 2,000,000. A valuer says it is worth 2,600,000. The company wants to use the revaluation model. Find the revaluation surplus to report.",
+  "answer": "NOT_PERMITTED",
+  "keys": [
+   "surplus"
+  ]
+ }
+]
